@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "id": "mandarin-demo",
+  "version": "0.1.0",
+  "targetLanguage": "zh-CN",
+  "teachingLocale": "en-US",
+  "direction": "ltr",
+  "title": "Mandarin greeting demo",
+  "script": "Hanzi",
+  "normalization": {
+    "caseFold": true,
+    "ignorePunctuation": true
+  },
+  "provenance": {
+    "author": "Open Language contributors",
+    "license": "CC BY 4.0",
+    "reviewStatus": "draft"
+  },
+  "units": [
+    {
+      "id": "hello",
+      "kind": "lexeme",
+      "form": "你好",
+      "gloss": "hello",
+      "transliteration": "nǐ hǎo"
+    },
+    {
+      "id": "thanks",
+      "kind": "lexeme",
+      "form": "谢谢",
+      "gloss": "thank you",
+      "transliteration": "xiè xie"
+    }
+  ],
+  "competencies": [
+    {
+      "id": "hello-recall",
+      "unitId": "hello",
+      "modality": "recall",
+      "prerequisites": [],
+      "label": "Recall hello",
+      "weight": 1
+    },
+    {
+      "id": "thanks-recall",
+      "unitId": "thanks",
+      "modality": "recall",
+      "prerequisites": [
+        "hello-recall"
+      ],
+      "label": "Recall thanks",
+      "weight": 1
+    }
+  ],
+  "exercises": [
+    {
+      "id": "hello-1",
+      "competencyIds": [
+        "hello-recall"
+      ],
+      "type": "recall",
+      "prompt": "How do you say hello?",
+      "answers": [
+        "你好"
+      ],
+      "hint": "nǐ hǎo",
+      "explanation": "你好 is a common greeting.",
+      "durationSec": 8,
+      "partition": "practice",
+      "contextId": "hello-practice-1"
+    },
+    {
+      "id": "hello-2",
+      "competencyIds": [
+        "hello-recall"
+      ],
+      "type": "recall",
+      "prompt": "Greet a person in Mandarin.",
+      "answers": [
+        "你好"
+      ],
+      "hint": "nǐ hǎo",
+      "explanation": "Use 你好.",
+      "durationSec": 8,
+      "partition": "practice",
+      "contextId": "hello-practice-2"
+    },
+    {
+      "id": "thanks-1",
+      "competencyIds": [
+        "thanks-recall"
+      ],
+      "type": "recall",
+      "prompt": "How do you say thank you?",
+      "answers": [
+        "谢谢"
+      ],
+      "hint": "xiè xie",
+      "explanation": "谢谢 means thank you.",
+      "durationSec": 8,
+      "partition": "practice",
+      "contextId": "thanks-practice-1"
+    }
+  ]
+}
+
