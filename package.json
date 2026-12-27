@@ -11,7 +11,9 @@
   "scripts": {
     "build": "tsc",
     "test": "npm run build && node --test tests/*.test.mjs",
-    "demo": "npm run build && node examples/demo.mjs"
+    "demo": "npm run build && node examples/demo.mjs",
+    "provenance": "node scripts/check-provenance.mjs",
+    "provenance:release": "node scripts/check-provenance.mjs --release"
   },
   "devDependencies": {
     "typescript": "5.8.3"
