@@ -16,8 +16,9 @@ import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {generateCurriculum, FIXTURE_ID, FIXTURE_VERSION} from './curriculum.mjs';
 import {LEARNER_PROFILES, resolveProfile} from './learner.mjs';
-import {REFERENCE_POLICY_FACTORIES} from './policies.mjs';
+import {REFERENCE_POLICY_FACTORIES, COUNTERFACTUAL_POLICY_FACTORIES} from './policies.mjs';
 import {createExistingSchedulerPolicy, EXISTING_POLICY_ID} from './existing-scheduler.mjs';
+import {createFaithfulSchedulerPolicy, FAITHFUL_POLICY_ID} from './existing-scheduler-faithful.mjs';
 import {runSimulation} from './simulate.mjs';
 import {renderMarkdown} from './report.mjs';
 
@@ -72,10 +73,15 @@ function configHash(cfg) {
 }
 
 function makePolicy(policyId, curriculum) {
+  if (policyId === FAITHFUL_POLICY_ID || policyId === 'existing-faithful') {
+    return createFaithfulSchedulerPolicy(curriculum);
+  }
   if (policyId === EXISTING_POLICY_ID || policyId === 'existing') {
+    // Simplified experimental adapter (no session exclusion). Kept as an
+    // explicitly labeled condition; not part of the default compare grid.
     return createExistingSchedulerPolicy(curriculum);
   }
-  const factory = REFERENCE_POLICY_FACTORIES[policyId];
+  const factory = REFERENCE_POLICY_FACTORIES[policyId] ?? COUNTERFACTUAL_POLICY_FACTORIES[policyId];
   if (!factory) throw new RangeError(`unknown policy: ${policyId}`);
   return factory();
 }
@@ -110,8 +116,12 @@ const SENSITIVITY_PERTURBATIONS = {
   'forgetting-half': {stabilityMult: 0.5},
   'forgetting-double': {stabilityMult: 2},
   'no-spacing-bonus': {spacingBonus: 0},
-  'high-guessing': {guessGivenFail: 0.7},
-  'wide-productive-gap': {productiveGap: 0.3},
+    'high-guessing': {guessGivenFail: 0.7},
+    'wide-productive-gap': {productiveGap: 0.3},
+  // Alternative-dynamics conditions (P1.4): conclusions must survive a
+  // learner-model change, not just parameter perturbations.
+  'power-law-forgetting': {decayModel: 'power'},
+  'misconception-heavy': {misconceptionFraction: 0.35, misconceptionPenalty: 0.7},
 };
 
 function main() {
@@ -149,10 +159,13 @@ function main() {
   const profiles = isLearning
     ? parseList(args.profile, ['perfect'])
     : (args.profile === 'all' || args.profile === undefined ? Object.keys(LEARNER_PROFILES) : parseList(args.profile));
+  // Default compare grid: reference policies + the production-faithful
+  // adapter. The simplified adapter ('existing') is an opt-in
+  // experimental condition via --policy existing.
   const policies = isLearning
-    ? parseList(args.policy, [EXISTING_POLICY_ID])
+    ? parseList(args.policy, [FAITHFUL_POLICY_ID])
     : (args.policy === 'all' || args.policy === undefined
-      ? [...Object.keys(REFERENCE_POLICY_FACTORIES), EXISTING_POLICY_ID]
+      ? [...Object.keys(REFERENCE_POLICY_FACTORIES), FAITHFUL_POLICY_ID]
       : parseList(args.policy));
   const seeds = isLearning ? parseSeeds(args.seeds ?? args.seed, [1]) : parseSeeds(args.seeds, [1, 2, 3]);
   const size = Number(args.size ?? (isLearning ? 2287 : 240));
@@ -170,8 +183,9 @@ function main() {
     horizonDays = Math.ceil((maxAttempts * (20 / 60)) / mins) + 2;
   } else horizonDays = 45;
   const curriculumSeed = Number(args.curriculumSeed ?? 20261227);
+  const structure = args.structure ?? 'layered';
 
-  const curriculum = generateCurriculum({seed: curriculumSeed, size});
+  const curriculum = generateCurriculum({seed: curriculumSeed, size, structure});
   console.log(`Benchmark ${mode}: curriculum size=${size} seed=${curriculumSeed} hash=${curriculum.hash.slice(0, 12)}…`);
   console.log(`Policies: ${policies.join(', ')}`);
   console.log(`Profiles: ${profiles.join(', ')}`);
@@ -192,7 +206,8 @@ function main() {
   if (!isLearning && args.sensitivity) {
     sensitivity = {};
     const sProfiles = ['typical', 'struggling'];
-    const sPolicies = [...policies].filter(p => p === EXISTING_POLICY_ID || p === 'evidence-baseline' || p === 'sequential');
+    const sPolicies = [...policies].filter(p =>
+      p === EXISTING_POLICY_ID || p === FAITHFUL_POLICY_ID || p === 'evidence-baseline' || p === 'sequential');
     for (const [name, params] of Object.entries(SENSITIVITY_PERTURBATIONS)) {
       console.log(`Sensitivity: ${name}`);
       sensitivity[name] = executeRuns({
@@ -208,12 +223,35 @@ function main() {
     }
   }
 
+  // Counterfactual grid (P1.3): candidate policies vs transparent
+  // baselines on the profiles where residual starvation bites hardest.
+  let counterfactual = null;
+  if (!isLearning && args.counterfactual) {
+    const cfPolicies = [
+      ...Object.keys(COUNTERFACTUAL_POLICY_FACTORIES),
+      'evidence-baseline', FAITHFUL_POLICY_ID, 'sequential',
+    ];
+    const cfProfiles = ['typical', 'struggling', 'slowAcquisition', 'recognitionStrong', 'limitedTime', 'microDose', 'rapidForgetting'];
+    console.log(`Counterfactual grid: ${cfPolicies.join(', ')}`);
+    counterfactual = executeRuns({
+      curriculum,
+      policies: cfPolicies,
+      profiles: cfProfiles,
+      seeds: [1, 2, 3],
+      horizonDays,
+      maxAttempts,
+      learnerParams: {},
+      includePerCompetency: false,
+    });
+  }
+
   const cfg = {
     curriculumId: FIXTURE_ID,
     curriculumVersion: FIXTURE_VERSION,
     curriculumHash: curriculum.hash,
     curriculumSize: size,
     curriculumSeed,
+    structure,
     policies,
     profiles,
     seeds,
@@ -226,6 +264,7 @@ function main() {
     env: envMeta(),
     runs,
     ...(sensitivity ? {sensitivity} : {}),
+    ...(counterfactual ? {counterfactual} : {}),
   };
   const outName = `${mode}-${configHash(cfg)}.json`;
   const outPath = join(REPORTS_DIR, outName);

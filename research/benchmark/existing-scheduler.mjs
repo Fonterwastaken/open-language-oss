@@ -1,5 +1,11 @@
 // Adapter: drive the PRODUCTION Open Language scheduler (from dist/)
 // as a benchmark policy, read-only. No production code is modified; the
+// NOTE (P0.2): this is the SIMPLIFIED experimental adapter — it calls
+// chooseNext with an empty exclusion list, i.e. no session semantics.
+// The production-faithful adapter (existing-scheduler-faithful.mjs)
+// mirrors the app session loop (seen-list exclusion, session boundaries,
+// resumption). Both are read-only; results differ exactly by session
+// mechanics, which is itself a measured experimental condition.
 // adapter translates the synthetic fixture into a language-ir Pack and
 // the learner's observed outcomes into Evidence events, then asks the
 // production `chooseNext` for each pick — exactly the loop examples/
@@ -38,7 +44,7 @@ import {
 
 export const EXISTING_POLICY_ID = 'open-language-existing-scheduler';
 
-const OBSERVED_MODALITY = {
+export const OBSERVED_MODALITY = {
   recognition: 'recognition',
   recall: 'recall',
   production: 'production',

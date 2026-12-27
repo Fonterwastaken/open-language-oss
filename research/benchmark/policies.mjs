@@ -303,6 +303,131 @@ export function spacedRetrievalBaseline({targetRecall = 0.85, coverageCompleteFr
   };
 }
 
+// --- Counterfactual policies (P1.3) ---------------------------------------
+// Benchmark-only candidates for the residual-starvation problem. Each is
+// deliberately simple and transparent; none is evidence for production
+// deployment (simulated superiority is not human evidence). They exist
+// to measure how much headroom scheduling choice has at all, and which
+// mechanism buys it.
+
+function establishingPool(view) {
+  return view.order.filter(id => {
+    const it = view.items.get(id);
+    return it.attempted && !it.introduced && it.prereqsIntroduced;
+  });
+}
+
+// Bounded budgets: a HARD quota of acquisition slots in every block of
+// attempts until coverage completes — no horizon pacing, no retrievability
+// target for the quota itself. Reviews fill the remaining slots.
+export function boundedQuotaPolicy({blockSize = 10, acquisitionPerBlock = 4} = {}) {
+  return {
+    id: 'counterfactual-bounded-quota',
+    version: '1.0.0',
+    select(view) {
+      const introPool = [...view.eligibleNew, ...establishingPool(view)];
+      const slot = view.attempts % blockSize;
+      const wantIntro = slot < acquisitionPerBlock;
+      if (wantIntro && introPool.length) {
+        let best = introPool[0];
+        for (const id of introPool) {
+          if (view.items.get(id).unlockCount > view.items.get(best).unlockCount) best = id;
+        }
+        return {competencyId: best};
+      }
+      const due = view.order.filter(id => {
+        const it = view.items.get(id);
+        return it.introduced && it.estRecall < 0.85;
+      });
+      const overdue = pickLowestRecall(view, [...due, ...establishingPool(view)], {skipHighStreak: true});
+      if (overdue) return {competencyId: overdue.id};
+      if (introPool.length) return {competencyId: introPool[0]};
+      const worst = pickLowestRecall(view, view.order.filter(id => view.items.get(id).attempted), {skipHighStreak: true});
+      return worst ? {competencyId: worst.id} : null;
+    },
+  };
+}
+
+// Diminishing priority for repeated failure + diagnostic intervention:
+// an item's priority decays exponentially with its failure streak; at
+// streak >= 3 the policy stops drilling it and instead serves its
+// weakest not-yet-introduced prerequisite (the presumed cause), falling
+// back to other work while the item cools down.
+export function diminishingFailurePolicy({parkStreak = 3, decayPerFail = 0.55} = {}) {
+  const score = it => {
+    const need = !it.attempted ? 1.2 : !it.introduced ? 1.1 : (1 - it.estRecall);
+    return need * Math.pow(decayPerFail, it.streakFails) * (1 + 0.05 * it.unlockCount);
+  };
+  return {
+    id: 'counterfactual-diminishing-failure',
+    version: '1.0.0',
+    select(view) {
+      let best = null;
+      let bestScore = -Infinity;
+      for (const id of view.order) {
+        const it = view.items.get(id);
+        if (it.attempts > 0 && it.streakFails >= parkStreak) continue; // parked
+        if (!it.attempted && !it.prereqsIntroduced) continue;
+        const s = score(it);
+        if (s > bestScore) { bestScore = s; best = it; }
+      }
+      if (!best) {
+        const worst = pickLowestRecall(view, view.order.filter(id => view.items.get(id).attempted));
+        return worst ? {competencyId: worst.id} : null;
+      }
+      // Diagnostic step: if the best available work is a failing item at
+      // the park threshold boundary OR any item with streak>=2 has an
+      // unintroduced prerequisite, serve that prerequisite first.
+      if (best.streakFails >= 2) {
+        let diag = null;
+        for (const pre of best.prereqs) {
+          const pit = view.items.get(pre);
+          if (!pit.introduced && (!diag || pit.estRecall < diag.estRecall)) diag = pit;
+        }
+        if (diag) return {competencyId: diag.id};
+      }
+      return {competencyId: best.id};
+    },
+  };
+}
+
+// Expected durable gain per unit time, goal-conditioned: score each
+// candidate by estimated recall gain weighted by the learner's stated
+// modality goal and by downstream unlock value, per (uniform) attempt
+// duration. New items score by encoding value; introduced items by
+// (1 - estRecall) with a bonus inside the desirable-difficulty window.
+export function expectedGainPolicy({goalWeights = {production: 1.5, pronunciation: 1.3, recall: 1.0, recognition: 0.7}} = {}) {
+  const gw = m => goalWeights[m] ?? 1.0;
+  return {
+    id: 'counterfactual-expected-gain',
+    version: '1.0.0',
+    select(view) {
+      let best = null;
+      let bestGain = -Infinity;
+      for (const id of view.order) {
+        const it = view.items.get(id);
+        if (!it.attempted && !it.prereqsIntroduced) continue;
+        let gain;
+        if (!it.introduced) {
+          gain = gw(it.modality) * 0.9 * (1 + 0.1 * Math.min(10, it.unlockCount));
+        } else {
+          const windowBonus = it.estRecall < 0.85 ? 1.5 : 0.3;
+          gain = gw(it.modality) * (1 - it.estRecall) * windowBonus * (1 + 0.05 * Math.min(10, it.unlockCount));
+        }
+        gain /= Math.pow(1.6, it.streakFails); // failure-loop damping
+        if (gain > bestGain) { bestGain = gain; best = it; }
+      }
+      return best ? {competencyId: best.id} : null;
+    },
+  };
+}
+
+export const COUNTERFACTUAL_POLICY_FACTORIES = {
+  'bounded-quota': () => boundedQuotaPolicy(),
+  'diminishing-failure': () => diminishingFailurePolicy(),
+  'expected-gain': () => expectedGainPolicy(),
+};
+
 export const REFERENCE_POLICY_FACTORIES = {
   sequential: () => sequentialPolicy(),
   'random-eligible': () => randomEligiblePolicy(),

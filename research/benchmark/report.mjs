@@ -70,15 +70,49 @@ export function renderMarkdown(doc) {
   }
   L.push('');
 
+  // 1b. Coverage-vs-competence funnel (P0.3): exposure is not mastery.
+  L.push('## Coverage vs competence funnel (median counts; % of curriculum)');
+  L.push('');
+  L.push('Coverage means *attempted*. The funnel separates exposure from');
+  L.push('understanding, independent recall, durable mastery (recalled AND');
+  L.push('retained ≥0.8 at +7d), delayed retention (+30d), and cross-modality');
+  L.push('transfer (production recall ≥0.8 at +7d). A policy at 100% coverage');
+  L.push('has taught nothing by itself — read the whole row.');
+  L.push('');
+  L.push('| Policy | Exposed | Attempted (coverage) | Understood R≥0.5 | Recalled R≥0.8 | Mastered (+7d) | Retained +30d | Transferred prod +7d | Mastered/hr |');
+  L.push('| --- | --- | --- | --- | --- | --- | --- | --- | --- |');
+  const funnelCell = (rs, key) => {
+    const d = distOf(rs, r => r.metrics.funnel?.[key]);
+    if (d.n === 0) return '—';
+    const total = rs[0].metrics.funnel?.total ?? 0;
+    const pct = total ? `${(d.median / total * 100).toFixed(0)}%` : '?';
+    return `${f3(d.median)} (${pct})`;
+  };
+  for (const [key, rs] of [...byPolicy.entries()].sort()) {
+    L.push(`| ${key} | ${funnelCell(rs, 'exposedCount')} | ${funnelCell(rs, 'attemptedCount')} | ${funnelCell(rs, 'understoodCount')} | ${funnelCell(rs, 'recalledCount')} | ${funnelCell(rs, 'masteredCount')} | ${funnelCell(rs, 'retained30Count')} | ${funnelCell(rs, 'transferredProd7Count')} | ${rng3(distOf(rs, r => r.metrics.funnel?.masteredPerHour))} |`);
+  }
+  L.push('');
+  L.push('### Worst-case outcomes (across profiles × seeds)');
+  L.push('');
+  L.push('| Policy | Min coverage | p10 mastered/hr | Max review burden | Max failure-loop rate |');
+  L.push('| --- | --- | --- | --- | --- |');
+  for (const [key, rs] of [...byPolicy.entries()].sort()) {
+    L.push(`| ${key} | ${f3(distOf(rs, r => r.metrics.coverage).min)} | ${f3(distOf(rs, r => r.metrics.funnel?.masteredPerHour).p10)} | ${f3(distOf(rs, r => r.metrics.reviewBurden).max)} | ${f3(distOf(rs, r => r.metrics.failureLoops.attemptsInStreaks4PlusRate).max)} |`);
+  }
+  L.push('');
+
   // 2. Perfect-learner starvation focus
   const perfect = runs.filter(r => r.meta.profileId === 'perfect');
   if (perfect.length) {
     L.push('## Acquisition-starvation focus (perfect learner)');
     L.push('');
-    L.push('The known production defect: under a perfect learner the existing');
-    L.push('scheduler completed only 492 of 2,287 competencies after 5,000 attempts');
-    L.push('on the production curriculum, because decayed introduced items');
-    L.push('permanently outscore new ones. Same failure mode, synthetic fixture:');
+    L.push('Historical defect (pre-fix build): under a perfect learner the');
+    L.push('existing scheduler completed only 492 of 2,287 competencies after');
+    L.push('5,000 attempts on the production curriculum, because decayed');
+    L.push('introduced items permanently outscored new ones. Post-fix rows');
+    L.push('below measure the current build on the synthetic fixture; the');
+    L.push('below-baseline residual for slower learners is analyzed in');
+    L.push('research/RESIDUAL-STARVATION.md:');
     L.push('');
     L.push('| Policy | Coverage (median) | Acquired own (median) | Starvation (median) | Review burden (median) |');
     L.push('| --- | --- | --- | --- | --- |');
@@ -89,11 +123,19 @@ export function renderMarkdown(doc) {
     L.push('');
   }
 
-  // 3. Head-to-head: existing vs evidence baseline, per profile
-  const existing = runs.filter(r => r.meta.policyId === 'open-language-existing-scheduler');
+  // 3. Head-to-head: existing vs evidence baseline, per profile.
+  // Prefer the production-faithful adapter when present; fall back to the
+  // simplified experimental adapter (labeled as such in its policy id —
+  // pre-P0.2 artifacts use the simplified adapter's id).
+  const faithfulRuns = runs.filter(r => r.meta.policyId === 'open-language-existing-scheduler-faithful');
+  const simplifiedRuns = runs.filter(r => r.meta.policyId === 'open-language-existing-scheduler');
+  const existing = faithfulRuns.length ? faithfulRuns : simplifiedRuns;
+  const existingLabel = faithfulRuns.length
+    ? 'existing production scheduler (faithful session adapter)'
+    : 'existing production scheduler (simplified adapter, no session exclusion)';
   const baseline = runs.filter(r => r.meta.policyId === 'evidence-baseline');
   if (existing.length && baseline.length) {
-    L.push('## Head-to-head: existing production scheduler vs evidence baseline');
+    L.push(`## Head-to-head: ${existingLabel} vs evidence baseline`);
     L.push('');
     L.push('| Learner profile | Existing acquired/hr | Baseline acquired/hr | Existing coverage | Baseline coverage | Existing ECE | Baseline ECE |');
     L.push('| --- | --- | --- | --- | --- | --- | --- |');
@@ -132,6 +174,25 @@ export function renderMarkdown(doc) {
       for (const [pid, rs] of [...byPol.entries()].sort()) {
         L.push(`| ${name} | ${pid} | ${rng3(distOf(rs, r => r.metrics.acquiredOwnPerHour))} | ${rng3(distOf(rs, r => r.metrics.coverage))} |`);
       }
+    }
+    L.push('');
+  }
+
+  // 6. Counterfactual policies (P1.3)
+  if (doc.counterfactual?.length) {
+    L.push('## Counterfactual policies vs baselines (subset grid)');
+    L.push('');
+    L.push('Benchmark-only candidate mechanisms against transparent baselines,');
+    L.push('on the profiles where residual starvation bites. Simulated');
+    L.push('superiority here is NOT evidence for production deployment; it');
+    L.push('bounds how much headroom scheduling choice has and which');
+    L.push('mechanism buys it. Read trade-offs across columns.');
+    L.push('');
+    L.push('| Policy | Mastered/hr | Coverage | Retained+30 meanR (acq) | Failure-loop rate | Review burden | ECE |');
+    L.push('| --- | --- | --- | --- | --- | --- | --- |');
+    const byCf = groupBy(doc.counterfactual, r => `${r.meta.policyId}@${r.meta.policyVersion}`);
+    for (const [key, rs] of [...byCf.entries()].sort()) {
+      L.push(`| ${key} | ${rng3(distOf(rs, r => r.metrics.funnel?.masteredPerHour))} | ${rng3(distOf(rs, r => r.metrics.coverage))} | ${rng3(distOf(rs, r => r.metrics.retention.d30.acquiredMeanR))} | ${rng3(distOf(rs, r => r.metrics.failureLoops.attemptsInStreaks4PlusRate))} | ${rng3(distOf(rs, r => r.metrics.reviewBurden))} | ${rng3(distOf(rs, r => r.metrics.calibration.ece))} |`);
     }
     L.push('');
   }
