@@ -57,30 +57,42 @@ Outputs are written to `research/reports/` as content-addressed JSON
 (filename embeds a hash of the resolved configuration) recording config,
 seeds, curriculum SHA-256, scheduler versions, learner-parameter digest,
 git HEAD, and environment. Generated outputs are git-ignored; committed
-*reference* artifacts (`reference-*.json/.md`, regenerated at commit
-`edb9d26`) are the exception.
+*reference* artifacts (`reference-*.json/.md`) are the exception. They
+were regenerated after the production anti-starvation fix (integration
+commit `eef67dd`) so they describe the current scheduler; the pre-fix
+artifacts remain in git history (commits `edb9d26`/`57e2af1`).
 
-Regression tests (determinism, adversarial detection, starvation
-reproduction) run with the normal suite: `npm test`.
+Regression tests (determinism, adversarial detection, anti-starvation
+guard) run with the normal suite: `npm test`.
 
 ## Headline findings (reference runs, 2026-12-27)
 
-1. **Acquisition starvation reproduced at production scale.** Perfect
-   learner, synthetic 2,287-competency fixture, 5,000 attempts: the
-   existing production scheduler attempted only 1,254 competencies
-   (coverage 0.548; review burden 0.749), while the evidence baseline
-   reached all 2,287 (coverage 1.000; burden 0.543). This is the same
-   failure mode as the prior production-curriculum measurement (492 of
-   2,287 completed by a perfect learner after 5,000 attempts); magnitudes
-   are fixture-dependent and are not directly comparable — see
-   METHODOLOGY.md. Reference: `reports/reference-learning-*.json`.
+1. **Acquisition starvation: reproduced pre-fix, verified fixed.**
+   Perfect learner, synthetic 2,287-competency fixture, 5,000 attempts:
+   the pre-fix production scheduler attempted only 1,254 competencies
+   (coverage 0.548; review burden 0.749) vs the evidence baseline's
+   2,287 (coverage 1.000; burden 0.543) — the same failure mode as the
+   prior production-curriculum measurement (492 of 2,287 completed);
+   magnitudes are fixture-dependent and not directly comparable. After
+   the production anti-starvation fix (integration commit `eef67dd`:
+   demonstrated-item retention bounded below acquisition), the same
+   reference configuration measures coverage **1.000** and burden
+   **0.543** for the existing scheduler — identical aggregates to the
+   baseline (different pick sequences; see METHODOLOGY.md). One
+   residual remains documented rather than hidden: for a typical
+   learner at a tight budget (600 competencies, 8 days, 1,300 attempts)
+   the existing scheduler still covers only 0.52 vs the baseline's 1.00,
+   because introduced-but-unmastered items (retention up to 12×weight)
+   still outscore new acquisition for slower learners.
+   Reference: `reports/reference-learning-*.json`.
 
-2. **At generous scale the existing scheduler is strong.** In the compare
-   suite (240 competencies, 45 days, 10 profiles × 3 seeds), median
-   acquired/hour across profiles is similar for the existing scheduler
-   (7.6) and the evidence baseline (7.5), both well above sequential
-   (4.5). Starvation bites under scale/time pressure, not universally —
-   see `reports/reference-compare.md`.
+2. **At generous scale the existing scheduler is strong.** In the
+   compare suite (240 competencies, 45 days, 10 profiles × 3 seeds),
+   median acquired/hour is 6.9 for the evidence baseline and 5.9 for
+   the existing scheduler (sequential 4.1) — same order, baseline
+   modestly ahead on this metric post-fix. Starvation bites under
+   scale/time pressure, not universally — see
+   `reports/reference-compare.md`.
 
 3. **Naive success metrics are traps, and the benchmark catches them.**
    Hint-assisted reviews and blocked same-variant drilling produce

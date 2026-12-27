@@ -92,10 +92,11 @@ is recorded in `policies.mjs`.
    `existing-scheduler.mjs` (benchmark-side) and record the mapping.
 3. Run `npm run benchmark:learning` (reproduction config) and
    `npm run benchmark:compare`; compare against the committed reference
-   artifacts. The starvation regression test
-   (`tests/benchmark-starvation.test.mjs`) is *expected* to fail once the
-   defect is fixed — update its thresholds with the fix, documenting the
-   before/after coverage in the PR.
+   artifacts. The anti-starvation regression guard
+   (`tests/benchmark-starvation.test.mjs`) originally reproduced the
+   defect (pre-fix coverage 0.748 at its configuration); the production
+   fix (`eef67dd`) raised it to 1.000, and the test now asserts the
+   fixed behavior so a recurrence fails CI.
 
 Adapter fidelity notes: the fixture pack maps synthetic `pronunciation`
 to production `production` modality (see finding below), uses uniform
@@ -149,7 +150,7 @@ identical budgets, honest baseline as control):
 - **Recognition-strong learner** — productive gap (delayed) widens;
   productive acquisitions fall while recognition metrics look fine.
 
-## Findings (reference runs, 2026-12-27, commit `edb9d26`)
+## Findings (reference runs, 2026-12-27; pre-fix at `edb9d26`, post-fix regenerated on the merged integration tree)
 
 **Reproduction (2,287 competencies, 5,000 attempts, perfect learner):**
 existing scheduler coverage **0.548** (1,254 attempted/acquired, review
@@ -168,17 +169,39 @@ decays, new competencies can lose permanently. The adapter also logs zero
 fallbacks/rejected events at this scale — the loop is the scheduler's
 own scoring, not adapter error.
 
+**Fix verification (post-fix reference runs):** production commit
+`eef67dd` bounds demonstrated-item retention (7.5×weight + 0.5×weight
+fluency, below brand-new acquisition at 8×weight + 1×weight) and adds a
+deterministic anti-starvation boost. Re-running the identical reference
+configuration against the fixed build measures existing-scheduler
+coverage **1.000** (2,287/2,287 acquired, review burden 0.543, zero
+eligible-starved) — the defect is gone at this scale in this harness.
+Caveat: this adapter passes no session exclusion list, so the fix's
+`exclude`-driven boost path is not exercised; the measured recovery
+comes from the retention bound alone, which is the conservative half of
+the fix.
+
+**Residual gap (documented, not asserted):** for a *typical* learner at
+a tight budget (600 competencies, 8 days, 1,300 attempts) the fixed
+scheduler still covers only 0.52 vs the baseline's 1.00 (burden 0.565
+vs 0.167). Introduced-but-unmastered items retain up to 12×weight —
+above acquisition — and most items a typical learner touches stay
+unmastered, so the slower-learner starvation mechanism persists in
+milder form. Both halves are reported; neither is smoothed over.
+
 **Compare suite (240 competencies, 45 days, 10 profiles × 3 seeds):** at
-this generous budget the existing scheduler matches the evidence baseline
-on median acquisitions/hour across profiles (7.6 vs 7.5; sequential 4.5),
-and on the typical profile seed 1 it is marginally ahead (10.2 vs 9.8/hr).
-Starvation is scale/budget-dependent: it emerges when the backlog of
-decaying introduced items outruns the attempt budget. Sensitivity runs
-preserve most orderings under forgetting/guessing/productive-gap
-perturbations; removing spacing-driven stability growth collapses
-threshold-based acquisition counts for *all* policies (a threshold
-artifact of the 0.8 criterion — mean-recall retention metrics remain
-informative and are reported alongside).
+this generous budget the existing scheduler tracks the evidence baseline
+on median acquisitions/hour across profiles (post-fix: 5.9 vs 6.9;
+sequential 4.1; pre-fix medians were 7.6 vs 7.5 by an upper-median
+convention — see reports), and on the typical profile seed 1 they are
+level (9.9 vs 9.8/hr). Starvation is scale/budget-dependent: it emerges
+when the backlog of decaying introduced items outruns the attempt
+budget. Sensitivity runs preserve most orderings under
+forgetting/guessing/productive-gap perturbations; removing
+spacing-driven stability growth collapses threshold-based acquisition
+counts for *all* policies (a threshold artifact of the 0.8 criterion —
+mean-recall retention metrics remain informative and are reported
+alongside).
 
 **Adapter finding (pronunciation evidence):** production
 `applyEvidence` skips `listening`/`pronunciation` competencies entirely
@@ -194,13 +217,15 @@ fixed (out of benchmark scope).
 - Every output JSON embeds: resolved config, curriculum SHA-256 and seed,
   per-run seeds, policy versions, learner-parameter digest, git HEAD,
   Node/platform, generation timestamp.
-- Reference artifacts were generated at commit `edb9d26`; regenerating
-  the same commands at that commit reproduces identical metrics
-  (timestamps/wall-times differ). `research/reports/reference-*` are the
-  committed instances; other outputs are git-ignored.
+- Reference artifacts were first generated at commit `edb9d26`
+  (pre-fix scheduler) and regenerated post-fix on the merged integration
+  tree (production at `eef67dd`); regenerating the same commands at
+  either commit reproduces identical metrics (timestamps/wall-times
+  differ). `research/reports/reference-*` are the committed instances;
+  other outputs are git-ignored.
 - Unit/regression tests run in the normal suite (`npm test`): determinism
   (same seed → identical metrics), DAG/contract/view-isolation checks,
-  adversarial signatures, scaled starvation reproduction (~2.5s).
+  adversarial signatures, anti-starvation regression guard (~2.5s).
 
 ## Limitations
 

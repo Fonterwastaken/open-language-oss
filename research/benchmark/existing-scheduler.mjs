@@ -8,15 +8,26 @@
 // benchmark framework itself needs no changes.
 //
 // Known production behavior this adapter faithfully reproduces (see
-// rankCandidates in packages/learning-runtime/src/index.ts):
-// - retention component for introduced skills: weight * max(0, 0.85 - r) * 15
-//   (maximum 12.75 * weight as retrievability r -> 0)
+// rankCandidates in packages/learning-runtime/src/index.ts, post-fix
+// acquisition-5):
+// - retention component for introduced skills: weight * max(0, 0.85 - r)
+//   * 7.5 if demonstrated, * 12 if introduced-but-unmastered (maximum
+//   12.75 * weight when unmastered and r -> 0)
 // - acquisition component for never-attempted skills: 8 * weight
 //   (x1.3 max with dependent-unlock bonus); 10 * weight if attempted but
 //   never answered correctly unassisted
 // - score = sum(components) / expectedSeconds
-// Hence long-decayed introduced competencies can permanently outscore
-// new ones — the starvation defect the benchmark must detect.
+// Pre-fix, demonstrated retention reached 15 * weight and could
+// permanently outscore new competencies — the starvation defect this
+// benchmark detected (coverage 0.548 at full scale). The production fix
+// bounded demonstrated retention below acquisition; this adapter
+// measures whatever the current dist/ build does.
+// Adapter fidelity note: production session code passes recently picked
+// exercise ids as the `exclude` argument, which enables its +4w
+// anti-starvation acquisition boost after consecutive demonstrated-only
+// picks. This adapter passes no exclude list, so that boost path is not
+// exercised here; measured post-fix coverage comes from the retention
+// bound alone.
 import {validatePack} from '../../dist/packages/language-ir/src/index.js';
 import {
   chooseNext,
