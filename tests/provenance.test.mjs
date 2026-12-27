@@ -7,7 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {execFile} from 'node:child_process';
 import {cp,mkdir,mkdtemp,readFile,rm,writeFile} from 'node:fs/promises';
-import {join} from 'node:path';
+import {join,relative} from 'node:path';
 import {promisify} from 'node:util';
 
 const run = promisify(execFile);
@@ -71,7 +71,7 @@ test('mobile payloads cannot bypass the quarantine gate', async () => {
   try {
     await cp(root, tmp, {
       recursive: true,
-      filter: source => !/(^|\/)(?:\.git|node_modules|dist|work|\.core-sibling)(?:\/|$)/.test(source),
+      filter: source => !/(^|\/)(?:\.git|node_modules|dist|work|\.core-sibling)(?:\/|$)/.test(relative(root, source)),
     });
     await mkdir(join(tmp, 'apps/mobile/generated'), {recursive: true});
     await writeFile(join(tmp, 'apps/mobile/App.js'), 'export default {};\n');
