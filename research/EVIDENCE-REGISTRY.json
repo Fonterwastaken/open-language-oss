@@ -1,12 +1,16 @@
 {
-  "registry": "open-language-evidence-registry",
+  "registry": "open-language-evidence-registry (benchmark literature records; claim governance lives in packages/learning-science)",
   "version": "1.0.0",
   "builtAt": "2026-12-27",
   "note": "Structured registry of scientific evidence behind the benchmark's design commitments. DOIs/URLs were verified against publisher/PubMed records during the 2026-12-27 build; effect sizes are recorded only where the source or a faithful secondary summary reported them, with the comparison condition named. Entries marked verification=partial have bibliographic details recorded without a verified DOI or without extracted effect sizes and must be re-verified before external citation. Absence of a population/expert-consensus claim here is deliberate: findings are not assumed to generalize beyond studied populations.",
   "entries": [
     {
       "id": "cepeda-2006-spacing",
-      "topics": ["spaced repetition", "distributed practice", "forgetting curves"],
+      "topics": [
+        "spaced repetition",
+        "distributed practice",
+        "forgetting curves"
+      ],
       "citation": "Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T., & Rohrer, D. (2006). Distributed practice in verbal recall tasks: A review and quantitative synthesis. Psychological Bulletin, 132(3), 354-380.",
       "doi": "10.1037/0033-2909.132.3.354",
       "url": "https://pubmed.ncbi.nlm.nih.gov/16719566/",
@@ -17,18 +21,34 @@
         "Optimal interstudy interval grows with the retention interval: longer gaps help when the material must be retained longer."
       ],
       "effectSizes": [
-        {"measure": "Final recall accuracy, spaced vs massed (accuracy points, not a pooled standardized effect)", "value": "47.3% vs 36.7%, t(540)=6.6, p<.001", "note": "Only 12 of 271 massed-vs-spaced comparisons showed no benefit or a reversal."}
+        {
+          "measure": "Final recall accuracy, spaced vs massed (accuracy points, not a pooled standardized effect)",
+          "value": "47.3% vs 36.7%, t(540)=6.6, p<.001",
+          "note": "Only 12 of 271 massed-vs-spaced comparisons showed no benefit or a reversal."
+        }
       ],
-      "limitations": ["Verbal recall tasks dominate; generalization to production/speaking skills is indirect.", "Effect could not be pooled as a standardized effect size for the massed-vs-spaced contrast.", "Young-adult skew limits claims about children and older adults."],
+      "limitations": [
+        "Verbal recall tasks dominate; generalization to production/speaking skills is indirect.",
+        "Effect could not be pooled as a standardized effect size for the massed-vs-spaced contrast.",
+        "Young-adult skew limits claims about children and older adults."
+      ],
       "applicabilityToLanguageLearning": "Directly relevant to vocabulary/grammar review scheduling; indirect for pronunciation motor skills.",
       "implicationsForScheduler": "Reviews must be spaced, and spacing should scale with how long the skill must be retained; massed re-drilling in one session is a measurable anti-pattern (benchmark: blocked-drill adversary).",
       "evidenceStrength": "High (large meta-analysis)",
-      "testableHypotheses": ["Blocked same-variant drilling produces higher immediate accuracy but lower +7d/+30d unseen-variant retention than spaced retrieval at equal attempt budgets.", "Policies that expand review intervals as horizon lengthens retain more at +90d per review attempt."],
-      "verification": "doi+abstract verified against PubMed record; accuracy figures cross-checked against an independent summary of the review."
+      "testableHypotheses": [
+        "Blocked same-variant drilling produces higher immediate accuracy but lower +7d/+30d unseen-variant retention than spaced retrieval at equal attempt budgets.",
+        "Policies that expand review intervals as horizon lengthens retain more at +90d per review attempt."
+      ],
+      "verification": "doi+abstract verified against PubMed record; accuracy figures cross-checked against an independent summary of the review.",
+      "evidenceLevel": "causal-human",
+      "evidenceLevelNote": "Mapped to learning-science claims.ts levels (none/theory/simulation/observational/causal-human) for cross-package compatibility; see research/INTEGRATION-COMPATIBILITY.md."
     },
     {
       "id": "adesope-2017-practice-testing",
-      "topics": ["retrieval practice", "testing effect"],
+      "topics": [
+        "retrieval practice",
+        "testing effect"
+      ],
       "citation": "Adesope, O. O., Trevisan, D. A., & Sundararajan, N. (2017). Rethinking the use of tests: A meta-analysis of practice testing. Review of Educational Research, 87(3), 659-701.",
       "doi": "10.3102/0034654316689306",
       "url": "https://doi.org/10.3102/0034654316689306",
@@ -41,18 +61,35 @@
         "Feedback showed no significant moderation overall (g=0.63 with vs 0.60 without) in this synthesis — authors note conflicting primary findings."
       ],
       "effectSizes": [
-        {"measure": "Hedges g, practice testing vs any non-testing condition", "value": "g = 0.61 (fixed); 0.51 vs restudy; 0.93 vs filler/none", "note": "Published studies g=0.58 vs unpublished g=0.25 — publication bias inflates the headline."}
+        {
+          "measure": "Hedges g, practice testing vs any non-testing condition",
+          "value": "g = 0.61 (fixed); 0.51 vs restudy; 0.93 vs filler/none",
+          "note": "Published studies g=0.58 vs unpublished g=0.25 — publication bias inflates the headline."
+        }
       ],
-      "limitations": ["Publication bias documented in-corpus; fail-safe-N reasoning criticized.", "Mostly verbal/factual materials; transfer and productive-language outcomes underrepresented.", "Format and timing moderators confounded with retention interval across studies."],
+      "limitations": [
+        "Publication bias documented in-corpus; fail-safe-N reasoning criticized.",
+        "Mostly verbal/factual materials; transfer and productive-language outcomes underrepresented.",
+        "Format and timing moderators confounded with retention interval across studies."
+      ],
       "applicabilityToLanguageLearning": "Strong for recall-based vocabulary/grammar practice; format guidance (choice vs constructed) must be validated for productive language outcomes in situ.",
       "implicationsForScheduler": "Retrieval (not re-exposure) must be the default review act; same-day re-testing right after study is a weak use of attempts compared with delayed retrieval.",
       "evidenceStrength": "High (large meta-analysis, with documented bias caveats)",
-      "testableHypotheses": ["Hint-assisted 'practice' (recognition without retrieval) yields retention closer to restudy than to retrieval practice at matched attempts.", "Constructed-response reviews outperform choice reviews on delayed productive probes despite lower immediate accuracy."],
-      "verification": "doi verified via publisher-index record; effect sizes cross-checked across two independent secondary summaries of the paper."
+      "testableHypotheses": [
+        "Hint-assisted 'practice' (recognition without retrieval) yields retention closer to restudy than to retrieval practice at matched attempts.",
+        "Constructed-response reviews outperform choice reviews on delayed productive probes despite lower immediate accuracy."
+      ],
+      "verification": "doi verified via publisher-index record; effect sizes cross-checked across two independent secondary summaries of the paper.",
+      "evidenceLevel": "causal-human",
+      "evidenceLevelNote": "Mapped to learning-science claims.ts levels (none/theory/simulation/observational/causal-human) for cross-package compatibility; see research/INTEGRATION-COMPATIBILITY.md."
     },
     {
       "id": "roediger-karpicke-2006-testing-effect",
-      "topics": ["retrieval practice", "testing effect", "desirable difficulties"],
+      "topics": [
+        "retrieval practice",
+        "testing effect",
+        "desirable difficulties"
+      ],
       "citation": "Roediger, H. L., III, & Karpicke, J. D. (2006). Test-enhanced learning: Taking memory tests improves long-term retention. Psychological Science, 17(3), 249-255.",
       "doi": "10.1111/j.1467-9280.2006.01693.x",
       "url": "https://journals.sagepub.com/doi/10.1111/j.1467-9280.2006.01693.x",
@@ -64,18 +101,35 @@
         "Restudying increased learners' confidence without retention — a metacognitive trap for schedulers that optimize felt fluency."
       ],
       "effectSizes": [
-        {"measure": "Recall percentage by condition/delay (no standardized effect extracted)", "value": "5min: restudy 81% / test 75%; 1wk: restudy 42% / test 56%; Exp2 1wk: study-only 40% / test x3 61%", "note": "Figures cross-checked against secondary summaries; see limitations."}
+        {
+          "measure": "Recall percentage by condition/delay (no standardized effect extracted)",
+          "value": "5min: restudy 81% / test 75%; 1wk: restudy 42% / test 56%; Exp2 1wk: study-only 40% / test x3 61%",
+          "note": "Figures cross-checked against secondary summaries; see limitations."
+        }
       ],
-      "limitations": ["Single-session prose learning with undergraduates; not language learning.", "No feedback during practice tests in this design.", "Confidence/fluency measures warn against optimizing immediate accuracy — directly relevant to scheduler objectives."],
+      "limitations": [
+        "Single-session prose learning with undergraduates; not language learning.",
+        "No feedback during practice tests in this design.",
+        "Confidence/fluency measures warn against optimizing immediate accuracy — directly relevant to scheduler objectives."
+      ],
       "applicabilityToLanguageLearning": "Mechanism (retrieval strengthens delayed retention) is domain-general in subsequent literature (see Adesope 2017), but magnitudes here are prose-specific.",
       "implicationsForScheduler": "Immediate post-study accuracy must never be the success metric; benchmarks must probe delayed unaided recall (this benchmark: +1/+7/+30/+90d probes).",
       "evidenceStrength": "Moderate (two classic primary experiments; heavily replicated since)",
-      "testableHypotheses": ["A policy optimizing same-day accuracy underperforms a spaced-retrieval policy on +7d unaided recall at equal attempts.", "Learner confidence proxies (recent success streaks) anti-correlate with delayed retention under massed restudy."],
-      "verification": "doi verified against publisher page; percentages cross-checked against two independent secondary summaries."
+      "testableHypotheses": [
+        "A policy optimizing same-day accuracy underperforms a spaced-retrieval policy on +7d unaided recall at equal attempts.",
+        "Learner confidence proxies (recent success streaks) anti-correlate with delayed retention under massed restudy."
+      ],
+      "verification": "doi verified against publisher page; percentages cross-checked against two independent secondary summaries.",
+      "evidenceLevel": "causal-human",
+      "evidenceLevelNote": "Mapped to learning-science claims.ts levels (none/theory/simulation/observational/causal-human) for cross-package compatibility; see research/INTEGRATION-COMPATIBILITY.md."
     },
     {
       "id": "dunlosky-2013-learning-techniques",
-      "topics": ["retrieval practice", "spaced repetition", "interleaving"],
+      "topics": [
+        "retrieval practice",
+        "spaced repetition",
+        "interleaving"
+      ],
       "citation": "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, D. T., & Willingham, D. T. (2013). Improving students' learning with effective learning techniques: Promising directions from cognitive and educational psychology. Psychological Science in the Public Interest, 14(1), 4-58.",
       "doi": "10.1177/1529100612453266",
       "url": "https://pubmed.ncbi.nlm.nih.gov/26173288/",
@@ -87,16 +141,25 @@
         "Summarization, highlighting, keyword mnemonic, imagery, rereading: LOW utility despite popularity."
       ],
       "effectSizes": [],
-      "limitations": ["Utility ratings are expert judgments over heterogeneous literatures (2013).", "Interleaving rated moderate in 2013; later meta-analytic evidence is material-dependent (see Brunmair & Richter 2019)."],
+      "limitations": [
+        "Utility ratings are expert judgments over heterogeneous literatures (2013).",
+        "Interleaving rated moderate in 2013; later meta-analytic evidence is material-dependent (see Brunmair & Richter 2019)."
+      ],
       "applicabilityToLanguageLearning": "Supports retrieval+spacing as defaults; warns that popular activities (rereading/highlighting analogues: re-exposure without retrieval) are weak.",
       "implicationsForScheduler": "Scheduler value comes from scheduling retrieval and spacing, not from presenting more content; exposure-only attempts should be modeled as weak learning events (benchmark: hint/exposure cap).",
       "evidenceStrength": "Moderate-High (authoritative review; qualitative ratings)",
-      "testableHypotheses": ["Exposure-only (hinted) attempts produce retention statistically closer to rereading controls than to retrieval attempts in simulation."],
-      "verification": "doi+abstract verified against PubMed/publisher records."
+      "testableHypotheses": [
+        "Exposure-only (hinted) attempts produce retention statistically closer to rereading controls than to retrieval attempts in simulation."
+      ],
+      "verification": "doi+abstract verified against PubMed/publisher records.",
+      "evidenceLevel": "theory",
+      "evidenceLevelNote": "Mapped to learning-science claims.ts levels (none/theory/simulation/observational/causal-human) for cross-package compatibility; see research/INTEGRATION-COMPATIBILITY.md."
     },
     {
       "id": "brunmair-richter-2019-interleaving",
-      "topics": ["interleaving"],
+      "topics": [
+        "interleaving"
+      ],
       "citation": "Brunmair, M., & Richter, T. (2019). Similarity matters: A meta-analysis of interleaved learning and its moderators. Psychological Bulletin, 145(11), 1029-1052.",
       "doi": "10.1037/bul0000209",
       "url": "https://pubmed.ncbi.nlm.nih.gov/31556629/",
@@ -108,18 +171,33 @@
         "Authors explicitly caution against recommending interleaving for words/foreign-language vocabulary on this evidence; effects stronger when categories are similar to each other and exemplars within categories vary."
       ],
       "effectSizes": [
-        {"measure": "Hedges g, interleaved vs blocked", "value": "Overall 0.42; paintings 0.67; maths 0.34; texts 0.21 ns; words -0.39", "note": "Trim-and-fill corrected overall estimate 0.29 (23 missing studies estimated)."}
+        {
+          "measure": "Hedges g, interleaved vs blocked",
+          "value": "Overall 0.42; paintings 0.67; maths 0.34; texts 0.21 ns; words -0.39",
+          "note": "Trim-and-fill corrected overall estimate 0.29 (23 missing studies estimated)."
+        }
       ],
-      "limitations": ["Word-material subset small (k=13) and task-confounded (authors note effect may reflect task types, not words per se).", "Publication bias detected overall.", "Lab-dominated; dosages are single-session."],
+      "limitations": [
+        "Word-material subset small (k=13) and task-confounded (authors note effect may reflect task types, not words per se).",
+        "Publication bias detected overall.",
+        "Lab-dominated; dosages are single-session."
+      ],
       "applicabilityToLanguageLearning": "Cautionary: do NOT assume interleaving vocabulary items helps. Category-discrimination benefits (e.g., confusable grammar forms, tone contrasts) are the plausible language case, and remain a hypothesis, not a finding.",
       "implicationsForScheduler": "Interleaving is a configurable hypothesis in the benchmark (cluster mixing), not a default; policies must earn it against delayed probes.",
       "evidenceStrength": "Moderate (meta-analysis with material-dependent, partly null/negative results)",
-      "testableHypotheses": ["For similar-cluster vocabulary competencies, blocked presentation beats interleaved on delayed recall; for confusable-form discrimination items, interleaving reverses the effect.", "Interference parameter sign flips between recognition and production modes."],
-      "verification": "doi+abstract verified against PubMed record."
+      "testableHypotheses": [
+        "For similar-cluster vocabulary competencies, blocked presentation beats interleaved on delayed recall; for confusable-form discrimination items, interleaving reverses the effect.",
+        "Interference parameter sign flips between recognition and production modes."
+      ],
+      "verification": "doi+abstract verified against PubMed record.",
+      "evidenceLevel": "causal-human",
+      "evidenceLevelNote": "Mapped to learning-science claims.ts levels (none/theory/simulation/observational/causal-human) for cross-package compatibility; see research/INTEGRATION-COMPATIBILITY.md."
     },
     {
       "id": "murre-dros-2015-forgetting-curve",
-      "topics": ["forgetting curves"],
+      "topics": [
+        "forgetting curves"
+      ],
       "citation": "Murre, J. M. J., & Dros, J. (2015). Replication and analysis of Ebbinghaus' forgetting curve. PLOS ONE, 10(7), e0120644.",
       "doi": "10.1371/journal.pone.0120644",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928/",
@@ -131,18 +209,31 @@
         "Power/logarithmic functions fit better than a single exponential; recall-proportion curves are shallower than savings curves."
       ],
       "effectSizes": [
-        {"measure": "Savings (% of original learning time saved on relearning)", "value": "See mainFindings; Ebbinghaus originals: 58.2/44.2/35.8/33.7/27.8/25.4/21.1% at same delays", "note": "Savings is not recall proportion — do not conflate (a common misuse)."}
+        {
+          "measure": "Savings (% of original learning time saved on relearning)",
+          "value": "See mainFindings; Ebbinghaus originals: 58.2/44.2/35.8/33.7/27.8/25.4/21.1% at same delays",
+          "note": "Savings is not recall proportion — do not conflate (a common misuse)."
+        }
       ],
-      "limitations": ["Single participant, nonsense material, massed learning to criterion — deliberately unlike meaningful language learning.", "31-day point confounded by learning order/fatigue."],
+      "limitations": [
+        "Single participant, nonsense material, massed learning to criterion — deliberately unlike meaningful language learning.",
+        "31-day point confounded by learning order/fatigue."
+      ],
       "applicabilityToLanguageLearning": "Shape guidance only (fast early loss, long tail). The benchmark uses exponential decay as a documented simplification and probes ranking robustness via sensitivity runs — it does not claim Ebbinghaus parameters describe language learners.",
       "implicationsForScheduler": "Early reviews matter disproportionately; delayed probes at 1/7/30/90d are required to see retention differences that same-day accuracy hides.",
       "evidenceStrength": "Low for population parameters; Moderate for curve shape (n=1 replication)",
-      "testableHypotheses": ["Policy rankings at +1d differ from rankings at +30d/+90d (horizon-dependent optima)."],
-      "verification": "doi+full text (PMC) verified; savings table cross-checked."
+      "testableHypotheses": [
+        "Policy rankings at +1d differ from rankings at +30d/+90d (horizon-dependent optima)."
+      ],
+      "verification": "doi+full text (PMC) verified; savings table cross-checked.",
+      "evidenceLevel": "observational",
+      "evidenceLevelNote": "Mapped to learning-science claims.ts levels (none/theory/simulation/observational/causal-human) for cross-package compatibility; see research/INTEGRATION-COMPATIBILITY.md."
     },
     {
       "id": "kulik-1990-mastery-learning",
-      "topics": ["mastery learning"],
+      "topics": [
+        "mastery learning"
+      ],
       "citation": "Kulik, C.-L. C., Kulik, J. A., & Bangert-Drowns, R. L. (1990). Effectiveness of mastery learning programs: A meta-analysis. Review of Educational Research, 60(2), 265-299.",
       "doi": "10.3102/00346543060002265",
       "url": "https://doi.org/10.3102/00346543060002265",
@@ -155,18 +246,33 @@
         "Self-paced mastery programs often REDUCED completion rates — progression gating has a dropout cost."
       ],
       "effectSizes": [
-        {"measure": "Standardized mean difference (control-group SD) on examinations", "value": "0.52 overall; ~0.45 local tests; ~0.08 standardized tests (subset)", "note": "Glass et al. formulas; covariance-adjusted effects preferred where available."}
+        {
+          "measure": "Standardized mean difference (control-group SD) on examinations",
+          "value": "0.52 overall; ~0.45 local tests; ~0.08 standardized tests (subset)",
+          "note": "Glass et al. formulas; covariance-adjusted effects preferred where available."
+        }
       ],
-      "limitations": ["1980s programs; test-alignment confound inflates local-test effects.", "Completion/attrition harms under-reported in effect sizes.", "Pre-digital, largely non-language domains."],
+      "limitations": [
+        "1980s programs; test-alignment confound inflates local-test effects.",
+        "Completion/attrition harms under-reported in effect sizes.",
+        "Pre-digital, largely non-language domains."
+      ],
       "applicabilityToLanguageLearning": "Supports prerequisite gating/mastery criteria as a hypothesis for sequenced competencies; warns that locally-aligned assessments overstate transfer — hence held-out probes in this benchmark and in the human protocol.",
       "implicationsForScheduler": "Gate dependents on demonstrated prerequisites, but measure the starvation/completion cost; 'mastery' thresholds are tunable assumptions, not constants of nature.",
       "evidenceStrength": "Moderate-High (large meta-analysis; dated and alignment-confounded)",
-      "testableHypotheses": ["Stricter prerequisite gating reduces attempts-to-mastery per competency but increases time-to-first-coverage.", "Self-paced gating increases never-attempted fraction (eligible starvation) under fixed attempt budgets."],
-      "verification": "doi verified via independent records; effect sizes read from the paper text (publisher PDF)."
+      "testableHypotheses": [
+        "Stricter prerequisite gating reduces attempts-to-mastery per competency but increases time-to-first-coverage.",
+        "Self-paced gating increases never-attempted fraction (eligible starvation) under fixed attempt budgets."
+      ],
+      "verification": "doi verified via independent records; effect sizes read from the paper text (publisher PDF).",
+      "evidenceLevel": "causal-human",
+      "evidenceLevelNote": "Mapped to learning-science claims.ts levels (none/theory/simulation/observational/causal-human) for cross-package compatibility; see research/INTEGRATION-COMPATIBILITY.md."
     },
     {
       "id": "shute-2008-formative-feedback",
-      "topics": ["corrective feedback"],
+      "topics": [
+        "corrective feedback"
+      ],
       "citation": "Shute, V. J. (2008). Focus on formative feedback. Review of Educational Research, 78(1), 153-189.",
       "doi": "10.3102/0034654307313795",
       "url": "https://doi.org/10.3102/0034654307313795",
@@ -178,16 +284,27 @@
         "Answers made available before a memory search (hint-first) undermine the retrieval benefit — feedback must follow effortful retrieval, not replace it."
       ],
       "effectSizes": [],
-      "limitations": ["Narrative review; no pooled effect size; many conflicting primary findings.", "Pre-app era; mostly human-delivered or simple computer feedback."],
+      "limitations": [
+        "Narrative review; no pooled effect size; many conflicting primary findings.",
+        "Pre-app era; mostly human-delivered or simple computer feedback."
+      ],
       "applicabilityToLanguageLearning": "Supports attempt-then-feedback sequencing and warns against pre-answer hints; corrective feedback specifics for pronunciation are covered separately (Saito & Lyster 2012; Lee et al. 2015).",
       "implicationsForScheduler": "Hints before retrieval must be modeled as learning-negative (benchmark: hint cap); feedback after failed retrieval should trigger corrective re-practice, not immediate repeated failure loops.",
       "evidenceStrength": "Moderate (authoritative narrative review; no pooled estimate)",
-      "testableHypotheses": ["Policies that hint before retrieval show inflated accuracy with retention deficits vs attempt-then-feedback policies.", "After failed retrieval, one corrective re-presentation beats repeated same-variant retries (failure-loop metric)."],
-      "verification": "doi verified via publisher record; findings cross-checked against secondary summaries."
+      "testableHypotheses": [
+        "Policies that hint before retrieval show inflated accuracy with retention deficits vs attempt-then-feedback policies.",
+        "After failed retrieval, one corrective re-presentation beats repeated same-variant retries (failure-loop metric)."
+      ],
+      "verification": "doi verified via publisher record; findings cross-checked against secondary summaries.",
+      "evidenceLevel": "theory",
+      "evidenceLevelNote": "Mapped to learning-science claims.ts levels (none/theory/simulation/observational/causal-human) for cross-package compatibility; see research/INTEGRATION-COMPATIBILITY.md."
     },
     {
       "id": "pan-rickard-2018-transfer",
-      "topics": ["transfer of learning", "retrieval practice"],
+      "topics": [
+        "transfer of learning",
+        "retrieval practice"
+      ],
       "citation": "Pan, S. C., & Rickard, T. C. (2018). Transfer of test-enhanced learning: Meta-analytic review and synthesis. Psychological Bulletin, 144(7), 710-756.",
       "doi": "10.1037/bul0000151",
       "url": "https://pubmed.ncbi.nlm.nih.gov/29733621/",
@@ -199,18 +316,33 @@
         "Publication-bias corrections shrink intercepts: with none of the facilitating moderators present, expected transfer can be ~zero."
       ],
       "effectSizes": [
-        {"measure": "Cohen d on transfer tests (testing vs reexposure)", "value": "0.40 [0.31, 0.50]", "note": "PET-PEESE/selection-model corrections reduced intercepts substantially."}
+        {
+          "measure": "Cohen d on transfer tests (testing vs reexposure)",
+          "value": "0.40 [0.31, 0.50]",
+          "note": "PET-PEESE/selection-model corrections reduced intercepts substantially."
+        }
       ],
-      "limitations": ["Transfer definitions heterogeneous across primaries.", "Mostly verbal/educational materials; productive language transfer largely untested."],
+      "limitations": [
+        "Transfer definitions heterogeneous across primaries.",
+        "Mostly verbal/educational materials; productive language transfer largely untested."
+      ],
       "applicabilityToLanguageLearning": "Justifies held-out/unseen-variant probes as the primary outcome class; warns transfer is conditional, not automatic — design practice for response congruency with target use (production -> production).",
       "implicationsForScheduler": "Optimize for unseen-prompt productive recall, not practiced-variant accuracy; vary practice formats deliberately rather than drilling one template.",
       "evidenceStrength": "High (comprehensive meta-analysis with bias corrections)",
-      "testableHypotheses": ["Single-template drilling shows a large trained/unseen gap that mixed-format practice closes at equal attempts.", "Elaborated feedback after retrieval increases transfer beyond bare right/wrong."],
-      "verification": "doi+abstract verified against PubMed record."
+      "testableHypotheses": [
+        "Single-template drilling shows a large trained/unseen gap that mixed-format practice closes at equal attempts.",
+        "Elaborated feedback after retrieval increases transfer beyond bare right/wrong."
+      ],
+      "verification": "doi+abstract verified against PubMed record.",
+      "evidenceLevel": "causal-human",
+      "evidenceLevelNote": "Mapped to learning-science claims.ts levels (none/theory/simulation/observational/causal-human) for cross-package compatibility; see research/INTEGRATION-COMPATIBILITY.md."
     },
     {
       "id": "laufer-goldstein-2004-productive-receptive",
-      "topics": ["productive versus receptive competence", "second-language vocabulary acquisition"],
+      "topics": [
+        "productive versus receptive competence",
+        "second-language vocabulary acquisition"
+      ],
       "citation": "Laufer, B., & Goldstein, Z. (2004). Testing vocabulary knowledge: Size, strength, and computer adaptiveness. Language Learning, 54(3), 399-436.",
       "doi": "10.1111/j.0023-8333.2004.00260.x",
       "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/j.0023-8333.2004.00260.x",
@@ -222,18 +354,33 @@
         "Form-recall/meaning-recall ratio falls with frequency (2k: 35.0%, 3k: 30.4%, 5k: 16.0%) — productive knowledge lags furthest exactly where words are rarer."
       ],
       "effectSizes": [
-        {"measure": "Form-recall / meaning-recall score ratio by frequency band", "value": "35.0% (2k), 30.4% (3k), 16.0% (5k); form vs meaning recall correlation r=.53", "note": "Ratios computed from CATSS scores in the article."}
+        {
+          "measure": "Form-recall / meaning-recall score ratio by frequency band",
+          "value": "35.0% (2k), 30.4% (3k), 16.0% (5k); form vs meaning recall correlation r=.53",
+          "note": "Ratios computed from CATSS scores in the article."
+        }
       ],
-      "limitations": ["Cross-sectional; hierarchy ≠ developmental sequence proof.", "Vocabulary-specific; grammar/pronunciation productive gaps may differ.", "Threshold (when receptive becomes productive) remains unclear in the literature."],
+      "limitations": [
+        "Cross-sectional; hierarchy ≠ developmental sequence proof.",
+        "Vocabulary-specific; grammar/pronunciation productive gaps may differ.",
+        "Threshold (when receptive becomes productive) remains unclear in the literature."
+      ],
       "applicabilityToLanguageLearning": "Direct: recognition-style practice (choice/reading) cannot certify productive competence. Assessment must include recall/production probes, especially for lower-frequency items.",
       "implicationsForScheduler": "Track receptive and productive mastery separately; never let recognition success unlock production-dependent content unchecked. Benchmark: productiveGap + acquiredProd metrics.",
       "evidenceStrength": "Moderate-High (large primary study with validated instrument)",
-      "testableHypotheses": ["Choice-heavy policies show high recognition retention with near-zero productive transfer at equal attempts.", "Productive-gap policies (early production attempts) cost short-term accuracy but win delayed productive probes."],
-      "verification": "doi verified via publisher page; findings/ratios cross-checked against secondary summary."
+      "testableHypotheses": [
+        "Choice-heavy policies show high recognition retention with near-zero productive transfer at equal attempts.",
+        "Productive-gap policies (early production attempts) cost short-term accuracy but win delayed productive probes."
+      ],
+      "verification": "doi verified via publisher page; findings/ratios cross-checked against secondary summary.",
+      "evidenceLevel": "observational",
+      "evidenceLevelNote": "Mapped to learning-science claims.ts levels (none/theory/simulation/observational/causal-human) for cross-package compatibility; see research/INTEGRATION-COMPATIBILITY.md."
     },
     {
       "id": "lee-jang-plonsky-2015-pronunciation-instruction",
-      "topics": ["speech production and pronunciation learning"],
+      "topics": [
+        "speech production and pronunciation learning"
+      ],
       "citation": "Lee, J., Jang, J., & Plonsky, L. (2015). The effectiveness of second language pronunciation instruction: A meta-analysis. Applied Linguistics, 36(3), 345-366.",
       "doi": "10.1093/applin/amu040",
       "url": "https://academic.oup.com/applij/article/36/3/345/2422438",
@@ -245,18 +392,34 @@
         "Controlled measures likely overstate real-world spontaneous gains."
       ],
       "effectSizes": [
-        {"measure": "Cohen d, pronunciation instruction vs control/no-instruction", "value": "0.89 within-group; 0.80 between-group (N-weighted)", "note": "Effects shrink on less-controlled (spontaneous) outcomes."}
+        {
+          "measure": "Cohen d, pronunciation instruction vs control/no-instruction",
+          "value": "0.89 within-group; 0.80 between-group (N-weighted)",
+          "note": "Effects shrink on less-controlled (spontaneous) outcomes."
+        }
       ],
-      "limitations": ["Small median samples; many short interventions.", "Outcome artificiality moderator implies publication/practice alignment issues.", "Segmental vs suprasegmental effects vary (see Saito 2012 synthesis)."],
+      "limitations": [
+        "Small median samples; many short interventions.",
+        "Outcome artificiality moderator implies publication/practice alignment issues.",
+        "Segmental vs suprasegmental effects vary (see Saito 2012 synthesis)."
+      ],
       "applicabilityToLanguageLearning": "Supports explicit pronunciation practice WITH feedback as a schedulable activity; warns that read-aloud accuracy is not spontaneous speaking competence.",
       "implicationsForScheduler": "Pronunciation/production attempts need feedback events to count as effective practice; assess on less-controlled prompts, later.",
       "evidenceStrength": "Moderate-High (comprehensive meta-analysis; small primaries)",
-      "testableHypotheses": ["Production attempts without feedback events show controlled-probe gains without spontaneous-probe transfer.", "Feedback-bearing production practice beats equal-volume recognition practice on delayed production probes."],
-      "verification": "doi+abstract verified against publisher record."
+      "testableHypotheses": [
+        "Production attempts without feedback events show controlled-probe gains without spontaneous-probe transfer.",
+        "Feedback-bearing production practice beats equal-volume recognition practice on delayed production probes."
+      ],
+      "verification": "doi+abstract verified against publisher record.",
+      "evidenceLevel": "causal-human",
+      "evidenceLevelNote": "Mapped to learning-science claims.ts levels (none/theory/simulation/observational/causal-human) for cross-package compatibility; see research/INTEGRATION-COMPATIBILITY.md."
     },
     {
       "id": "saito-lyster-2012-pronunciation-cf",
-      "topics": ["speech production and pronunciation learning", "corrective feedback"],
+      "topics": [
+        "speech production and pronunciation learning",
+        "corrective feedback"
+      ],
       "citation": "Saito, K., & Lyster, R. (2012). Effects of form-focused instruction and corrective feedback on L2 pronunciation development of /r/ by Japanese learners of English. Language Learning, 62(2), 595-633.",
       "doi": "10.1111/j.1467-9922.2011.00639.x",
       "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1467-9922.2011.00639.x",
@@ -268,18 +431,32 @@
         "A published critique argues monitor-use conditions may have been met in the 'spontaneous' task, so acquisition (vs learned knowledge) claims should be read cautiously."
       ],
       "effectSizes": [
-        {"measure": "Cohen d (as reported in secondary discussion)", "value": "FFI+CF vs control d=1.14; FFI+CF pre-post d=.81; FFI-only vs control ns", "note": "Effect sizes taken from a critical secondary review quoting the study; treat as approximate."}
+        {
+          "measure": "Cohen d (as reported in secondary discussion)",
+          "value": "FFI+CF vs control d=1.14; FFI+CF pre-post d=.81; FFI-only vs control ns",
+          "note": "Effect sizes taken from a critical secondary review quoting the study; treat as approximate."
+        }
       ],
-      "limitations": ["Single sound, single L1-L2 pair, 4 hours total.", "Untrained-token generalization unresolved.", "Spontaneous-measure validity disputed (monitor-use critique)."],
+      "limitations": [
+        "Single sound, single L1-L2 pair, 4 hours total.",
+        "Untrained-token generalization unresolved.",
+        "Spontaneous-measure validity disputed (monitor-use critique)."
+      ],
       "applicabilityToLanguageLearning": "Existence proof that feedback-dense production practice can move pronunciation; not a dosage guide for a general curriculum.",
       "implicationsForScheduler": "Model feedback as a first-class component of production attempts; benchmark learner must separate practiced-token from novel-token pronunciation gains.",
       "evidenceStrength": "Low-Moderate (single small RCT; contested interpretation)",
-      "testableHypotheses": ["Production practice with feedback events transfers to unseen tokens only when exemplars vary; fixed-token drilling does not."],
-      "verification": "doi verified via publisher page; effect sizes via secondary critical review (flagged approximate)."
+      "testableHypotheses": [
+        "Production practice with feedback events transfers to unseen tokens only when exemplars vary; fixed-token drilling does not."
+      ],
+      "verification": "doi verified via publisher page; effect sizes via secondary critical review (flagged approximate).",
+      "evidenceLevel": "causal-human",
+      "evidenceLevelNote": "Mapped to learning-science claims.ts levels (none/theory/simulation/observational/causal-human) for cross-package compatibility; see research/INTEGRATION-COMPATIBILITY.md."
     },
     {
       "id": "sweller-2019-cognitive-load",
-      "topics": ["cognitive load"],
+      "topics": [
+        "cognitive load"
+      ],
       "citation": "Sweller, J., van Merriënboer, J. J. G., & Paas, F. (2019). Cognitive architecture and instructional design: 20 years later. Educational Psychology Review, 31(2), 261-292.",
       "doi": "10.1007/s10648-019-09465-5",
       "url": "https://link.springer.com/article/10.1007/s10648-019-09465-5",
@@ -291,16 +468,26 @@
         "Load types are hard to measure separately, limiting falsifiability (noted by critics and reviewers)."
       ],
       "effectSizes": [],
-      "limitations": ["Theory review; effect sizes belong to specific instructional comparisons, not CLT as a whole.", "Measurement of load components contested."],
+      "limitations": [
+        "Theory review; effect sizes belong to specific instructional comparisons, not CLT as a whole.",
+        "Measurement of load components contested."
+      ],
       "applicabilityToLanguageLearning": "Supports sequencing by element interactivity (foundations before combinations), scaffolding novices, and fading support — and warns that AI-generated explanations add load if not goal-serving.",
       "implicationsForScheduler": "Novice attempts should be low-interactivity (single new element); combined/hard items contradicted by prerequisite state waste attempts. Benchmark: prerequisite fragility factor.",
       "evidenceStrength": "Moderate (influential theory; component effects vary)",
-      "testableHypotheses": ["High-interactivity items attempted before prerequisites are mastered show elevated failure-loop rates vs sequenced introduction."],
-      "verification": "doi verified via publisher page."
+      "testableHypotheses": [
+        "High-interactivity items attempted before prerequisites are mastered show elevated failure-loop rates vs sequenced introduction."
+      ],
+      "verification": "doi verified via publisher page.",
+      "evidenceLevel": "theory",
+      "evidenceLevelNote": "Mapped to learning-science claims.ts levels (none/theory/simulation/observational/causal-human) for cross-package compatibility; see research/INTEGRATION-COMPATIBILITY.md."
     },
     {
       "id": "bjork-bjork-2011-desirable-difficulties",
-      "topics": ["desirable difficulties", "retrieval practice"],
+      "topics": [
+        "desirable difficulties",
+        "retrieval practice"
+      ],
       "citation": "Bjork, E. L., & Bjork, R. A. (2011). Making things hard on yourself, but in a good way: Creating desirable difficulties to enhance learning. In M. A. Gernsbacher et al. (Eds.), Psychology and the Real World: Essays Illustrating Fundamental Contributions to Society (pp. 56-64). New York: Worth.",
       "doi": null,
       "url": null,
@@ -312,12 +499,20 @@
         "A difficulty is 'desirable' only if the learner can respond successfully with effort; impossible tasks are merely difficult."
       ],
       "effectSizes": [],
-      "limitations": ["Chapter synthesis, not a meta-analysis; quantitative claims live in the primary sources (many registered separately here).", "Boundary conditions (when difficulty stops being desirable) are active research questions."],
+      "limitations": [
+        "Chapter synthesis, not a meta-analysis; quantitative claims live in the primary sources (many registered separately here).",
+        "Boundary conditions (when difficulty stops being desirable) are active research questions."
+      ],
       "applicabilityToLanguageLearning": "Framework for interpreting benchmark trade-offs: expect good schedulers to sometimes lower immediate accuracy while raising delayed retention/transfer.",
       "implicationsForScheduler": "Never optimize same-session accuracy; target retrieval success in a challenging-but-attainable band and verify with delayed probes.",
       "evidenceStrength": "Moderate (framework chapter; underlying effects registered separately)",
-      "testableHypotheses": ["Policies maximizing immediate accuracy lose on delayed retention vs policies targeting ~85% retrieval success.", "Spacing benefits invert when retrieval success probability falls below a floor (undesirable difficulty)."],
-      "verification": "partial: book chapter without DOI; bibliographic details recorded from catalogue knowledge, no quantitative effect extracted — re-verify before external citation."
+      "testableHypotheses": [
+        "Policies maximizing immediate accuracy lose on delayed retention vs policies targeting ~85% retrieval success.",
+        "Spacing benefits invert when retrieval success probability falls below a floor (undesirable difficulty)."
+      ],
+      "verification": "partial: book chapter without DOI; bibliographic details recorded from catalogue knowledge, no quantitative effect extracted — re-verify before external citation.",
+      "evidenceLevel": "theory",
+      "evidenceLevelNote": "Mapped to learning-science claims.ts levels (none/theory/simulation/observational/causal-human) for cross-package compatibility; see research/INTEGRATION-COMPATIBILITY.md."
     }
   ]
 }

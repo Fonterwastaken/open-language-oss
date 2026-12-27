@@ -100,6 +100,41 @@ This benchmark has already contradicted its own side three times:
   of the simulation). Any sentence quoting a benchmark number without
   its model-uncertainty caveat is a misuse of this framework.
 
+## Phase 3 threats (added 2026-12-27)
+
+- **Assistance interpolation is invented.** Partial-assistance effects
+  (success boost, growth, misconception weakening) are smooth modeling
+  choices with no empirical measurement behind them. Intervention
+  rankings that depend on intermediate assistance values (guided
+  discovery/production, targeted repair) inherit this arbitrariness;
+  assumption-set bracketing covers the misconception-decay claim only,
+  not the interpolation shapes.
+- **Loop metric is partly definitional under switching.** The
+  failure-loop counter resets on *assisted* estimator successes, so
+  intervention switching reduces the metric partly by construction.
+  Mitigation: mastered/hr and ret@30d cross-checks (switching does not
+  regress them) and fixture A4 (hint-everything) bounding the gaming
+  extreme. A true-state loop definition is an open audit item.
+- **Estimator blindness (W1) cuts both ways.** The same introduced-
+  state definition that exposes hint dependence also deadlocks
+  input-heavy teaching and discounts legitimate assisted progress.
+  Estimator-comparative results (calibration, end-bias) are properties
+  of this estimator's design choices, not of estimators in general.
+- **Degenerate Pareto membership.** Greedy-immediate reaches the
+  frontier via zero loops at ~zero coverage. Any future automated
+  "winner" extraction from frontier tables would be a metric-gaming
+  incident; worst-case columns are load-bearing.
+- **Horizon artifacts.** The returning profile reads as mastered/hr=0
+  for every policy at 45d (gap consumes the window) and completes at
+  120d. Cross-horizon comparisons without active-day accounting are
+  invalid; the grids now state horizons per profile class.
+- **Assumption undecidability masquerading as sensitivity.** The
+  diagnosis-strong/none brackets move outcomes only where
+  misconceptions are seeded, with seed-flipping signs. Reporting
+  medians across assumption sets without per-seed tables would invent
+  a sensitivity (or robustness) the data does not contain; per-seed
+  tables are included in INTERVENTION-SELECTION.md.
+
 ## What would change our conclusions
 
 - Human delayed-retention data contradicting the spacing-growth shape.

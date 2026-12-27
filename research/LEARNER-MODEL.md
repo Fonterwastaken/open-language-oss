@@ -141,6 +141,26 @@ parameter space, **not** empirically established human distributions
   stability growth (`lowSpacingBenefit` = 0.35), representing variable
   responsiveness to spaced practice.
 
+### Assistance levels and intervention effects (Phase 3)
+
+Attempt opts may carry `assistance` a ∈ [0,1] (default derived from the
+boolean hint: 0 or 1, preserving all pre-Phase-3 behavior and RNG
+streams exactly) and `misconceptionDecay` (override). Semantics at
+intermediate a are *invented modeling choices*, documented here so
+they can be challenged:
+
+- encoding success probability interpolates `encodeProb → 1`;
+- retrieval success boost scales by a;
+- stability-growth multiplier interpolates `1 → hintGrowthFactor`;
+- misconception weakening on success interpolates `×0.5 → ×0.85`,
+  unless `misconceptionDecay` overrides it (diagnostic/repair
+  interventions claim values 0.35–0.85, varied by assumption set);
+- "unaided" (estimator credit) requires a = 0 exactly.
+
+Timed production has no latency representation: it currently behaves
+as independent production at a different price (see
+ASSESSMENT-INTEGRITY.md W4).
+
 ### Coverage != competence (funnel definitions)
 
 Reports separate: *exposed* (attempted, or all prerequisites attempted)

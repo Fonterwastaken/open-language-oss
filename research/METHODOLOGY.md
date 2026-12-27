@@ -305,6 +305,34 @@ implemented:
   seam (simulated parameters ← human measurements); human data never
   enters the simulation loop directly.
 
+## Phase 3 extensions (2026-12-27)
+
+- **Interventions (`interventions.mjs`, P0.3):** picks may carry a
+  teaching intervention (cost / assistance 0–1 / mode override /
+  misconception-decay claim) resolved from a registry merged with
+  per-run assumption overrides. Assessment-only interventions are
+  rejected for training (integrity guard). The intervention experiment
+  (`benchmark:interventions`) holds the selector fixed and varies only
+  the intervention-choice rule × assumption sets; conclusions must
+  state which assumptions they survive.
+- **Robust grids (P0.4, `benchmark:robust`):** policy subset × all 18
+  profiles, and × 4 graph structures × stress profiles, with worst-case
+  (min/p10/max) reporting and a Pareto frontier over five objectives.
+  There is deliberately no composite winner; degenerate frontier
+  members (greedy-immediate) are called out when they appear.
+- **Regression contract (P0.5):** deterministic BLOCKING invariants
+  (completion, session caps, recovery) are separated from
+  CHARACTERIZATION bands for known defects; see
+  PRODUCTION-REGRESSION-CONTRACT.md. Simulation effectiveness never
+  blocks alone.
+- **Assessment integrity (P1.1):** adversarial fixtures A1–A8 must keep
+  exposing naive-metric traps; failures of a fixture to fire are
+  benchmark bugs (see ASSESSMENT-INTEGRITY.md).
+- **Uncertainty discipline:** Monte Carlo intervals cover seed
+  variation only; model-representation uncertainty is probed by
+  changing dynamics (sensitivity conditions), never by widening
+  intervals. Claims are promoted only when they survive both.
+
 ## Reproducibility
 
 - Entrypoints: `npm run benchmark:learning | compare | report`.
