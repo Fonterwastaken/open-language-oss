@@ -18,6 +18,11 @@ import {subRng, hashSeed} from './rng.mjs';
 import {resolveIntervention} from './interventions.mjs';
 
 export const START_MS = 1_800_000_000_000; // fixed epoch anchor (2027-01-15) — reproducibility, not wall clock
+// Benchmark assumption version (Phase 4 integrity): bump whenever
+// learner-model semantics or metric definitions change in a way that
+// alters run outputs. learner-v3 = Phase 3 assistance interpolation;
+// metrics-v2 = Phase 4 true-state failure-loop metric (additive).
+export const BENCHMARK_ASSUMPTIONS_VERSION = 'learner-v3+metrics-v2';
 export const DAY_MS = 86_400_000;
 export const DEFAULT_ATTEMPT_SEC = 20;
 
@@ -60,11 +65,15 @@ export function runSimulation({
     interventions: {},
     interventionSwitches: 0,
     interventionSwitchAfterFailure: 0,
+    // True-state failure loops (Phase 4): attempts made while on a
+    // >=4 true-failure streak (assisted successes do not reset it).
+    trueLoopAttempts: 0,
   };
   const calibrationPairs = [];
   const crossings = new Map();
   const dailyMap = new Map();
   const lastPickByComp = new Map(); // compId -> {intervention, correct} for switch accounting
+  const trueStreak = new Map(); // compId -> consecutive failures, reset only by unaided success
   let loopAttempts = 0;
   let stoppedReason = 'horizon';
 
@@ -178,6 +187,11 @@ export function runSimulation({
 
     estimator.observe(raw.competencyId, tDays, outcome, attempts);
     estimator.observeVariant(raw.competencyId, variant);
+    // True-state streak update (Phase 4): unaided success resets;
+    // assisted/guessed success leaves the streak intact; failure adds.
+    if (outcome.correct && outcome.unaided) trueStreak.set(raw.competencyId, 0);
+    else if (!outcome.correct) trueStreak.set(raw.competencyId, (trueStreak.get(raw.competencyId) ?? 0) + 1);
+    if ((trueStreak.get(raw.competencyId) ?? 0) >= 4) totals.trueLoopAttempts += 1;
     if (typeof policy.observe === 'function') policy.observe(assignment, outcome);
 
     const obsAfter = estimator.get(raw.competencyId);
@@ -260,6 +274,7 @@ export function runSimulation({
       policyStats: policy.stats ?? null,
       learnerParamsDigest: hashSeed(JSON.stringify(learnerParams)),
       interventionAssumptionsDigest: hashSeed(JSON.stringify(interventionAssumptions)),
+      benchmarkAssumptionsVersion: BENCHMARK_ASSUMPTIONS_VERSION,
     },
     totals,
     metrics,

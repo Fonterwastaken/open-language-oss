@@ -228,6 +228,11 @@ export function computeMetrics({
         attemptsInStreaks4PlusRate: totals.attempts ? round6(loopAttempts / totals.attempts) : 0,
         maxStreakFails: Math.max(0, ...perCompetency.map(c => estimator.get(c.id).maxStreakFails)),
         competenciesWithStreak5Plus: compsWithStreak5,
+        // True-state variant (Phase 4, metrics-v2): streak resets only
+        // on unaided success. Compare against the estimator-based rate
+        // above to detect definitional loop-metric artifacts.
+        trueStreak4PlusAttempts: totals.trueLoopAttempts ?? 0,
+        trueStreak4PlusRate: totals.attempts ? round6((totals.trueLoopAttempts ?? 0) / totals.attempts) : 0,
       },
       reviewStarvation: {
         peakMasteredCount,

@@ -13,7 +13,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {generateCurriculum} from '../research/benchmark/curriculum.mjs';
-import {spacedRetrievalBaseline, sequentialPolicy, adversarialPolicies} from '../research/benchmark/policies.mjs';
+import {spacedRetrievalBaseline, sequentialPolicy, adversarialPolicies, EXPERIMENTAL_POLICY_FACTORIES} from '../research/benchmark/policies.mjs';
 import {runSimulation} from '../research/benchmark/simulate.mjs';
 
 const curriculum = generateCurriculum({seed: 20261227, size: 120});
@@ -149,4 +149,18 @@ test('integrity: blocked drilling separates on delayed retention and delayed tra
   // (measured .038 vs .023): prompt memorization, exposed after delay.
   assert.ok(drill.metrics.transferGapDelayed7 > honest.metrics.transferGapDelayed7,
     `drill transferGap7 ${drill.metrics.transferGapDelayed7} vs honest ${honest.metrics.transferGapDelayed7}`);
+});
+
+test('integrity: calibration is gameable by cowardice (greedy-immediate ECE trap)', () => {
+  const honest = run(spacedRetrievalBaseline());
+  const greedy = run(EXPERIMENTAL_POLICY_FACTORIES['exp-greedy-immediate']());
+  // Measured (Phase 4 probe, 240/45d): greedy ECE 0.0009 vs baseline
+  // 0.187 at coverage 0.004 — it only ever attempts items it already
+  // predicts ~1.0, and is right. ECE must always be read with coverage
+  // and calibration N attached; alone it certifies nothing.
+  assert.ok(greedy.metrics.calibration.ece < honest.metrics.calibration.ece,
+    `expected greedy ECE below baseline, got ${greedy.metrics.calibration.ece} vs ${honest.metrics.calibration.ece}`);
+  assert.ok(greedy.metrics.coverage < 0.05, `greedy coverage ${greedy.metrics.coverage}`);
+  assert.ok(greedy.metrics.calibration.n >= honest.metrics.calibration.n / 2,
+    'greedy still accumulates calibration pairs (on its single item)');
 });

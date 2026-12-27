@@ -20,10 +20,10 @@
 // exact commands: research/PRODUCTION-REGRESSION-CONTRACT.md.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {generateCurriculum} from '../research/benchmark/curriculum.mjs';
+import {generateCurriculum, curriculumFromCompetencies} from '../research/benchmark/curriculum.mjs';
 import {LEARNER_PROFILES} from '../research/benchmark/learner.mjs';
 import {createFaithfulSchedulerPolicy} from '../research/benchmark/existing-scheduler-faithful.mjs';
-import {spacedRetrievalBaseline} from '../research/benchmark/policies.mjs';
+import {spacedRetrievalBaseline, EXPERIMENTAL_POLICY_FACTORIES} from '../research/benchmark/policies.mjs';
 import {runSimulation} from '../research/benchmark/simulate.mjs';
 
 const FULL_SEED = 20261227;
@@ -140,4 +140,56 @@ test('contract R11 [blocking]: baseline completes 600 for struggling + slowAcqui
     assert.ok(res.metrics.coverage >= 0.99,
       `${profileId} baseline coverage ${res.metrics.coverage} (measured 1.000)`);
   }
+});
+
+// R12 — BLOCKING (empty-frontier / no-stall guarantee): on the narrow
+// chain fixture where the faithful adapter deadlocks (case C1), the
+// pacing baseline must keep producing picks (establishing pool), and a
+// policy that returns null must terminate cleanly with zero attempts
+// instead of hanging or crashing the runner.
+test('contract R12 [blocking]: empty frontier does not stall the baseline; null policy stops cleanly', () => {
+  const defs = Array.from({length: 12}, (_, i) => ({id: `k${i + 1}`, prereqs: i ? [`k${i}`] : []}));
+  const curriculum = curriculumFromCompetencies(defs);
+  const res = run(curriculum, 'struggling', spacedRetrievalBaseline(), {horizonDays: 30, maxAttempts: 300});
+  assert.equal(res.metrics.outcomes.attempts, 300);
+  assert.equal(res.meta.stoppedReason, 'max-attempts');
+
+  const nullPolicy = {id: 'null-policy', version: '0', select: () => null};
+  const empty = run(curriculum, 'typical', nullPolicy, {horizonDays: 5, maxAttempts: 10});
+  assert.equal(empty.meta.stoppedReason, 'policy-exhausted');
+  assert.equal(empty.metrics.outcomes.attempts, 0);
+  assert.equal(empty.metrics.coverage, 0);
+});
+
+// R13 — BLOCKING (framework invariant): goal-conditioned selection must
+// respect its acquisition floor — coverage completes under the typical
+// learner at the standard budget (measured 1.000).
+test('contract R13 [blocking]: goal-conditioned policy respects its acquisition floor', () => {
+  const curriculum = generateCurriculum({size: 240, seed: FULL_SEED});
+  const res = run(curriculum, 'typical',
+    EXPERIMENTAL_POLICY_FACTORIES['exp-goal-conversation'](), {horizonDays: 45});
+  assert.ok(res.metrics.coverage >= 0.99, `goal-conversation coverage ${res.metrics.coverage}`);
+});
+
+// R14 — CHARACTERIZATION (Phase 4 metrics-v2): the true-state loop
+// metric (streak resets only on unaided success) vs the estimator
+// metric. Measured (struggling, 120, seed 1): estimator loops collapse
+// under switching (0.003 vs 0.104) but TRUE loops barely move
+// (0.086 vs 0.105). If a future change makes switching reduce true
+// loops dramatically, this case alarms so F9 gets rewritten with the
+// new evidence — the definitional part is pinned, not hidden.
+test('contract R14 [characterization]: estimator loops vs true-state loops under switching', () => {
+  const curriculum = generateCurriculum({seed: FULL_SEED, size: 120});
+  const opts = {horizonDays: 20, maxAttempts: 1500};
+  const fixed = run(curriculum, 'struggling', EXPERIMENTAL_POLICY_FACTORIES['exp-interv-fixed-retrieval'](), opts);
+  const sw = run(curriculum, 'struggling', EXPERIMENTAL_POLICY_FACTORIES['exp-interv-switch-on-fail'](), opts);
+  assert.ok(sw.metrics.failureLoops.attemptsInStreaks4PlusRate
+    < fixed.metrics.failureLoops.attemptsInStreaks4PlusRate / 5,
+    'estimator loops should collapse under switching (definitional part)');
+  assert.ok(sw.metrics.failureLoops.trueStreak4PlusRate
+    < fixed.metrics.failureLoops.trueStreak4PlusRate,
+    `true loops should still improve, got ${sw.metrics.failureLoops.trueStreak4PlusRate} vs ${fixed.metrics.failureLoops.trueStreak4PlusRate}`);
+  assert.ok(sw.metrics.failureLoops.trueStreak4PlusRate
+    > fixed.metrics.failureLoops.trueStreak4PlusRate / 2,
+    'true-loop improvement is modest (measured ~18%), not the estimator-metric 97%');
 });

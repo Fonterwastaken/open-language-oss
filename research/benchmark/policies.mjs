@@ -644,7 +644,9 @@ export function prereqSensitivePolicy() {
 // intervention per competency, never switches) and two fixed controls,
 // all on the identical base selector.
 
-function withInterventions(base, chooseIntervention, id) {
+// Exported for investigation probes (investigate-switching.mjs) that
+// need threshold variants without duplicating the wrapper.
+export function withInterventions(base, chooseIntervention, id) {
   let pickCounter = 0;
   return {
     id,

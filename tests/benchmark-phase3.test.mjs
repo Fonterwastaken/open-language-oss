@@ -14,7 +14,7 @@ import {
 import {
   EXPERIMENTAL_POLICY_FACTORIES, GOAL_WEIGHTS, goalConditionedPolicy, spacedRetrievalBaseline,
 } from '../research/benchmark/policies.mjs';
-import {runSimulation} from '../research/benchmark/simulate.mjs';
+import {runSimulation, BENCHMARK_ASSUMPTIONS_VERSION} from '../research/benchmark/simulate.mjs';
 import {paretoFrontier} from '../research/benchmark/metrics.mjs';
 
 test('intervention registry: unique ids, valid costs/assistance, assessment-only marked', () => {
@@ -223,4 +223,15 @@ test('paretoFrontier: domination, frontier membership, exclusion of nulls', () =
   assert.deepEqual([...frontier].sort(), ['A', 'B', 'E']);
   assert.deepEqual(dominated, [{key: 'C', dominatedBy: ['A']}]);
   assert.deepEqual(excluded, ['D']);
+});
+
+test('run meta carries the benchmark assumptions version (Phase 4 metrics-v2)', () => {
+  const cur = generateCurriculum({seed: 5, size: 48});
+  const r = runSimulation({
+    curriculum: cur, profileId: 'typical', policy: spacedRetrievalBaseline(),
+    seed: 1, horizonDays: 10, maxAttempts: 200,
+  });
+  assert.equal(r.meta.benchmarkAssumptionsVersion, BENCHMARK_ASSUMPTIONS_VERSION);
+  assert.equal(typeof r.metrics.failureLoops.trueStreak4PlusRate, 'number');
+  assert.equal(typeof r.totals.trueLoopAttempts, 'number');
 });
