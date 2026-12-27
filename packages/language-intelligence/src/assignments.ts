@@ -8,7 +8,13 @@ import type {ExpansionBatch} from './expansion.js';
 import type {Provenance} from './construction.js';
 
 export type OperationalTaskStatus = 'ready' | 'blocked' | 'complete';
-export type OperationalTaskKind = 'research' | 'linguistic-review' | 'corpus-analysis' | 'competency-design' | 'assessment-design' | 'audio' | 'graph-bootstrap' | 'engineering-validation' | 'pronunciation-review' | 'expansion-review' | 'program-design';
+export type OperationalTaskKind = 'research' | 'linguistic-review' | 'corpus-analysis' | 'competency-design' | 'assessment-design' | 'audio' | 'graph-bootstrap' | 'engineering-validation' | 'pronunciation-review' | 'expansion-review' | 'program-design' | 'linguistic-analysis';
+export type ContributorRole = 'software-engineer' | 'linguistic-agent' | 'scientific-agent' | 'reviewer';
+export interface TaskInput {
+  /** Repository path or public HTTPS URL. */
+  ref: string;
+  description: string;
+}
 
 export interface TaskPriorityFactors {
   /** 0-5: value to a learner if the task succeeds. */
@@ -32,7 +38,13 @@ export interface OperationalTask {
   programId: string;
   title: string;
   kind: OperationalTaskKind;
+  role: ContributorRole;
   status: OperationalTaskStatus;
+  inputs: TaskInput[];
+  acceptanceCriteria: string[];
+  verificationProcedure: string;
+  license: string;
+  valueStatement: string;
   dependencies: string[];
   blockedBy: string[];
   evidenceNeeded: string[];
@@ -59,6 +71,7 @@ export interface TaskPlan {
     blocked: number;
     complete: number;
     byKind: Record<string, number>;
+    byRole: Record<string, number>;
     topReady: string[];
   };
   limitations: string[];
@@ -117,7 +130,13 @@ function makeTask(input: TaskSeed): OperationalTask {
     programId: input.programId,
     title: input.title,
     kind: input.kind,
+    role: input.role,
     status: input.status,
+    inputs: input.inputs,
+    acceptanceCriteria: input.acceptanceCriteria,
+    verificationProcedure: input.verificationProcedure,
+    license: input.license,
+    valueStatement: input.valueStatement,
     dependencies: input.dependencies,
     blockedBy: input.blockedBy ?? [],
     evidenceNeeded: input.evidenceNeeded,
@@ -144,6 +163,37 @@ const RESEARCH_KIND: Record<ResearchRequirement['status'], OperationalTaskStatus
 
 const RESEARCH_EFFORT: Record<ResearchRequirement['priority'], number> = {P0: 3, P1: 3, P2: 2};
 const RESEARCH_LIMITATIONS = ['Research tasks are not learner experiments; they produce evidence requirements or reviewed findings.', 'No external contributor is assigned by this plan.'];
+const ROLE_OVERRIDES: Record<string, ContributorRole> = {
+  'TASK-RES-ZH-02': 'software-engineer',
+  'TASK-RES-AR-02': 'software-engineer',
+  'TASK-RES-PL-02': 'software-engineer',
+  'TASK-RES-JA-01': 'linguistic-agent',
+  'TASK-RES-KO-01': 'linguistic-agent',
+  'TASK-RES-PL-01': 'linguistic-agent',
+  'TASK-RES-ZH-01': 'linguistic-agent',
+  'TASK-EXP-ES-PARTIAL-EQUIVALENCE': 'linguistic-agent',
+  'TASK-EXP-ZH-MORPHOLOGY': 'linguistic-agent',
+  'TASK-EXP-ZH-POLYSEMY': 'linguistic-agent',
+  'TASK-EXP-ES-PROVENANCE': 'reviewer',
+  'TASK-EXP-ES-COLLOCATION': 'reviewer',
+};
+function roleFor(kind: OperationalTaskKind, id: string): ContributorRole {
+  if (ROLE_OVERRIDES[id]) return ROLE_OVERRIDES[id];
+  if (kind === 'engineering-validation') return 'software-engineer';
+  if (kind === 'linguistic-review' || kind === 'pronunciation-review' || kind === 'graph-bootstrap' || kind === 'linguistic-analysis') return 'linguistic-agent';
+  if (kind === 'expansion-review') return 'reviewer';
+  return 'scientific-agent';
+}
+function programInputs(program: LanguageProgramProfile, requirement?: ResearchRequirement): TaskInput[] {
+  const inputs: TaskInput[] = [
+    {ref: 'languages/programs.json', description: `${program.id} profile, sources, coverage and assignments`},
+    {ref: 'docs/LANGUAGE-PROGRAMS.md', description: 'Program roles, coverage and boundary rules'},
+    {ref: 'docs/MCP-ONBOARDING.md', description: 'Contribution lifecycle and evidence rules'},
+  ];
+  for (const source of program.sources.slice(0, 3)) inputs.push({ref: source.url, description: `${source.title} (${source.license})`});
+  if (requirement) inputs.push({ref: 'languages/programs.json', description: `Research requirement ${requirement.id} and its evidenceNeeded list`});
+  return inputs;
+}
 
 function researchTask(program: LanguageProgramProfile, requirement: ResearchRequirement, centrality: number): TaskSeed {
   const status = RESEARCH_KIND[requirement.status];
@@ -152,7 +202,18 @@ function researchTask(program: LanguageProgramProfile, requirement: ResearchRequ
     programId: program.id,
     title: `Research: ${requirement.question}`,
     kind: 'research',
+    role: roleFor('research', `TASK-${requirement.id}`),
     status,
+    inputs: programInputs(program, requirement),
+    acceptanceCriteria: [
+      `Answers ${requirement.id} directly or records an explicit "not answered" result.`,
+      'Cites at least one checkable source or states that no source was found and why.',
+      'Lists evidence still missing and limitations; does not claim complete coverage, mastery or efficacy.',
+      'States which program fields or artifacts should change, if any, and which must not change without review.'
+    ],
+    verificationProcedure: 'node scripts/factory-cli.mjs validate; then human/linguistic review of sources and limitations. Deterministic validation alone does not answer the question.',
+    license: program.sources[0]?.license ?? 'CC BY 4.0 (project documentation)',
+    valueStatement: `Unblocks ${program.id} decisions that currently block assignments and content work.`,
     dependencies: [],
     blockedBy: requirement.status === 'blocked' ? ['No cleared source or decision exists yet'] : [],
     evidenceNeeded: requirement.evidenceNeeded,
@@ -189,7 +250,20 @@ function assignmentTask(program: LanguageProgramProfile, assignment: LanguagePro
     programId: program.id,
     title: assignment.title,
     kind: assignment.kind as OperationalTaskKind,
+    role: roleFor(assignment.kind as OperationalTaskKind, `TASK-${assignment.id}`),
     status,
+    inputs: programInputs(program),
+    acceptanceCriteria: [
+      assignment.expectedOutput,
+      ...(assignment.evidenceNeeded.length ? [`Evidence supplied for: ${assignment.evidenceNeeded.join('; ')}.`] : []),
+      'All changed artifacts pass the repository validators; limitations and provenance are recorded.',
+      'No unsupported claim of complete coverage, mastery, efficacy or independent review.'
+    ],
+    verificationProcedure: assignment.kind === 'engineering-validation'
+      ? 'npm test plus a task-specific fixture/test; the report states exact commands and outputs.'
+      : 'node scripts/factory-cli.mjs validate, then independent review of the artifact against the cited evidence.',
+    license: program.sources[0]?.license ?? 'CC BY 4.0 (project documentation)',
+    valueStatement: `Advances ${program.id} from ${program.qualityStatus} without claiming more evidence than exists.`,
     dependencies: assignment.dependsOn.map(dep => (dep.startsWith('RES-') ? `TASK-${dep}` : dep)),
     blockedBy: assignment.status === 'blocked' ? ['Assignment is explicitly marked blocked by the program owner.'] : blockedBy.map(dep => `${dep} is not answered`),
     evidenceNeeded: assignment.evidenceNeeded,
@@ -244,7 +318,22 @@ export function generateOperationalTasks(input: TaskGenerationInput): TaskPlan {
       programId: entry.programId,
       title: `Reconcile ${missing.length} graph form(s) absent from the derived corpus statistics`,
       kind: 'corpus-analysis',
+      role: 'scientific-agent',
       status: 'ready',
+      inputs: [
+        {ref: 'corpora/derived/ud-es-gsd.json', description: 'Derived counts, hashes, source commit and claim boundary'},
+        {ref: 'languages/es/graph.json', description: 'Graph units whose forms were probed'},
+        {ref: 'https://github.com/UniversalDependencies/UD_Spanish-GSD', description: 'CC BY-SA 4.0 source treebank; raw files stay outside Git'}
+      ],
+      acceptanceCriteria: [
+        `Each missing form (${missing.map(m => m.form).join(', ')}) has a documented disposition: inflected lemma, multiword tokenization, sample artefact or genuine gap.`,
+        'No raw corpus text is copied into the repository.',
+        'Attribution and CC BY-SA 4.0 share-alike are stated; no frequency or teaching-order claim is added.',
+        'The artifact identifies what a human reviewer still needs to decide.'
+      ],
+      verificationProcedure: 'node scripts/corpus-derive.mjs --source <checkout> --check; node scripts/factory-cli.mjs validate; independent review of the reconciliation table.',
+      license: 'CC BY-SA 4.0 (derived statistics); source annotation by UD Spanish-GSD contributors',
+      valueStatement: 'Fixes a real coverage-metric ambiguity and prevents a false "missing word" conclusion.',
       dependencies: [],
       blockedBy: [],
       evidenceNeeded: ['Derivation file and source commit', 'Inflection/multiword explanation', 'Human review'],
@@ -268,7 +357,22 @@ export function generateOperationalTasks(input: TaskGenerationInput): TaskPlan {
         programId: entry.programId,
         title: `Review ${count} ${kind} candidate(s) from ${entry.batch.id}`,
         kind: 'expansion-review',
+        role: 'reviewer',
         status: 'ready',
+        inputs: [
+          {ref: `languages/expansions/${entry.programId === 'PROG-LANG-ES-01' ? 'es' : 'zh'}-batch-001.json`, description: `${entry.batch.id} candidate batch`},
+          {ref: `languages/${entry.programId === 'PROG-LANG-ES-01' ? 'es' : 'zh'}/graph.json`, description: 'Graph the candidates refer to'},
+          {ref: 'docs/GRAPH-EXPANSION.md', description: 'Extraction/integration rules and accepted patch type'}
+        ],
+        acceptanceCriteria: [
+          `Records one decision for each of the ${count} ${kind} candidate(s): accept with a valid structural patch, or reject with a reason.`,
+          'No mapping confidence is upgraded without cited evidence; no frequency is invented.',
+          'Accepted patches pass validateExpansionReview and validateExpansionBatch; rejections retain attribution and limitations.',
+          'The review states that deterministic acceptance is not linguistic verification.'
+        ],
+        verificationProcedure: `node scripts/graph-expansion.mjs validate --graph languages/${entry.programId === 'PROG-LANG-ES-01' ? 'es' : 'zh'}/graph.json --batch languages/expansions/${entry.programId === 'PROG-LANG-ES-01' ? 'es' : 'zh'}-batch-001.json --review <new-review.json>`,
+        license: 'CC0-1.0 (synthetic graph fixtures); external evidence keeps its own licence',
+        valueStatement: 'Turns an unreviewed candidate list into explicit accept/reject decisions without silently changing the graph.',
         dependencies: [],
         blockedBy: [],
         evidenceNeeded: ['Candidate batch', 'Reviewed source or explicit rejection reason'],
@@ -284,7 +388,11 @@ export function generateOperationalTasks(input: TaskGenerationInput): TaskPlan {
   const tasks = [...research, ...assignments, ...corpusTasks, ...expansionTasks].map(makeTask);
   tasks.sort((a, b) => b.priority.score - a.priority.score || a.id.localeCompare(b.id));
   const byKind: Record<string, number> = {};
-  for (const task of tasks) byKind[task.kind] = (byKind[task.kind] ?? 0) + 1;
+  const byRole: Record<string, number> = {};
+  for (const task of tasks) {
+    byKind[task.kind] = (byKind[task.kind] ?? 0) + 1;
+    byRole[task.role] = (byRole[task.role] ?? 0) + 1;
+  }
   const topReady = tasks.filter(t => t.status === 'ready').slice(0, 5).map(t => t.id);
   return {
     schemaVersion: 1,
@@ -301,6 +409,7 @@ export function generateOperationalTasks(input: TaskGenerationInput): TaskPlan {
       blocked: tasks.filter(t => t.status === 'blocked').length,
       complete: tasks.filter(t => t.status === 'complete').length,
       byKind,
+      byRole,
       topReady,
     },
     limitations: [
@@ -337,6 +446,15 @@ export function validateTaskPlan(input: unknown): TaskPlanValidation {
     else ids.add(task.id);
     if (!isText(task.programId)) errors.push(`${prefix}: programId required`);
     if (!isText(task.title) || !isTexts(task.capabilities) || !task.capabilities.length) errors.push(`${prefix}: title/capabilities required`);
+    if (!['software-engineer', 'linguistic-agent', 'scientific-agent', 'reviewer'].includes(String(task.role))) errors.push(`${prefix}: invalid contributor role`);
+    if (!Array.isArray(task.inputs) || !task.inputs.length) errors.push(`${prefix}: inputs required`);
+    else for (const input of task.inputs) {
+      if (!input || !isText(input.ref) || !isText(input.description)) errors.push(`${prefix}: each input needs ref and description`);
+    }
+    if (!isTexts(task.acceptanceCriteria) || !task.acceptanceCriteria.length) errors.push(`${prefix}: acceptanceCriteria required`);
+    if (!isText(task.verificationProcedure)) errors.push(`${prefix}: verificationProcedure required`);
+    if (!isText(task.license)) errors.push(`${prefix}: explicit license required`);
+    if (!isText(task.valueStatement)) errors.push(`${prefix}: valueStatement required`);
     if (!isTexts(task.evidenceNeeded) || !task.evidenceNeeded.length) errors.push(`${prefix}: evidenceNeeded required (no dashboard filler)`);
     if (!isText(task.expectedOutput) || !isText(task.provenanceRequirement)) errors.push(`${prefix}: output and provenance requirement required`);
     if (!isTexts(task.limitations) || !task.limitations.length) errors.push(`${prefix}: limitations required`);
@@ -376,6 +494,9 @@ export function validateTaskPlan(input: unknown): TaskPlanValidation {
     if (plan.summary.total !== tasks.length) errors.push('Summary total does not match tasks');
     if (plan.summary.ready !== tasks.filter(t => t.status === 'ready').length) errors.push('Summary ready count does not match tasks');
     if (plan.summary.blocked !== tasks.filter(t => t.status === 'blocked').length) errors.push('Summary blocked count does not match tasks');
+    for (const role of ['software-engineer','linguistic-agent','scientific-agent','reviewer']) {
+      if (plan.summary.byRole?.[role] !== tasks.filter(t => t.role === role).length) errors.push(`Summary byRole.${role} does not match tasks`);
+    }
   }
   return {valid: errors.length === 0, errors, warnings};
 }

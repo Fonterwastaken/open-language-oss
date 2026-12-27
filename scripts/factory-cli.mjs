@@ -19,6 +19,7 @@ import {
 } from '../dist/packages/language-intelligence/src/index.js';
 import {validatePack} from '../dist/packages/language-ir/src/index.js';
 import {audit} from '../packages/content-factory/index.mjs';
+import {inspectContribution} from '../apps/contributor/policy.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 const argv = process.argv.slice(2);
@@ -203,6 +204,37 @@ function inspect() {
   return {registry: data.registry.id ?? 'programs', updatedAt: data.registry.updatedAt, verificationLevel: data.verification.stagedAcceptance.level, programs};
 }
 
+function show(taskId) {
+  const data = load();
+  const task = data.taskPlan.tasks.find(t => t.id === taskId);
+  if (!task) throw new Error(`Unknown task ${taskId}`);
+  const program = data.registry.programs.find(p => p.id === task.programId);
+  const missingInputs = task.inputs.filter(input => !/^https:\/\//.test(input.ref) && !existsSync(resolve(root, input.ref))).map(input => input.ref);
+  const incompleteDependencies = task.dependencies.filter(dep => data.taskPlan.tasks.find(t => t.id === dep)?.status !== 'complete');
+  return {
+    command: 'show',
+    task: {
+      id: task.id, title: task.title, kind: task.kind, role: task.role, status: task.status,
+      programId: task.programId, priority: task.priority, valueStatement: task.valueStatement,
+      inputs: task.inputs, dependencies: task.dependencies, blockedBy: task.blockedBy,
+      acceptanceCriteria: task.acceptanceCriteria, expectedOutput: task.expectedOutput,
+      verificationProcedure: task.verificationProcedure, license: task.license,
+      evidenceNeeded: task.evidenceNeeded, provenanceRequirement: task.provenanceRequirement,
+      limitations: task.limitations
+    },
+    program: program ? {id: program.id, title: program.title, readiness: programReadiness(program).status, qualityStatus: program.qualityStatus, limitations: program.limitations} : null,
+    checks: {missingInputs, incompleteDependencies, claimable: task.status === 'ready' && missingInputs.length === 0},
+    nextSteps: [
+      'Open every input; if a source is unavailable, record that instead of substituting an invented one.',
+      `Run the verification procedure before claiming: ${task.verificationProcedure}`,
+      `Create a packet: node scripts/factory-cli.mjs prepare --task ${task.id} --write work/packet-${task.id}.json`,
+      'Validate the completed packet with node scripts/factory-cli.mjs submit --packet <path> (local dry run).',
+      'Claim through the contributor MCP only after the artifact is ready; two independent reviewers are required for acceptance.'
+    ],
+    note: 'This command reads repository data only. It does not claim the task or contact a service.'
+  };
+}
+
 function prepare(taskId) {
   const data = load();
   const task = data.taskPlan.tasks.find(t => t.id === taskId);
@@ -214,8 +246,13 @@ function prepare(taskId) {
     id: `PACKET-${task.id}`,
     generatedBy: 'scripts/factory-cli.mjs prepare',
     submit: false,
-    task: {id: task.id, programId: task.programId, title: task.title, kind: task.kind, status: task.status},
+    task: {id: task.id, programId: task.programId, title: task.title, kind: task.kind, role: task.role, status: task.status},
     objective: task.title,
+    inputs: task.inputs,
+    acceptanceCriteria: task.acceptanceCriteria,
+    verificationProcedure: task.verificationProcedure,
+    license: task.license,
+    valueStatement: task.valueStatement,
     expectedOutput: task.expectedOutput,
     evidenceNeeded: task.evidenceNeeded,
     capabilities: task.capabilities,
@@ -258,11 +295,14 @@ function submitDryRun(packetPath) {
   if (!/^https:\/\//.test(packet.draftSubmission?.source_url ?? '')) problems.push('Public HTTPS source URL required');
   if (packet.artifact?.findings?.length === 0) problems.push('Artifact has no findings');
   if (!packet.artifact?.provenance?.author || !packet.artifact?.provenance?.license) problems.push('Artifact provenance author/license required');
+  const policy = inspectContribution({explanation: packet.draftSubmission?.explanation, suggestion: packet.draftSubmission?.suggestion});
+  problems.push(...policy.errors);
   return {
     submitted: false,
     productionWrite: false,
     valid: problems.length === 0,
     problems,
+    policyWarnings: policy.warnings,
     note: 'This CLI does not submit. Use the contributor MCP validate_submission then submit_result. No report was sent.'
   };
 }
@@ -294,12 +334,18 @@ try {
     const validation = validateTaskPlan(plan);
     const out = arg('--write');
     if (out) write(out, plan);
-    print({command: 'tasks', valid: validation.valid, errors: validation.errors, summary: plan.summary, ready: plan.tasks.filter(t => t.status === 'ready').map(t => ({id: t.id, band: t.priority.band, score: t.priority.score, title: t.title})), wrote: out ?? null});
+    const auditPath = resolve(root, 'languages/task-audit.json');
+    const recommended = existsSync(auditPath) ? read('languages/task-audit.json').recommended : [];
+    print({command: 'tasks', valid: validation.valid, errors: validation.errors, summary: plan.summary, ready: plan.tasks.filter(t => t.status === 'ready').map(t => ({id: t.id, band: t.priority.band, score: t.priority.score, role: t.role, title: t.title})), recommended, wrote: out ?? null});
     process.exitCode = validation.valid ? 0 : 1;
   } else if (command === 'provenance') {
     const result = run('scripts/check-provenance.mjs', has('--release') ? ['--release'] : []);
     print({command: 'provenance', release: has('--release'), exitCode: result.status, stdout: result.stdout.trim(), stderr: result.stderr.trim()});
     process.exitCode = result.status ?? 1;
+  } else if (command === 'show') {
+    const taskId = arg('--task');
+    if (!taskId) throw new Error('show needs --task <TASK-ID>');
+    print(show(taskId));
   } else if (command === 'prepare') {
     const taskId = arg('--task');
     if (!taskId) throw new Error('prepare needs --task <TASK-ID>');
@@ -333,6 +379,7 @@ try {
   node scripts/factory-cli.mjs analyze --source <UD Spanish-GSD checkout> [--check]
   node scripts/factory-cli.mjs gaps [--program PROG-LANG-ES-01]
   node scripts/factory-cli.mjs tasks [--write languages/tasks.json]
+  node scripts/factory-cli.mjs show --task TASK-CORPUS-ES-RECONCILE
   node scripts/factory-cli.mjs provenance [--release]
   node scripts/factory-cli.mjs prepare --task TASK-CORPUS-ES-RECONCILE [--source-url URL] [--write packet.json]
   node scripts/factory-cli.mjs submit --packet packet.json    # local dry run only

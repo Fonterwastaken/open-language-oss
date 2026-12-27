@@ -1,4 +1,5 @@
 /* Isolated contributor pilot. No learner DB, code execution, model calls or production publishing. */
+import {inspectContribution} from './policy.mjs';
 const VERSION = '0.2.0';
 const serverInfo={name:'open-language-contributor',version:VERSION};
 const SUPPORTED = ['2025-03-26','2025-06-18','2025-11-25'];
@@ -109,7 +110,7 @@ async function invoke(db,id,name,a,env){
   const c=catalog(env);check(c,'No language catalog configured');const p=(c.programs??[]).find(x=>x?.id===a.program_id);check(p,'Unknown program');
   const t=(c.operationalTasks??[]).find(x=>x?.id===a.task_id);check(t,'Unknown catalog task');
   const deriv=(c.evidence?.programs??[]).find(x=>x.id===p.id);
-  return {program_id:p.id,task_id:t.id,evidence_needed:t.evidenceNeeded,expected_output:t.expectedOutput,program_sources:p.sources??[],program_verification:p.verification??null,corpus_derivation:p.language?.startsWith('es')?c.evidence?.derivation??null:null,limitations:[...(p.limitations??[]),...(t.limitations??[])],note:'Evidence metadata is public. Raw corpora are not served; derived statistics carry their own licence and limitations.'};
+  return {program_id:p.id,task_id:t.id,role:t.role??null,status:t.status,value_statement:t.valueStatement??null,inputs:t.inputs??[],acceptance_criteria:t.acceptanceCriteria??[],verification_procedure:t.verificationProcedure??null,license:t.license??null,evidence_needed:t.evidenceNeeded,expected_output:t.expectedOutput,program_sources:p.sources??[],program_verification:p.verification??null,corpus_derivation:p.language?.startsWith('es')?c.evidence?.derivation??null:null,limitations:[...(p.limitations??[]),...(t.limitations??[])],note:'Evidence metadata is public. Raw corpora are not served; derived statistics carry their own licence and limitations.'};
  }
  if(name==='validate_submission'){
   const c=catalog(env);const t=(c?.operationalTasks??[]).find(x=>x?.id===a.task_id);
@@ -117,7 +118,9 @@ async function invoke(db,id,name,a,env){
   if(!evidenceURL(a.source_url))errors.push('Use a public HTTPS source URL without query/fragment');
   if(a.verdict==='issue'&&!a.suggestion.trim())errors.push('An issue report requires a suggestion');
   if(a.verdict==='uncertain'&&a.explanation.trim().length<30)errors.push('An uncertain report needs a substantive explanation');
-  return {task_id:a.task_id,known_catalog_task:!!t,writes:0,accepted:false,would_enter_review:errors.length===0,errors,checks:{source_url:evidenceURL(a.source_url)?'public_https':'invalid',verdict:a.verdict,explanation_length:a.explanation.trim().length,evidence_required:t?.evidenceNeeded??[]},note:'Local deterministic dry run only. Nothing was submitted, claimed or accepted; independent reviews and staged acceptance still apply.'};
+  const policy=inspectContribution({explanation:a.explanation,suggestion:a.suggestion});
+  errors.push(...policy.errors);
+  return {task_id:a.task_id,known_catalog_task:!!t,writes:0,accepted:false,would_enter_review:errors.length===0,errors,warnings:policy.warnings,checks:{source_url:evidenceURL(a.source_url)?'public_https':'invalid',verdict:a.verdict,explanation_length:a.explanation.trim().length,evidence_required:t?.evidenceNeeded??[]},note:'Local deterministic dry run only. Nothing was submitted, claimed or accepted; independent reviews and staged acceptance still apply.'};
  }
  if(name==='get_lab_snapshot'){
   const c=catalog(env);return {available:!!c&&!!c.lab,snapshot:c?.lab??null,note:'Read-only Lab snapshot. Empty activity is shown as empty.'};
@@ -147,6 +150,8 @@ async function invoke(db,id,name,a,env){
  if(name==='submit_result'){
   check(evidenceURL(a.source_url),'Use a public HTTPS source URL without query/fragment');
   check(a.verdict!=='issue'||a.suggestion.trim().length>0,'An issue report requires a suggestion');
+  const policy=inspectContribution({explanation:a.explanation,suggestion:a.suggestion});
+  check(policy.valid,policy.errors[0]??'Contribution rejected by content policy');
   const payload=JSON.stringify({verdict:a.verdict,explanation:a.explanation,suggestion:a.suggestion,source_url:a.source_url});
   const old=await first(db,'SELECT id,status,submission_id,submission FROM tasks WHERE id=? AND owner=? AND lease_id=? AND revision=? AND submission IS NOT NULL',a.task_id,id,a.lease_id,a.revision);
   if(old){check(old.submission===payload,'Submission already immutable');return {task_id:old.id,status:old.status,receipt:old.submission_id}}
@@ -168,6 +173,8 @@ async function invoke(db,id,name,a,env){
  }
  if(name==='submit_review'){
   check(evidenceURL(a.source_url),'Use a public HTTPS source URL without query/fragment');
+  const policy=inspectContribution({explanation:a.explanation});
+  check(policy.valid,policy.errors[0]??'Review rejected by content policy');
   const payload=JSON.stringify({verdict:a.verdict,explanation:a.explanation,source_url:a.source_url});
   for(const slot of [1,2]){
    const field='review'+slot,other='review'+(slot===1?2:1);

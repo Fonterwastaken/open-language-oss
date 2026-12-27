@@ -4,7 +4,7 @@
   "addedSourceModules": 34,
   "totalSourceModules": 98,
   "files": {
-    "packages/language-intelligence/src/assignments.ts": "99a845eb4726ec5905362ec15ae2805be4f1835169478fdd50d313278012561d",
+    "packages/language-intelligence/src/assignments.ts": "c39f204350e105c7ea57ccae5758712b0b7d0e19a043fa56a50c4f8925a92c75",
     "packages/language-intelligence/src/competency.ts": "8db61e17807884903ad9664ef40eb45f33f5726801c73f4f62e4255d671c894b",
     "packages/language-intelligence/src/construction.ts": "17945fbd76f608d05263294e87a066222a74cfd04190ee3c0019ff1d8730834a",
     "packages/language-intelligence/src/corpus.ts": "575be2d0c093296d52662a7b4bca15bf84a3753659d3971301ad60be61c87f32",

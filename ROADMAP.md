@@ -127,6 +127,21 @@ scientific evidence track (R1).
 Definition of done for F3: code exists, deterministic tests pass, limitations
 are documented, and no artifact is promoted beyond the evidence it actually has.
 
+## F4 — External contributor readiness (phase 4)
+
+Usability and evidence only; no new architectural layer. F4 reuses F3/R6/R7.
+
+| ID | Task | Status | Acceptance / boundary |
+| --- | --- | --- | --- |
+| F4-P0.1 | Fresh-contributor acceptance from an exported HEAD | done (local) | `scripts/accept-clean-checkout.mjs`; 11 documented steps, isolated local identities; not external participation |
+| F4-P0.2 | 45-task quality audit and ten launch assignments | done | `languages/task-audit.json`, [docs/TASK-AUDIT.md](docs/TASK-AUDIT.md), [docs/PHASE4-TEN-ASSIGNMENTS.md](docs/PHASE4-TEN-ASSIGNMENTS.md); no blocked task promoted |
+| F4-P0.3 | Adversarial contribution stress test | done | 34 contributor tests; unsupported claims, licensing, markup, injection, publication attempts, attribution |
+| F4-P0.4 | MCP launch package | done (local) | [docs/MCP-LAUNCH-PACKAGE.md](docs/MCP-LAUNCH-PACKAGE.md); hosted vs local separated; deployment handoff |
+| F4-P0.5 | Lab usability | done | ten assignments, roles, mobile tables, copyable instructions, no fabricated activity |
+| F4-P0.6 | Integration handoff and CI evidence | partial | [docs/PHASE4-INTEGRATION-HANDOFF.md](docs/PHASE4-INTEGRATION-HANDOFF.md); CI/PR evidence recorded after push |
+| F4-P1.0 | Hosted deployment, public registration, external sessions | blocked | requires owner authorization, production integration verification, real external identities and privacy review |
+| F4-P1.1 | Independent linguistic/L4 evidence | blocked | unchanged from F3; no claim of truth or efficacy |
+
 ## Dependency spine
 
 ```

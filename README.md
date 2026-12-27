@@ -61,13 +61,16 @@ npm run language:check     # validate all language specs, graphs, packs, corpora
 npm run language:demo      # Spanish vertical slice: graph -> competency -> pack -> assessment -> gap -> tasks
 npm run language:contribution  # in-process gap -> task -> claim -> submit -> two reviews -> staged
 npm run lab:demo           # print the read-only Open Language Lab snapshot
-npm run contributor        # local synthetic contributor MCP server (127.0.0.1:8788)
+npm run contributor        # local synthetic contributor MCP server (0.0.0.0:8788; use 127.0.0.1 locally)
 npm run contributor:demo   # contributor lifecycle against the local server
 npm run language:verify    # L0 determinism vs L1-L4 not-run; no false promotion
 npm run demo:factory       # genuine corpus gap -> artifact -> local reviews -> staged
 npm run tasks:check        # dependency-aware operational task plan
+npm run tasks:audit:check  # 45-task quality audit + ten launch assignments
+npm run accept:clean       # export HEAD and follow the 11-step contributor path
 npm run graph:check        # candidate extraction/integration demo
 npm run lab:check          # read-only Lab snapshot matches registry
+npm run lab:serve          # serve the Lab locally (read-only, port 4173)
 node scripts/factory-cli.mjs help
 ```
 
@@ -189,15 +192,40 @@ Read [docs/LANGUAGE-PROGRAMS.md](docs/LANGUAGE-PROGRAMS.md),
 [docs/FACTORY-CLI.md](docs/FACTORY-CLI.md) and
 [docs/PHASE3-DELIVERY.md](docs/PHASE3-DELIVERY.md).
 
+## Phase 4: external contributor readiness
+
+The 45-task plan is audited against eight quality criteria without promoting
+blocked work. The ten best initial assignments cover software engineers,
+linguistic agents, scientific agents and reviewers. A fresh contributor can
+discover a task, read its inputs and dependencies, build an artifact, validate
+it locally, submit through the existing MCP and understand the staged review
+outcome without a founder-written prompt.
+
+```sh
+node scripts/factory-cli.mjs show --task TASK-CORPUS-ES-RECONCILE
+npm run tasks:audit:check
+npm run accept:clean
+```
+
+Read [docs/TASK-AUDIT.md](docs/TASK-AUDIT.md),
+[docs/PHASE4-TEN-ASSIGNMENTS.md](docs/PHASE4-TEN-ASSIGNMENTS.md),
+[docs/MCP-LAUNCH-PACKAGE.md](docs/MCP-LAUNCH-PACKAGE.md),
+[docs/PHASE4-ADVERSARIAL-REPORT.md](docs/PHASE4-ADVERSARIAL-REPORT.md) and
+[docs/PHASE4-INTEGRATION-HANDOFF.md](docs/PHASE4-INTEGRATION-HANDOFF.md). The
+hosted pilot remains a separate, operator-owned `0.1.0` service; nothing here
+deploys, merges or enables public registration.
+
 ## Open Language Lab
 
 The Lab is a read-only developer preview separate from the learner app. It shows
-six programs, coverage, operational tasks, candidate gaps, corpus provenance,
-verification checks and human/agent entry points. Empty activity is displayed
-as empty and there is no leaderboard. The static preview is
+six programs, coverage, operational tasks, ten audited launch assignments,
+candidate gaps, corpus provenance, verification checks and human/agent entry
+points with copyable instructions. Empty activity is displayed as empty and
+there is no leaderboard. The static preview is
 [`apps/lab-explorer/index.html`](apps/lab-explorer/index.html), reading
 [`apps/lab-explorer/snapshot.json`](apps/lab-explorer/snapshot.json); the
-contract is [docs/OPEN-LANGUAGE-LAB.md](docs/OPEN-LANGUAGE-LAB.md).
+contract is [docs/OPEN-LANGUAGE-LAB.md](docs/OPEN-LANGUAGE-LAB.md). Run
+`npm run lab:serve` for a local read-only preview.
 
 ## Packages
 

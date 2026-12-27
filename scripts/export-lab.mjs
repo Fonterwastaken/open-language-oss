@@ -15,6 +15,7 @@ const args = process.argv.slice(2);
 const read = path => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
 const registry = read('languages/programs.json');
 const plan = read('languages/tasks.json');
+const taskAudit = read('languages/task-audit.json');
 const verification = read('languages/verification-report.json');
 const derivation = read('corpora/derived/ud-es-gsd.json');
 const esCorpus = read('corpora/es-synthetic.json');
@@ -90,10 +91,20 @@ const corpusRows = [
 ];
 
 const taskRows = plan.tasks.slice(0, 15).map(task => ({
-  id: task.id, programId: task.programId, title: task.title, kind: task.kind, status: task.status,
+  id: task.id, programId: task.programId, title: task.title, kind: task.kind, role: task.role, status: task.status,
   score: task.priority.score, band: task.priority.band, rationale: task.priority.rationale,
   dependencies: task.dependencies, blockedBy: task.blockedBy, evidenceNeeded: task.evidenceNeeded
 }));
+const byTaskId = new Map(plan.tasks.map(task => [task.id, task]));
+const recommendedTasks = taskAudit.recommended.map(entry => {
+  const task = byTaskId.get(entry.id);
+  return {
+    id: entry.id, role: entry.role, why: entry.why, status: task?.status, programId: task?.programId,
+    title: task?.title, valueStatement: task?.valueStatement, inputs: task?.inputs,
+    acceptanceCriteria: task?.acceptanceCriteria, verificationProcedure: task?.verificationProcedure,
+    license: task?.license, dependencies: task?.dependencies
+  };
+});
 
 const snapshot = {
   schemaVersion: 2,
@@ -105,7 +116,8 @@ const snapshot = {
     'languages/programs.json', 'languages/tasks.json', 'languages/verification-report.json',
     'corpora/derived/ud-es-gsd.json', 'corpora/es-synthetic.json', 'corpora/zh-synthetic.json',
     'languages/expansions/es-batch-001.json', 'languages/expansions/zh-batch-001.json',
-    'languages/expansions/es-review-001.json', 'languages/expansions/zh-review-001.json'
+    'languages/expansions/es-review-001.json', 'languages/expansions/zh-review-001.json',
+    'languages/task-audit.json'
   ],
   entryPoints: {
     human: [
@@ -130,10 +142,12 @@ const snapshot = {
     readyTasks: plan.summary.ready,
     blockedTasks: plan.summary.blocked,
     candidateGaps: candidateGaps.length,
+    recommendedTasks: recommendedTasks.length,
     verificationPass: verification.summary.pass,
     verificationFail: verification.summary.fail,
     verificationNotRun: verification.summary.notRun
   },
+  recommendedTasks,
   programs,
   gaps: candidateGaps,
   tasks: {total: plan.summary.total, byStatus: {ready: plan.summary.ready, blocked: plan.summary.blocked, complete: plan.summary.complete}, byKind: plan.summary.byKind, top: taskRows},

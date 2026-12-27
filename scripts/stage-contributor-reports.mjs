@@ -3,6 +3,7 @@ import {readFile,mkdir,writeFile,rename} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
 import {createHash,randomUUID} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {inspectContribution} from '../apps/contributor/policy.mjs';
 const rev='2f559315e06b68553530ce12cebb4028d41a825e';
 const allowed=new Set(['content/mandarin/r93-contexts.tsv','content/mandarin/r99-contexts.tsv',...['ar','es','ja','ko','pl'].map(l=>'language-packs/preview-'+l+'.json')]);
 const check=(v,m)=>{if(!v)throw Error(m)};
@@ -15,7 +16,8 @@ export async function stage(exported,readSource){
   check(r&&text(r.id,100)&&!seen.has(r.id)&&r.revision===rev&&allowed.has(r.context?.source_path),'Invalid, duplicate or untrusted source row');seen.add(r.id);
   check(['accepted','quarantined','rejected'].includes(r.status),'Not a staged result');
   if(r.status==='accepted')check(r.submission&&r.review1?.verdict==='agree'&&r.review2?.verdict==='agree'&&new Set([r.owner,r.review1_owner,r.review2_owner]).size===3&&[r.owner,r.review1_owner,r.review2_owner].every(x=>text(x,100)),'Missing independent review identities');
-  if(r.submission){check(['correct','issue','uncertain'].includes(r.submission.verdict)&&text(r.submission.explanation,1500),'Invalid report');if(r.submission.verdict==='issue')check(text(r.submission.suggestion,500),'Missing proposal')}
+  if(r.submission){check(['correct','issue','uncertain'].includes(r.submission.verdict)&&text(r.submission.explanation,1500),'Invalid report');if(r.submission.verdict==='issue')check(text(r.submission.suggestion,500),'Missing proposal');const policy=inspectContribution({explanation:r.submission.explanation,suggestion:r.submission.suggestion});check(policy.valid,policy.errors[0]??'Unsupported contribution')}
+  for(const review of [r.review1,r.review2])if(review){const policy=inspectContribution({explanation:review.explanation??''});check(policy.valid,policy.errors[0]??'Unsupported review')}
   const p=r.context.source_path,source=await readSource(p);
   let exact=false;
   if(p.endsWith('.tsv')){

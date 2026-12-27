@@ -28,8 +28,10 @@ export async function loadLanguageCatalog(){
  });
  const esSummary=m.programSummary(program,artifacts);
  const operationalTasks=taskPlan.tasks.map(t=>({
-  id:t.id,program_id:t.programId,title:t.title,kind:t.kind,status:t.status,
+  id:t.id,program_id:t.programId,title:t.title,kind:t.kind,role:t.role,status:t.status,
   priority:t.priority.band,score:t.priority.score,factors:t.priority.factors,
+  inputs:t.inputs,acceptanceCriteria:t.acceptanceCriteria,verificationProcedure:t.verificationProcedure,
+  license:t.license,valueStatement:t.valueStatement,
   dependencies:t.dependencies,blockedBy:t.blockedBy,evidenceNeeded:t.evidenceNeeded,
   expectedOutput:t.expectedOutput,capabilities:t.capabilities,limitations:t.limitations
  }));
@@ -43,7 +45,7 @@ export async function loadLanguageCatalog(){
  const operationalSeeds=operationalTasks.filter(t=>t.status==='ready').map(t=>({
   id:t.id,language:(profiles.find(p=>p.id===t.program_id)?.language??'und').split('-')[0],
   kind:t.kind,priority:t.priority==='P0'?3:t.priority==='P1'?2:1,revision:'taskplan-001',
-  context:{program_id:t.program_id,task_id:t.id,objective:t.title,acceptance_criteria:[t.expectedOutput],evidence_requirements:t.evidenceNeeded,dependencies:t.dependencies,capability_match:t.capabilities,verification_procedure:'Deterministic schema/reference checks first; linguistic judgement and human evidence remain separate and are not automated.',not_a_release:true,source:'languages/tasks.json'}
+  context:{program_id:t.program_id,task_id:t.id,objective:t.title,role:t.role,inputs:t.inputs,acceptance_criteria:t.acceptanceCriteria,evidence_requirements:t.evidenceNeeded,dependencies:t.dependencies,capability_match:t.capabilities,verification_procedure:t.verificationProcedure,license:t.license,value_statement:t.valueStatement,not_a_release:true,source:'languages/tasks.json'}
  }));
  return {
   generatedFrom:snapshot.generatedFrom,

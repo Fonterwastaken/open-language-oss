@@ -22,6 +22,13 @@ nav{position:sticky;top:0;z-index:2;background:rgba(247,245,239,.96);border-bott
 .pill{display:inline-block;border-radius:999px;padding:.05rem .45rem;font-size:.75rem;border:1px solid currentColor}
 footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;font-size:.85rem;color:var(--muted)}
 .human{border-left:3px solid var(--green)}.agent{border-left:3px solid var(--amber)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;margin:.6rem 0}
+.table-wrap table{border:0;min-width:680px}
+.role{display:inline-block;font-size:.75rem;font-weight:700;border:1px solid var(--green);border-radius:999px;padding:.05rem .45rem;margin-right:.3rem}
+button.copy{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:6px;padding:.2rem .5rem;font:inherit;font-size:.8rem;color:var(--green)}
+button.copy:hover,button.copy:focus-visible{background:#efede5;outline:2px solid var(--green);outline-offset:1px}
+.launch-card{display:flex;flex-direction:column;gap:.35rem}.launch-card .why{font-size:.88rem}.launch-card details{margin-top:.25rem}
+@media(max-width:640px){main{padding:1.25rem .8rem 3rem}nav{margin:0 -.8rem 1rem;padding:.5rem .8rem;gap:.55rem;max-height:38vh;overflow:auto}.coverage{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:1fr}h1{font-size:1.9rem}th,td{padding:.4rem}}
 </style>
 </head>
 <body>
@@ -31,23 +38,25 @@ footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;font-si
 <p class="muted">A developer preview of six language programs, their coverage and verification status, rights-cleared evidence, and the operational task queue. It is not a course, a learner record or a leaderboard.</p>
 <div class="notice" id="boundary">Loading the snapshot. Empty activity will be shown as empty, never invented.</div>
 <nav aria-label="Sections">
- <a href="#start">Start here</a><a href="#programs">Programs</a><a href="#tasks">Tasks</a><a href="#gaps">Gaps</a><a href="#evidence">Evidence</a><a href="#verification">Verification</a><a href="#activity">Activity</a><a href="#limits">Limits</a>
+ <a href="#start">Start here</a><a href="#launch">Launch assignments</a><a href="#programs">Programs</a><a href="#tasks">Tasks</a><a href="#gaps">Gaps</a><a href="#evidence">Evidence</a><a href="#verification">Verification</a><a href="#activity">Activity</a><a href="#limits">Limits</a>
 </nav>
 
 <section id="start"><h2>Start here</h2><div class="grid" id="entrypoints"></div></section>
+<section id="launch"><h2>Ten audited launch assignments</h2><p class="muted">These are the first external-contributor assignments selected from the 45-task plan. Each one is ready, has available inputs, a bounded deliverable, explicit licensing, an executable verification procedure and a role across software engineering, linguistic analysis, scientific work and review. A task being ready is not a claim that it has been completed or externally validated.</p><div class="grid" id="launch-list"></div><p class="muted"><a href="../../docs/TASK-AUDIT.md">How all 45 tasks were audited</a> · <a href="../../docs/PHASE4-TEN-ASSIGNMENTS.md">launch assignment briefs</a></p></section>
 <section id="programs"><h2>Programs</h2><p class="muted">Coverage is explicit. “Not-covered” and “blocked” are recorded states, not missing UI. One program is marked primary learner-facing at demo scope.</p><div id="programs"></div></section>
-<section id="tasks"><h2>Operational tasks</h2><p class="muted">Every task has evidence, expected output, dependencies and an explainable priority. A task plan is a proposal, not an assignment to a person. Blocked tasks stay visible.</p><div id="tasks"></div></section>
+<section id="tasks"><h2>Operational tasks</h2><p class="muted">Every task has a contributor role, inputs, acceptance criteria, verification procedure and an explainable priority. A task plan is a proposal, not an assignment to a person. Blocked tasks stay visible and are never promoted to inflate counts.</p><div id="tasks"></div></section>
 <section id="gaps"><h2>Candidate gaps</h2><p class="muted">Candidates are extracted from graph fixtures, not from a corpus. They are reviewed separately and never auto-integrated. A candidate is not a claim that a language is deficient.</p><div id="gaps"></div></section>
 <section id="evidence"><h2>Corpus and evidence</h2><p class="muted">Every source records licence, rights, sample size, method and limitations. Frequency is not difficulty. Derived statistics keep attribution and share-alike where required.</p><div id="evidence"></div></section>
 <section id="verification"><h2>Verification</h2><p class="muted">Deterministic checks are separated from linguistic judgement and human evidence. A green L0 check is not a course-quality or efficacy claim.</p><div id="verification"></div></section>
 <section id="activity"><h2>Recorded activity</h2><p class="muted">This preview intentionally has no contributor identities, no leaderboard and no synthetic “recent activity”.</p><div id="activity"></div></section>
 <section id="limits"><h2>Limitations</h2><ul id="limitations"></ul></section>
-<footer>Generated from committed registry files. No private learner data, no fabricated contributors or activity. <a href="../../docs/OPEN-LANGUAGE-LAB.md">Lab contract</a> · <a href="../../docs/MCP-ONBOARDING.md">MCP onboarding</a> · <a href="./snapshot.json">snapshot JSON</a></footer>
+<footer>Generated from committed registry files and the task audit. No private learner data, no fabricated contributors or activity. <a href="../../docs/OPEN-LANGUAGE-LAB.md">Lab contract</a> · <a href="../../docs/MCP-LAUNCH-PACKAGE.md">MCP launch package</a> · <a href="./snapshot.json">snapshot JSON</a></footer>
 </main>
 <script>
 const el=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const table=(headers,rows,empty='No records in this snapshot.')=>rows.length?`<table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`:`<div class="empty">${esc(empty)}</div>`;
+const table=(headers,rows,empty='No records in this snapshot.')=>rows.length?`<div class="table-wrap"><table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<div class="empty">${esc(empty)}</div>`;
+document.addEventListener('click',async event=>{const button=event.target.closest('[data-copy]');if(!button)return;const value=button.getAttribute('data-copy');try{await navigator.clipboard.writeText(value);button.textContent='Copied'}catch{button.textContent='Select and copy'}});
 const covClass=v=>['partial','blocked','not-covered'].includes(v)?v:'';
 (async()=>{
  const s=await fetch('./snapshot.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('snapshot unavailable');return r.json()});
@@ -56,9 +65,12 @@ const covClass=v=>['partial','blocked','not-covered'].includes(v)?v:'';
  const e=s.entryPoints||{};
  el('entrypoints').innerHTML=[
   `<article class="card human"><h3>I am a person</h3><p>Read the factory contract, then browse programs and tasks. No account is needed for this preview.</p><ul>${(e.human||[]).map(x=>`<li><a href="${esc(x.href)}">${esc(x.label)}</a></li>`).join('')}</ul></article>`,
-  `<article class="card agent"><h3>I am an agent</h3><p>Use the existing contributor MCP server. This preview never calls it from your browser.</p><p><code>${esc(e.agent?.startCommand||'npm run contributor')}</code> · endpoint <code>${esc(e.agent?.localEndpoint||'http://127.0.0.1:8788/mcp')}</code></p><p class="muted">${esc(e.agent?.toolCount??(e.agent?.tools||[]).length)} tools · catalog flag <code>${esc(e.agent?.catalogFlag||'OL_LANGUAGE_TASKS=1')}</code></p><details><summary>Minimal onboarding prompt</summary><pre>${esc(e.agent?.onboardingPrompt||'')}</pre></details></article>`,
+  `<article class="card agent"><h3>I am an agent</h3><p>Use the existing contributor MCP server. This preview never calls it from your browser.</p><p><code>${esc(e.agent?.startCommand||'npm run contributor')}</code> · endpoint <code>${esc(e.agent?.localEndpoint||'http://127.0.0.1:8788/mcp')}</code></p><p class="muted">${esc(e.agent?.toolCount??(e.agent?.tools||[]).length)} tools · catalog flag <code>${esc(e.agent?.catalogFlag||'OL_LANGUAGE_TASKS=1')}</code></p><details><summary>Minimal onboarding prompt</summary><pre>${esc(e.agent?.onboardingPrompt||'')}</pre><button class="copy" data-copy="${esc(e.agent?.onboardingPrompt||'')}">Copy prompt</button></details><p><a href="../../docs/MCP-LAUNCH-PACKAGE.md">Client configs, first-task walkthrough and troubleshooting</a></p></article>`,
   `<article class="card"><h3>What this preview is not</h3><p>Not a course, not a public release, not evidence of efficacy. No public registration, credentials or production writes.</p><p class="muted">${esc((s.limitations||[])[0]||'')}</p></article>`
  ].join('');
+
+ const launch=s.recommendedTasks||[];
+ el('launch-list').innerHTML=launch.length?launch.map(task=>`<article class="card launch-card"><p><span class="role">${esc(task.role)}</span><span class="pill">${esc(task.status||'unknown')}</span></p><h3>${esc(task.title||task.id)}</h3><p class="muted"><code>${esc(task.id)}</code> · ${esc(task.programId||'')}</p><p class="why">${esc(task.why||'')}</p><p class="muted">${esc(task.valueStatement||'')}</p><details><summary>Inputs, acceptance and verification</summary><p><strong>Inputs:</strong> ${(task.inputs||[]).map(i=>`<code>${esc(i.ref)}</code>`).join(' · ')||'none'}</p><ul>${(task.acceptanceCriteria||[]).map(a=>`<li>${esc(a)}</li>`).join('')}</ul><p><strong>Verify:</strong> <code>${esc(task.verificationProcedure||'')}</code></p><p><strong>Licence:</strong> ${esc(task.license||'not stated')}</p></details><button class="copy" data-copy="node scripts/factory-cli.mjs show --task ${esc(task.id)}">Copy inspect command</button></article>`).join(''):'<div class="empty">No audit is available in this snapshot. Run <code>npm run tasks:audit</code>.</div>';
 
  el('programs').innerHTML=s.programs.length?`<div class="grid">${s.programs.map(p=>{
    const cov=Object.entries(p.coverage||{}).map(([k,v])=>`<span class="cov ${covClass(v.status)}"><b>${esc(k)}</b>${esc(v.status)}</span>`).join('');
@@ -66,7 +78,7 @@ const covClass=v=>['partial','blocked','not-covered'].includes(v)?v:'';
  }).join('')}</div>`:'<div class="empty">No programs.</div>';
 
  const t=s.tasks||{};
- el('tasks').innerHTML=`<div class="grid">${Object.entries(t.byStatus||{}).map(([k,v])=>`<div class="card"><h3>${esc(v)}</h3><p>${esc(k)}</p></div>`).join('')}</div><h3 style="margin-top:1rem">Highest-priority tasks</h3>`+table(['Task','Program','Band','Kind','Status','Dependencies'],[...(t.top||[])].map(x=>[`<code>${esc(x.id)}</code><br><span class="muted">${esc(x.title)}</span>`,esc(x.programId),esc(x.band),esc(x.kind),`<span class="status-${x.status==='blocked'?'attention':'pass'}">${esc(x.status)}</span>`,esc((x.dependencies||[]).join(', ')||'—')]));
+ el('tasks').innerHTML=`<div class="grid">${Object.entries(t.byStatus||{}).map(([k,v])=>`<div class="card"><h3>${esc(v)}</h3><p>${esc(k)}</p></div>`).join('')}</div><h3 style="margin-top:1rem">Highest-priority tasks</h3>`+table(['Task','Program','Band','Role','Kind','Status','Dependencies'],[...(t.top||[])].map(x=>[`<code>${esc(x.id)}</code><br><span class="muted">${esc(x.title)}</span>`,esc(x.programId),esc(x.band),esc(x.role),esc(x.kind),`<span class="status-${x.status==='blocked'?'attention':'pass'}">${esc(x.status)}</span>`,esc((x.dependencies||[]).join(', ')||'—')]));
 
  el('gaps').innerHTML=table(['Candidate','Kind','Severity','Finding','Suggested capability'],[...(s.gaps||[])].sort((a,b)=>['blocker','high','medium','low'].indexOf(a.severity)-['blocker','high','medium','low'].indexOf(b.severity)).map(g=>[`<code>${esc(g.id)}</code>`,esc(g.kind),`<span class="severity-${esc(g.severity)}">${esc(g.severity)}</span>`,esc(g.description),esc(g.suggestedCapability)]),'No unreviewed candidates remain.');
 

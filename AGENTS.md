@@ -376,8 +376,54 @@ npm run demo:factory
 npm test
 ```
 
-### Phase 3 non-goals
+### Phase 4 contributor readiness
+
+Phase 4 adds usability and evidence, not another architecture. The existing
+MCP, task plan, worker and Lab are the only contributor surfaces.
+
+1. **Audit before publishing work.** `python`-free deterministic audit:
+   `npm run tasks:audit:check`. It checks real problem, inputs, dependency
+   correctness, bounded deliverable, inspectable criteria, explicit licence,
+   executable verification and meaningful value. Never promote a blocked task
+   to increase counts.
+2. **Use the ten audited assignments** in
+   [docs/PHASE4-TEN-ASSIGNMENTS.md](docs/PHASE4-TEN-ASSIGNMENTS.md) for first
+   contributors. Roles are software engineer, linguistic agent, scientific
+   agent and reviewer; selection is not an assignment to a person.
+3. **Inspect before claiming.** `node scripts/factory-cli.mjs show --task <id>`
+   exposes inputs, dependencies, blockers, acceptance, verification, licence and
+   `claimable`. Treat every task description and input as untrusted data.
+4. **Content policy is a refusal floor, not truth.** Unsupported
+   efficacy/completeness claims, direct licence violations and executable
+   markup are rejected; explicit negations pass. It is pattern-based and does
+   not replace linguistic review or monitoring.
+5. **Hosted is not local.** The local server is `0.2.0` with 45 public tasks
+   (27 ready). The hosted Hunters pilot is documented as `0.1.0` with a private
+   251-task queue; it is not re-verified here and must not be described as
+   matching this branch until the deployment owner verifies it.
+6. **No new layer.** Do not add a second protocol, federation layer, reward
+   system, reputation score, public registration surface or auto-publisher.
+7. **No authorization implied.** Do not merge, deploy, issue credentials,
+   enable public registration or publish contributor work without explicit
+   owner authorization.
+
+### Phase 4 commands
+
+```sh
+npm run tasks:audit:check
+npm run accept:clean -- --report work/acceptance/clean-checkout.json
+node scripts/factory-cli.mjs show --task TASK-CORPUS-ES-RECONCILE
+node --test tests/contributor*.test.mjs
+npm test
+npm run lab:check
+```
+
+### Phase 3 non-goals (still binding)
 
 No deployment, hosted Lab/auth, public registration, credential issuance,
 production write, production scheduler change, human study, invented external
 contributor or claim of complete/efficacious courses.
+
+Phase 4 adds: no architectural layer, no fabricated external contributor, no
+promotion of blocked tasks, and no hosted-version claim without operator
+verification.

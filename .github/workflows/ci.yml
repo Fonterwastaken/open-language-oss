@@ -33,6 +33,7 @@ jobs:
       - run: npm run language:check
       - run: npm run language:verify
       - run: npm run tasks:check
+      - run: npm run tasks:audit:check
       - run: npm run graph:check
       - run: npm run lab:check
       - run: npm run language:contribution
@@ -73,3 +74,26 @@ jobs:
           path: .core-sibling
       - name: Cross-repo drift guard (transitional, remove at Core archival)
         run: npm run sync:check -- --core .core-sibling
+
+  clean-acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      # The script exports HEAD (no .git, no node_modules), runs npm ci and
+      # build, then follows the 11-step public contributor path. Local
+      # synthetic identities are probes, not external participants.
+      - name: Fresh-contributor acceptance from exported HEAD
+        run: npm run accept:clean -- --report work/acceptance/clean-checkout.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: clean-checkout-acceptance
+          path: work/acceptance/clean-checkout.json
+          if-no-files-found: warn

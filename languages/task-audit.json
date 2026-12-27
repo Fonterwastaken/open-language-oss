@@ -1,0 +1,1457 @@
+{
+  "schemaVersion": 1,
+  "id": "TASK-AUDIT-001",
+  "taskPlan": "TASKPLAN-001",
+  "auditedAt": "2026-12-27",
+  "summary": {
+    "total": 45,
+    "ready": 27,
+    "blocked": 18,
+    "qualityPass": 45,
+    "readyForExternal": 27,
+    "recommended": 10,
+    "byRole": {
+      "software-engineer": 5,
+      "linguistic-agent": 10,
+      "scientific-agent": 14,
+      "reviewer": 16
+    },
+    "readyByRole": {
+      "software-engineer": 3,
+      "linguistic-agent": 4,
+      "scientific-agent": 4,
+      "reviewer": 16
+    },
+    "problems": []
+  },
+  "recommended": [
+    {
+      "id": "TASK-RES-ES-01",
+      "role": "scientific-agent",
+      "why": "Answers the Spanish scope question that blocks the first cross-language assignments.",
+      "found": true,
+      "qualityPass": true,
+      "readyForExternal": true,
+      "status": "ready"
+    },
+    {
+      "id": "TASK-RES-ZH-01",
+      "role": "linguistic-agent",
+      "why": "Bounded Mandarin character/tone/construction scoping for the primary demo path.",
+      "found": true,
+      "qualityPass": true,
+      "readyForExternal": true,
+      "status": "ready"
+    },
+    {
+      "id": "TASK-RES-ZH-02",
+      "role": "software-engineer",
+      "why": "Measurable segmentation/tone-sandhi methods with a reproducible comparison artifact.",
+      "found": true,
+      "qualityPass": true,
+      "readyForExternal": true,
+      "status": "ready"
+    },
+    {
+      "id": "TASK-RES-AR-02",
+      "role": "software-engineer",
+      "why": "RTL/bidi/tokenization fixture exposes concrete engineering failures without requiring a variety decision.",
+      "found": true,
+      "qualityPass": true,
+      "readyForExternal": true,
+      "status": "ready"
+    },
+    {
+      "id": "TASK-CORPUS-ES-RECONCILE",
+      "role": "scientific-agent",
+      "why": "A genuine, reproducible corpus/graph mismatch with a checkable reconciliation deliverable.",
+      "found": true,
+      "qualityPass": true,
+      "readyForExternal": true,
+      "status": "ready"
+    },
+    {
+      "id": "TASK-EXP-ES-PARTIAL-EQUIVALENCE",
+      "role": "linguistic-agent",
+      "why": "One hypothesis mapping; small enough for a first independent linguistic review.",
+      "found": true,
+      "qualityPass": true,
+      "readyForExternal": true,
+      "status": "ready"
+    },
+    {
+      "id": "TASK-EXP-ZH-MORPHOLOGY",
+      "role": "linguistic-agent",
+      "why": "Two phrase-structure candidates with an explicit, bounded accept/reject format.",
+      "found": true,
+      "qualityPass": true,
+      "readyForExternal": true,
+      "status": "ready"
+    },
+    {
+      "id": "TASK-EXP-ZH-POLYSEMY",
+      "role": "linguistic-agent",
+      "why": "A single polysemy decision with contrast evidence requirements.",
+      "found": true,
+      "qualityPass": true,
+      "readyForExternal": true,
+      "status": "ready"
+    },
+    {
+      "id": "TASK-EXP-ES-PROVENANCE",
+      "role": "reviewer",
+      "why": "Five hypothesis mappings teach the review workflow without auto-changing confidence.",
+      "found": true,
+      "qualityPass": true,
+      "readyForExternal": true,
+      "status": "ready"
+    },
+    {
+      "id": "TASK-EXP-ES-COLLOCATION",
+      "role": "reviewer",
+      "why": "Frequency-evidence review; the correct outcome may be “leave unknown”, which tests honest rejection.",
+      "found": true,
+      "qualityPass": true,
+      "readyForExternal": true,
+      "status": "ready"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "TASK-RES-ES-01",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Research: Which Spanish senses and constructions should be represented first for a travel/service communicative goal?",
+      "kind": "research",
+      "role": "scientific-agent",
+      "status": "ready",
+      "priority": "P0",
+      "score": 70,
+      "problemEvidence": "research requirement RES-ES-01",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-RES-ZH-01",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Research: Which characters, tones and constructions are required for the first communicative goals?",
+      "kind": "research",
+      "role": "linguistic-agent",
+      "status": "ready",
+      "priority": "P1",
+      "score": 68,
+      "problemEvidence": "research requirement RES-ZH-01",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-RES-ZH-02",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Research: How should Mandarin word segmentation and tone sandhi be represented for coverage statistics?",
+      "kind": "research",
+      "role": "software-engineer",
+      "status": "ready",
+      "priority": "P1",
+      "score": 68,
+      "problemEvidence": "research requirement RES-ZH-02",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-RES-AR-02",
+      "programId": "PROG-LANG-AR-01",
+      "title": "Research: How do RTL shaping, optional short vowels and clitics affect tokenization and assessment?",
+      "kind": "research",
+      "role": "software-engineer",
+      "status": "ready",
+      "priority": "P1",
+      "score": 64,
+      "problemEvidence": "research requirement RES-AR-02",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-RES-JA-01",
+      "programId": "PROG-LANG-JA-01",
+      "title": "Research: How do mixed scripts, mora timing and pitch accent change tokenization and coverage requirements?",
+      "kind": "research",
+      "role": "linguistic-agent",
+      "status": "ready",
+      "priority": "P1",
+      "score": 64,
+      "problemEvidence": "research requirement RES-JA-01",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-RES-KO-01",
+      "programId": "PROG-LANG-KO-01",
+      "title": "Research: How do Hangul syllable blocks and agglutinative endings affect tokenization and item design?",
+      "kind": "research",
+      "role": "linguistic-agent",
+      "status": "ready",
+      "priority": "P1",
+      "score": 64,
+      "problemEvidence": "research requirement RES-KO-01",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-RES-PL-01",
+      "programId": "PROG-LANG-PL-01",
+      "title": "Research: How do case and aspect paradigms affect item design and assessment?",
+      "kind": "research",
+      "role": "linguistic-agent",
+      "status": "ready",
+      "priority": "P1",
+      "score": 64,
+      "problemEvidence": "research requirement RES-PL-01",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-RES-JA-02",
+      "programId": "PROG-LANG-JA-01",
+      "title": "Research: Which politeness/speech-level dimensions belong in the competency model?",
+      "kind": "research",
+      "role": "scientific-agent",
+      "status": "ready",
+      "priority": "P1",
+      "score": 60,
+      "problemEvidence": "research requirement RES-JA-02",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-RES-KO-02",
+      "programId": "PROG-LANG-KO-01",
+      "title": "Research: How are speech levels and honorifics represented as competencies?",
+      "kind": "research",
+      "role": "scientific-agent",
+      "status": "ready",
+      "priority": "P1",
+      "score": 60,
+      "problemEvidence": "research requirement RES-KO-02",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-RES-PL-02",
+      "programId": "PROG-LANG-PL-01",
+      "title": "Research: How should diacritics be normalized for assessment without erasing orthographic distinctions?",
+      "kind": "research",
+      "role": "software-engineer",
+      "status": "ready",
+      "priority": "P1",
+      "score": 60,
+      "problemEvidence": "research requirement RES-PL-02",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-CORPUS-ES-RECONCILE",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Reconcile 2 graph form(s) absent from the derived corpus statistics",
+      "kind": "corpus-analysis",
+      "role": "scientific-agent",
+      "status": "ready",
+      "priority": "P1",
+      "score": 57,
+      "problemEvidence": "2 recorded graph/lemma mismatches",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/corpus-derive.mjs",
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-ASSIGN-ZH-01",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Build a competency graph for the bounded Mandarin demo goals",
+      "kind": "competency-design",
+      "role": "scientific-agent",
+      "status": "blocked",
+      "priority": "P1",
+      "score": 55,
+      "problemEvidence": "program assignment ASSIGN-ZH-01",
+      "inputsMissing": [],
+      "incompleteDependencies": [
+        "TASK-RES-ZH-01"
+      ],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": false
+    },
+    {
+      "id": "TASK-EXP-ES-COLLOCATION",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Review 3 collocation candidate(s) from EXPBATCH-ES-001",
+      "kind": "expansion-review",
+      "role": "reviewer",
+      "status": "ready",
+      "priority": "P1",
+      "score": 55,
+      "problemEvidence": "3 collocation candidate(s) in EXPBATCH-ES-001",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/graph-expansion.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-EXP-ES-CONCEPT",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Review 5 concept candidate(s) from EXPBATCH-ES-001",
+      "kind": "expansion-review",
+      "role": "reviewer",
+      "status": "ready",
+      "priority": "P1",
+      "score": 55,
+      "problemEvidence": "5 concept candidate(s) in EXPBATCH-ES-001",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/graph-expansion.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-EXP-ES-LANGUAGE-SPECIFIC-CONCEPT",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Review 1 language-specific-concept candidate(s) from EXPBATCH-ES-001",
+      "kind": "expansion-review",
+      "role": "reviewer",
+      "status": "ready",
+      "priority": "P1",
+      "score": 55,
+      "problemEvidence": "1 language-specific-concept candidate(s) in EXPBATCH-ES-001",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/graph-expansion.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-EXP-ES-PARTIAL-EQUIVALENCE",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Review 1 partial-equivalence candidate(s) from EXPBATCH-ES-001",
+      "kind": "expansion-review",
+      "role": "reviewer",
+      "status": "ready",
+      "priority": "P1",
+      "score": 55,
+      "problemEvidence": "1 partial-equivalence candidate(s) in EXPBATCH-ES-001",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/graph-expansion.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-EXP-ES-PROVENANCE",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Review 5 provenance candidate(s) from EXPBATCH-ES-001",
+      "kind": "expansion-review",
+      "role": "reviewer",
+      "status": "ready",
+      "priority": "P1",
+      "score": 55,
+      "problemEvidence": "5 provenance candidate(s) in EXPBATCH-ES-001",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/graph-expansion.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-EXP-ES-REGISTER",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Review 1 register candidate(s) from EXPBATCH-ES-001",
+      "kind": "expansion-review",
+      "role": "reviewer",
+      "status": "ready",
+      "priority": "P1",
+      "score": 55,
+      "problemEvidence": "1 register candidate(s) in EXPBATCH-ES-001",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/graph-expansion.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-EXP-ES-SENSE",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Review 1 sense candidate(s) from EXPBATCH-ES-001",
+      "kind": "expansion-review",
+      "role": "reviewer",
+      "status": "ready",
+      "priority": "P1",
+      "score": 55,
+      "problemEvidence": "1 sense candidate(s) in EXPBATCH-ES-001",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/graph-expansion.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-EXP-ES-SLOT-CONSTRAINT",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Review 2 slot-constraint candidate(s) from EXPBATCH-ES-001",
+      "kind": "expansion-review",
+      "role": "reviewer",
+      "status": "ready",
+      "priority": "P1",
+      "score": 55,
+      "problemEvidence": "2 slot-constraint candidate(s) in EXPBATCH-ES-001",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/graph-expansion.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-EXP-ZH-COLLOCATION",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Review 3 collocation candidate(s) from EXPBATCH-ZH-001",
+      "kind": "expansion-review",
+      "role": "reviewer",
+      "status": "ready",
+      "priority": "P1",
+      "score": 55,
+      "problemEvidence": "3 collocation candidate(s) in EXPBATCH-ZH-001",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/graph-expansion.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-EXP-ZH-CONCEPT",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Review 3 concept candidate(s) from EXPBATCH-ZH-001",
+      "kind": "expansion-review",
+      "role": "reviewer",
+      "status": "ready",
+      "priority": "P1",
+      "score": 55,
+      "problemEvidence": "3 concept candidate(s) in EXPBATCH-ZH-001",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/graph-expansion.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-EXP-ZH-LANGUAGE-SPECIFIC-CONCEPT",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Review 1 language-specific-concept candidate(s) from EXPBATCH-ZH-001",
+      "kind": "expansion-review",
+      "role": "reviewer",
+      "status": "ready",
+      "priority": "P1",
+      "score": 55,
+      "problemEvidence": "1 language-specific-concept candidate(s) in EXPBATCH-ZH-001",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/graph-expansion.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-EXP-ZH-MORPHOLOGY",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Review 2 morphology candidate(s) from EXPBATCH-ZH-001",
+      "kind": "expansion-review",
+      "role": "reviewer",
+      "status": "ready",
+      "priority": "P1",
+      "score": 55,
+      "problemEvidence": "2 morphology candidate(s) in EXPBATCH-ZH-001",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/graph-expansion.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-EXP-ZH-POLYSEMY",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Review 1 polysemy candidate(s) from EXPBATCH-ZH-001",
+      "kind": "expansion-review",
+      "role": "reviewer",
+      "status": "ready",
+      "priority": "P1",
+      "score": 55,
+      "problemEvidence": "1 polysemy candidate(s) in EXPBATCH-ZH-001",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/graph-expansion.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-EXP-ZH-PROVENANCE",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Review 5 provenance candidate(s) from EXPBATCH-ZH-001",
+      "kind": "expansion-review",
+      "role": "reviewer",
+      "status": "ready",
+      "priority": "P1",
+      "score": 55,
+      "problemEvidence": "5 provenance candidate(s) in EXPBATCH-ZH-001",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/graph-expansion.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-EXP-ZH-REGISTER",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Review 2 register candidate(s) from EXPBATCH-ZH-001",
+      "kind": "expansion-review",
+      "role": "reviewer",
+      "status": "ready",
+      "priority": "P1",
+      "score": 55,
+      "problemEvidence": "2 register candidate(s) in EXPBATCH-ZH-001",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/graph-expansion.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-EXP-ZH-SLOT-CONSTRAINT",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Review 2 slot-constraint candidate(s) from EXPBATCH-ZH-001",
+      "kind": "expansion-review",
+      "role": "reviewer",
+      "status": "ready",
+      "priority": "P1",
+      "score": 55,
+      "problemEvidence": "2 slot-constraint candidate(s) in EXPBATCH-ZH-001",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/graph-expansion.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": true
+    },
+    {
+      "id": "TASK-ASSIGN-ES-01",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Independently review the Spanish graph and construction counterexamples",
+      "kind": "linguistic-review",
+      "role": "linguistic-agent",
+      "status": "blocked",
+      "priority": "P1",
+      "score": 50,
+      "problemEvidence": "program assignment ASSIGN-ES-01",
+      "inputsMissing": [],
+      "incompleteDependencies": [
+        "TASK-RES-ES-01"
+      ],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": false
+    },
+    {
+      "id": "TASK-ASSIGN-ZH-02",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Compare segmenters and tone-sandhi handling on held-out Mandarin text",
+      "kind": "corpus-analysis",
+      "role": "scientific-agent",
+      "status": "blocked",
+      "priority": "P2",
+      "score": 48,
+      "problemEvidence": "program assignment ASSIGN-ZH-02",
+      "inputsMissing": [],
+      "incompleteDependencies": [
+        "TASK-RES-ZH-02"
+      ],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": false
+    },
+    {
+      "id": "TASK-ASSIGN-AR-01",
+      "programId": "PROG-LANG-AR-01",
+      "title": "Record the teaching-variety decision with evidence and limitations",
+      "kind": "program-design",
+      "role": "scientific-agent",
+      "status": "blocked",
+      "priority": "P2",
+      "score": 46,
+      "problemEvidence": "program assignment ASSIGN-AR-01",
+      "inputsMissing": [],
+      "incompleteDependencies": [
+        "TASK-RES-AR-01"
+      ],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": false
+    },
+    {
+      "id": "TASK-ASSIGN-JA-01",
+      "programId": "PROG-LANG-JA-01",
+      "title": "Build a bounded Japanese graph from a reviewed mixed-script evidence set",
+      "kind": "graph-bootstrap",
+      "role": "linguistic-agent",
+      "status": "blocked",
+      "priority": "P2",
+      "score": 46,
+      "problemEvidence": "program assignment ASSIGN-JA-01",
+      "inputsMissing": [],
+      "incompleteDependencies": [
+        "TASK-RES-JA-01"
+      ],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": false
+    },
+    {
+      "id": "TASK-ASSIGN-KO-01",
+      "programId": "PROG-LANG-KO-01",
+      "title": "Build a bounded Korean graph with reviewed Hangul segmentation evidence",
+      "kind": "graph-bootstrap",
+      "role": "linguistic-agent",
+      "status": "blocked",
+      "priority": "P2",
+      "score": 46,
+      "problemEvidence": "program assignment ASSIGN-KO-01",
+      "inputsMissing": [],
+      "incompleteDependencies": [
+        "TASK-RES-KO-01"
+      ],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": false
+    },
+    {
+      "id": "TASK-ASSIGN-PL-01",
+      "programId": "PROG-LANG-PL-01",
+      "title": "Build a bounded Polish graph around one communicative goal",
+      "kind": "graph-bootstrap",
+      "role": "linguistic-agent",
+      "status": "blocked",
+      "priority": "P2",
+      "score": 46,
+      "problemEvidence": "program assignment ASSIGN-PL-01",
+      "inputsMissing": [],
+      "incompleteDependencies": [
+        "TASK-RES-PL-01"
+      ],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": false
+    },
+    {
+      "id": "TASK-ASSIGN-ZH-03",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Audit the demo pack for tone/pronunciation claims and audio gaps",
+      "kind": "pronunciation-review",
+      "role": "linguistic-agent",
+      "status": "blocked",
+      "priority": "P2",
+      "score": 46,
+      "problemEvidence": "program assignment ASSIGN-ZH-03",
+      "inputsMissing": [],
+      "incompleteDependencies": [
+        "TASK-RES-ZH-03"
+      ],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": false
+    },
+    {
+      "id": "TASK-ASSIGN-AR-02",
+      "programId": "PROG-LANG-AR-01",
+      "title": "Test RTL/bidi rendering and tokenization on a bounded fixture",
+      "kind": "engineering-validation",
+      "role": "software-engineer",
+      "status": "blocked",
+      "priority": "P2",
+      "score": 44,
+      "problemEvidence": "program assignment ASSIGN-AR-02",
+      "inputsMissing": [],
+      "incompleteDependencies": [
+        "TASK-RES-AR-02"
+      ],
+      "verificationCommands": [],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": false
+    },
+    {
+      "id": "TASK-ASSIGN-ES-02",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Validate derived UD Spanish statistics and map observed lemmas to graph units",
+      "kind": "corpus-analysis",
+      "role": "scientific-agent",
+      "status": "blocked",
+      "priority": "P2",
+      "score": 44,
+      "problemEvidence": "program assignment ASSIGN-ES-02",
+      "inputsMissing": [],
+      "incompleteDependencies": [
+        "TASK-RES-ES-01"
+      ],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": false
+    },
+    {
+      "id": "TASK-ASSIGN-PL-02",
+      "programId": "PROG-LANG-PL-01",
+      "title": "Define diacritic normalization policy and tests",
+      "kind": "engineering-validation",
+      "role": "software-engineer",
+      "status": "blocked",
+      "priority": "P2",
+      "score": 44,
+      "problemEvidence": "program assignment ASSIGN-PL-02",
+      "inputsMissing": [],
+      "incompleteDependencies": [
+        "TASK-RES-PL-02"
+      ],
+      "verificationCommands": [],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": false
+    },
+    {
+      "id": "TASK-ASSIGN-ES-03",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Design a delayed transfer assessment for polite requests",
+      "kind": "assessment-design",
+      "role": "scientific-agent",
+      "status": "blocked",
+      "priority": "P2",
+      "score": 43,
+      "problemEvidence": "program assignment ASSIGN-ES-03",
+      "inputsMissing": [],
+      "incompleteDependencies": [
+        "TASK-RES-ES-02"
+      ],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": false
+    },
+    {
+      "id": "TASK-RES-AR-01",
+      "programId": "PROG-LANG-AR-01",
+      "title": "Research: Which Arabic variety and register is the teaching target, and how is that recorded?",
+      "kind": "research",
+      "role": "scientific-agent",
+      "status": "blocked",
+      "priority": "P2",
+      "score": 43,
+      "problemEvidence": "research requirement RES-AR-01",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": false
+    },
+    {
+      "id": "TASK-RES-ES-02",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Research: How well do held-out assessment items measure transfer rather than practice-string recall?",
+      "kind": "research",
+      "role": "scientific-agent",
+      "status": "blocked",
+      "priority": "P2",
+      "score": 43,
+      "problemEvidence": "research requirement RES-ES-02",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": false
+    },
+    {
+      "id": "TASK-RES-ZH-03",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Research: What listening and pronunciation evidence is feasible without ASR grading?",
+      "kind": "research",
+      "role": "scientific-agent",
+      "status": "blocked",
+      "priority": "P2",
+      "score": 43,
+      "problemEvidence": "research requirement RES-ZH-03",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": false
+    },
+    {
+      "id": "TASK-ASSIGN-KO-02",
+      "programId": "PROG-LANG-KO-01",
+      "title": "Map speech levels to observable competencies",
+      "kind": "competency-design",
+      "role": "scientific-agent",
+      "status": "blocked",
+      "priority": "P2",
+      "score": 39,
+      "problemEvidence": "program assignment ASSIGN-KO-02",
+      "inputsMissing": [],
+      "incompleteDependencies": [
+        "TASK-RES-KO-02"
+      ],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": false
+    },
+    {
+      "id": "TASK-ASSIGN-JA-02",
+      "programId": "PROG-LANG-JA-01",
+      "title": "Document speech-level requirements for future competencies",
+      "kind": "linguistic-analysis",
+      "role": "linguistic-agent",
+      "status": "blocked",
+      "priority": "P2",
+      "score": 38,
+      "problemEvidence": "program assignment ASSIGN-JA-02",
+      "inputsMissing": [],
+      "incompleteDependencies": [
+        "TASK-RES-JA-02"
+      ],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": false
+    },
+    {
+      "id": "TASK-RES-ES-03",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Research: What pronunciation and listening evidence can be supported without treating ASR as a grade?",
+      "kind": "research",
+      "role": "scientific-agent",
+      "status": "blocked",
+      "priority": "P2",
+      "score": 33,
+      "problemEvidence": "research requirement RES-ES-03",
+      "inputsMissing": [],
+      "incompleteDependencies": [],
+      "verificationCommands": [
+        "scripts/factory-cli.mjs"
+      ],
+      "criteria": {
+        "realProblem": true,
+        "inputsAvailable": true,
+        "dependenciesCorrect": true,
+        "boundedDeliverable": true,
+        "inspectableCriteria": true,
+        "licensingExplicit": true,
+        "verificationExecutable": true,
+        "meaningfulValue": true
+      },
+      "failures": [],
+      "qualityPass": true,
+      "readyForExternal": false
+    }
+  ],
+  "limitations": [
+    "The audit is deterministic against task metadata and repository files; it cannot judge whether a linguistic claim is true.",
+    "A blocked task is correctly blocked, not a failure to be fixed by changing its status.",
+    "Recommended means suitable for a first external contributor, not guaranteed to be completed successfully.",
+    "No task was promoted to ready in order to increase counts."
+  ]
+}

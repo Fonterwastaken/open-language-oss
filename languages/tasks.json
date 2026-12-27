@@ -25,7 +25,43 @@
       "programId": "PROG-LANG-ES-01",
       "title": "Research: Which Spanish senses and constructions should be represented first for a travel/service communicative goal?",
       "kind": "research",
+      "role": "scientific-agent",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-ES-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/es/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        },
+        {
+          "ref": "https://github.com/UniversalDependencies/UD_Spanish-GSD",
+          "description": "Universal Dependencies Spanish-GSD (CC BY-SA 4.0)"
+        },
+        {
+          "ref": "languages/programs.json",
+          "description": "Research requirement RES-ES-01 and its evidenceNeeded list"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Answers RES-ES-01 directly or records an explicit \"not answered\" result.",
+        "Cites at least one checkable source or states that no source was found and why.",
+        "Lists evidence still missing and limitations; does not claim complete coverage, mastery or efficacy.",
+        "States which program fields or artifacts should change, if any, and which must not change without review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate; then human/linguistic review of sources and limitations. Deterministic validation alone does not answer the question.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Unblocks PROG-LANG-ES-01 decisions that currently block assignments and content work.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -63,7 +99,43 @@
       "programId": "PROG-LANG-ZH-01",
       "title": "Research: Which characters, tones and constructions are required for the first communicative goals?",
       "kind": "research",
+      "role": "linguistic-agent",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-ZH-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/zh/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        },
+        {
+          "ref": "examples/mandarin-demo.json",
+          "description": "Open Language Mandarin synthetic demo pack (CC BY 4.0)"
+        },
+        {
+          "ref": "languages/programs.json",
+          "description": "Research requirement RES-ZH-01 and its evidenceNeeded list"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Answers RES-ZH-01 directly or records an explicit \"not answered\" result.",
+        "Cites at least one checkable source or states that no source was found and why.",
+        "Lists evidence still missing and limitations; does not claim complete coverage, mastery or efficacy.",
+        "States which program fields or artifacts should change, if any, and which must not change without review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate; then human/linguistic review of sources and limitations. Deterministic validation alone does not answer the question.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Unblocks PROG-LANG-ZH-01 decisions that currently block assignments and content work.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -101,7 +173,43 @@
       "programId": "PROG-LANG-ZH-01",
       "title": "Research: How should Mandarin word segmentation and tone sandhi be represented for coverage statistics?",
       "kind": "research",
+      "role": "software-engineer",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-ZH-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/zh/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        },
+        {
+          "ref": "examples/mandarin-demo.json",
+          "description": "Open Language Mandarin synthetic demo pack (CC BY 4.0)"
+        },
+        {
+          "ref": "languages/programs.json",
+          "description": "Research requirement RES-ZH-02 and its evidenceNeeded list"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Answers RES-ZH-02 directly or records an explicit \"not answered\" result.",
+        "Cites at least one checkable source or states that no source was found and why.",
+        "Lists evidence still missing and limitations; does not claim complete coverage, mastery or efficacy.",
+        "States which program fields or artifacts should change, if any, and which must not change without review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate; then human/linguistic review of sources and limitations. Deterministic validation alone does not answer the question.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Unblocks PROG-LANG-ZH-01 decisions that currently block assignments and content work.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -139,7 +247,39 @@
       "programId": "PROG-LANG-AR-01",
       "title": "Research: How do RTL shaping, optional short vowels and clitics affect tokenization and assessment?",
       "kind": "research",
+      "role": "software-engineer",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-AR-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/ar/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        },
+        {
+          "ref": "languages/programs.json",
+          "description": "Research requirement RES-AR-02 and its evidenceNeeded list"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Answers RES-AR-02 directly or records an explicit \"not answered\" result.",
+        "Cites at least one checkable source or states that no source was found and why.",
+        "Lists evidence still missing and limitations; does not claim complete coverage, mastery or efficacy.",
+        "States which program fields or artifacts should change, if any, and which must not change without review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate; then human/linguistic review of sources and limitations. Deterministic validation alone does not answer the question.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Unblocks PROG-LANG-AR-01 decisions that currently block assignments and content work.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -177,7 +317,39 @@
       "programId": "PROG-LANG-JA-01",
       "title": "Research: How do mixed scripts, mora timing and pitch accent change tokenization and coverage requirements?",
       "kind": "research",
+      "role": "linguistic-agent",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-JA-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/ja/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        },
+        {
+          "ref": "languages/programs.json",
+          "description": "Research requirement RES-JA-01 and its evidenceNeeded list"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Answers RES-JA-01 directly or records an explicit \"not answered\" result.",
+        "Cites at least one checkable source or states that no source was found and why.",
+        "Lists evidence still missing and limitations; does not claim complete coverage, mastery or efficacy.",
+        "States which program fields or artifacts should change, if any, and which must not change without review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate; then human/linguistic review of sources and limitations. Deterministic validation alone does not answer the question.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Unblocks PROG-LANG-JA-01 decisions that currently block assignments and content work.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -215,7 +387,39 @@
       "programId": "PROG-LANG-KO-01",
       "title": "Research: How do Hangul syllable blocks and agglutinative endings affect tokenization and item design?",
       "kind": "research",
+      "role": "linguistic-agent",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-KO-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/ko/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        },
+        {
+          "ref": "languages/programs.json",
+          "description": "Research requirement RES-KO-01 and its evidenceNeeded list"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Answers RES-KO-01 directly or records an explicit \"not answered\" result.",
+        "Cites at least one checkable source or states that no source was found and why.",
+        "Lists evidence still missing and limitations; does not claim complete coverage, mastery or efficacy.",
+        "States which program fields or artifacts should change, if any, and which must not change without review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate; then human/linguistic review of sources and limitations. Deterministic validation alone does not answer the question.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Unblocks PROG-LANG-KO-01 decisions that currently block assignments and content work.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -252,7 +456,39 @@
       "programId": "PROG-LANG-PL-01",
       "title": "Research: How do case and aspect paradigms affect item design and assessment?",
       "kind": "research",
+      "role": "linguistic-agent",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-PL-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/pl/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        },
+        {
+          "ref": "languages/programs.json",
+          "description": "Research requirement RES-PL-01 and its evidenceNeeded list"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Answers RES-PL-01 directly or records an explicit \"not answered\" result.",
+        "Cites at least one checkable source or states that no source was found and why.",
+        "Lists evidence still missing and limitations; does not claim complete coverage, mastery or efficacy.",
+        "States which program fields or artifacts should change, if any, and which must not change without review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate; then human/linguistic review of sources and limitations. Deterministic validation alone does not answer the question.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Unblocks PROG-LANG-PL-01 decisions that currently block assignments and content work.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -289,7 +525,39 @@
       "programId": "PROG-LANG-JA-01",
       "title": "Research: Which politeness/speech-level dimensions belong in the competency model?",
       "kind": "research",
+      "role": "scientific-agent",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-JA-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/ja/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        },
+        {
+          "ref": "languages/programs.json",
+          "description": "Research requirement RES-JA-02 and its evidenceNeeded list"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Answers RES-JA-02 directly or records an explicit \"not answered\" result.",
+        "Cites at least one checkable source or states that no source was found and why.",
+        "Lists evidence still missing and limitations; does not claim complete coverage, mastery or efficacy.",
+        "States which program fields or artifacts should change, if any, and which must not change without review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate; then human/linguistic review of sources and limitations. Deterministic validation alone does not answer the question.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Unblocks PROG-LANG-JA-01 decisions that currently block assignments and content work.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -326,7 +594,39 @@
       "programId": "PROG-LANG-KO-01",
       "title": "Research: How are speech levels and honorifics represented as competencies?",
       "kind": "research",
+      "role": "scientific-agent",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-KO-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/ko/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        },
+        {
+          "ref": "languages/programs.json",
+          "description": "Research requirement RES-KO-02 and its evidenceNeeded list"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Answers RES-KO-02 directly or records an explicit \"not answered\" result.",
+        "Cites at least one checkable source or states that no source was found and why.",
+        "Lists evidence still missing and limitations; does not claim complete coverage, mastery or efficacy.",
+        "States which program fields or artifacts should change, if any, and which must not change without review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate; then human/linguistic review of sources and limitations. Deterministic validation alone does not answer the question.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Unblocks PROG-LANG-KO-01 decisions that currently block assignments and content work.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -363,7 +663,39 @@
       "programId": "PROG-LANG-PL-01",
       "title": "Research: How should diacritics be normalized for assessment without erasing orthographic distinctions?",
       "kind": "research",
+      "role": "software-engineer",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-PL-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/pl/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        },
+        {
+          "ref": "languages/programs.json",
+          "description": "Research requirement RES-PL-02 and its evidenceNeeded list"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Answers RES-PL-02 directly or records an explicit \"not answered\" result.",
+        "Cites at least one checkable source or states that no source was found and why.",
+        "Lists evidence still missing and limitations; does not claim complete coverage, mastery or efficacy.",
+        "States which program fields or artifacts should change, if any, and which must not change without review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate; then human/linguistic review of sources and limitations. Deterministic validation alone does not answer the question.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Unblocks PROG-LANG-PL-01 decisions that currently block assignments and content work.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -400,7 +732,31 @@
       "programId": "PROG-LANG-ES-01",
       "title": "Reconcile 2 graph form(s) absent from the derived corpus statistics",
       "kind": "corpus-analysis",
+      "role": "scientific-agent",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "corpora/derived/ud-es-gsd.json",
+          "description": "Derived counts, hashes, source commit and claim boundary"
+        },
+        {
+          "ref": "languages/es/graph.json",
+          "description": "Graph units whose forms were probed"
+        },
+        {
+          "ref": "https://github.com/UniversalDependencies/UD_Spanish-GSD",
+          "description": "CC BY-SA 4.0 source treebank; raw files stay outside Git"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Each missing form (gracias, por favor) has a documented disposition: inflected lemma, multiword tokenization, sample artefact or genuine gap.",
+        "No raw corpus text is copied into the repository.",
+        "Attribution and CC BY-SA 4.0 share-alike are stated; no frequency or teaching-order claim is added.",
+        "The artifact identifies what a human reviewer still needs to decide."
+      ],
+      "verificationProcedure": "node scripts/corpus-derive.mjs --source <checkout> --check; node scripts/factory-cli.mjs validate; independent review of the reconciliation table.",
+      "license": "CC BY-SA 4.0 (derived statistics); source annotation by UD Spanish-GSD contributors",
+      "valueStatement": "Fixes a real coverage-metric ambiguity and prevents a false \"missing word\" conclusion.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -438,7 +794,39 @@
       "programId": "PROG-LANG-ZH-01",
       "title": "Build a competency graph for the bounded Mandarin demo goals",
       "kind": "competency-design",
+      "role": "scientific-agent",
       "status": "blocked",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-ZH-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/zh/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        },
+        {
+          "ref": "examples/mandarin-demo.json",
+          "description": "Open Language Mandarin synthetic demo pack (CC BY 4.0)"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Competency graph and objectives with held-out assessment requirements",
+        "Evidence supplied for: Linguistic review; Assessment design.",
+        "All changed artifacts pass the repository validators; limitations and provenance are recorded.",
+        "No unsupported claim of complete coverage, mastery, efficacy or independent review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate, then independent review of the artifact against the cited evidence.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Advances PROG-LANG-ZH-01 from structural-only without claiming more evidence than exists.",
       "dependencies": [
         "TASK-RES-ZH-01"
       ],
@@ -478,7 +866,31 @@
       "programId": "PROG-LANG-ES-01",
       "title": "Review 3 collocation candidate(s) from EXPBATCH-ES-001",
       "kind": "expansion-review",
+      "role": "reviewer",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/expansions/es-batch-001.json",
+          "description": "EXPBATCH-ES-001 candidate batch"
+        },
+        {
+          "ref": "languages/es/graph.json",
+          "description": "Graph the candidates refer to"
+        },
+        {
+          "ref": "docs/GRAPH-EXPANSION.md",
+          "description": "Extraction/integration rules and accepted patch type"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Records one decision for each of the 3 collocation candidate(s): accept with a valid structural patch, or reject with a reason.",
+        "No mapping confidence is upgraded without cited evidence; no frequency is invented.",
+        "Accepted patches pass validateExpansionReview and validateExpansionBatch; rejections retain attribution and limitations.",
+        "The review states that deterministic acceptance is not linguistic verification."
+      ],
+      "verificationProcedure": "node scripts/graph-expansion.mjs validate --graph languages/es/graph.json --batch languages/expansions/es-batch-001.json --review <new-review.json>",
+      "license": "CC0-1.0 (synthetic graph fixtures); external evidence keeps its own licence",
+      "valueStatement": "Turns an unreviewed candidate list into explicit accept/reject decisions without silently changing the graph.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -515,7 +927,31 @@
       "programId": "PROG-LANG-ES-01",
       "title": "Review 5 concept candidate(s) from EXPBATCH-ES-001",
       "kind": "expansion-review",
+      "role": "reviewer",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/expansions/es-batch-001.json",
+          "description": "EXPBATCH-ES-001 candidate batch"
+        },
+        {
+          "ref": "languages/es/graph.json",
+          "description": "Graph the candidates refer to"
+        },
+        {
+          "ref": "docs/GRAPH-EXPANSION.md",
+          "description": "Extraction/integration rules and accepted patch type"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Records one decision for each of the 5 concept candidate(s): accept with a valid structural patch, or reject with a reason.",
+        "No mapping confidence is upgraded without cited evidence; no frequency is invented.",
+        "Accepted patches pass validateExpansionReview and validateExpansionBatch; rejections retain attribution and limitations.",
+        "The review states that deterministic acceptance is not linguistic verification."
+      ],
+      "verificationProcedure": "node scripts/graph-expansion.mjs validate --graph languages/es/graph.json --batch languages/expansions/es-batch-001.json --review <new-review.json>",
+      "license": "CC0-1.0 (synthetic graph fixtures); external evidence keeps its own licence",
+      "valueStatement": "Turns an unreviewed candidate list into explicit accept/reject decisions without silently changing the graph.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -552,7 +988,31 @@
       "programId": "PROG-LANG-ES-01",
       "title": "Review 1 language-specific-concept candidate(s) from EXPBATCH-ES-001",
       "kind": "expansion-review",
+      "role": "reviewer",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/expansions/es-batch-001.json",
+          "description": "EXPBATCH-ES-001 candidate batch"
+        },
+        {
+          "ref": "languages/es/graph.json",
+          "description": "Graph the candidates refer to"
+        },
+        {
+          "ref": "docs/GRAPH-EXPANSION.md",
+          "description": "Extraction/integration rules and accepted patch type"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Records one decision for each of the 1 language-specific-concept candidate(s): accept with a valid structural patch, or reject with a reason.",
+        "No mapping confidence is upgraded without cited evidence; no frequency is invented.",
+        "Accepted patches pass validateExpansionReview and validateExpansionBatch; rejections retain attribution and limitations.",
+        "The review states that deterministic acceptance is not linguistic verification."
+      ],
+      "verificationProcedure": "node scripts/graph-expansion.mjs validate --graph languages/es/graph.json --batch languages/expansions/es-batch-001.json --review <new-review.json>",
+      "license": "CC0-1.0 (synthetic graph fixtures); external evidence keeps its own licence",
+      "valueStatement": "Turns an unreviewed candidate list into explicit accept/reject decisions without silently changing the graph.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -589,7 +1049,31 @@
       "programId": "PROG-LANG-ES-01",
       "title": "Review 1 partial-equivalence candidate(s) from EXPBATCH-ES-001",
       "kind": "expansion-review",
+      "role": "reviewer",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/expansions/es-batch-001.json",
+          "description": "EXPBATCH-ES-001 candidate batch"
+        },
+        {
+          "ref": "languages/es/graph.json",
+          "description": "Graph the candidates refer to"
+        },
+        {
+          "ref": "docs/GRAPH-EXPANSION.md",
+          "description": "Extraction/integration rules and accepted patch type"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Records one decision for each of the 1 partial-equivalence candidate(s): accept with a valid structural patch, or reject with a reason.",
+        "No mapping confidence is upgraded without cited evidence; no frequency is invented.",
+        "Accepted patches pass validateExpansionReview and validateExpansionBatch; rejections retain attribution and limitations.",
+        "The review states that deterministic acceptance is not linguistic verification."
+      ],
+      "verificationProcedure": "node scripts/graph-expansion.mjs validate --graph languages/es/graph.json --batch languages/expansions/es-batch-001.json --review <new-review.json>",
+      "license": "CC0-1.0 (synthetic graph fixtures); external evidence keeps its own licence",
+      "valueStatement": "Turns an unreviewed candidate list into explicit accept/reject decisions without silently changing the graph.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -626,7 +1110,31 @@
       "programId": "PROG-LANG-ES-01",
       "title": "Review 5 provenance candidate(s) from EXPBATCH-ES-001",
       "kind": "expansion-review",
+      "role": "reviewer",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/expansions/es-batch-001.json",
+          "description": "EXPBATCH-ES-001 candidate batch"
+        },
+        {
+          "ref": "languages/es/graph.json",
+          "description": "Graph the candidates refer to"
+        },
+        {
+          "ref": "docs/GRAPH-EXPANSION.md",
+          "description": "Extraction/integration rules and accepted patch type"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Records one decision for each of the 5 provenance candidate(s): accept with a valid structural patch, or reject with a reason.",
+        "No mapping confidence is upgraded without cited evidence; no frequency is invented.",
+        "Accepted patches pass validateExpansionReview and validateExpansionBatch; rejections retain attribution and limitations.",
+        "The review states that deterministic acceptance is not linguistic verification."
+      ],
+      "verificationProcedure": "node scripts/graph-expansion.mjs validate --graph languages/es/graph.json --batch languages/expansions/es-batch-001.json --review <new-review.json>",
+      "license": "CC0-1.0 (synthetic graph fixtures); external evidence keeps its own licence",
+      "valueStatement": "Turns an unreviewed candidate list into explicit accept/reject decisions without silently changing the graph.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -663,7 +1171,31 @@
       "programId": "PROG-LANG-ES-01",
       "title": "Review 1 register candidate(s) from EXPBATCH-ES-001",
       "kind": "expansion-review",
+      "role": "reviewer",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/expansions/es-batch-001.json",
+          "description": "EXPBATCH-ES-001 candidate batch"
+        },
+        {
+          "ref": "languages/es/graph.json",
+          "description": "Graph the candidates refer to"
+        },
+        {
+          "ref": "docs/GRAPH-EXPANSION.md",
+          "description": "Extraction/integration rules and accepted patch type"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Records one decision for each of the 1 register candidate(s): accept with a valid structural patch, or reject with a reason.",
+        "No mapping confidence is upgraded without cited evidence; no frequency is invented.",
+        "Accepted patches pass validateExpansionReview and validateExpansionBatch; rejections retain attribution and limitations.",
+        "The review states that deterministic acceptance is not linguistic verification."
+      ],
+      "verificationProcedure": "node scripts/graph-expansion.mjs validate --graph languages/es/graph.json --batch languages/expansions/es-batch-001.json --review <new-review.json>",
+      "license": "CC0-1.0 (synthetic graph fixtures); external evidence keeps its own licence",
+      "valueStatement": "Turns an unreviewed candidate list into explicit accept/reject decisions without silently changing the graph.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -700,7 +1232,31 @@
       "programId": "PROG-LANG-ES-01",
       "title": "Review 1 sense candidate(s) from EXPBATCH-ES-001",
       "kind": "expansion-review",
+      "role": "reviewer",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/expansions/es-batch-001.json",
+          "description": "EXPBATCH-ES-001 candidate batch"
+        },
+        {
+          "ref": "languages/es/graph.json",
+          "description": "Graph the candidates refer to"
+        },
+        {
+          "ref": "docs/GRAPH-EXPANSION.md",
+          "description": "Extraction/integration rules and accepted patch type"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Records one decision for each of the 1 sense candidate(s): accept with a valid structural patch, or reject with a reason.",
+        "No mapping confidence is upgraded without cited evidence; no frequency is invented.",
+        "Accepted patches pass validateExpansionReview and validateExpansionBatch; rejections retain attribution and limitations.",
+        "The review states that deterministic acceptance is not linguistic verification."
+      ],
+      "verificationProcedure": "node scripts/graph-expansion.mjs validate --graph languages/es/graph.json --batch languages/expansions/es-batch-001.json --review <new-review.json>",
+      "license": "CC0-1.0 (synthetic graph fixtures); external evidence keeps its own licence",
+      "valueStatement": "Turns an unreviewed candidate list into explicit accept/reject decisions without silently changing the graph.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -737,7 +1293,31 @@
       "programId": "PROG-LANG-ES-01",
       "title": "Review 2 slot-constraint candidate(s) from EXPBATCH-ES-001",
       "kind": "expansion-review",
+      "role": "reviewer",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/expansions/es-batch-001.json",
+          "description": "EXPBATCH-ES-001 candidate batch"
+        },
+        {
+          "ref": "languages/es/graph.json",
+          "description": "Graph the candidates refer to"
+        },
+        {
+          "ref": "docs/GRAPH-EXPANSION.md",
+          "description": "Extraction/integration rules and accepted patch type"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Records one decision for each of the 2 slot-constraint candidate(s): accept with a valid structural patch, or reject with a reason.",
+        "No mapping confidence is upgraded without cited evidence; no frequency is invented.",
+        "Accepted patches pass validateExpansionReview and validateExpansionBatch; rejections retain attribution and limitations.",
+        "The review states that deterministic acceptance is not linguistic verification."
+      ],
+      "verificationProcedure": "node scripts/graph-expansion.mjs validate --graph languages/es/graph.json --batch languages/expansions/es-batch-001.json --review <new-review.json>",
+      "license": "CC0-1.0 (synthetic graph fixtures); external evidence keeps its own licence",
+      "valueStatement": "Turns an unreviewed candidate list into explicit accept/reject decisions without silently changing the graph.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -774,7 +1354,31 @@
       "programId": "PROG-LANG-ZH-01",
       "title": "Review 3 collocation candidate(s) from EXPBATCH-ZH-001",
       "kind": "expansion-review",
+      "role": "reviewer",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/expansions/zh-batch-001.json",
+          "description": "EXPBATCH-ZH-001 candidate batch"
+        },
+        {
+          "ref": "languages/zh/graph.json",
+          "description": "Graph the candidates refer to"
+        },
+        {
+          "ref": "docs/GRAPH-EXPANSION.md",
+          "description": "Extraction/integration rules and accepted patch type"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Records one decision for each of the 3 collocation candidate(s): accept with a valid structural patch, or reject with a reason.",
+        "No mapping confidence is upgraded without cited evidence; no frequency is invented.",
+        "Accepted patches pass validateExpansionReview and validateExpansionBatch; rejections retain attribution and limitations.",
+        "The review states that deterministic acceptance is not linguistic verification."
+      ],
+      "verificationProcedure": "node scripts/graph-expansion.mjs validate --graph languages/zh/graph.json --batch languages/expansions/zh-batch-001.json --review <new-review.json>",
+      "license": "CC0-1.0 (synthetic graph fixtures); external evidence keeps its own licence",
+      "valueStatement": "Turns an unreviewed candidate list into explicit accept/reject decisions without silently changing the graph.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -811,7 +1415,31 @@
       "programId": "PROG-LANG-ZH-01",
       "title": "Review 3 concept candidate(s) from EXPBATCH-ZH-001",
       "kind": "expansion-review",
+      "role": "reviewer",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/expansions/zh-batch-001.json",
+          "description": "EXPBATCH-ZH-001 candidate batch"
+        },
+        {
+          "ref": "languages/zh/graph.json",
+          "description": "Graph the candidates refer to"
+        },
+        {
+          "ref": "docs/GRAPH-EXPANSION.md",
+          "description": "Extraction/integration rules and accepted patch type"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Records one decision for each of the 3 concept candidate(s): accept with a valid structural patch, or reject with a reason.",
+        "No mapping confidence is upgraded without cited evidence; no frequency is invented.",
+        "Accepted patches pass validateExpansionReview and validateExpansionBatch; rejections retain attribution and limitations.",
+        "The review states that deterministic acceptance is not linguistic verification."
+      ],
+      "verificationProcedure": "node scripts/graph-expansion.mjs validate --graph languages/zh/graph.json --batch languages/expansions/zh-batch-001.json --review <new-review.json>",
+      "license": "CC0-1.0 (synthetic graph fixtures); external evidence keeps its own licence",
+      "valueStatement": "Turns an unreviewed candidate list into explicit accept/reject decisions without silently changing the graph.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -848,7 +1476,31 @@
       "programId": "PROG-LANG-ZH-01",
       "title": "Review 1 language-specific-concept candidate(s) from EXPBATCH-ZH-001",
       "kind": "expansion-review",
+      "role": "reviewer",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/expansions/zh-batch-001.json",
+          "description": "EXPBATCH-ZH-001 candidate batch"
+        },
+        {
+          "ref": "languages/zh/graph.json",
+          "description": "Graph the candidates refer to"
+        },
+        {
+          "ref": "docs/GRAPH-EXPANSION.md",
+          "description": "Extraction/integration rules and accepted patch type"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Records one decision for each of the 1 language-specific-concept candidate(s): accept with a valid structural patch, or reject with a reason.",
+        "No mapping confidence is upgraded without cited evidence; no frequency is invented.",
+        "Accepted patches pass validateExpansionReview and validateExpansionBatch; rejections retain attribution and limitations.",
+        "The review states that deterministic acceptance is not linguistic verification."
+      ],
+      "verificationProcedure": "node scripts/graph-expansion.mjs validate --graph languages/zh/graph.json --batch languages/expansions/zh-batch-001.json --review <new-review.json>",
+      "license": "CC0-1.0 (synthetic graph fixtures); external evidence keeps its own licence",
+      "valueStatement": "Turns an unreviewed candidate list into explicit accept/reject decisions without silently changing the graph.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -885,7 +1537,31 @@
       "programId": "PROG-LANG-ZH-01",
       "title": "Review 2 morphology candidate(s) from EXPBATCH-ZH-001",
       "kind": "expansion-review",
+      "role": "reviewer",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/expansions/zh-batch-001.json",
+          "description": "EXPBATCH-ZH-001 candidate batch"
+        },
+        {
+          "ref": "languages/zh/graph.json",
+          "description": "Graph the candidates refer to"
+        },
+        {
+          "ref": "docs/GRAPH-EXPANSION.md",
+          "description": "Extraction/integration rules and accepted patch type"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Records one decision for each of the 2 morphology candidate(s): accept with a valid structural patch, or reject with a reason.",
+        "No mapping confidence is upgraded without cited evidence; no frequency is invented.",
+        "Accepted patches pass validateExpansionReview and validateExpansionBatch; rejections retain attribution and limitations.",
+        "The review states that deterministic acceptance is not linguistic verification."
+      ],
+      "verificationProcedure": "node scripts/graph-expansion.mjs validate --graph languages/zh/graph.json --batch languages/expansions/zh-batch-001.json --review <new-review.json>",
+      "license": "CC0-1.0 (synthetic graph fixtures); external evidence keeps its own licence",
+      "valueStatement": "Turns an unreviewed candidate list into explicit accept/reject decisions without silently changing the graph.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -922,7 +1598,31 @@
       "programId": "PROG-LANG-ZH-01",
       "title": "Review 1 polysemy candidate(s) from EXPBATCH-ZH-001",
       "kind": "expansion-review",
+      "role": "reviewer",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/expansions/zh-batch-001.json",
+          "description": "EXPBATCH-ZH-001 candidate batch"
+        },
+        {
+          "ref": "languages/zh/graph.json",
+          "description": "Graph the candidates refer to"
+        },
+        {
+          "ref": "docs/GRAPH-EXPANSION.md",
+          "description": "Extraction/integration rules and accepted patch type"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Records one decision for each of the 1 polysemy candidate(s): accept with a valid structural patch, or reject with a reason.",
+        "No mapping confidence is upgraded without cited evidence; no frequency is invented.",
+        "Accepted patches pass validateExpansionReview and validateExpansionBatch; rejections retain attribution and limitations.",
+        "The review states that deterministic acceptance is not linguistic verification."
+      ],
+      "verificationProcedure": "node scripts/graph-expansion.mjs validate --graph languages/zh/graph.json --batch languages/expansions/zh-batch-001.json --review <new-review.json>",
+      "license": "CC0-1.0 (synthetic graph fixtures); external evidence keeps its own licence",
+      "valueStatement": "Turns an unreviewed candidate list into explicit accept/reject decisions without silently changing the graph.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -959,7 +1659,31 @@
       "programId": "PROG-LANG-ZH-01",
       "title": "Review 5 provenance candidate(s) from EXPBATCH-ZH-001",
       "kind": "expansion-review",
+      "role": "reviewer",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/expansions/zh-batch-001.json",
+          "description": "EXPBATCH-ZH-001 candidate batch"
+        },
+        {
+          "ref": "languages/zh/graph.json",
+          "description": "Graph the candidates refer to"
+        },
+        {
+          "ref": "docs/GRAPH-EXPANSION.md",
+          "description": "Extraction/integration rules and accepted patch type"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Records one decision for each of the 5 provenance candidate(s): accept with a valid structural patch, or reject with a reason.",
+        "No mapping confidence is upgraded without cited evidence; no frequency is invented.",
+        "Accepted patches pass validateExpansionReview and validateExpansionBatch; rejections retain attribution and limitations.",
+        "The review states that deterministic acceptance is not linguistic verification."
+      ],
+      "verificationProcedure": "node scripts/graph-expansion.mjs validate --graph languages/zh/graph.json --batch languages/expansions/zh-batch-001.json --review <new-review.json>",
+      "license": "CC0-1.0 (synthetic graph fixtures); external evidence keeps its own licence",
+      "valueStatement": "Turns an unreviewed candidate list into explicit accept/reject decisions without silently changing the graph.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -996,7 +1720,31 @@
       "programId": "PROG-LANG-ZH-01",
       "title": "Review 2 register candidate(s) from EXPBATCH-ZH-001",
       "kind": "expansion-review",
+      "role": "reviewer",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/expansions/zh-batch-001.json",
+          "description": "EXPBATCH-ZH-001 candidate batch"
+        },
+        {
+          "ref": "languages/zh/graph.json",
+          "description": "Graph the candidates refer to"
+        },
+        {
+          "ref": "docs/GRAPH-EXPANSION.md",
+          "description": "Extraction/integration rules and accepted patch type"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Records one decision for each of the 2 register candidate(s): accept with a valid structural patch, or reject with a reason.",
+        "No mapping confidence is upgraded without cited evidence; no frequency is invented.",
+        "Accepted patches pass validateExpansionReview and validateExpansionBatch; rejections retain attribution and limitations.",
+        "The review states that deterministic acceptance is not linguistic verification."
+      ],
+      "verificationProcedure": "node scripts/graph-expansion.mjs validate --graph languages/zh/graph.json --batch languages/expansions/zh-batch-001.json --review <new-review.json>",
+      "license": "CC0-1.0 (synthetic graph fixtures); external evidence keeps its own licence",
+      "valueStatement": "Turns an unreviewed candidate list into explicit accept/reject decisions without silently changing the graph.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -1033,7 +1781,31 @@
       "programId": "PROG-LANG-ZH-01",
       "title": "Review 2 slot-constraint candidate(s) from EXPBATCH-ZH-001",
       "kind": "expansion-review",
+      "role": "reviewer",
       "status": "ready",
+      "inputs": [
+        {
+          "ref": "languages/expansions/zh-batch-001.json",
+          "description": "EXPBATCH-ZH-001 candidate batch"
+        },
+        {
+          "ref": "languages/zh/graph.json",
+          "description": "Graph the candidates refer to"
+        },
+        {
+          "ref": "docs/GRAPH-EXPANSION.md",
+          "description": "Extraction/integration rules and accepted patch type"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Records one decision for each of the 2 slot-constraint candidate(s): accept with a valid structural patch, or reject with a reason.",
+        "No mapping confidence is upgraded without cited evidence; no frequency is invented.",
+        "Accepted patches pass validateExpansionReview and validateExpansionBatch; rejections retain attribution and limitations.",
+        "The review states that deterministic acceptance is not linguistic verification."
+      ],
+      "verificationProcedure": "node scripts/graph-expansion.mjs validate --graph languages/zh/graph.json --batch languages/expansions/zh-batch-001.json --review <new-review.json>",
+      "license": "CC0-1.0 (synthetic graph fixtures); external evidence keeps its own licence",
+      "valueStatement": "Turns an unreviewed candidate list into explicit accept/reject decisions without silently changing the graph.",
       "dependencies": [],
       "blockedBy": [],
       "evidenceNeeded": [
@@ -1070,7 +1842,39 @@
       "programId": "PROG-LANG-ES-01",
       "title": "Independently review the Spanish graph and construction counterexamples",
       "kind": "linguistic-review",
+      "role": "linguistic-agent",
       "status": "blocked",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-ES-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/es/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        },
+        {
+          "ref": "https://github.com/UniversalDependencies/UD_Spanish-GSD",
+          "description": "Universal Dependencies Spanish-GSD (CC BY-SA 4.0)"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Reviewed graph with source-backed corrections and limitations",
+        "Evidence supplied for: Linguistic source; Counterexamples.",
+        "All changed artifacts pass the repository validators; limitations and provenance are recorded.",
+        "No unsupported claim of complete coverage, mastery, efficacy or independent review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate, then independent review of the artifact against the cited evidence.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Advances PROG-LANG-ES-01 from structural-only without claiming more evidence than exists.",
       "dependencies": [
         "TASK-RES-ES-01"
       ],
@@ -1109,7 +1913,39 @@
       "programId": "PROG-LANG-ZH-01",
       "title": "Compare segmenters and tone-sandhi handling on held-out Mandarin text",
       "kind": "corpus-analysis",
+      "role": "scientific-agent",
       "status": "blocked",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-ZH-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/zh/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        },
+        {
+          "ref": "examples/mandarin-demo.json",
+          "description": "Open Language Mandarin synthetic demo pack (CC BY 4.0)"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Reproducible comparison with limitations",
+        "Evidence supplied for: Held-out text; Segmenter versions.",
+        "All changed artifacts pass the repository validators; limitations and provenance are recorded.",
+        "No unsupported claim of complete coverage, mastery, efficacy or independent review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate, then independent review of the artifact against the cited evidence.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Advances PROG-LANG-ZH-01 from structural-only without claiming more evidence than exists.",
       "dependencies": [
         "TASK-RES-ZH-02"
       ],
@@ -1148,7 +1984,35 @@
       "programId": "PROG-LANG-AR-01",
       "title": "Record the teaching-variety decision with evidence and limitations",
       "kind": "program-design",
+      "role": "scientific-agent",
       "status": "blocked",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-AR-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/ar/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Explicit variety/register decision record",
+        "Evidence supplied for: Community review; Source evidence.",
+        "All changed artifacts pass the repository validators; limitations and provenance are recorded.",
+        "No unsupported claim of complete coverage, mastery, efficacy or independent review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate, then independent review of the artifact against the cited evidence.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Advances PROG-LANG-AR-01 from unverified without claiming more evidence than exists.",
       "dependencies": [
         "TASK-RES-AR-01"
       ],
@@ -1187,7 +2051,35 @@
       "programId": "PROG-LANG-JA-01",
       "title": "Build a bounded Japanese graph from a reviewed mixed-script evidence set",
       "kind": "graph-bootstrap",
+      "role": "linguistic-agent",
       "status": "blocked",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-JA-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/ja/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Graph slice with provenance and limitations",
+        "Evidence supplied for: Reviewed source; Segmenter evidence.",
+        "All changed artifacts pass the repository validators; limitations and provenance are recorded.",
+        "No unsupported claim of complete coverage, mastery, efficacy or independent review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate, then independent review of the artifact against the cited evidence.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Advances PROG-LANG-JA-01 from unverified without claiming more evidence than exists.",
       "dependencies": [
         "TASK-RES-JA-01"
       ],
@@ -1227,7 +2119,35 @@
       "programId": "PROG-LANG-KO-01",
       "title": "Build a bounded Korean graph with reviewed Hangul segmentation evidence",
       "kind": "graph-bootstrap",
+      "role": "linguistic-agent",
       "status": "blocked",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-KO-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/ko/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Graph slice with provenance",
+        "Evidence supplied for: Reviewed source; Analyzer evidence.",
+        "All changed artifacts pass the repository validators; limitations and provenance are recorded.",
+        "No unsupported claim of complete coverage, mastery, efficacy or independent review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate, then independent review of the artifact against the cited evidence.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Advances PROG-LANG-KO-01 from unverified without claiming more evidence than exists.",
       "dependencies": [
         "TASK-RES-KO-01"
       ],
@@ -1266,7 +2186,35 @@
       "programId": "PROG-LANG-PL-01",
       "title": "Build a bounded Polish graph around one communicative goal",
       "kind": "graph-bootstrap",
+      "role": "linguistic-agent",
       "status": "blocked",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-PL-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/pl/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Graph slice with provenance",
+        "Evidence supplied for: Reviewed source.",
+        "All changed artifacts pass the repository validators; limitations and provenance are recorded.",
+        "No unsupported claim of complete coverage, mastery, efficacy or independent review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate, then independent review of the artifact against the cited evidence.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Advances PROG-LANG-PL-01 from unverified without claiming more evidence than exists.",
       "dependencies": [
         "TASK-RES-PL-01"
       ],
@@ -1304,7 +2252,39 @@
       "programId": "PROG-LANG-ZH-01",
       "title": "Audit the demo pack for tone/pronunciation claims and audio gaps",
       "kind": "pronunciation-review",
+      "role": "linguistic-agent",
       "status": "blocked",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-ZH-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/zh/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        },
+        {
+          "ref": "examples/mandarin-demo.json",
+          "description": "Open Language Mandarin synthetic demo pack (CC BY 4.0)"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Reviewed claim boundary and asset requirements",
+        "Evidence supplied for: Human review; Audio licence.",
+        "All changed artifacts pass the repository validators; limitations and provenance are recorded.",
+        "No unsupported claim of complete coverage, mastery, efficacy or independent review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate, then independent review of the artifact against the cited evidence.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Advances PROG-LANG-ZH-01 from structural-only without claiming more evidence than exists.",
       "dependencies": [
         "TASK-RES-ZH-03"
       ],
@@ -1344,7 +2324,35 @@
       "programId": "PROG-LANG-AR-01",
       "title": "Test RTL/bidi rendering and tokenization on a bounded fixture",
       "kind": "engineering-validation",
+      "role": "software-engineer",
       "status": "blocked",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-AR-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/ar/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Bidi/tokenization test report",
+        "Evidence supplied for: Screenshots; Tokenizer output.",
+        "All changed artifacts pass the repository validators; limitations and provenance are recorded.",
+        "No unsupported claim of complete coverage, mastery, efficacy or independent review."
+      ],
+      "verificationProcedure": "npm test plus a task-specific fixture/test; the report states exact commands and outputs.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Advances PROG-LANG-AR-01 from unverified without claiming more evidence than exists.",
       "dependencies": [
         "TASK-RES-AR-02"
       ],
@@ -1384,7 +2392,39 @@
       "programId": "PROG-LANG-ES-01",
       "title": "Validate derived UD Spanish statistics and map observed lemmas to graph units",
       "kind": "corpus-analysis",
+      "role": "scientific-agent",
       "status": "blocked",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-ES-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/es/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        },
+        {
+          "ref": "https://github.com/UniversalDependencies/UD_Spanish-GSD",
+          "description": "Universal Dependencies Spanish-GSD (CC BY-SA 4.0)"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Reviewed derivation note and updated coverage",
+        "Evidence supplied for: Commit and licence record; Mapping rationale.",
+        "All changed artifacts pass the repository validators; limitations and provenance are recorded.",
+        "No unsupported claim of complete coverage, mastery, efficacy or independent review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate, then independent review of the artifact against the cited evidence.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Advances PROG-LANG-ES-01 from structural-only without claiming more evidence than exists.",
       "dependencies": [
         "TASK-RES-ES-01"
       ],
@@ -1424,7 +2464,35 @@
       "programId": "PROG-LANG-PL-01",
       "title": "Define diacritic normalization policy and tests",
       "kind": "engineering-validation",
+      "role": "software-engineer",
       "status": "blocked",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-PL-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/pl/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Normalization policy with tests",
+        "Evidence supplied for: Review; Test outputs.",
+        "All changed artifacts pass the repository validators; limitations and provenance are recorded.",
+        "No unsupported claim of complete coverage, mastery, efficacy or independent review."
+      ],
+      "verificationProcedure": "npm test plus a task-specific fixture/test; the report states exact commands and outputs.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Advances PROG-LANG-PL-01 from unverified without claiming more evidence than exists.",
       "dependencies": [
         "TASK-RES-PL-02"
       ],
@@ -1464,7 +2532,39 @@
       "programId": "PROG-LANG-ES-01",
       "title": "Design a delayed transfer assessment for polite requests",
       "kind": "assessment-design",
+      "role": "scientific-agent",
       "status": "blocked",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-ES-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/es/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        },
+        {
+          "ref": "https://github.com/UniversalDependencies/UD_Spanish-GSD",
+          "description": "Universal Dependencies Spanish-GSD (CC BY-SA 4.0)"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Bounded assessment proposal with rubric",
+        "Evidence supplied for: Leakage audit; Delayed/transfer rationale.",
+        "All changed artifacts pass the repository validators; limitations and provenance are recorded.",
+        "No unsupported claim of complete coverage, mastery, efficacy or independent review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate, then independent review of the artifact against the cited evidence.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Advances PROG-LANG-ES-01 from structural-only without claiming more evidence than exists.",
       "dependencies": [
         "TASK-RES-ES-02"
       ],
@@ -1504,7 +2604,39 @@
       "programId": "PROG-LANG-AR-01",
       "title": "Research: Which Arabic variety and register is the teaching target, and how is that recorded?",
       "kind": "research",
+      "role": "scientific-agent",
       "status": "blocked",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-AR-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/ar/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        },
+        {
+          "ref": "languages/programs.json",
+          "description": "Research requirement RES-AR-01 and its evidenceNeeded list"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Answers RES-AR-01 directly or records an explicit \"not answered\" result.",
+        "Cites at least one checkable source or states that no source was found and why.",
+        "Lists evidence still missing and limitations; does not claim complete coverage, mastery or efficacy.",
+        "States which program fields or artifacts should change, if any, and which must not change without review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate; then human/linguistic review of sources and limitations. Deterministic validation alone does not answer the question.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Unblocks PROG-LANG-AR-01 decisions that currently block assignments and content work.",
       "dependencies": [],
       "blockedBy": [
         "No cleared source or decision exists yet"
@@ -1544,7 +2676,43 @@
       "programId": "PROG-LANG-ES-01",
       "title": "Research: How well do held-out assessment items measure transfer rather than practice-string recall?",
       "kind": "research",
+      "role": "scientific-agent",
       "status": "blocked",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-ES-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/es/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        },
+        {
+          "ref": "https://github.com/UniversalDependencies/UD_Spanish-GSD",
+          "description": "Universal Dependencies Spanish-GSD (CC BY-SA 4.0)"
+        },
+        {
+          "ref": "languages/programs.json",
+          "description": "Research requirement RES-ES-02 and its evidenceNeeded list"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Answers RES-ES-02 directly or records an explicit \"not answered\" result.",
+        "Cites at least one checkable source or states that no source was found and why.",
+        "Lists evidence still missing and limitations; does not claim complete coverage, mastery or efficacy.",
+        "States which program fields or artifacts should change, if any, and which must not change without review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate; then human/linguistic review of sources and limitations. Deterministic validation alone does not answer the question.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Unblocks PROG-LANG-ES-01 decisions that currently block assignments and content work.",
       "dependencies": [],
       "blockedBy": [
         "No cleared source or decision exists yet"
@@ -1584,7 +2752,43 @@
       "programId": "PROG-LANG-ZH-01",
       "title": "Research: What listening and pronunciation evidence is feasible without ASR grading?",
       "kind": "research",
+      "role": "scientific-agent",
       "status": "blocked",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-ZH-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/zh/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        },
+        {
+          "ref": "examples/mandarin-demo.json",
+          "description": "Open Language Mandarin synthetic demo pack (CC BY 4.0)"
+        },
+        {
+          "ref": "languages/programs.json",
+          "description": "Research requirement RES-ZH-03 and its evidenceNeeded list"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Answers RES-ZH-03 directly or records an explicit \"not answered\" result.",
+        "Cites at least one checkable source or states that no source was found and why.",
+        "Lists evidence still missing and limitations; does not claim complete coverage, mastery or efficacy.",
+        "States which program fields or artifacts should change, if any, and which must not change without review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate; then human/linguistic review of sources and limitations. Deterministic validation alone does not answer the question.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Unblocks PROG-LANG-ZH-01 decisions that currently block assignments and content work.",
       "dependencies": [],
       "blockedBy": [
         "No cleared source or decision exists yet"
@@ -1624,7 +2828,35 @@
       "programId": "PROG-LANG-KO-01",
       "title": "Map speech levels to observable competencies",
       "kind": "competency-design",
+      "role": "scientific-agent",
       "status": "blocked",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-KO-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/ko/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Competency mapping proposal",
+        "Evidence supplied for: Pragmatic source.",
+        "All changed artifacts pass the repository validators; limitations and provenance are recorded.",
+        "No unsupported claim of complete coverage, mastery, efficacy or independent review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate, then independent review of the artifact against the cited evidence.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Advances PROG-LANG-KO-01 from unverified without claiming more evidence than exists.",
       "dependencies": [
         "TASK-RES-KO-02"
       ],
@@ -1662,7 +2894,35 @@
       "programId": "PROG-LANG-JA-01",
       "title": "Document speech-level requirements for future competencies",
       "kind": "linguistic-analysis",
+      "role": "linguistic-agent",
       "status": "blocked",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-JA-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/ja/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Reviewed speech-level mapping",
+        "Evidence supplied for: Pragmatic source.",
+        "All changed artifacts pass the repository validators; limitations and provenance are recorded.",
+        "No unsupported claim of complete coverage, mastery, efficacy or independent review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate, then independent review of the artifact against the cited evidence.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Advances PROG-LANG-JA-01 from unverified without claiming more evidence than exists.",
       "dependencies": [
         "TASK-RES-JA-02"
       ],
@@ -1700,7 +2960,43 @@
       "programId": "PROG-LANG-ES-01",
       "title": "Research: What pronunciation and listening evidence can be supported without treating ASR as a grade?",
       "kind": "research",
+      "role": "scientific-agent",
       "status": "blocked",
+      "inputs": [
+        {
+          "ref": "languages/programs.json",
+          "description": "PROG-LANG-ES-01 profile, sources, coverage and assignments"
+        },
+        {
+          "ref": "docs/LANGUAGE-PROGRAMS.md",
+          "description": "Program roles, coverage and boundary rules"
+        },
+        {
+          "ref": "docs/MCP-ONBOARDING.md",
+          "description": "Contribution lifecycle and evidence rules"
+        },
+        {
+          "ref": "languages/es/",
+          "description": "Open Language synthetic fixture (CC0-1.0 (synthetic fixture))"
+        },
+        {
+          "ref": "https://github.com/UniversalDependencies/UD_Spanish-GSD",
+          "description": "Universal Dependencies Spanish-GSD (CC BY-SA 4.0)"
+        },
+        {
+          "ref": "languages/programs.json",
+          "description": "Research requirement RES-ES-03 and its evidenceNeeded list"
+        }
+      ],
+      "acceptanceCriteria": [
+        "Answers RES-ES-03 directly or records an explicit \"not answered\" result.",
+        "Cites at least one checkable source or states that no source was found and why.",
+        "Lists evidence still missing and limitations; does not claim complete coverage, mastery or efficacy.",
+        "States which program fields or artifacts should change, if any, and which must not change without review."
+      ],
+      "verificationProcedure": "node scripts/factory-cli.mjs validate; then human/linguistic review of sources and limitations. Deterministic validation alone does not answer the question.",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "valueStatement": "Unblocks PROG-LANG-ES-01 decisions that currently block assignments and content work.",
       "dependencies": [],
       "blockedBy": [
         "No cleared source or decision exists yet"
@@ -1753,6 +3049,12 @@
       "engineering-validation": 2,
       "assessment-design": 1,
       "linguistic-analysis": 1
+    },
+    "byRole": {
+      "scientific-agent": 14,
+      "linguistic-agent": 10,
+      "software-engineer": 5,
+      "reviewer": 16
     },
     "topReady": [
       "TASK-RES-ES-01",
