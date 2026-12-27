@@ -8,7 +8,7 @@ below as history; phase 4 is the current delivery.
 ## Phase 4 — external contributor readiness
 
 Branch `arena/92a4a908-open-language-oss`, PR #3. Phase-4 implementation commit
-`3393215`; evidence commit `95998b8`; CI evidence head `59bd9fd`. No merge,
+`3393215`; evidence commit `95998b8`; CI evidence head `16991b7`. No merge,
 deployment or public registration. No merge, deployment
 or public registration.
 
@@ -23,7 +23,7 @@ or public registration.
 | 7 | Lab usability | **PASS** | `apps/lab-explorer/`; ten assignments, roles, inputs, mobile tables, copyable prompts and inspect commands, empty activity; no fabricated metrics |
 | 8 | Integration handoff | **PASS (documented)** | [docs/PHASE4-INTEGRATION-HANDOFF.md](docs/PHASE4-INTEGRATION-HANDOFF.md); refs, file boundaries, deployment requirements, gates, blockers |
 | 9 | AGENTS and contributor docs | **PASS** | `AGENTS.md` phase-4 loop; rewritten `CONTRIBUTOR-QUICKSTART.md`; MCP onboarding and README updated |
-| 10 | CI evidence and explicit blockers | **PASS (code/evidence)** | Local `npm test` 128/128; push `52164973575` / PR `52164977444` SUCCESS at `95998b8`; evidence head `59bd9fd` push `52165410569` / PR `52165415311` SUCCESS, including `clean-acceptance`; later docs-only commits re-run the same suite (see PR checks). Blockers: no authorization, no deployed `0.2.0`, no external sessions, no L1/L4 evidence |
+| 10 | CI evidence and explicit blockers | **PASS (code/evidence)** | Local `npm test` 128/128; push `52164973575` / PR `52164977444` SUCCESS at `95998b8`; evidence head `16991b7` push `52165796163` / PR `52165800775` SUCCESS, including `clean-acceptance`; subsequent commits re-run the same suite (see PR checks). Blockers: no authorization, no deployed `0.2.0`, no external sessions, no L1/L4 evidence |
 
 Phase-4 guardrails: no new architectural layer, no fabricated external
 contributors, no blocked task promoted, all contributor text untrusted, no

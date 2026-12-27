@@ -15,8 +15,8 @@ requirements and blockers. It does not authorize any of them.
 | Phase-3 base | `c1a6fc7` (last green commit before phase 4) |
 | Phase-4 implementation | `3393215` |
 | Phase-4 evidence | `95998b8` (acceptance/adversarial docs) |
-| CI evidence head | `59bd9fd` |
-| Merge state at handoff | `CLEAN`; push/PR checks green at `59bd9fd` (later docs-only commits re-run the same suite) |
+| CI evidence head | `16991b7` |
+| Merge state at handoff | `CLEAN`; push/PR checks green at `16991b7` (subsequent commits re-run the same suite) |
 | Deployment | **none** |
 | Public registration | **disabled** |
 
