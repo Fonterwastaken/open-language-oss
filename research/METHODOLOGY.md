@@ -55,6 +55,14 @@ The fixture is deliberately **not** the production Mandarin curriculum.
 Claims are fixture-relative. Scale 2,287 approximates the production
 curriculum's size for the reproduction configuration only.
 
+**Graph structures (P0.1/P1.2):** prerequisite topology is an
+experimental variable via `--structure`: `layered` (default, above),
+`chain` (near-total order), `wide` (50% foundations, shallow), and
+`clustered` (dense same-cluster prerequisites, interference-heavy).
+Residual starvation severity varies by an order of magnitude across
+structures (RESIDUAL-STARVATION.md). Hand-built fixtures for minimal
+counterexamples use `curriculumFromCompetencies`.
+
 ## Policies under test
 
 Common contract (`benchmark/policies.mjs`): a policy exposes
@@ -70,7 +78,15 @@ flags, clock/budget state, and static curriculum metadata.
 | fixed-allocation | reference | Alternating new/review (50/50) |
 | leitner | reference | 3 boxes, day thresholds [0,1,3], promote on unaided correct |
 | evidence-baseline | reference | Coverage pacing (complete by 75% of horizon) + reviews at estimated recall <0.85, most-overdue first, "establishing" items prioritized, failure-streak deprioritization after 3 |
-| open-language-existing-scheduler | production (adapter) | Real `chooseNext` scoring, driven read-only from `dist/` |
+| open-language-existing-scheduler-faithful | production (adapter) | Real production ranking driven read-only from `dist/` **with session semantics**: seen-list exclusion, 60-pick/day session boundaries, snapshot/restore, loud stalls (no fallback) |
+| open-language-existing-scheduler | production (adapter, experimental) | Simplified adapter: `chooseNext` with empty exclusion, fallback pick on null. Kept as an explicitly labeled experimental condition measuring the value of session mechanics |
+| counterfactual-bounded-quota | counterfactual (P1.3) | Hard acquisition quota per attempt block; reviews fill the rest |
+| counterfactual-diminishing-failure | counterfactual (P1.3) | Priority decays with failure streak; at streak ≥3 the item is parked and its weakest unintroduced prerequisite is served (diagnostic step) |
+| counterfactual-expected-gain | counterfactual (P1.3) | Goal-weighted expected recall gain per attempt (production/pronunciation boosted), unlock-aware, failure-damped |
+
+Counterfactuals run only under `--counterfactual` (subset grid) and are
+benchmark-only instruments for bounding how much headroom scheduling
+choice has. Simulated superiority is not deployment evidence.
 
 All reference policies are benchmark instruments, not production
 candidates. The evidence baseline in particular encodes *design
@@ -100,9 +116,20 @@ is recorded in `policies.mjs`.
 
 Adapter fidelity notes: the fixture pack maps synthetic `pronunciation`
 to production `production` modality (see finding below), uses uniform
-20s exercises, 2 variants/competency, milestone chunks of 40. The
-adapter calls `chooseNext` per attempt without session exclusion lists
-(the app's session layer is out of scope; the scheduler's scoring is not).
+20s exercises, 2 variants/competency, milestone chunks of 40.
+
+**Faithful adapter (P0.2, default):** mirrors the app session loop at the
+`chooseNext` layer — `exclude` = all exercise ids picked this session
+(as in `examples/demo.mjs`), session boundary at 60 picks (production
+`restore()` cap) or day rollover, `validSequence`-validated
+snapshot/restore, and **no fallback**: an empty ranking increments
+`stats.stalls` and returns null (visible in artifacts), never an invented
+pick. The simplification is measured as its own condition: faithful <
+simplified coverage for slow learners at tight budgets in this fixture
+(2-exercise competencies make exclusion far more binding than in
+production packs). App-level overlay policies (`planGuidedCourse`
+interventions in learner-experience) are **not** exercised — they need
+lessons/goals the fixture does not model; see "Future interfaces" below.
 
 ## Metrics
 
@@ -119,6 +146,7 @@ variant reported separately).
 | Transfer gap | Trained-variant recall minus unseen-variant recall (end; and delayed +7d) | Prompt memorization, assessment leakage |
 | Productive gap | Recognition-mode minus production-mode true recall (delayed +7d reported) | Recognition mistaken for production |
 | Acquisition starvation | Fraction of competencies never attempted; eligible-starved subset (prerequisites attempted, item never reached) | The known defect |
+| Coverage funnel (P0.3) | exposed → attempted (coverage) → understood (R≥0.5) → independently recalled (R≥0.8) → mastered (recalled ∧ R≥0.8 @+7d); + retained@30d, cross-modality transfer@+7d, mastered/hr, durable/hr | Exposure masquerading as competence; 100% coverage with poor retention |
 | Review starvation | Ever-mastered items decayed <0.3 with no attempt in final 25% of attempts | Neglect after acquisition |
 | Time to mastery | Study hours/fonts days until true recall first ≥0.8 (median, p90) | Efficiency of sequencing |
 | Coverage | Attempted-ever fraction | Frontier progress |
@@ -211,6 +239,72 @@ pack composition (whether pronunciation competencies share exercises
 with tracked modalities); flagged here for the production track, not
 fixed (out of benchmark scope).
 
+**Residual starvation (P0.1, post-fix):** the demonstrated-item fix holds
+for perfect/fast learners, but slow profiles still starve at tight
+budgets: at equal budgets the faithful scheduler covers 0.38–0.64 where
+the baseline covers 1.00 (600 competencies, 1,300 attempts: struggling
+0.378, typical 0.643), closing only at 4–9 attempts/competency. Mechanisms
+(introduced-unmastered retention stack, repair loops, rarely-active boost,
+exclusion deadlock on narrow frontiers) and structure sensitivity are
+analyzed in `research/RESIDUAL-STARVATION.md`; distilled production
+findings F1–F8 are in `research/FINDINGS-FOR-PRODUCTION.md`. On the
+18-profile × 3-seed grid (240/45d), median mastered/hr is 4.11 (baseline)
+vs 1.80 (faithful) at equal median coverage — the residual is a
+durability gap, not only a coverage gap. Counterfactuals
+(`--counterfactual` grid) bound the headroom: expected-gain leads
+mastered/hr (2.756) with the worst failure loops (0.152);
+diminishing-failure zeroes loops (0.000) with fragile worst-case
+coverage (min 0.125); bounded-quota alone underperforms. No winner is
+declared; trade-offs are the result. Sensitivity ordering
+faithful < baseline survives all perturbations including power-law
+forgetting and misconception-heavy dynamics.
+
+## Uncertainty: Monte Carlo vs model uncertainty
+
+Two different uncertainties attach to every benchmark number, and reports
+must not conflate them:
+
+- **Monte Carlo uncertainty** — variation across seeds/profiles given the
+  learner model. Reported as distributions (median, p10–p90, min) over
+  ≥3 seeds × 18 profiles. More seeds shrink this; it says nothing about
+  humans.
+- **Model uncertainty** — whether the simulated learner resembles real
+  acquisition at all. Addressed by sensitivity conditions, alternative
+  dynamics (power-law decay, misconceptions), graph-structure sweeps,
+  and adversarial policies — and only ultimately by human data
+  (`HUMAN-RESEARCH-PROTOCOL.md`, incl. the calibration section). A
+  ranking that flips under a sensitivity condition must be hedged; a
+  ranking that survives still carries model uncertainty in full.
+
+## Future interfaces (P1.5, design intent only)
+
+The benchmark contract is deliberately minimal — `select(view)` over an
+estimator view, `observe(assignment, outcome)` feedback, curriculum
+metadata (prereqs, clusters, modalities, weights, unlock counts) — so
+broader architecture components can plug in as *evaluation subjects*
+without framework changes. Extension points, designed but **not**
+implemented:
+
+- **Language/Competency Graph:** fixture `structure` parameter +
+  `curriculumFromCompetencies` already allow arbitrary topologies;
+  semantic/construction edges would arrive as new graph generators
+  satisfying the same invariants (acyclic-by-index, hash-pinned).
+- **Personal Knowledge Graph / probabilistic learner models:** policies
+  already consume only estimates; a richer posterior estimator is a
+  drop-in `estimate()` replacement (production adapter demonstrates the
+  pattern). Interlanguage/misconception state exists in the learner as
+  the misconception mechanic; policy-side diagnosis hooks would consume
+  `observe()` outcomes only.
+- **Goal-conditioned routes:** counterfactual `expected-gain` shows the
+  shape (goalWeights over modalities); a goal object on `ctx` is the
+  natural extension when production goals are modeled in fixtures.
+- **Perceptual learning / automaticity / compositional competence:**
+  would appear as new modalities/probe types in the fixture and new
+  funnel stages in metrics — additive, no contract break.
+- **Independent human experiments:** the calibration protocol defines the
+  seam (simulated parameters ← human measurements); human data never
+  enters the simulation loop directly.
+
 ## Reproducibility
 
 - Entrypoints: `npm run benchmark:learning | compare | report`.
@@ -218,14 +312,20 @@ fixed (out of benchmark scope).
   per-run seeds, policy versions, learner-parameter digest, git HEAD,
   Node/platform, generation timestamp.
 - Reference artifacts were first generated at commit `edb9d26`
-  (pre-fix scheduler) and regenerated post-fix on the merged integration
-  tree (production at `eef67dd`); regenerating the same commands at
-  either commit reproduces identical metrics (timestamps/wall-times
-  differ). `research/reports/reference-*` are the committed instances;
-  other outputs are git-ignored.
+  (pre-fix scheduler), regenerated post-fix on the merged integration
+  tree (production at `eef67dd`), and regenerated again for benchmark v2
+  (faithful adapter default, 18 profiles, funnel metrics, structures,
+  counterfactual grid; `reference-residual-investigation.json` from
+  `investigate-residual.mjs`). Layered-fixture hashes are unchanged
+  across revisions, so configs remain comparable; regenerating the same
+  commands at the same commit reproduces identical metrics
+  (timestamps/wall-times differ). `research/reports/reference-*` are the
+  committed instances; other outputs are git-ignored.
 - Unit/regression tests run in the normal suite (`npm test`): determinism
   (same seed → identical metrics), DAG/contract/view-isolation checks,
-  adversarial signatures, anti-starvation regression guard (~2.5s).
+  adversarial signatures, anti-starvation guard, faithful-adapter
+  session/boost/resume tests, minimal starvation counterexamples,
+  funnel/leakage-guard checks.
 
 ## Limitations
 
@@ -270,3 +370,15 @@ fixed (out of benchmark scope).
 9. **No human validation.** Nothing here validates that simulated
    rankings transfer to real learners. That is the job of
    HUMAN-RESEARCH-PROTOCOL.md, which has not been conducted.
+10. **Horizon visibility advantage.** Policies receive `ctx.horizonDays`;
+    the evidence baseline's pacing uses it, the production scheduler has
+    no such input. Baseline-vs-production gaps are therefore not pure
+    algorithm gaps (see VALIDITY-AUDIT.md).
+11. **Sparse-exercise fixture exaggerates exclusion effects.** Two
+    exercises per competency make session exclusion far more binding
+    than in production packs; faithful-vs-simplified magnitudes (not
+    directions) must be re-measured at production exercise density.
+12. **Single learner-state skeleton.** All dynamics variants share one
+    stability-per-competency state; structurally different learner
+    models (multi-trace, IRT-style) are unrepresented. See the validity
+    audit's open items.

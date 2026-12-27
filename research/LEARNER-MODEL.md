@@ -38,10 +38,10 @@ Never-encoded items sit at a base rate (choice items 0.25, constructed
 
 **Known simplification:** the forgetting-curve literature itself fits
 power/logarithmic decay better than a single exponential for savings data
-(Murre & Dros 2015, registry). Exponential decay is retained for
-transparency; sensitivity runs (`--sensitivity`) perturb stability
-multipliers to test ranking robustness, and decay-family variation is a
-documented future extension, not a hidden assumption.
+(Murre & Dros 2015, registry). Exponential decay is the default for
+transparency; the `power` decay condition (same half-life, heavier tail)
+is implemented and exercised via the `power-law-forgetting` sensitivity
+condition, so headline rankings must survive a decay-family change.
 
 ### Encoding vs retrieval
 
@@ -104,13 +104,50 @@ documented future extension, not a hidden assumption.
 | priorKnowledge | 25% of depth-≤1 competencies pre-seeded mastered |
 | returning | 45-day inactivity gap after day 25 |
 | limitedTime | 10 min/day (vs 30) |
+| slowAcquisition | encodeProb 0.55, learning rate ×0.75, base stability 0.9d |
+| durableLearner | stability ×2.2 (slow forgetting), learning rate ×0.9 |
+| heritageLearner | 40% prior knowledge (depth ≤1), productiveGap 0.3, 20% misconceptions, encodeProb 0.92 |
+| misconceptionProne | 40% of competencies carry a misconception (penalty 0.75) |
+| highGuessing | guessGivenFail 0.65 (vs 0.3) |
+| microDose | 5 min/day |
+| sporadic | skip-day prob 0.6, lapse prob 0.05 |
+| lowSpacingBenefit | spacingSensitivity 0.35, learning rate ×1.1 |
 
 Defaults: baseStability 2.0d, productiveGap 0.55, spacingBonus 1.8,
 interference 0.25 (1-day window), transfer +0.12/mastered prerequisite
 (cap 0.35), prerequisite-fragility ×0.55, variant familiarity gain 0.4
 attempt, familiarity half-life 3d. All are knobs; `--sensitivity`
 perturbs stability ×0.5/×2, spacing bonus 0, guessing 0.7, productiveGap
-0.3.
+0.3, plus alternative-dynamics conditions (power-law decay,
+misconception-heavy). Profiles above the first ten are the P1.1
+heterogeneity extension: explicitly hypothetical stress-test corners of
+parameter space, **not** empirically established human distributions
+(no demographic claims are made or implied).
+
+### Alternative decay and misconceptions (P1.1/P1.4)
+
+- **Decay model:** default exponential `R = 2^(−Δt/S)`. The `power`
+  condition uses `R = (1 + Δt/(1.28·S))^−1.2`, calibrated to the same
+  half-life (R=0.5 at Δt=S) with a heavier tail — a stylized stand-in for
+  the power/log fits the forgetting literature prefers. Conclusions must
+  survive this dynamics change (sensitivity condition
+  `power-law-forgetting`).
+- **Persistent misconceptions:** a seeded subset of competencies carries
+  a competing wrong form (strength 1). Retrieval probability is
+  multiplied by `(1 − penalty·strength)`; unaided successes halve the
+  strength, hinted successes only ×0.85, failures leave it intact. This
+  models trap items that repair-driven scheduling can loop on.
+- **Spacing sensitivity:** per-profile multiplier on spacing-driven
+  stability growth (`lowSpacingBenefit` = 0.35), representing variable
+  responsiveness to spaced practice.
+
+### Coverage != competence (funnel definitions)
+
+Reports separate: *exposed* (attempted, or all prerequisites attempted)
+→ *attempted* → *understood* (true recall ≥0.5 at end) → *independently
+recalled* (≥0.8) → *mastered* (recalled and ≥0.8 at +7d), with retained
++30d and cross-modality transfer (production ≥0.8 at +7d) alongside.
+"Coverage" always means attempted/total. See `metrics.mjs` funnel.
 
 ## What the model does NOT capture
 
@@ -121,8 +158,9 @@ perturbs stability ×0.5/×2, spacing bonus 0, guessing 0.7, productiveGap
   exists only as hint/guess flags).
 - L1-transfer specifics, articulator/motor learning curves for
   pronunciation beyond the productive gap factor.
-- Item difficulty heterogeneity beyond weight/modality/itemType; the
-  fixture assigns no per-competency difficulty parameter.
+- Item difficulty heterogeneity beyond weight/modality/itemType and the
+  binary misconception flag; no graded per-competency difficulty
+  parameter exists.
 - Sleep/consolidation effects (noted in Murre & Dros as a possible
   1-day jump); day-boundary rollover is the only temporal structure.
 - Any claim that profile parameters resemble human subpopulations.

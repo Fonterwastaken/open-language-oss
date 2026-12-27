@@ -162,11 +162,76 @@ Pilot: ethics + build freeze (4–6 wks) → recruit/run 8 wks + 90d follow-up
 analysis. Durations depend on ethics review and recruitment rates
 measured in the pilot; no date is promised here.
 
+## Human calibration of the simulation (P1.6)
+
+The benchmark's simulated learners are parametric assumptions, not
+measurements. This section defines how future human evidence from the
+pilot/confirmatory studies above *could* calibrate, validate, or reject
+them — and what may never be concluded from simulation alone. **No such
+calibration has been performed; no human data exists yet.**
+
+### Parameter-to-measurement mapping
+
+| Simulated parameter | Human measurement that could identify it |
+| --- | --- |
+| `baseStabilityDays`, `stabilityMult` (forgetting level) | Per-learner retention fits from delayed assessments (+1/+7/+30/+90d): fit exponential vs power decay per learner; compare fit quality to select `decayModel` empirically rather than by assumption |
+| `spacingBonus`, `spacingSensitivity` | Arm contrast at equal time (spaced-heavy candidate vs production control) + within-arm schedule variation; sensitivity = moderation by baseline tercile |
+| `stabilityMult` distribution (profile spread) | Between-learner variance of fitted forgetting rates in pilot |
+| `encodeProb`, `learningRate` | Trials-to-first-unaided-success distributions from app logs (pilot) |
+| `productiveGap` | Receptive vs productive scores on the same held-out items at delayed tests |
+| `guessGivenFail`, `lapseProb` | Choice-item distractor analysis (systematic wrong-choice attraction vs slips on previously mastered items) |
+| `hintBoost`, hint-growth effect | Hint-use logging linked to *later unaided* success (observational; hints remain ethically capped in-app) |
+| `misconceptionFraction/Penalty` | Error-pattern clustering: persistent identical wrong responses across sessions/variants |
+| `transferBoostPerPrereq` | Transfer-task performance conditional on prerequisite mastery status at test time |
+| `interference` | Blocked vs interleaved cluster performance (note registry caution: interleaving can *hurt* vocabulary — Brunmair & Richter 2019) |
+| `minutesPerDay`, `skipDayProb` | Adherence logs (pilot feasibility data) |
+
+### Validation procedure (pre-registered, two-stage)
+
+1. **Calibrate on the pilot only.** Fit the parameters above to pilot
+   data; freeze the calibrated simulator (parameter set + decay-model
+   choice) and publish predicted arm differences (direction and rough
+   size) *before* confirmatory unblinding.
+2. **Validate on the confirmatory study.** Compare predicted vs observed
+   primary-outcome differences and delayed-retention curves. Predefine
+   rejection criteria, e.g.: ordering flip on the primary outcome, or
+   predicted-vs-observed durable-retention error exceeding the
+   pre-registered bound. On rejection, the simulator is revised and
+   re-frozen — never silently re-fit to the confirmatory data it is
+   meant to predict (that would be curve-fitting, not validation).
+3. **Discrepancy reporting.** Per-subgroup residuals (predicted vs
+   observed by baseline tercile) are reported to detect systematic model
+   error (e.g., simulator right on average, wrong for slow learners —
+   the exact failure mode P0.1 warns about).
+
+### What requires actual human experiments (never simulation)
+
+- Any efficacy claim ("scheduler X improves retention") — simulation
+  ranks schedulers under assumed ground truth; only the confirmatory
+  study estimates human effects.
+- Treating any profile's parameters as a human subpopulation.
+- Production deployment decisions based on simulated superiority alone.
+- Claims about motivation, affect, accessibility, or long-term (>90d)
+  retention, none of which the simulator models.
+
+### What simulation can legitimately do before any human data
+
+- Falsify scheduling mechanisms (component arithmetic is
+  learner-independent): e.g., priority stacks that outscore acquisition
+  for *any* learner who has not yet demonstrated the item.
+- Bound headroom: if even an oracle-paced reference policy cannot beat
+  production by much under *any* sensitivity condition, expected human
+  gains are likely small — a prioritization signal, not an effect size.
+- Design the human studies themselves (dose, horizons, item counts) via
+  the pilot's feasibility parameters.
+
 ## What this protocol deliberately does not do
 
-- It does not run inside the benchmark; human data never feeds back into
-  simulated-learner parameters without a separately reviewed modeling
-  study (that would be a different protocol).
+- It does not run inside the benchmark; human data feeds back into
+  simulated-learner parameters only through the pre-registered
+  calibration procedure above (calibrate on pilot, validate on
+  confirmatory) — never by fitting the simulator to the data it is
+  meant to predict.
 - It does not measure long-term (6–12 month) retention or real-world
   communicative competence; +90d is the horizon.
 - It does not generalize beyond beginner Mandarin adults at the studied

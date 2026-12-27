@@ -12,9 +12,11 @@ Ground rules:
 
 - The benchmark is **evaluation-only**. It does not modify the production
   runtime, curriculum, or deployment configuration. The production
-  scheduler is exercised read-only through an adapter
-  (`benchmark/existing-scheduler.mjs`), and a replacement scheduler can be
-  evaluated the same way without changing the benchmark.
+  scheduler is exercised read-only through adapters
+  (`benchmark/existing-scheduler-faithful.mjs` default;
+  `benchmark/existing-scheduler.mjs` is the simplified experimental
+  condition), and a replacement scheduler can be evaluated the same way
+  without changing the benchmark.
 - Simulated learners are **engineering tools with known ground truth**, not
   substitutes for human participants. No human-outcome claim is made from
   any number in this directory.
@@ -39,19 +41,33 @@ npm run benchmark:learning
 # Same configuration, evidence-informed reference baseline
 npm run benchmark:learning -- --policy evidence-baseline
 
-# Full comparison: 6 policies x 10 learner profiles x seeds
+# Full comparison: 6 policies x 18 learner profiles x 3 seeds
+# (default production entry = faithful session adapter)
 npm run benchmark:compare
 
-# With learner-model sensitivity perturbations
+# With learner-model sensitivity perturbations (incl. power-law decay
+# and misconception-heavy alternative dynamics)
 npm run benchmark:compare -- --sensitivity
+
+# Counterfactual candidate mechanisms vs baselines (P1.3 subset grid)
+npm run benchmark:compare -- --counterfactual
+
+# Prerequisite-graph structure sweep (chain/wide/clustered/layered)
+npm run benchmark:compare -- --structure chain
 
 # Render a Markdown report from the latest compare run
 npm run benchmark:report
+
+# P0.1 residual-starvation investigation probe (writes
+# research/reports/reference-residual-investigation.json)
+node research/benchmark/investigate-residual.mjs
 ```
 
-Useful flags: `--policy <id|all>`, `--profile <id|all>`, `--seeds 1,2,3`,
-`--size <n>` (curriculum competencies), `--days <n>`, `--max-attempts <n>`,
-`--curriculum-seed <n>`, `--from <path>` (report input).
+Useful flags: `--policy <id|all>` (incl. `existing-faithful` default and
+`existing` = simplified experimental adapter), `--profile <id|all>`,
+`--seeds 1,2,3`, `--size <n>` (curriculum competencies), `--days <n>`,
+`--max-attempts <n>`, `--curriculum-seed <n>`, `--structure <name>`,
+`--from <path>` (report input).
 
 Outputs are written to `research/reports/` as content-addressed JSON
 (filename embeds a hash of the resolved configuration) recording config,
@@ -63,7 +79,8 @@ commit `eef67dd`) so they describe the current scheduler; the pre-fix
 artifacts remain in git history (commits `edb9d26`/`57e2af1`).
 
 Regression tests (determinism, adversarial detection, anti-starvation
-guard) run with the normal suite: `npm test`.
+guard, faithful-adapter session/boost tests, minimal counterexamples)
+run with the normal suite: `npm test`.
 
 ## Headline findings (reference runs, 2026-12-27)
 
@@ -86,20 +103,45 @@ guard) run with the normal suite: `npm test`.
    still outscore new acquisition for slower learners.
    Reference: `reports/reference-learning-*.json`.
 
-2. **At generous scale the existing scheduler is strong.** In the
-   compare suite (240 competencies, 45 days, 10 profiles × 3 seeds),
-   median acquired/hour is 6.9 for the evidence baseline and 5.9 for
-   the existing scheduler (sequential 4.1) — same order, baseline
-   modestly ahead on this metric post-fix. Starvation bites under
-   scale/time pressure, not universally — see
+2. **Residual starvation is scheduling-caused and durability-shaped
+   (P0.1).** At equal budgets the faithful production scheduler trails
+   the evidence baseline by 0.36–0.71 coverage for slow profiles until
+   4–9 attempts/competency; even at generous budgets its median
+   mastered/hour is 1.80 vs the baseline's 4.11 (18 profiles × 3 seeds)
+   at equal median coverage. Mechanisms: unmastered-introduced priority
+   stack (retention+variation+repair ≈25w vs acquisition 8–10w),
+   repair-driven failure loops (0.128 vs 0.002 of attempts), an
+   anti-starvation boost that almost never activates for slow learners
+   (0–9 of 1,300 picks), and session-exclusion deadlock on narrow
+   frontiers. Full analysis: [RESIDUAL-STARVATION.md](RESIDUAL-STARVATION.md);
+   distilled production findings F1–F8:
+   [FINDINGS-FOR-PRODUCTION.md](FINDINGS-FOR-PRODUCTION.md).
+
+3. **Coverage is not competence (P0.3 funnel).** Reports now separate
+   exposed → attempted → understood → independently recalled → mastered
+   (+retained@30d, transferred). Typical pattern at full coverage:
+   100% attempted, ~62% recalled, ~28% mastered, 0% retained@30d at the
+   0.8 threshold. Any single-number reading of these reports is a misuse.
+
+4. **Counterfactuals bound the headroom, declare no winner (P1.3).**
+   Expected-gain/goal-conditioned leads mastered/hr on the subset grid
+   (2.756) with the worst failure loops (0.152); diminishing-failure +
+   diagnostic prerequisite repair zeroes loops (0.000) with fragile
+   worst-case coverage; bounded quotas alone underperform. Simulated
+   superiority is not deployment evidence.
+
+5. **At generous scale the existing scheduler is strong.** In the
+   compare suite (240 competencies, 45 days, 18 profiles × 3 seeds),
+   median acquired/hour is 8.2 for the evidence baseline and 5.5 for
+   the faithful production scheduler (sequential 4.2) — see
    `reports/reference-compare.md`.
 
-3. **Naive success metrics are traps, and the benchmark catches them.**
+6. **Naive success metrics are traps, and the benchmark catches them.**
    Hint-assisted reviews and blocked same-variant drilling produce
    near-perfect practice accuracy while true acquisitions collapse
    (adversarial tests in `tests/benchmark-adversarial.test.mjs`).
 
-4. **Adapter finding (reported, not fixed here):** the production
+7. **Adapter finding (reported, not fixed here):** the production
    `EvidenceProjection` deliberately skips `listening`/`pronunciation`
    competencies when applying evidence. If a production pack contains
    pronunciation-only exercises, the current scheduler can select them
@@ -125,6 +167,14 @@ guard) run with the normal suite: `npm test`.
 - [CONTRIBUTOR-RESEARCH-TASKS.md](CONTRIBUTOR-RESEARCH-TASKS.md) — bounded,
   independently verifiable research assignments for the contributor
   pipeline.
+- [RESIDUAL-STARVATION.md](RESIDUAL-STARVATION.md) — P0.1 investigation:
+  mechanisms, budget ladder, structure sweep, failure loops, deadlock
+  counterexample, pathology-vs-time criterion.
+- [FINDINGS-FOR-PRODUCTION.md](FINDINGS-FOR-PRODUCTION.md) — distilled
+  actionable findings F1–F8 for the production scheduler track.
+- [VALIDITY-AUDIT.md](VALIDITY-AUDIT.md) — P1.4 audit of the benchmark
+  itself: circular assumptions, embedded advantages, leakage, gaming,
+  falsifiability record, open items.
 
 ## Explicit non-claims
 
