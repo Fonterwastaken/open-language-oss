@@ -126,4 +126,5 @@ Report security issues per [SECURITY.md](SECURITY.md).
 Demo coverage is not production coverage. The hosted application, full
 curriculum and audio live in the private repository and are out of scope
 for this snapshot; see [RELEASE-SCOPE.md](RELEASE-SCOPE.md) for exactly
-what is included and excluded.
+what is included and excluded. Launch status per requirement is tracked
+in [docs/LAUNCH-READINESS.md](docs/LAUNCH-READINESS.md).
