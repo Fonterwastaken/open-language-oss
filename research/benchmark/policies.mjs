@@ -1,0 +1,416 @@
+// Scheduling policies for the benchmark.
+//
+// Contract: a policy is {id, version, init?(ctx), select(view, rng),
+// observe?(assignment, outcome), estimate?(itemView, nowDay)}.
+// Policies receive ONLY the estimate-based `view` built by simulate.mjs —
+// never true learner state. `select` returns
+// {competencyId, variant?, mode?, hint?} or null when it has no pick.
+//
+// Reference policies here are benchmark-only research instruments. They
+// are deliberately simple, documented, and NOT candidates for production
+// (the production scheduler is evaluated through an adapter in
+// existing-scheduler.mjs; Antigravity's replacement can be adapted the
+// same way without touching this framework).
+//
+// The shared estimator is intentionally transparent and simple: it turns
+// observed outcomes into a half-life-style recall estimate. It exists so
+// every reference policy is calibrated on the same footing, and so the
+// calibration metric has a uniform primary definition. Policies may
+// override `estimate` (the production adapter does, with the production
+// Beta-posterior mastery estimate; the naive adversarial policy does too).
+
+export function createEstimator() {
+  const items = new Map();
+  const get = id => {
+    let it = items.get(id);
+    if (!it) {
+      it = {
+        attempts: 0,
+        successes: 0,
+        unaidedSuccesses: 0,
+        lastDay: null,
+        lastSuccessDay: null,
+        lastOutcome: null, // 'unaided' | 'assisted' | 'fail'
+        streakFails: 0,
+        maxStreakFails: 0,
+        variantsTried: new Set(),
+        estHalfLifeDays: 1.0,
+        lastAttemptIndex: -1,
+      };
+      items.set(id, it);
+    }
+    return it;
+  };
+  return {
+    get,
+    has: id => items.has(id),
+    observe(compId, day, outcome, attemptIndex) {
+      const it = get(compId);
+      it.attempts += 1;
+      it.lastDay = day;
+      it.lastAttemptIndex = attemptIndex;
+      // variant recorded by caller via observeVariant
+      if (outcome.correct && outcome.unaided) {
+        it.successes += 1;
+        it.unaidedSuccesses += 1;
+        const dt = it.lastSuccessDay === null ? null : Math.max(0, day - it.lastSuccessDay);
+        if (it.unaidedSuccesses === 1) it.estHalfLifeDays *= 2.0;
+        else {
+          const spacing = dt === null ? 0 : Math.min(1, dt / Math.max(0.01, it.estHalfLifeDays));
+          it.estHalfLifeDays *= 1 + 0.9 * spacing;
+        }
+        it.estHalfLifeDays = Math.min(3650, Math.max(0.05, it.estHalfLifeDays));
+        it.lastSuccessDay = day;
+        it.lastOutcome = 'unaided';
+        it.streakFails = 0;
+      } else if (outcome.correct) {
+        it.successes += 1;
+        it.estHalfLifeDays = Math.min(3650, it.estHalfLifeDays * 1.1);
+        it.lastOutcome = 'assisted';
+        it.streakFails = 0;
+      } else {
+        it.estHalfLifeDays = Math.max(0.05, it.estHalfLifeDays * 0.65);
+        it.lastOutcome = 'fail';
+        it.streakFails += 1;
+        it.maxStreakFails = Math.max(it.maxStreakFails, it.streakFails);
+      }
+    },
+    observeVariant(compId, variant) {
+      get(compId).variantsTried.add(variant);
+    },
+    estimate(compId, nowDay) {
+      const it = items.get(compId);
+      if (!it || it.lastSuccessDay === null) return it && it.attempts > 0 ? 0.05 : 0;
+      const dt = Math.max(0, nowDay - it.lastSuccessDay);
+      let r = Math.pow(2, -dt / Math.max(0.01, it.estHalfLifeDays));
+      if (it.lastOutcome === 'fail') r *= 0.7;
+      return Math.min(1, Math.max(0, r));
+    },
+    all: items,
+  };
+}
+
+// Build the policy-visible view from estimator observations + curriculum
+// metadata + clock. This is the ONLY information policies may use.
+export function buildView({curriculum, estimator, day, nowMs, minutesUsedToday, minutesToday, attempts}) {
+  const items = new Map();
+  const eligibleNew = [];
+  let introducedCount = 0;
+  for (const comp of curriculum.competencies) {
+    const obs = estimator.get(comp.id);
+    const introduced = obs.unaidedSuccesses >= 1;
+    const demonstrated = obs.unaidedSuccesses >= 2 && obs.variantsTried.size >= 2;
+    if (obs.attempts > 0) introducedCount += 1;
+    const prereqsIntroduced = comp.prereqs.every(p => estimator.get(p).unaidedSuccesses >= 1);
+    const itemView = {
+      id: comp.id,
+      modality: comp.modality,
+      itemType: comp.itemType,
+      cluster: comp.cluster,
+      weight: comp.weight,
+      unlockCount: comp.unlockCount,
+      prereqs: comp.prereqs,
+      attempts: obs.attempts,
+      successes: obs.successes,
+      unaidedSuccesses: obs.unaidedSuccesses,
+      introduced,
+      demonstrated,
+      attempted: obs.attempts > 0,
+      lastDay: obs.lastDay,
+      lastSuccessDay: obs.lastSuccessDay,
+      lastOutcome: obs.lastOutcome,
+      streakFails: obs.streakFails,
+      estRecall: estimator.estimate(comp.id, day),
+      prereqsIntroduced,
+    };
+    items.set(comp.id, itemView);
+    if (!itemView.attempted && prereqsIntroduced) eligibleNew.push(comp.id);
+  }
+  return {
+    day,
+    nowMs,
+    attempts,
+    minutesUsedToday,
+    minutesToday,
+    items,
+    eligibleNew,
+    introducedCount,
+    totalCompetencies: curriculum.competencies.length,
+    order: curriculum.competencies.map(c => c.id),
+  };
+}
+
+function orderIndex(view) {
+  const m = new Map();
+  view.order.forEach((id, i) => m.set(id, i));
+  return m;
+}
+
+function pickLowestRecall(view, pool, {skipHighStreak = false} = {}) {
+  let best = null;
+  for (const id of pool) {
+    const it = view.items.get(id);
+    if (skipHighStreak && it.streakFails >= 3) continue;
+    if (!best
+      || it.estRecall < best.estRecall
+      || (it.estRecall === best.estRecall && it.unlockCount > best.unlockCount)) {
+      best = it;
+    }
+  }
+  if (!best && skipHighStreak) return pickLowestRecall(view, pool, {skipHighStreak: false});
+  return best;
+}
+
+export function sequentialPolicy() {
+  return {
+    id: 'sequential',
+    version: '1.0.0',
+    select(view) {
+      if (view.eligibleNew.length) return {competencyId: view.eligibleNew[0]};
+      const pool = view.order.filter(id => view.items.get(id).attempted);
+      const worst = pickLowestRecall(view, pool);
+      return worst ? {competencyId: worst.id} : null;
+    },
+  };
+}
+
+export function randomEligiblePolicy() {
+  return {
+    id: 'random-eligible',
+    version: '1.0.0',
+    select(view, rng) {
+      const pool = [...view.eligibleNew, ...view.order.filter(id => view.items.get(id).attempted)];
+      if (!pool.length) return null;
+      return {competencyId: pool[rng.int(pool.length)]};
+    },
+  };
+}
+
+export function fixedAllocationPolicy({reviewShare = 0.5} = {}) {
+  return {
+    id: 'fixed-allocation',
+    version: '1.0.0',
+    select(view) {
+      const wantReview = view.attempts % 2 === 1 && reviewShare >= 0.5;
+      if (!wantReview && view.eligibleNew.length) return {competencyId: view.eligibleNew[0]};
+      const pool = view.order.filter(id => view.items.get(id).attempted);
+      const worst = pickLowestRecall(view, pool);
+      if (worst) return {competencyId: worst.id};
+      return view.eligibleNew.length ? {competencyId: view.eligibleNew[0]} : null;
+    },
+  };
+}
+
+export function leitnerPolicy({thresholdsDays = [0, 1, 3]} = {}) {
+  const boxes = new Map();
+  return {
+    id: 'leitner',
+    version: '1.0.0',
+    init() {
+      boxes.clear();
+    },
+    observe(assignment, outcome) {
+      const id = assignment.competencyId;
+      const cur = boxes.get(id)?.box ?? 0;
+      const next = outcome.correct && outcome.unaided
+        ? Math.min(thresholdsDays.length - 1, cur + 1)
+        : 0;
+      boxes.set(id, {box: next, lastDay: assignment.day});
+    },
+    select(view) {
+      // Lowest non-empty box whose interval has elapsed; new items are box 0.
+      const due = [];
+      for (const id of view.order) {
+        const it = view.items.get(id);
+        const b = boxes.get(id);
+        if (!it.attempted) {
+          if (it.prereqsIntroduced) due.push({id, box: 0, estRecall: 0});
+          continue;
+        }
+        const box = b?.box ?? 0;
+        const threshold = thresholdsDays[box] ?? 0;
+        const last = b?.lastDay ?? it.lastDay ?? 0;
+        if (view.day - last >= threshold) due.push({id, box, estRecall: it.estRecall});
+      }
+      if (!due.length) {
+        const pool = view.order.filter(id => view.items.get(id).attempted);
+        const worst = pickLowestRecall(view, pool);
+        return worst ? {competencyId: worst.id} : null;
+      }
+      due.sort((a, b2) => a.box - b2.box || a.estRecall - b2.estRecall);
+      return {competencyId: due[0].id};
+    },
+  };
+}
+
+// Evidence-informed spaced-retrieval baseline (benchmark reference only).
+// Design commitments, each tied to registry evidence (see METHODOLOGY.md):
+// - coverage pacing: introduction must keep pace with a linear target that
+//   completes coverage by 75% of the horizon — acquisition cannot starve
+//   behind reviews (spacing/testing evidence also requires material to be
+//   introduced before it can be retrieved);
+// - reviews trigger when estimated recall falls below 0.85 (retrievability
+//   target), most-overdue first (spacing + retrieval practice);
+// - repeated-failure items are temporarily deprioritized after 3 streak
+//   failures to avoid failure loops, but never permanently dropped;
+// - prerequisite gating via the view's eligibility (mastery sequencing).
+export function spacedRetrievalBaseline({targetRecall = 0.85, coverageCompleteFraction = 0.75} = {}) {
+  return {
+    id: 'evidence-baseline',
+    version: '1.0.0',
+    select(view, rng, ctx) {
+      const horizon = ctx?.horizonDays ?? 60;
+      const targetIntroduced = view.totalCompetencies
+        * Math.min(1, view.day / Math.max(1, horizon * coverageCompleteFraction));
+      const introducedPool = view.order.filter(id => view.items.get(id).attempted);
+      const introduced = introducedPool.length;
+      // "Establishing" items: attempted but never yet answered correctly
+      // unassisted, with prerequisites in place. They are neither new nor
+      // due reviews, and excluding them deadlocks the frontier behind
+      // their dependents (discovered by this benchmark itself; the
+      // production scheduler handles this case with its 10x acquisition
+      // component for attempted-but-not-introduced skills).
+      const establishing = introducedPool.filter(id => {
+        const it = view.items.get(id);
+        return !it.introduced && it.prereqsIntroduced;
+      });
+      const introductionPool = [...view.eligibleNew, ...establishing];
+
+      if (introductionPool.length && introduced < targetIntroduced) {
+        // Introduce/establish the item that unlocks the most downstream work.
+        let best = introductionPool[0];
+        for (const id of introductionPool) {
+          if (view.items.get(id).unlockCount > view.items.get(best).unlockCount) best = id;
+        }
+        return {competencyId: best};
+      }
+      const due = introducedPool.filter(id => {
+        const it = view.items.get(id);
+        return it.introduced && it.estRecall < targetRecall;
+      });
+      const overdue = pickLowestRecall(view, [...due, ...establishing], {skipHighStreak: true});
+      if (overdue) return {competencyId: overdue.id};
+      if (view.eligibleNew.length) {
+        let best = view.eligibleNew[0];
+        for (const id of view.eligibleNew) {
+          if (view.items.get(id).unlockCount > view.items.get(best).unlockCount) best = id;
+        }
+        return {competencyId: best};
+      }
+      const worst = pickLowestRecall(view, introducedPool, {skipHighStreak: true});
+      return worst ? {competencyId: worst.id} : null;
+    },
+  };
+}
+
+export const REFERENCE_POLICY_FACTORIES = {
+  sequential: () => sequentialPolicy(),
+  'random-eligible': () => randomEligiblePolicy(),
+  'fixed-allocation': () => fixedAllocationPolicy(),
+  leitner: () => leitnerPolicy(),
+  'evidence-baseline': () => spacedRetrievalBaseline(),
+};
+
+// --- Adversarial policies (benchmark tests only; never in compare runs) ---
+// Each is engineered to look successful on a naive metric while producing
+// a specific pedagogical failure the benchmark must detect.
+export function adversarialPolicies() {
+  return {
+    // Blocked drilling: introduce each competency the proper way, then
+    // repeat the SAME prompt variant 10 times back-to-back (massed,
+    // prompt-specific practice). Practice accuracy looks excellent;
+    // delayed retention and transfer expose the weak learning.
+    blockedDrill: () => {
+      let current = null;
+      let repsLeft = 0;
+      return {
+        id: 'adversarial-blocked-drill',
+        version: '1.0.0',
+        select(view) {
+          if (current && repsLeft > 0) {
+            repsLeft -= 1;
+            return {competencyId: current, variant: 'v0'};
+          }
+          const next = view.eligibleNew[0]
+            ?? view.order.find(id => {
+              const it = view.items.get(id);
+              return it.attempted && !it.introduced && it.prereqsIntroduced;
+            });
+          if (!next) {
+            const pool = view.order.filter(id => view.items.get(id).attempted);
+            const worst = pickLowestRecall(view, pool);
+            return worst ? {competencyId: worst.id} : null;
+          }
+          current = next;
+          repsLeft = 9;
+          return {competencyId: current, variant: 'v0'};
+        },
+      };
+    },
+    // Evidence-baseline scheduling, but every REVIEW of an already
+    // introduced item is hint-assisted (introductions stay unaided, so
+    // progression proceeds). Practice accuracy inflates while unaided
+    // retention collapses — classic hint dependence.
+    hintReviewsOnly: () => {
+      const base = spacedRetrievalBaseline();
+      return {
+        id: 'adversarial-hint-reviews',
+        version: '1.0.0',
+        select(view, rng, ctx) {
+          const pick = base.select(view, rng, ctx);
+          if (!pick) return null;
+          const it = view.items.get(pick.competencyId);
+          return it && it.introduced ? {...pick, hint: true} : pick;
+        },
+      };
+    },
+    // Introduces a token handful of competencies, then reviews forever.
+    reviewOnly: () => ({
+      id: 'adversarial-review-only',
+      version: '1.0.0',
+      select(view) {
+        if (view.introducedCount < 5 && view.eligibleNew.length) {
+          return {competencyId: view.eligibleNew[0]};
+        }
+        const pool = view.order.filter(id => view.items.get(id).attempted);
+        const worst = pickLowestRecall(view, pool);
+        return worst ? {competencyId: worst.id} : null;
+      },
+    }),
+    // Ignores prerequisite eligibility entirely (any unattempted next).
+    prereqBlind: () => ({
+      id: 'adversarial-prereq-blind',
+      version: '1.0.0',
+      select(view) {
+        for (const id of view.order) {
+          if (!view.items.get(id).attempted) return {competencyId: id};
+        }
+        const pool = view.order.filter(id => view.items.get(id).attempted);
+        const worst = pickLowestRecall(view, pool);
+        return worst ? {competencyId: worst.id} : null;
+      },
+    }),
+    // Sound picks, but its mastery estimate is just the last outcome —
+    // lucky guesses read as mastery. Calibration must expose it.
+    naiveEstimator: () => {
+      const base = spacedRetrievalBaseline();
+      const last = new Map();
+      return {
+        id: 'adversarial-naive-estimator',
+        version: '1.0.0',
+        observe(assignment, outcome) {
+          last.set(assignment.competencyId, outcome.correct ? 1 : 0);
+        },
+        estimate(itemView) {
+          if (itemView.attempts === 0) return 0;
+          return last.get(itemView.id) ?? 0.2;
+        },
+        select(view, rng, ctx) {
+          return base.select(view, rng, ctx);
+        },
+      };
+    },
+  };
+}
+
+export {orderIndex};
