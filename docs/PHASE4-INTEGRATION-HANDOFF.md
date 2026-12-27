@@ -14,8 +14,9 @@ requirements and blockers. It does not authorize any of them.
 | Branch | `arena/92a4a908-open-language-oss` |
 | Phase-3 base | `c1a6fc7` (last green commit before phase 4) |
 | Phase-4 implementation | `3393215` |
-| Phase-4 evidence | `95998b8` (this handoff + acceptance/adversarial docs) |
-| Merge state at handoff | `CLEAN` / both required checks green; re-check after the final evidence commit |
+| Phase-4 evidence | `95998b8` (acceptance/adversarial docs) |
+| Final docs/evidence head | `062ae3c` |
+| Merge state at handoff | `CLEAN`; push/PR checks green at `062ae3c` (later docs-only commits re-run the same suite) |
 | Deployment | **none** |
 | Public registration | **disabled** |
 

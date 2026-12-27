@@ -67,9 +67,9 @@ Residual friction, reported rather than hidden:
 
 The same command runs in the `clean-acceptance` CI job. It exports the checkout
 HEAD, performs its own `npm ci`, and uploads the JSON report. At evidence commit
-`95998b8`, push run `52164973575` and PR run `52164977444` both passed, with the
-`clean-acceptance` job successful; the final docs commit re-runs the same job.
-No deployment or merge is implied.
+`95998b8`, push run `52164973575` and PR run `52164977444` passed; at final head
+`062ae3c`, push run `52165169854` and PR run `52165174835` passed, both with the
+`clean-acceptance` job successful. No deployment or merge is implied.
 
 Related: [MCP-LAUNCH-PACKAGE.md](MCP-LAUNCH-PACKAGE.md),
 [PHASE4-TEN-ASSIGNMENTS.md](PHASE4-TEN-ASSIGNMENTS.md),
