@@ -1,7 +1,7 @@
 # Phase 4 — fresh-contributor acceptance report
 
 Status: **PASS (local, exported HEAD)** · 11/11 steps · 9 seconds
-Source: `git archive HEAD` of `3393215` (phase-4 implementation commit)
+Source: `git archive HEAD` of `3393215` (phase-4 implementation commit); re-run by CI `clean-acceptance` on the final branch head
 Node `v22.22.3` · no `.git`, no `node_modules`, no untracked files.
 Report artifact: `work/acceptance/clean-checkout.json` (gitignored).
 
@@ -66,8 +66,9 @@ Residual friction, reported rather than hidden:
 ## Reproduce / CI
 
 The same command runs in the `clean-acceptance` CI job. It exports the checkout
-HEAD, performs its own `npm ci`, and uploads the JSON report. A CI pass is
-recorded in `STATUS.md` with the exact run id after the final evidence commit.
+HEAD, performs its own `npm ci`, and uploads the JSON report. At evidence commit
+`95998b8`, push run `52164973575` and PR run `52164977444` both passed, with the
+`clean-acceptance` job successful; the final docs commit re-runs the same job.
 No deployment or merge is implied.
 
 Related: [MCP-LAUNCH-PACKAGE.md](MCP-LAUNCH-PACKAGE.md),

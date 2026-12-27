@@ -13,7 +13,8 @@ requirements and blockers. It does not authorize any of them.
 | PR | [#3](https://github.com/Fonterwastaken/open-language-oss/pull/3) |
 | Branch | `arena/92a4a908-open-language-oss` |
 | Phase-3 base | `c1a6fc7` (last green commit before phase 4) |
-| Phase-4 implementation | the first phase-4 commit after `c1a6fc7` (docs and evidence follow in later commits on the same branch) |
+| Phase-4 implementation | `3393215` |
+| Phase-4 evidence | `95998b8` (this handoff + acceptance/adversarial docs) |
 | Merge state at handoff | `CLEAN` / both required checks green; re-check after the final evidence commit |
 | Deployment | **none** |
 | Public registration | **disabled** |
