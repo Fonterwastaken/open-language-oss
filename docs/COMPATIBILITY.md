@@ -56,6 +56,27 @@ made deliberately in both places in the same release cycle (see
 - Mastered ≠ demonstrated: `demonstrated` requires ≥2 unassisted correct
   answers on ≥2 distinct exercises. Confidence `< 0.7` records unverified
   exposure only. Guided/probe/spelling-supplied tasks never grant mastery.
+- Audio attempts retain their observed modality. Listening advances only from
+  matching authored practice choices. Pronunciation advances only when a
+  `humanReview` attestation is bound to the learner, event, reviewer, review
+  time, and decision **and** the projection receives a trusted
+  `EvidenceTrust.verifyHumanReview` callback. A transported review object is
+  preserved but is not itself authentication; without that verifier it remains
+  an unverified attempt. The server reviewer endpoint creates the backing
+  review record, and ordinary event pushes cannot forge one. Backup and session
+  restore preserve the committed attestation, including a review that arrives
+  after a draft was saved.
+- Reviewer provisioning is server-side and out-of-band:
+  `platform(path, pack, {reviewerTokens: [operatorToken]})` creates a
+  reviewer-only identity; learner account creation never accepts a reviewer
+  role. A reviewer calls `POST /api/reviews` with
+  `{learnerId, eventId, correct}` and the reviewer bearer token. The response
+  event contains the bound `humanReview`. Server-side projections can use
+  `{verifyHumanReview: event => api.verifyReview(learnerId, event)}` as the
+  trust adapter. Reviewer tokens are secrets and must not be committed. The
+  D1 cloud normalizer also rejects `humanReview` unless its host supplies a
+  matching `verifyReview` callback; no hosted reviewer verifier is configured
+  by default.
 - Answer matching is a finite authored answer bank with documented
   normalization (NFKC, pack-level case/punctuation folding, Hanzi spacing).
   It is not semantic or speaking assessment; unmatched contextual replies

@@ -101,9 +101,11 @@ version changes are caught by `validatePack` and the export snapshot.
 ## 2026-12-27 phase-2 divergence note
 
 `packages/learning-runtime/src/index.ts` now carries the upstream anti-starvation
-`rankCandidates` change (commit `eef67dd`) that is not yet in Core `main`. To keep
-the release branch's scheduler behaviour and its regression tests, the file is
-listed as OSS-canonical in `docs/SHARED-SOURCES.json` and is not content-compared
-against Core. The remaining 25 shared files are still compared. This is a
-documented transitional divergence, not permission to edit other shared files;
-it should be removed when Core is archived or receives the same change.
+`rankCandidates` change (commit `eef67dd`) that is not yet in Core `main`.
+`packages/learning-runtime/src/session.ts` is also OSS-canonical for the
+authenticated audio-review restore contract approved on 2026-12-27. Both files
+are listed in `docs/SHARED-SOURCES.json` and are not content-compared against
+Core; the remaining 24 shared files are still compared. Core must receive the
+same changes before either file can rejoin `sharedFiles`. This is a documented
+transitional divergence, not permission to edit other shared files; it should
+be removed when Core is archived or receives the same changes.

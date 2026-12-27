@@ -4,7 +4,7 @@ import {mergeJournal} from '../../storage/src/index.js';
 import {readCaptures,type Capture} from './environment.js';
 import {readEvents,type LabPack,type LabEvent} from '../../speech-core/src/lab.js';
 export type ProgressBackup={schemaVersion:2;packId:string;events:Evidence[];captures:Capture[];labEvents:LabEvent[];labExposures:string[];assessmentExposures:string[]};
-const fields=new Set(['id','packId','packVersion','exerciseId','at','correct','hintsUsed','durationMs','policyVersion','confidence','errorIds','observedModality','responseForm']);
+const fields=new Set(['id','packId','packVersion','exerciseId','at','correct','hintsUsed','durationMs','policyVersion','confidence','errorIds','observedModality','responseForm','humanReview']);
 export function readBackup(raw:unknown,pack:Pack,lab?:LabPack,now=Date.now()):ProgressBackup{
  if(!raw||typeof raw!=='object')throw Error('Invalid progress file');const b=raw as Record<string,unknown>;
  if(![1,2].includes(b.schemaVersion as number)||(b.schemaVersion===2&&b.packId!==pack.id))throw Error('This backup belongs to a different language or format.');

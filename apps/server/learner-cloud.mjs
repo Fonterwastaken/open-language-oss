@@ -27,11 +27,13 @@ async function body(req){
  const bytes=new Uint8Array(n);let at=0;for(const c of chunks){bytes.set(c,at);at+=c.length}
  return JSON.parse(new TextDecoder().decode(bytes));
 }
-export function normalizeCloudSnapshot(raw,pack,readBackup,now=Date.now()){
+export function normalizeCloudSnapshot(raw,pack,readBackup,now=Date.now(),verifyReview=()=>false){
  if(!raw||typeof raw!=='object'||Array.isArray(raw)||Object.keys(raw).some(k=>!['events','sessions','captures','assessmentExposures'].includes(k)))throw Error('Invalid progress snapshot');
  if(!Array.isArray(raw.events)||raw.events.length>3000||!Array.isArray(raw.sessions)||raw.sessions.length>3000||!Array.isArray(raw.captures)||!Array.isArray(raw.assessmentExposures))throw Error('Progress exceeds beta storage limits');
  if(raw.captures.some(c=>!c||typeof c!=='object'||Object.keys(c).some(k=>!['unitId','at'].includes(k))))throw Error('Invalid saved vocabulary fields');
  const b=readBackup({schemaVersion:2,packId:pack.id,events:raw.events,captures:raw.captures,assessmentExposures:raw.assessmentExposures},pack,undefined,now);
+ const canVerify=typeof verifyReview==='function'?verifyReview:()=>false;
+ if(b.events.some(e=>e.humanReview&&!canVerify(e)))throw Error('Unverified human-review attestation. Nothing was imported.');
  const ids=new Set(b.events.map(e=>e.id)),allowed=['id','endedAt','policy','endReason','attempts','independent','assisted','notMatched','unverified','newDemonstrated','activeMs','mode'];
  const policies=['foundation-1','acquisition-2','acquisition-3','acquisition-4','acquisition-5','control-1'];
  const sessions=raw.sessions.map(s=>{
@@ -53,11 +55,11 @@ function encodedRows(records){return JSON.stringify(records.map(r=>({kind:r.kind
 function splitRows(rows){const out=[];let chunk=[];for(const row of rows){const next=[...chunk,row];if(chunk.length&&(next.length>PAGE||encode.encode(encodedRows(next)).length>MAX_BATCH_BYTES)){out.push(chunk);chunk=[]}chunk.push(row);if(encode.encode(encodedRows(chunk)).length>MAX_BATCH_BYTES)throw Error('Sync record exceeds safe storage batch')}if(chunk.length)out.push(chunk);return out}
 const insertRows="INSERT INTO learner_progress_records(account_id,kind,record_key,payload) SELECT ?,json_extract(value,'$.kind'),json_extract(value,'$.key'),json_extract(value,'$.payload') FROM json_each(?) WHERE 1 ON CONFLICT(account_id,kind,record_key) DO UPDATE SET payload=excluded.payload";
 async function migrated(db,id){return !!await sql(db,'SELECT account_id FROM learner_sync_v2 WHERE account_id=?',id).first()}
-async function ensureV2(db,id,pack,readBackup,now){
+async function ensureV2(db,id,pack,readBackup,now,verifyReview){
  if(await migrated(db,id))return;
  for(let attempt=0;attempt<5;attempt++){
   const old=await sql(db,'SELECT snapshot,revision FROM learner_accounts WHERE id=?',id).first();if(!old)throw Error('Account no longer exists');
-  const snapshot=normalizeCloudSnapshot(JSON.parse(old.snapshot),pack,readBackup,now);
+  const snapshot=normalizeCloudSnapshot(JSON.parse(old.snapshot),pack,readBackup,now,verifyReview);
   const rows=recordsOf(snapshot);
   const guard=" AND EXISTS(SELECT 1 FROM learner_accounts WHERE id=? AND revision=?) AND NOT EXISTS(SELECT 1 FROM learner_sync_v2 WHERE account_id=?)";
   const guarded=insertRows.replace("WHERE 1","WHERE 1"+guard);
@@ -67,7 +69,7 @@ async function ensureV2(db,id,pack,readBackup,now){
  }
  throw Error('Concurrent migration. Retry sync.');
 }
-async function normalizeChunk(db,id,records,pack,readBackup,now){
+async function normalizeChunk(db,id,records,pack,readBackup,now,verifyReview){
  if(!Array.isArray(records)||records.length>PAGE)throw Error('Invalid sync batch');
  const snapshot=empty(),seen=new Set();
  for(const r of records){
@@ -81,7 +83,7 @@ async function normalizeChunk(db,id,records,pack,readBackup,now){
  }
  const sessionIds=snapshot.sessions.map(s=>s.id).filter(k=>!snapshot.events.some(e=>e.id===k));
  const refs=sessionIds.length?(await sql(db,"SELECT payload FROM learner_progress_records WHERE account_id=? AND kind='event' AND record_key IN (SELECT value FROM json_each(?))",id,JSON.stringify(sessionIds)).all()).results.map(r=>JSON.parse(r.payload)):[];
- const normalized=normalizeCloudSnapshot({...snapshot,events:[...snapshot.events,...refs]},pack,readBackup,now);
+ const normalized=normalizeCloudSnapshot({...snapshot,events:[...snapshot.events,...refs]},pack,readBackup,now,verifyReview);
  // Validation checks all related events, but only the caller's chunk is inserted.
  const allowed=new Set(records.map(r=>r.kind+'|'+r.key));
  const out=recordsOf(normalized).filter(r=>allowed.has(r.kind+'|'+r.key));
@@ -89,7 +91,7 @@ async function normalizeChunk(db,id,records,pack,readBackup,now){
  return out;
 }
 
-export function cloudHandler({db,pack,readBackup,validateActivity,clock=Date.now}){
+export function cloudHandler({db,pack,readBackup,validateActivity,clock=Date.now,verifyReview}){
  const now=()=>clock();
  const find=async req=>{
   const token=(req.headers.get('Cookie')||'').split(';').map(x=>x.trim()).find(x=>x.startsWith(SESSION+'='))?.slice(SESSION.length+1);
@@ -182,9 +184,9 @@ export function cloudHandler({db,pack,readBackup,validateActivity,clock=Date.now
 
    if(path==='sync-v2'&&method==='POST'){
     let data;try{data=await body(req);if(data?.accountId!==account.id)return reply(409,{error:'Account changed. Nothing was uploaded.'});if(!['push','pull'].includes(data.action))throw Error('Invalid sync action');}catch(e){return reply(400,{error:e.message})}
-    try{await ensureV2(db,account.id,pack,readBackup,now())}catch(e){return reply(503,{error:'Sync upgrade unavailable. Local progress stays on this device.'})}
+    try{await ensureV2(db,account.id,pack,readBackup,now(),verifyReview)}catch(e){return reply(503,{error:'Sync upgrade unavailable. Local progress stays on this device.'})}
     if(data.action==='push'){
-     let incoming;try{incoming=await normalizeChunk(db,account.id,data.records,pack,readBackup,now())}catch(e){return reply(400,{error:e.message||'Invalid sync records'})}
+     let incoming;try{incoming=await normalizeChunk(db,account.id,data.records,pack,readBackup,now(),verifyReview)}catch(e){return reply(400,{error:e.message||'Invalid sync records'})}
      try{if(incoming.length){const encoded=encodedRows(incoming);if(encode.encode(encoded).length>MAX_BATCH_BYTES)throw Error('Batch exceeds storage limit');await sql(db,insertRows,account.id,encoded).run()}}catch(e){return reply(409,{error:'Conflicting or unavailable progress batch. No records in this batch were overwritten.'})}
      return reply(200,{accountId:account.id,accepted:incoming.length});
     }
@@ -195,11 +197,11 @@ export function cloudHandler({db,pack,readBackup,validateActivity,clock=Date.now
    if(path==='sync'&&method==='POST'){
     if(await migrated(db,account.id).catch(()=>false))return reply(409,{error:'Update Open Language before syncing. Local progress is preserved.'});
     let incoming;
-    try{const data=await body(req);if(data?.accountId!==account.id)return reply(409,{error:'Account changed. Nothing was uploaded.'});incoming=normalizeCloudSnapshot(data.snapshot,pack,readBackup,now())}catch(e){return reply(400,{error:e.message||'Invalid progress'})}
+    try{const data=await body(req);if(data?.accountId!==account.id)return reply(409,{error:'Account changed. Nothing was uploaded.'});incoming=normalizeCloudSnapshot(data.snapshot,pack,readBackup,now(),verifyReview)}catch(e){return reply(400,{error:e.message||'Invalid progress'})}
     for(let i=0;i<5;i++){
      const row=await sql(db,'SELECT snapshot,revision FROM learner_accounts WHERE id=?',account.id).first();
      if(!row)return reply(401,{error:'Account no longer exists'});
-     let merged;try{merged=normalizeCloudSnapshot(merge(JSON.parse(row.snapshot),incoming),pack,readBackup,now())}catch(e){return reply(409,{error:e.message||'Progress conflict'})}
+     let merged;try{merged=normalizeCloudSnapshot(merge(JSON.parse(row.snapshot),incoming),pack,readBackup,now(),verifyReview)}catch(e){return reply(409,{error:e.message||'Progress conflict'})}
      const json=JSON.stringify(merged);
      if(json===row.snapshot)return reply(200,{accountId:account.id,snapshot:merged});
      let updated;try{updated=await sql(db,'UPDATE learner_accounts SET snapshot=?,revision=revision+1 WHERE id=? AND revision=? AND NOT EXISTS(SELECT 1 FROM learner_sync_v2 WHERE account_id=?)',json,account.id,row.revision,account.id).run()}catch(e){if(!String(e).includes('no such table'))throw e;updated=await sql(db,'UPDATE learner_accounts SET snapshot=?,revision=revision+1 WHERE id=? AND revision=?',json,account.id,row.revision).run()}

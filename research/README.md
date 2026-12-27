@@ -146,10 +146,13 @@ run with the normal suite: `npm test`.
    `listening`/`pronunciation` competencies. The OSS projection now
    records attempts without treating unverified/mismatched audio as
    mastery or confirmed failure; matching authored listening choices can
-   advance listening, while pronunciation remains exposure-only until a
-   separately validated trusted-review path exists. The benchmark fixture
-   still maps pronunciation to production modality to isolate scheduling
-   dynamics. See `tests/audio-evidence.test.mjs` and `METHODOLOGY.md`.
+   advance listening. Pronunciation remains exposure-only unless a trusted
+   verifier validates an authenticated reviewer attestation; the local server
+   test covers reviewer provisioning, event binding, restore, backup, and
+   forged-push rejection. This is not hosted audio acceptance or linguistic
+   validation. The benchmark fixture still maps pronunciation to production
+   modality to isolate scheduling dynamics. See `tests/audio-evidence.test.mjs`
+   and `METHODOLOGY.md`.
 
 ## Documents
 

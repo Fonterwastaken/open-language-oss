@@ -9,7 +9,7 @@ import {classifyResponse,dimensionRank} from '../../learning-runtime/src/knowled
 import {planGuidedCourse,activeLesson,validCourseFocus,reviewCandidates,courseDemonstrated} from './curriculum.js';
 import {courseEligible,courseCandidates} from './course.js';
 import type {Pack,Exercise} from '../../language-ir/src/index.js';
-import {EvidenceProjection,replay,rankCandidates,evaluateDetailed,assessmentCandidates,summarize,demonstrated,POLICY_VERSION,CONTROL_POLICY,validateEvidence,invalidatedEvidence,type Evidence} from '../../learning-runtime/src/index.js';
+import {EvidenceProjection,replay,rankCandidates,evaluateDetailed,assessmentCandidates,summarize,demonstrated,POLICY_VERSION,CONTROL_POLICY,validateEvidence,invalidatedEvidence,type Evidence,type EvidenceTrust} from '../../learning-runtime/src/index.js';
 import {snapshot,restore,type SessionItem,type SessionDraft} from '../../learning-runtime/src/session.js';
 import {canonicalEvent,type EventStore} from '../../storage/src/index.js';
 export const MINUTES=[5,10,15,20] as const;
@@ -30,8 +30,8 @@ export class Journey{
  guidedCourse=false;
  assessmentExposureJournal?:Journal; assessmentExposures:string[]=[]; focusTopic:string|undefined; planLessonId:string|undefined;
  activityMarkers:SessionActivityMarker[]=[];captures:Capture[]=[]; policy:Policy=POLICY_VERSION; sessionSink?:(record:SessionRecord)=>void; private feedbackStarted:number|null=null;private pauseAfterCommit=false; events:Evidence[]=[]; item:SessionItem|null=null; mode:Mode='practice';paused=false;budgetMs=600000;activeMs=0;initialDemonstrated:string[]=[];eventIds:string[]=[];summary:Summary|null=null;busy=false;error='';private projection?:EvidenceProjection;private eventIdsIndex=new Map<string,Evidence>();
- constructor(readonly pack:Pack,readonly store:EventStore,readonly journal:Journal,readonly clock:()=>number=Date.now,readonly uuid:()=>string=()=>globalThis.crypto.randomUUID()){}
- get state(){return (this.projection??=new EvidenceProjection(this.pack,this.events)).state}
+ constructor(readonly pack:Pack,readonly store:EventStore,readonly journal:Journal,readonly clock:()=>number=Date.now,readonly uuid:()=>string=()=>globalThis.crypto.randomUUID(),readonly trust:EvidenceTrust={}){}
+ get state(){return (this.projection??=new EvidenceProjection(this.pack,this.events,this.trust)).state}
  get stats(){return summarize(this.pack,this.state,this.clock())}
  get elapsed(){return this.activeMs+(this.item&&!this.paused?(this.item.feedback&&this.feedbackStarted!==null?activeDelta(this.feedbackStarted,this.clock()):!this.item.pending?activeDelta(this.item.started,this.clock()):0):0)}
  get count(){return this.eventIds.length}

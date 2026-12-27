@@ -16,9 +16,10 @@ copying private assets into the public repos.
 
 ## What the public side now guarantees
 
-1. **Shared-source identity.** The 25 content-compared shared files are
-   checked against Core; `packages/learning-runtime/src/index.ts` is
-   OSS-canonical pending the recorded Core synchronization decision. Guard:
+1. **Shared-source identity.** The 24 content-compared shared files are
+   checked against Core; `packages/learning-runtime/src/index.ts` and
+   `packages/learning-runtime/src/session.ts` are OSS-canonical pending the
+   recorded Core synchronization decisions. Guard:
    `npm run sync:check -- --core <other-repo-path>` must exit `0`.
    See [PUBLIC-REPOSITORIES.md](PUBLIC-REPOSITORIES.md) for the per-package
    canonical-copy decision.
@@ -86,7 +87,7 @@ copying private assets into the public repos.
    distinction are already integrated. Keep `source-manifest.json` regenerated
    after intentional source changes; do not rewrite shared-file EOF whitespace
    merely to make a comparison pass.
-6. **OSS-only modules** (the current sync reports 82 OSS-only files, including
+6. **OSS-only modules** (the current sync reports 83 OSS-only files, including
    the `learner-experience` extensions such as `domain-dialogues.ts` and
    `domain-reading.ts`): add a per-record provenance registry before any of
    them power contributor tasks or further redistribution. Promotion into `open-language-core` additionally requires

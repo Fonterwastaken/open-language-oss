@@ -3,8 +3,9 @@
 ## Scope and evidence boundary
 
 This is a status report for `Fonterwastaken/open-language-oss`, branch
-`arena/685a5f08-open-language-oss`, based on integration commit `7952703`.
-It is not a release certificate. Local deterministic checks, simulations,
+`arena/685a5f08-open-language-oss`, based on integration commit `7952703`
+plus the authenticated audio-review corrections in PR #4. It is not a release
+certificate. Local deterministic checks, simulations,
 and synthetic MCP lifecycles are reported separately from hosted, private,
 browser, linguistic, and human evidence.
 
@@ -25,29 +26,31 @@ Status labels are **PASS**, **PARTIAL**, **FAIL**, **BLOCKED**, and
 | Integration branch | **PASS (local)** | Work is confined to `arena/685a5f08-open-language-oss`; no production branch, visibility, registration, archive, or history operation was performed. |
 | Existing OSS PRs | **BLOCKED** | #1 and #2 have historical failed checks; #3 has a historical passing check. These are not checks for the new integration commit. Review and merge only after the new PR is green. |
 | Core PR #6 | **BLOCKED** | Owner/Core-maintainer disposition is still required: merge with attribution or close as superseded by the OSS-native retrieval/transfer tests. No Core change was made. |
-| Integration PR | **OPEN / CI PASS** | PR #4, `https://github.com/Fonterwastaken/open-language-oss/pull/4`, from this integration branch. Pull-request run `52165027561` and push run `52165023811` both passed; mergeable, but still requires owner review. |
+| Integration PR | **OPEN** | PR #4, `https://github.com/Fonterwastaken/open-language-oss/pull/4`, from this integration branch. Current-head CI and owner review are required; do not merge until the checks on the reviewed head are green. |
 
 ## Implemented fixes and regression coverage
 
 | Area | Status | Evidence |
 | --- | --- | --- |
-| Audio evidence projection | **PASS (safety fix)** | `packages/learning-runtime/src/index.ts` now validates `listening`/`pronunciation` modalities instead of silently dropping every audio attempt. Matching authored listening practice choices can advance listening. Mismatched, low-confidence, assessment, and pronunciation events remain unverified attempts; they do not create mastery or a confirmed failure. Audio-labelled events cannot advance a mixed exercise's written competency. |
-| Pronunciation integrity | **PASS (guard) / BLOCKED (review path)** | A client-supplied review label cannot manufacture pronunciation mastery. Trusted pronunciation review must remain in the separately validated lab workflow; that trusted lab-to-scheduler path is not integrated. |
-| Sync boundary | **PASS (local)** | The OSS server API accepts the runtime's `responseForm` field. `tests/audio-evidence.test.mjs` verifies replay, backup, mixed-modality isolation, self-attestation resistance, and an in-memory sync API push. |
+| Audio evidence projection | **PASS (safety fix)** | `packages/learning-runtime/src/index.ts` validates `listening`/`pronunciation` modalities instead of silently dropping audio attempts. Matching authored listening practice choices can advance listening. Mismatched, low-confidence, assessment, and unverified pronunciation events remain attempts; they do not create mastery or a confirmed failure. Audio-labelled events cannot advance a mixed exercise's written competency. |
+| Pronunciation integrity | **PASS (local authenticated-review contract) / BLOCKED (hosted review)** | `humanReview` binds learner, event, reviewer, review time, and decision. Replay fails closed unless `EvidenceTrust.verifyHumanReview` is supplied. The server provisions reviewer tokens out-of-band, accepts decisions only through reviewer-only `/api/reviews`, and rejects forged or altered review fields on ordinary event pushes. The original learner `correct` value is not rewritten; a trusted reviewer decision is applied only to pronunciation. |
+| Restore, backup, and sync | **PASS (local)** | `session.ts` merges a late committed review into a saved pending draft and rejects conflicting draft reviews. `backup.ts` preserves `humanReview`; the server validates it against the exact review record, and the D1 cloud normalizer fails closed unless its host supplies a matching verifier. `tests/audio-evidence.test.mjs` covers these paths, mixed-modality isolation, self-attestation resistance, and sync pushes. |
 | Narrow session lifecycle | **PASS (Journey)** | `tests/session-lifecycle.test.mjs` verifies that the production Journey finishes an exhausted narrow session with `endReason: exhausted`, does not invent a fallback, and can start a clean session. The bare benchmark adapter's deliberate stall characterization remains unchanged. |
-| Documentation | **PASS** | `research/METHODOLOGY.md`, `research/README.md`, and the benchmark adapter comments now distinguish the historical audio skip from the current safety guard and from audio launch acceptance. |
+| Documentation | **PASS** | `research/METHODOLOGY.md`, `research/README.md`, `docs/COMPATIBILITY.md`, and the sync contract now distinguish the historical audio skip, the authenticated review contract, and the remaining hosted/launch boundaries. |
 
-No residual-starvation ranking constant, exposure target, drift guard, or
-existing counterexample assertion was changed to obtain a green result.
+No residual-starvation ranking constant, exposure target, or existing audio
+counterexample assertion was weakened. The sync contract change is the
+explicitly approved `session.ts` ownership change; Core must receive the same
+restore change before that file can rejoin `sharedFiles`.
 
 ## Scheduler regression and independent benchmark evidence
 
 ### Current deterministic checks
 
-- `npm test`: **148/148 PASS** (local, final runtime).
-- `npm run sync:check -- --core .core-sibling`: **PASS**; 25 shared files
+- `npm test`: **154/154 PASS** (local, final runtime).
+- `npm run sync:check -- --core .core-sibling`: **PASS**; 24 shared files
   compared against a read-only Core checkout, with EOF-whitespace
-  normalization only.
+  normalization only; 83 OSS-only files and 94 manifest digests.
 - `npm run provenance` and `npm run provenance:release`: **PASS**; 19 records,
   36 educational surfaces, 7 tracked binary/media assets, 0 unresolved and 0
   prohibited records.
@@ -94,10 +97,12 @@ session-end test does not prove durable learning.
 
 | Item | Status | Evidence / limitation |
 | --- | --- | --- |
-| Audio evidence safety | **PASS (unit/integration)** | Six audio regression tests pass, including mixed-modality and sync-boundary cases. |
-| Reviewed pronunciation material | **BLOCKED** | No independently reviewed pronunciation assets or trusted lab-to-scheduler review path were verified. Synthetic audio and ASR output are not pronunciation-accuracy evidence. |
+| Audio evidence safety | **PASS (unit/integration)** | Twelve focused audio regressions pass, including mixed-modality, authenticated-review, restore, backup, assisted-response, and forged-push cases. |
+| Authenticated review path | **PASS (local synthetic server) / BLOCKED (hosted)** | Reviewer tokens are provisioned out-of-band in the local API test; no hosted reviewer account, reviewer UI, or production review workflow was verified. |
+| Reviewed pronunciation material | **BLOCKED** | No independently reviewed pronunciation assets or human linguistic review were verified. Synthetic audio and ASR output are not pronunciation-accuracy evidence. |
 | Chromium/WebKit browser acceptance | **BLOCKED** | No current Chromium or WebKit run was performed in this workspace. Historical audio queue, stale-callback, and lesson-geometry claims require a fresh run against the actual hosted DOM and assets. |
 | Hosted audio completion | **BLOCKED** | The private app and its 4,503-asset claim were not accessible or verified here. No audio blobs were added to Git. |
+| Mobile generated runtime | **BLOCKED** | Tracked `apps/mobile/generated` copies predate the current runtime and were not wholesale regenerated or mobile-tested in this narrow change. An owner-approved regeneration/mobile check remains required before mobile audio release. |
 
 ## Curriculum and provenance
 
@@ -140,8 +145,9 @@ deleting Durable Object state. No rollback was executed.
 ## Owner approvals and executable handoffs
 
 1. **OSS/Core maintainers:** review and dispose OSS PRs #1–#3 and Core PR #6;
-   review this integration PR and its CI. Do not merge unreviewed external
-   code.
+   review this integration PR and its CI. Port the approved `session.ts`
+   late-review restore change to Core before it rejoins `sharedFiles`. Do not
+   merge unreviewed external code.
 2. **Arena 1 / scheduler owner:** evaluate F1–F4 with the independent
    coverage/competence funnel and chain/frontier cases. Approve any production
    policy separately; simulations alone are not deployment evidence.
@@ -160,6 +166,10 @@ deleting Durable Object state. No rollback was executed.
    and linguistic review evidence separately.
 7. **Lab/privacy owner:** approve hosted auth, onboarding, activity retention,
    and deployment before a public Lab preview.
+8. **Reviewer operator:** provision revocable reviewer tokens out-of-band,
+   keep learner accounts unable to self-review, and verify the hosted
+   `/api/reviews` path plus independent reviewer identities before any hosted
+   pronunciation review is enabled.
 
 ## Five separate launch decisions
 
@@ -168,7 +178,7 @@ deleting Durable Object state. No rollback was executed.
 | Public open-source developer launch | **PARTIAL — source preview only** | Local tests, provenance, sync, demos, and synthetic contributor lifecycle pass. Hosted preview/deployment is not ready, and residual scheduler findings must remain prominent. This is not a production learner launch. |
 | Invite-only hosted MCP pilot | **BLOCKED** | Local synthetic lifecycle passes; hosted health/auth and independent-client evidence plus maintainer credentials are missing. |
 | Public MCP contributor launch | **NO-GO / BLOCKED** | Public registration is intentionally closed and hosted/privacy/abuse review is incomplete. |
-| Mandarin learner beta | **NO-GO / BLOCKED** | Full curriculum rights, reviewed audio, current browser acceptance, trusted pronunciation path, and durable scheduler behavior are not established. No efficacy claim is made. |
+| Mandarin learner beta | **NO-GO / BLOCKED** | Full curriculum rights, reviewed audio, current browser acceptance, hosted reviewer provisioning, and durable scheduler behavior are not established. The local authenticated-review contract is not a launch approval. No efficacy claim is made. |
 | Public Lab developer preview | **PARTIAL — local read-only only / hosted BLOCKED** | The synthetic read-only Lab demo passes; hosted auth, onboarding, activity, privacy, and deployment are not verified. |
 
 ## Reproduction commands

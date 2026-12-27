@@ -54,6 +54,9 @@ production learner UI, a hosted Lab, human evidence or deployment.
 - In-process contributor lifecycle to staged acceptance.
 - Lab snapshot/public-task redaction and static read-only view.
 - Scientific phase-1 checks remain green.
+- Modality-safe audio evidence and the local authenticated reviewer-attestation
+  contract, including restore/backup/server regressions (synthetic server only;
+  no reviewed audio assets or hosted review workflow).
 
 ## Experimental
 
