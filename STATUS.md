@@ -19,7 +19,7 @@ published curriculum; coverage is not mastery.
 | 9 | Functional read-only Lab developer preview | **PASS** | `apps/lab-explorer/` snapshot v2; six programs, coverage, tasks, gaps, evidence, verification, human+agent entry points; activity empty |
 | 10 | Complete Factory CLI with integration tests | **PASS** | `scripts/factory-cli.mjs`; init/inspect/validate/analyze/gaps/tasks/provenance/prepare/submit-dry-run/readiness/lab; `tests/factory-phase3.test.mjs` |
 | 11 | Permanent autonomous operating procedure | **PASS** | `AGENTS.md`, `ROADMAP.md` F3, this status, `docs/{MCP-ONBOARDING,VERIFICATION,LANGUAGE-PROGRAMS,CORPUS-INTELLIGENCE,GRAPH-EXPANSION,FACTORY-CLI,PHASE3-DELIVERY}.md` |
-| 12 | Automated tests, CI evidence, provenance gates | **PASS** | `npm test` (see evidence), `language:verify`, `tasks:check`, `graph:check`, `lab:check`, `npm run provenance`; CI updated; run id recorded in the PR/delivery report |
+| 12 | Automated tests, CI evidence, provenance gates | **PASS** | `npm test` 122/122; `language:verify`, `tasks:check`, `graph:check`, `lab:check`, `provenance`; CI runs `52163528993` (push) and `52163534821` (PR) both SUCCESS |
 | 13 | Exact hosted deployment requirements | **PASS (documented, not deployed)** | `docs/PHASE3-DELIVERY.md` §Deployment: services, env, auth, storage, privacy, observability, rollout gates |
 | 14 | Remaining scientific/linguistic limitations | **PASS (documented)** | No L1 linguistic review, L4 learner evidence, reviewed audio, hosted Lab/auth, production write, or claim of complete courses |
 

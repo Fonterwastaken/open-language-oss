@@ -200,8 +200,10 @@ sync:check           PASS (25 shared, 86 OSS-only, 98 manifest files)
 
 CI (GitHub Actions) adds `language:verify`, `tasks:check`, `graph:check`,
 `lab:check` and `demo:factory` to the existing test/demo/science/language/
-provenance/contributor/sync steps. **CI run evidence:** see the PR #3 checks
-after the phase-3 push; local results are not substituted for a CI pass.
+provenance/contributor/sync steps. **CI evidence:** push run `52163528993` and
+PR run `52163534821` both completed with SUCCESS; every step above is green,
+including the transitional Core drift guard. Local results are not substituted
+for a CI pass.
 
 New tests: `tests/factory-phase3.test.mjs` (registry, corpus, expansion, tasks,
 verification, leakage, MCP tools, demo, Lab, CLI).
