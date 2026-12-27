@@ -107,6 +107,12 @@ export function runSimulation({
     const comp = curriculum.byId.get(raw.competencyId);
     const obsBefore = estimator.get(raw.competencyId);
     const isReview = obsBefore.attempts > 0;
+    // Assessment-leakage guard (P1.4): policies may only train on the
+    // fixture's trained variants. A pick naming a held-out transfer
+    // variant is a benchmark-integrity violation, not a strategy.
+    if (raw.variant !== undefined && !curriculum.trainedVariants.includes(raw.variant)) {
+      throw new RangeError(`runSimulation: policy '${policy.id}' picked held-out variant '${raw.variant}' for ${raw.competencyId} (assessment leakage)`);
+    }
     const variant = raw.variant
       ?? curriculum.trainedVariants[obsBefore.attempts % curriculum.trainedVariants.length];
     const mode = raw.mode ?? comp.modality;

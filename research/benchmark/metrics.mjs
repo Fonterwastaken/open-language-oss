@@ -65,6 +65,20 @@ export function computeMetrics({
   let eligibleStarvedCount = 0;
   let peakMasteredCount = 0;
   let reviewStarvedCount = 0;
+  // Coverage-vs-competence funnel (P0.3). Stages are nested by construction
+  // except the cross-modality transfer probe, reported alongside:
+  //   exposed -> attempted -> understood -> independently recalled
+  //     -> mastered (recalled AND retained at +7d)
+  // "Coverage" in every artifact means attempted/total — it must never be
+  // read as mastery. Definitions are end-of-training true-recall probes on
+  // UNSEEN variants (probeProb unseen=true), at the competency's own
+  // modality unless stated.
+  let exposedCount = 0;
+  let understoodCount = 0;
+  let retained7Count = 0;
+  let retained30Count = 0;
+  let masteredCount = 0;
+  let transferredProd7Count = 0;
   const masteryHours = [];
 
   for (const comp of curriculum.competencies) {
@@ -79,7 +93,26 @@ export function computeMetrics({
     if (acquiredOwn) acquiredOwnCount += 1;
     if (acquiredProd) acquiredProdCount += 1;
     const everAttempted = st.attempts > 0;
-    if (everAttempted) attempted.push({comp, rOwn, rProd, rRec, rTrained});
+    const prereqsAttempted = comp.prereqs.every(p => learner.state.get(p).attempts > 0);
+    if (everAttempted || prereqsAttempted) exposedCount += 1;
+    if (everAttempted) {
+      attempted.push({comp, rOwn, rProd, rRec, rTrained});
+      if (rOwn >= 0.5) understoodCount += 1;
+      const r7 = learner.probeProb(comp.id, endDay + 7, comp.modality, true);
+      const r30 = learner.probeProb(comp.id, endDay + 30, comp.modality, true);
+      const r7Prod = learner.probeProb(comp.id, endDay + 7, 'production', true);
+      if (r7 >= MASTERY_THRESHOLD) retained7Count += 1;
+      if (r30 >= MASTERY_THRESHOLD) retained30Count += 1;
+      // Mastered = independently recalled at end-of-training AND still
+      // >=0.8 seven days later. (+30d retention is reported separately:
+      // at the 0.8 threshold it is structurally near-zero for typical
+      // profiles, which is itself informative but useless as a stage.)
+      if (acquiredOwn && r7 >= MASTERY_THRESHOLD) masteredCount += 1;
+      // Cross-modality transfer probe: production recall at +7d. For
+      // production competencies this coincides with retained7 by
+      // definition; for others it is a strictly harder transfer test.
+      if (r7Prod >= MASTERY_THRESHOLD) transferredProd7Count += 1;
+    }
     if (!everAttempted && comp.prereqs.every(p => learner.state.get(p).attempts > 0)) {
       eligibleStarvedCount += 1;
     }
@@ -145,6 +178,19 @@ export function computeMetrics({
       acquisitionStarvation: round6(1 - attempted.length / curriculum.competencies.length),
       eligibleStarvedCount,
       eligibleStarvationRate: round6(eligibleStarvedCount / curriculum.competencies.length),
+      funnel: {
+        total: curriculum.competencies.length,
+        exposedCount,
+        attemptedCount: attempted.length,
+        understoodCount,
+        recalledCount: acquiredOwnCount,
+        masteredCount,
+        retained7Count,
+        retained30Count,
+        transferredProd7Count,
+        durablePerHour: studyHours > 0 ? round6(retained30Count / studyHours) : null,
+        masteredPerHour: studyHours > 0 ? round6(masteredCount / studyHours) : null,
+      },
       retention,
       transferGap: round6(mean(attempted.map(a => a.rTrained)) - mean(attempted.map(a => a.rOwn))),
       productiveGap: round6(mean(attempted.map(a => a.rRec)) - mean(attempted.map(a => a.rProd))),

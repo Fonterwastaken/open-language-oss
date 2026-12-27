@@ -63,6 +63,13 @@ export const LEARNER_DEFAULTS = Object.freeze({
   scheduleGapDays: 0,
   gapAfterDay: 25,
   perfect: false,
+  // Alternative dynamics (P1.1/P1.4). Defaults preserve the original model
+  // exactly; non-defaults are explicit experimental conditions.
+  decayModel: 'exponential', // or 'power' (power-law decay, see _decayR)
+  spacingSensitivity: 1, // multiplier on spacing-driven stability growth
+  misconceptionFraction: 0, // fraction of competencies carrying a misconception
+  misconceptionPenalty: 0.6, // max recall suppression at full misconception strength
+  misconceptionIds: null, // explicit id list overriding the fraction draw
 });
 
 // The ten required learner profiles. Parameters are modeling assumptions,
@@ -79,6 +86,17 @@ export const LEARNER_PROFILES = Object.freeze({
   priorKnowledge: {priorKnowledgeFraction: 0.25},
   returning: {scheduleGapDays: 45, gapAfterDay: 25},
   limitedTime: {minutesPerDay: 10},
+  // Heterogeneous-population extensions (P1.1). All parameters remain
+  // explicitly hypothetical modeling assumptions (LEARNER-MODEL.md);
+  // none is an empirically established human distribution.
+  slowAcquisition: {encodeProb: 0.55, learningRate: 0.75, baseStabilityDays: 0.9},
+  durableLearner: {stabilityMult: 2.2, learningRate: 0.9},
+  heritageLearner: {priorKnowledgeFraction: 0.4, productiveGap: 0.3, misconceptionFraction: 0.2, encodeProb: 0.92},
+  misconceptionProne: {misconceptionFraction: 0.4, misconceptionPenalty: 0.75},
+  highGuessing: {guessGivenFail: 0.65},
+  microDose: {minutesPerDay: 5},
+  sporadic: {skipDayProb: 0.6, lapseProb: 0.05},
+  lowSpacingBenefit: {spacingSensitivity: 0.35, learningRate: 1.1},
 });
 
 export function resolveProfile(profileId, overrides = {}) {
@@ -113,10 +131,61 @@ export class SimulatedLearner {
         successes: 0,
         variantFam: Object.fromEntries(TRAINED_VARIANTS.map(v => [v, {value: 0, day: -Infinity}])),
         peakR: 0,
+        misconception: 0, // strength in [0,1]; seeded below
       });
     }
     this.clusterLastSuccess = new Map(); // cluster -> {day, compId}
+    // Memo for _trueMastered (compId@day -> bool). probeProb recurses
+    // through prerequisites via _transferBoost; without memoization the
+    // cost grows exponentially in DAG depth and long-horizon runs stall.
+    // Cleared on every attempt() (state mutation invalidates entries).
+    this._masteredCache = new Map();
     this._seedPriorKnowledge();
+    this._seedMisconceptions();
+  }
+
+  // Persistent misconceptions (P1.1): a competing wrong form that
+  // suppresses retrieval of the correct form. Strength starts at 1 when
+  // seeded; unaided successes weaken it (x0.5), hinted successes barely
+  // (x0.85), failures leave it intact — so a misconception item can trap
+  // a repair-driven scheduler in a failure loop (P0.1 counterexample
+  // target). Assignment is by explicit id list when provided, else a
+  // seeded fraction draw (no RNG draws at all for the default profiles,
+  // preserving their original streams).
+  _seedMisconceptions() {
+    const p = this.p;
+    if (Array.isArray(p.misconceptionIds)) {
+      for (const id of p.misconceptionIds) {
+        const st = this.state.get(id);
+        if (!st) throw new RangeError(`misconceptionIds: unknown competency ${id}`);
+        st.misconception = 1;
+      }
+      return;
+    }
+    if (!p.misconceptionFraction) return;
+    for (const comp of this.curriculum.competencies) {
+      if (this.rng.next() < p.misconceptionFraction) {
+        this.state.get(comp.id).misconception = 1;
+      }
+    }
+  }
+
+  // Recall decay over dt days at mode-scaled stability sMode. Exponential
+  // is the default (half-life sMode). 'power' is a stylized power law
+  // R = (1 + dt/(1.28*sMode))^-1.2, calibrated to the same half-life
+  // (R = 0.5 at dt = sMode) but with a heavier tail — the functional-form
+  // alternative the forgetting literature prefers (Murre & Dros 2015),
+  // included so conclusions must survive a dynamics change (P1.4).
+  _decayR(dt, sMode) {
+    const s = Math.max(0.01, sMode);
+    if (this.p.decayModel === 'power') {
+      return Math.pow(1 + dt / (1.28 * s), -1.2);
+    }
+    return Math.pow(2, -dt / s);
+  }
+
+  _misconceptionFactor(st) {
+    return 1 - this.p.misconceptionPenalty * (st?.misconception ?? 0);
   }
 
   _seedPriorKnowledge() {
@@ -145,7 +214,13 @@ export class SimulatedLearner {
 
   _trueMastered(compId, day) {
     // Transfer source-of-truth: prerequisite recall on an unseen variant.
-    return this.probeProb(compId, day, this.curriculum.byId.get(compId).modality, true) >= 0.8;
+    const key = `${compId}@${day}`;
+    let v = this._masteredCache.get(key);
+    if (v === undefined) {
+      v = this.probeProb(compId, day, this.curriculum.byId.get(compId).modality, true) >= 0.8;
+      this._masteredCache.set(key, v);
+    }
+    return v;
   }
 
   _transferBoost(comp, day) {
@@ -186,7 +261,7 @@ export class SimulatedLearner {
     }
     const sMode = Math.max(0.01, st.stability * this.modeFactor(effMode));
     const dt = Math.max(0, day - st.lastSuccessDay);
-    let r = Math.pow(2, -dt / sMode);
+    let r = this._decayR(dt, sMode) * this._misconceptionFactor(st);
     if (!unseen) {
       // Trained-variant familiarity: caller passes variant via attempt path;
       // probeProb with unseen=false uses the best decaying familiarity.
@@ -218,7 +293,7 @@ export class SimulatedLearner {
         prob = this.probeProb(compId, day, mode, true);
       } else {
         const dt = Math.max(0, day - st.lastSuccessDay);
-        prob = Math.pow(2, -dt / sMode);
+        prob = this._decayR(dt, sMode) * this._misconceptionFactor(st);
         const fam = this._variantFamiliarity(st, variant, day);
         prob = prob + (1 - prob) * 0.45 * fam;
         const recent = this.clusterLastSuccess.get(comp.cluster);
@@ -244,6 +319,7 @@ export class SimulatedLearner {
   // become retrieval practice governed by recall probability. This matches
   // the production distinction between guided introduction and practice.
   attempt(compId, {day, variant = 'v0', mode, hint = false}) {
+    this._masteredCache.clear();
     const comp = this.curriculum.byId.get(compId);
     if (!comp) throw new RangeError(`learner.attempt: unknown competency ${compId}`);
     const st = this.state.get(compId);
@@ -262,6 +338,7 @@ export class SimulatedLearner {
             * (1 + this._transferBoost(comp, day)) * this._prereqFactor(comp, day),
         );
         st.lastSuccessDay = day;
+        st.misconception *= unaided ? 0.5 : 0.85;
         if (unaided) {
           st.unaidedSuccesses += 1;
           this.clusterLastSuccess.set(comp.cluster, {day, compId});
@@ -307,16 +384,18 @@ export class SimulatedLearner {
         st.stability = Math.max(st.stability, p.baseStabilityDays * p.stabilityMult * p.learningRate * boost);
       } else {
         const factor = 1 + spacing * (0.55 + 0.7 * (1 - Math.min(1, rPre)));
-        const growth = 1 + p.learningRate * p.spacingBonus * (factor - 1);
+        const growth = 1 + p.learningRate * p.spacingBonus * p.spacingSensitivity * (factor - 1);
         st.stability = Math.min(3650, st.stability * Math.max(1, growth));
       }
       st.lastSuccessDay = day;
+      st.misconception *= 0.5;
       st.unaidedSuccesses += 1;
       this.clusterLastSuccess.set(comp.cluster, {day, compId});
     } else if (correct && hint) {
+      st.misconception *= 0.85;
       if (st.lastSuccessDay !== null) {
         const factor = 1 + spacing * (0.55 + 0.7 * (1 - Math.min(1, rPre)));
-        const growth = 1 + (factor - 1) * p.hintGrowthFactor * p.learningRate;
+        const growth = 1 + (factor - 1) * p.hintGrowthFactor * p.learningRate * p.spacingSensitivity;
         st.stability = Math.min(3650, st.stability * Math.max(1, growth));
       } else {
         st.stability = Math.max(st.stability, p.baseStabilityDays * p.stabilityMult * 0.7);
