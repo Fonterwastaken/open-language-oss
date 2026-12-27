@@ -139,6 +139,9 @@ export function computeMetrics({
   }
 
   masteryHours.sort((a, b) => a - b);
+  // Early-communication proxy threshold: first min(100, 10% of curriculum)
+  // competencies crossing R>=0.8. Proxy only — see timeToMastery below.
+  const communicationThreshold = Math.min(100, Math.max(1, Math.ceil(0.1 * curriculum.competencies.length)));
   const studyHours = totals.studyMinutes / 60;
   const acquiredSet = new Set(perCompetency.filter(c => c.acquiredOwn).map(c => c.id));
 
@@ -153,6 +156,22 @@ export function computeMetrics({
       attemptedMeanR: round6(mean(rsAll)),
       acquiredCount: rs.length,
     };
+  }
+
+  // Intervention accounting (Phase 3): per-intervention cost/outcome
+  // shares from the simulator totals. attributedMinutesShare < 1 means
+  // some attempts carried no intervention (plain picks).
+  const byIntervention = {};
+  let interventionMinutes = 0;
+  for (const [id, t] of Object.entries(totals.interventions ?? {})) {
+    byIntervention[id] = {
+      attempts: t.attempts,
+      minutes: round6(t.minutes),
+      shareMinutes: totals.studyMinutes > 0 ? round6(t.minutes / totals.studyMinutes) : 0,
+      correctRate: t.attempts ? round6(t.correct / t.attempts) : 0,
+      unaidedRate: t.attempts ? round6(t.unaided / t.attempts) : 0,
+    };
+    interventionMinutes += t.minutes;
   }
 
   const compsWithStreak5 = perCompetency.filter(c => {
@@ -209,6 +228,11 @@ export function computeMetrics({
         attemptsInStreaks4PlusRate: totals.attempts ? round6(loopAttempts / totals.attempts) : 0,
         maxStreakFails: Math.max(0, ...perCompetency.map(c => estimator.get(c.id).maxStreakFails)),
         competenciesWithStreak5Plus: compsWithStreak5,
+        // True-state variant (Phase 4, metrics-v2): streak resets only
+        // on unaided success. Compare against the estimator-based rate
+        // above to detect definitional loop-metric artifacts.
+        trueStreak4PlusAttempts: totals.trueLoopAttempts ?? 0,
+        trueStreak4PlusRate: totals.attempts ? round6((totals.trueLoopAttempts ?? 0) / totals.attempts) : 0,
       },
       reviewStarvation: {
         peakMasteredCount,
@@ -219,6 +243,13 @@ export function computeMetrics({
         everCrossedCount: masteryHours.length,
         medianHours: masteryHours.length ? round6(percentile(masteryHours, 0.5)) : null,
         p90Hours: masteryHours.length ? round6(percentile(masteryHours, 0.9)) : null,
+        // Time-to-meaningful-communication PROXY: study hours until the
+        // first `communicationProxyThreshold` competencies cross R>=0.8
+        // (unseen-variant probe at a correct attempt). A mass-of-early-
+        // competence proxy, explicitly NOT communicative ability.
+        communicationProxyThreshold: communicationThreshold,
+        communicationProxyHours: masteryHours.length >= communicationThreshold
+          ? round6(masteryHours[communicationThreshold - 1]) : null,
       },
       calibration: computeCalibration(calibrationPairs),
       estimatorEndBias: attempted.length ? round6(estBiasSum / attempted.length) : null,
@@ -229,6 +260,12 @@ export function computeMetrics({
         genuineUnaidedAccuracy: totals.unhintedAttempts ? round6(totals.genuineUnaided / totals.unhintedAttempts) : null,
         hintedAttempts: totals.hintedAttempts,
         guessedSuccesses: totals.guessedSuccesses,
+      },
+      interventions: {
+        byIntervention,
+        attributedMinutesShare: totals.studyMinutes > 0 ? round6(interventionMinutes / totals.studyMinutes) : 0,
+        switches: totals.interventionSwitches ?? 0,
+        switchesAfterFailure: totals.interventionSwitchAfterFailure ?? 0,
       },
       studyHours: round6(studyHours),
       daysSimulated: round6(endDay),
@@ -253,4 +290,31 @@ export function summarizeDistribution(values) {
     min: round6(xs[0]),
     max: round6(xs[xs.length - 1]),
   };
+}
+
+// Pareto frontier over named policies/objectives. Items:
+// {key, objectives: number[], directions?: (1|-1)[]} (default maximize).
+// Returns {frontier, dominated: [{key, dominatedBy}], excluded}.
+// Items with any null/NaN objective are excluded (and reported).
+// Frontier membership implies no composite winner — trade-offs remain
+// the result (see METHODOLOGY.md).
+export function paretoFrontier(items) {
+  const val = (it, i) => it.objectives[i] * (it.directions?.[i] ?? 1);
+  const excluded = [];
+  const usable = [];
+  for (const it of items) {
+    if (it.objectives.some(v => v === null || v === undefined || Number.isNaN(v))) excluded.push(it.key);
+    else usable.push(it);
+  }
+  const dominates = (x, y) => x !== y
+    && x.objectives.every((_, i) => val(x, i) >= val(y, i))
+    && x.objectives.some((_, i) => val(x, i) > val(y, i));
+  const frontier = [];
+  const dominated = [];
+  for (const y of usable) {
+    const by = usable.filter(x => dominates(x, y)).map(x => x.key);
+    if (by.length) dominated.push({key: y.key, dominatedBy: by});
+    else frontier.push(y.key);
+  }
+  return {frontier, dominated, excluded};
 }

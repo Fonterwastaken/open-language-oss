@@ -117,6 +117,71 @@ counterfactual), counterexamples in
 
 ---
 
+## F9 (P1, Phase 3) — Failure loops are an intervention-response problem
+
+- **Evidence:** with the selector held fixed (evidence-baseline),
+  switching intervention after repeated failure cuts the failure-loop
+  rate ~5–10× in every profile (struggling 0.082 → 0.006) at ≈equal or
+  better mastered/hr, while a fixed-intervention-per-item control
+  (same mix, no switching) matches baseline loops. Selection-side
+  budgeting (exp-budgeted-repair) did *not* fix loops (0.121 median ≈
+  production 0.102) — its fallthrough re-admits failing items.
+- **Direction:** when a learner fails repeatedly on an item, change
+  the *teaching move* (scaffold → diagnose → re-teach), not only the
+  ranking. Note the loop metric is estimator-defined (assisted success
+  resets the streak by construction); the mastered/hr non-regression
+  is the cross-check that the gain is not purely definitional.
+
+### Phase 4 addendum to F9 (2026-12-27) — loop claim substantially revoked
+
+Phase 4 re-measured switching with a **true-state** loop metric (streak
+resets only on unaided success): estimator loops collapse under
+switching (0.006 vs 0.049) but true loops *rise* (median 0.078 vs
+0.050; worse in 62/64 core cells), and mastered/hr is a per-cell coin
+flip. The loop reduction was largely definitional — assisted successes
+reset the estimator streak while unaided failures continue. **Updated
+direction:** do not adopt intervention switching as a failure-loop fix;
+if experimented with, only a single cheap rung (≤25s) with true-state
+telemetry criteria and segment monitoring. Full bounded recommendation
+and rejection conditions:
+`research/INTERVENTION-SWITCHING-ROBUSTNESS.md`. The Phase 3 text above
+is preserved as the historical record of the (estimator-metric) result.
+
+## F10 (P1, Phase 3) — Greedy immediate-success selection starves acquisition
+
+- **Evidence:** a policy that always picks the highest predicted
+  immediate success (the `greedy-immediate` baseline shape) completes
+  1 of 240 competencies (coverage 0.004) across all profiles —
+  easier items permanently outscore new ones, the F1 mechanism in pure
+  form. Its calibration error ≈ 0 because it never attempts anything
+  uncertain: good ECE can be bought by cowardice.
+- **Direction:** audit any production scoring change for
+  immediate-performance pressure; acceptance tests must include a
+  coverage-completion case (contract R1/R10), not only accuracy/ECE.
+
+## F11 (P2, Phase 3) — Goal weighting helps only under scarcity, and taxes loops
+
+- **Evidence:** goal-conditioned selection is neutral-to-harmful at
+  generous budgets (conversation weighting: *fewer* absolute production
+  acquisitions than modality-blind pacing, 83 vs 118.5 median; worst
+  loop rates ~0.20–0.30) but multiplies mastered/hr under scarcity
+  (microDose 0.0 → 1.33, limitedTime 0.13 → 4.0 for reading weights).
+- **Direction:** if goal conditioning is adopted, gate it to explicit
+  low-time situations and monitor failure loops; do not ship naive
+  modality weights as a general improvement.
+
+## F12 (P1, Phase 3) — Hard acquisition quota is the only coverage guarantee
+
+- **Evidence:** bounded-quota scheduling completed coverage 1.000 in
+  all 480 Phase 3 grid cells (all profiles/structures), including
+  chains where the production adapter collapses (0.117 median). Cost
+  at generous budgets: mastered/hr median ~45% below the pacing
+  baseline (2.37 vs 4.38).
+- **Direction:** consider a quota-style acquisition floor as
+  starvation insurance (e.g. activating only while eligible-unattempted
+  items exceed a threshold), priced with the F8 funnel metrics — not
+  as the primary selector.
+
 ## What not to conclude from this benchmark
 
 - Simulated learners are not humans; magnitudes (not mechanisms) are

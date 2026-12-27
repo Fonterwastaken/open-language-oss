@@ -61,6 +61,18 @@ npm run benchmark:report
 # P0.1 residual-starvation investigation probe (writes
 # research/reports/reference-residual-investigation.json)
 node research/benchmark/investigate-residual.mjs
+
+# Phase 3: robust grids (all profiles x structures), intervention
+# experiment, and the production regression contract suite
+npm run benchmark:robust
+npm run benchmark:interventions
+node --test tests/benchmark-regression-contract.test.mjs
+
+# Phase 4: single release-evaluation command (acceptance bench) and
+# integrity/switching probes
+npm run benchmark:release-eval
+node research/benchmark/investigate-switching.mjs
+node research/benchmark/investigate-integrity.mjs
 ```
 
 Useful flags: `--policy <id|all>` (incl. `existing-faithful` default and
@@ -176,10 +188,42 @@ run with the normal suite: `npm test`.
   mechanisms, budget ladder, structure sweep, failure loops, deadlock
   counterexample, pathology-vs-time criterion.
 - [FINDINGS-FOR-PRODUCTION.md](FINDINGS-FOR-PRODUCTION.md) — distilled
-  actionable findings F1–F8 for the production scheduler track.
+  actionable findings F1–F12 for the production scheduler track.
 - [VALIDITY-AUDIT.md](VALIDITY-AUDIT.md) — P1.4 audit of the benchmark
   itself: circular assumptions, embedded advantages, leakage, gaming,
   falsifiability record, open items.
+- [INTEGRATION-COMPATIBILITY.md](INTEGRATION-COMPATIBILITY.md) — Phase 3
+  integration report: benchmark ↔ Language Intelligence contracts
+  (PR #3), crosswalks, sequencing notes. No duplicate abstractions.
+- [TEACHING-POLICIES.md](TEACHING-POLICIES.md) — Phase 3 experimental
+  teaching policies per failure mode, with the robust-grid verdicts.
+- [INTERVENTION-SELECTION.md](INTERVENTION-SELECTION.md) — intervention
+  registry, switching experiment, assumption sensitivity.
+- [ROBUST-EXPERIMENTS.md](ROBUST-EXPERIMENTS.md) — 480-run robust grids,
+  Pareto/worst-case reading, sensitive-conclusions register.
+- [PRODUCTION-REGRESSION-CONTRACT.md](PRODUCTION-REGRESSION-CONTRACT.md)
+  — acceptance cases R1–R11/C1–C3 with blocking vs characterization
+  tiers and exact commands.
+- [ASSESSMENT-INTEGRITY.md](ASSESSMENT-INTEGRITY.md) — leakage/inflation
+  channels, adversarial fixtures A1–A8, benchmark self-weaknesses W1–W4.
+- [HUMAN-STUDY-PROTOCOL.md](HUMAN-STUDY-PROTOCOL.md) — concrete
+  post-launch trial protocol (pilot → confirmatory). Not yet run.
+- [CONTRIBUTOR-ASSIGNMENTS-PHASE3.md](CONTRIBUTOR-ASSIGNMENTS-PHASE3.md)
+  — bounded Phase 3 assignments B1–B6 in the existing task schema.
+- [RELEASE-EVALUATION.md](RELEASE-EVALUATION.md) — Phase 4 final
+  release evaluation: candidate comparison, property matrix, handoff.
+- [INTERVENTION-SWITCHING-ROBUSTNESS.md](INTERVENTION-SWITCHING-ROBUSTNESS.md)
+  — 448-run switching audit; Phase 3 loop claim corrected (true-state).
+- [BENCHMARK-INTEGRITY-AUDIT.md](BENCHMARK-INTEGRITY-AUDIT.md) — Phase 4
+  integrity audit (assistance, calibration gaming, horizon oracle,
+  cost accounting, versioning policy).
+- [RESEARCH-AGENT-ASSIGNMENTS.md](RESEARCH-AGENT-ASSIGNMENTS.md) —
+  agent-ready assignments AGT-1–AGT-3 with machine-checkable criteria.
+- [human-pilot-package/](human-pilot-package/README.md) — operational
+  pilot package (recruitment, consent, assessments, data dictionary,
+  privacy, runnable analysis, reporting). Not initiated.
+- [EXPERIMENT-RECORDS.json](EXPERIMENT-RECORDS.json) — registration-ready
+  experiment records (simulation level) for the Phase 3/4 grids.
 
 ## Explicit non-claims
 

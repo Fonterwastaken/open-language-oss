@@ -1,7 +1,7 @@
 // Markdown report rendering for benchmark result documents.
 // Distributions (median, p10–p90 over seeds) are always shown; there is
 // deliberately NO single composite score — trade-offs stay visible.
-import {summarizeDistribution} from './metrics.mjs';
+import {summarizeDistribution, paretoFrontier} from './metrics.mjs';
 
 const f3 = x => (x === null || x === undefined ? '—' : Number(x).toFixed(3));
 const rng3 = d => (d.n === 0 ? '—' : `${f3(d.median)} [${f3(d.p10)}–${f3(d.p90)}]`);
@@ -101,6 +101,41 @@ export function renderMarkdown(doc) {
   }
   L.push('');
 
+  // 1c. Pareto frontier (P0.4): no single winner, by construction.
+  if (byPolicy.size >= 2) {
+    const items = [...byPolicy.entries()].map(([key, rs]) => ({
+      key,
+      objectives: [
+        distOf(rs, r => r.metrics.funnel?.masteredPerHour).median,
+        distOf(rs, r => r.metrics.funnel?.durablePerHour).median,
+        distOf(rs, r => r.metrics.coverage).median,
+        distOf(rs, r => r.metrics.failureLoops.attemptsInStreaks4PlusRate).median,
+        distOf(rs, r => r.metrics.reviewBurden).median,
+      ],
+      directions: [1, 1, 1, -1, -1],
+    }));
+    const {frontier, dominated, excluded} = paretoFrontier(items);
+    L.push('## Pareto frontier (no single winner)');
+    L.push('');
+    L.push('Objectives (policy medians over profiles × seeds): mastered/hr ↑,');
+    L.push('durable retained+30d/hr ↑, coverage ↑, failure-loop rate ↓, review');
+    L.push('burden ↓. A policy is on the frontier if no other policy is at');
+    L.push('least as good on every objective and better on one. Frontier');
+    L.push('membership is NOT a recommendation — read the trade-offs in the');
+    L.push('tables above (objectives are correlated; medians hide worst cases,');
+    L.push('see worst-case table).');
+    L.push('');
+    L.push(`Frontier: ${frontier.join(', ') || '—'}`);
+    if (dominated.length) {
+      L.push('');
+      L.push('| Dominated policy | Dominated by |');
+      L.push('| --- | --- |');
+      for (const d of dominated) L.push(`| ${d.key} | ${d.dominatedBy.join(', ')} |`);
+    }
+    if (excluded.length) L.push('', `Excluded (missing objective data): ${excluded.join(', ')}`);
+    L.push('');
+  }
+
   // 2. Perfect-learner starvation focus
   const perfect = runs.filter(r => r.meta.profileId === 'perfect');
   if (perfect.length) {
@@ -195,6 +230,56 @@ export function renderMarkdown(doc) {
       L.push(`| ${key} | ${rng3(distOf(rs, r => r.metrics.funnel?.masteredPerHour))} | ${rng3(distOf(rs, r => r.metrics.coverage))} | ${rng3(distOf(rs, r => r.metrics.retention.d30.acquiredMeanR))} | ${rng3(distOf(rs, r => r.metrics.failureLoops.attemptsInStreaks4PlusRate))} | ${rng3(distOf(rs, r => r.metrics.reviewBurden))} | ${rng3(distOf(rs, r => r.metrics.calibration.ece))} |`);
     }
     L.push('');
+  }
+
+  // 7. Robust-experiments structure grid (P0.4)
+  if (doc.robustStructures?.length) {
+    L.push('## Robustness across graph structures');
+    L.push('');
+    L.push('Policy subset × curriculum structures × stress profiles (medians');
+    L.push('over profiles × seeds). `Stalls` sums faithful-adapter session');
+    L.push('exhaustions (meta.policyStats.stalls) over runs — read with');
+    L.push('coverage: a stall-heavy row with low min-coverage is a deadlock');
+    L.push('risk, not a rounding error. Monte Carlo variation across seeds');
+    L.push('is shown; uncertainty about the learner model itself is NOT in');
+    L.push('these intervals (see research/ROBUST-EXPERIMENTS.md).');
+    L.push('');
+    L.push('| Structure | Policy | Coverage (median) | Min coverage | Mastered/hr (median) | Stalls (sum) |');
+    L.push('| --- | --- | --- | --- | --- | --- |');
+    const byStruct = groupBy(doc.robustStructures,
+      r => `${r.meta.curriculumStructure ?? String(r.meta.curriculumHash).slice(0, 8)}|${r.meta.policyId}`);
+    for (const [key, rs] of [...byStruct.entries()].sort()) {
+      const [structName, pid] = key.split('|');
+      const stalls = rs.reduce((a, r) => a + (r.meta.policyStats?.stalls ?? 0), 0);
+      L.push(`| ${structName} | ${pid} | ${f3(distOf(rs, r => r.metrics.coverage).median)} | ${f3(distOf(rs, r => r.metrics.coverage).min)} | ${rng3(distOf(rs, r => r.metrics.funnel?.masteredPerHour))} | ${stalls} |`);
+    }
+    L.push('');
+  }
+
+  // 8. Intervention-selection experiment (P0.3): main runs are the base
+  // assumption set; bracket sets vary the targeted-repair claim.
+  if (doc.assumptionSets && Object.keys(doc.assumptionSets).length) {
+    L.push('## Intervention selection under assumption sets');
+    L.push('');
+    L.push('Main runs use the registry-default assumptions; bracket sets vary');
+    L.push('the diagnostic/repair misconception-effect claim (see');
+    L.push('research/INTERVENTION-SELECTION.md). A conclusion about switching');
+    L.push('interventions is only as good as the sets it survives. Simulated');
+    L.push('learners have no latency model: timed/automaticity interventions');
+    L.push('are represented by cost/assistance only.');
+    L.push('');
+    const sets = [['base (registry defaults)', runs], ...Object.entries(doc.assumptionSets)];
+    for (const [name, sRuns] of sets) {
+      L.push(`### Assumptions: ${name}`);
+      L.push('');
+      L.push('| Policy | Mastered/hr | Coverage | Retained+30 meanR (acq) | Failure-loop rate | Switches after failure (median) |');
+      L.push('| --- | --- | --- | --- | --- | --- |');
+      const byPol = groupBy(sRuns, r => r.meta.policyId);
+      for (const [pid, rs] of [...byPol.entries()].sort()) {
+        L.push(`| ${pid} | ${rng3(distOf(rs, r => r.metrics.funnel?.masteredPerHour))} | ${rng3(distOf(rs, r => r.metrics.coverage))} | ${rng3(distOf(rs, r => r.metrics.retention.d30.acquiredMeanR))} | ${rng3(distOf(rs, r => r.metrics.failureLoops.attemptsInStreaks4PlusRate))} | ${f3(distOf(rs, r => r.metrics.interventions?.switchesAfterFailure).median)} |`);
+      }
+      L.push('');
+    }
   }
 
   L.push('## Caveats');
