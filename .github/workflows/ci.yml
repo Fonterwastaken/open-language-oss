@@ -1,14 +1,29 @@
-name: OSS CI
+name: Monorepo CI
+
 on:
   push:
   pull_request:
+  workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: monorepo-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      # Transitional drift guard: until open-language-core is archived by the
+      # owner, the 26 formerly-shared files are still compared against Core
+      # main. Remove this checkout + the sync step when archival happens
+      # (see docs/MONOREPO-MIGRATION.md).
       - uses: actions/checkout@v4
         with:
           repository: Fonterwastaken/open-language-core
@@ -20,8 +35,18 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run provenance
+      - run: npm run provenance:release
       - run: npm test
       - run: npm run demo
-      # Cross-repo drift guard (P0.3): shared files must stay semantically
-      # identical to Core main (EOF-whitespace differences tolerated).
-      - run: npm run sync:check -- --core .core-sibling
+      - name: Contributor lifecycle (local synthetic MCP server)
+        shell: bash
+        run: |
+          node apps/contributor/local.mjs > /tmp/contributor.log 2>&1 &
+          echo $! > /tmp/contributor.pid
+          for i in $(seq 1 30); do
+            curl -s -o /dev/null http://127.0.0.1:8788/mcp && break || sleep 1
+          done
+          npm run contributor:demo
+          kill "$(cat /tmp/contributor.pid)"
+      - name: Cross-repo drift guard (transitional, remove at Core archival)
+        run: npm run sync:check -- --core .core-sibling

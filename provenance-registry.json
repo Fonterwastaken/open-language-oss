@@ -19,7 +19,10 @@
       "verificationStatus": "verified-project-authored",
       "appliesTo": [
         "packages/**/*.ts",
-        "examples/demo.mjs"
+        "examples/demo.mjs",
+        "packages/sdk/**",
+        "packages/content-factory/**",
+        "apps/**"
       ],
       "quarantine": false,
       "notes": "Project code only. Embedded educational text literals inside some learner-experience modules are NOT cleared by this record; they are covered by the unresolved embedded-text records below."
@@ -261,6 +264,23 @@
       ],
       "quarantine": true,
       "notes": "Reference patterns for third-party sources (Wikimedia Commons, Audio-CMN, LinguaLibre, AISHELL-3 via pinned mirror, Tatoeba). No audio assets are included or cleared by this record; any asset needs its own per-asset provenance record before redistribution."
+    },
+    {
+      "id": "prov-sdk-example-fixture",
+      "sourceId": "core-sdk-example-cd1777b1ea2e",
+      "sourceUrl": "https://github.com/Fonterwastaken/open-language-core/blob/cd1777b1ea2e81a7db6680ebcbcf90803c850248/sdk/example.json",
+      "authorOrRightsHolder": "Open Language contributors (Core; the fixture's author field is preserved in the file)",
+      "license": "CC BY 4.0",
+      "attributionRequirements": "Attribute Open Language contributors, link https://creativecommons.org/licenses/by/4.0/ and indicate modifications.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Integrated 2026-12-27 from open-language-core@cd1777b1ea2e (sdk/example.json) during the monorepo migration (docs/MONOREPO-MIGRATION.md); Core docs/LICENSING-AUDIT.md describes it as an original trivial Spanish fixture. Packs scaffolded from it remain license 'PENDING', reviewStatus 'draft', publicationReady=false (packages/content-factory gate). Draft teaching material: not independently/linguistically validated.",
+      "verificationStatus": "documented-synthetic",
+      "appliesTo": [
+        "packages/sdk/example.json"
+      ],
+      "quarantine": false,
+      "notes": "Single-lexeme SDK scaffold input fixture (id/targetLanguage/script/form/gloss/author). Not a course pack and not a substitute for the private curriculum."
     }
   ]
 }
