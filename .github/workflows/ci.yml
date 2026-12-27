@@ -1,4 +1,4 @@
-name: Core CI
+name: OSS CI
 on:
   push:
   pull_request:
@@ -9,11 +9,19 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: Fonterwastaken/open-language-core
+          ref: main
+          path: .core-sibling
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: npm run provenance
       - run: npm test
       - run: npm run demo
-
+      # Cross-repo drift guard (P0.3): shared files must stay semantically
+      # identical to Core main (EOF-whitespace differences tolerated).
+      - run: npm run sync:check -- --core .core-sibling
