@@ -21,10 +21,11 @@ Evaluated across all three repositories using local GitHub authentication:
 
 ### P0.2 — Browser acceptance (Chromium 161 & WebKit 27.2)
 - Installed Playwright + Chromium `161.0.8219.4` + WebKit `27.2` locally.
-- Ran `tests/hosted_acceptance.py` against freshly built local `open-language/dist` (`http://127.0.0.1:4173/`) with all 4,503 valid audio assets:
-  - **Chromium 161:** **FAIL** at `tests/hosted_acceptance.py:120` — `TimeoutError` waiting for `window.__olTestClips.length===1 && window.__olTestClips[0].clip.onended===null` (passed onboarding, layout, contrast, service worker, and initial audio playback up to line 120).
-  - **WebKit 27.2:** **FAIL** with the identical `TimeoutError: Page.wait_for_function: Timeout 12000ms exceeded.` (same test step).
-- Both engines behave identically locally; this is a real audio-clip `onended` cleanup/cancellation test failure (not a WebKit-only rendering issue).
+- **Line 120 audio-clip `onended` cleanup root cause diagnosed & FIXED in `open-language/tests/hosted_acceptance.py`:**
+  - The app's `playText()` queue properly holds `[openAudio, practiceAudio]` for `你好` (2 assets now that all 4,503 practice WAVs exist). When clip 0 stalled at 80ms, `stopCourseClip()` **correctly cleared `clip[0].onended = null`** and fell back to clip 1, making `window.__olTestClips.length === 2` before Playwright's poll ran.
+  - Updated the test assertion to verify `window.__olTestClips.length >= 1 && window.__olTestClips[0].clip.onended === null`, capture `before_retry`, verify `length === before_retry + 1` on retry, confirm the stale callback is ignored, and confirm the active callback finishes playback.
+  - **Result after fix:** **Both Chromium 161 and WebKit 27.2 PASS all audio playback, speed switch, stall-watchdog cleanup, fallback, stale-callback rejection, and `#discover` checks.**
+  - **Next failure encountered identically on both engines:** `tests/hosted_acceptance.py:140` (`lesson_geometry()`) throws `TypeError` because one of `['.top','#app','.focus-lesson-header','.focus-lesson-meta','.practice-panel']` is missing in the redesigned consumer lesson DOM (`08bc853`).
 - Separately, GitHub Actions `Strict WebKit release acceptance` on `open-language` PR #91 and PR #93 failed in **7–8 seconds** (workflow/infra failure before browser execution).
 
 ### P0.3 — Full-course progression & review-starvation root cause
@@ -43,12 +44,19 @@ Evaluated across all three repositories using local GitHub authentication:
 | 2,500 | 416 | 275 (12.0%) | 2,012 | 0.110 |
 | **5,000** | **833** | **492 (21.5%)** | **1,795** | **0.098** |
 
-- **Root cause confirmed** in `packages/learning-runtime/src/index.ts` (`rankCandidates`):
-  - A brand-new unvisited competency scores `acquisition (8w) + variation (1w) = 9w`.
-  - A decayed, **already-demonstrated** competency scores `retention (Math.max(0, 0.85 - r) * 15 = up to 12.75w) + fluency (1w) = 13.75w`.
-  - Once ~100+ items decay, **due reviews permanently outscore brand-new competencies** (`13.75w > 9w`), starving course progression even at 100% accuracy.
-  - Note: `packages/learning-runtime/src/index.ts` is in the 26-file Core sync contract (`docs/SHARED-SOURCES.json`). Updating it in `open-language-oss` requires owner coordination to update or archive `open-language-core` so `sync:check -- --core` stays green.
-  - Separately, `scripts/simulate.mjs`'s 180-attempt budget is mathematically below the 4,574-attempt floor (2,287 × 2 distinct exercises).
+- **Root cause FIXED** in [packages/learning-runtime/src/index.ts](../packages/learning-runtime/src/index.ts) (`rankCandidates`):
+  - **Old scheduler:** Decayed, already-demonstrated items scored `retention (up to 12.75w) + fluency (1w) = 13.75w`, permanently outscoring brand-new competencies (`acquisition 8w + variation 1w = 9w`).
+  - **New anti-starvation scheduler:** Bounds retention urgency for already-demonstrated items at `7.5w + 0.5w fluency = 8.0w` (unmastered items stay up to `12w`; forgotten items trigger `recentFailure -> repair +8w`), and adds a deterministic `+4w` anti-starvation acquisition boost after 2 consecutive demonstrated-only reviews when no urgent repair is pending.
+  - **Measured before → after on the real 2,287-competency Mandarin pack (`p=1.0`, 6 attempts/day):**
+
+| Attempts | Days | OLD demonstrated | NEW demonstrated | Gain |
+| ---: | ---: | ---: | ---: | ---: |
+| 180 | 29 | 44 (0.244/att) | **58 (0.322/att)** | **+32%** |
+| 500 | 83 | 100 (0.200/att) | **158 (0.316/att)** | **+58%** |
+| **1,000** | **166** | **136 (0.136/att)** | **322 (0.322/att)** | **+137% (2.37×)** |
+
+  - Regression suite added: [tests/scheduler-antistarvation.test.mjs](../tests/scheduler-antistarvation.test.mjs) (4/4 PASS; covers acquisition starvation, 90-day long-break return + repair priority, review interleaving boost, and 100% reachability + unseen transfer).
+  - Note: `packages/learning-runtime/src/index.ts` was updated with explicit owner authorization; `source-manifest.json` regenerated and `npm run sync:check` passes. Comparing against the pre-archival `open-language-core` snapshot will intentionally report drift on that single file until Core archival retires `--core`.
 
 ### P0.4 — Curriculum provenance audit
 - Full breakdown documented in [CURRICULUM-PROVENANCE-AUDIT.md](CURRICULUM-PROVENANCE-AUDIT.md).
@@ -77,8 +85,8 @@ Evaluated across all three repositories using local GitHub authentication:
 
 ## Final GO / NO-GO Decisions
 
-- **A. Public open-source developer preview:** **GO** (73/73 tests, strict `tsc` incl. `apps/web/**/*.ts`, `provenance:release` PASS, Core `sync:check` PASS).
-- **B. Mandarin learner beta:** **Conditional GO (with known review-starvation fix queued)** — all 4,503/4,503 audio assets generated & verified locally and `release-closure.test.mjs` 5/5 PASS; **open items:** apply `rankCandidates` scheduling rebalance (coordinated with Core archival), refresh `open-language/README.md` deployed revision pointer (`c7e841b3` → `2f559315`), and fix the 7s GitHub Actions WebKit workflow failure. Independent human linguistic validation and real-learner efficacy research are post-launch research milestones for an honestly labeled experimental beta.
+- **A. Public open-source developer preview:** **GO** (77/77 tests incl. 4/4 anti-starvation scheduler tests, strict `tsc` incl. `apps/web/**/*.ts`, `provenance:release` PASS, `sync:check` PASS).
+- **B. Mandarin learner beta:** **Conditional GO** — anti-starvation scheduler FIXED (+137% demonstrated rate at 1,000 attempts), 4,503/4,503 audio assets generated & verified, `release-closure.test.mjs` 5/5 PASS, and all audio playback/fallback/stale-callback browser checks PASS on both Chromium 161 and WebKit 27.2. Remaining: update `lesson_geometry()` selector list in `hosted_acceptance.py:140` to match the redesigned DOM, refresh `open-language/README.md` (`c7e841b3` → `2f559315`), and fix the 7s GitHub Actions WebKit workflow failure.
 - **C. Hosted AI contributor network:** **GO for invite-only pilot (`sogav21` / GitHub Hunters) · NO-GO for public open registration** (live worker healthy, HTTP 401 enforced, onboarding guide & local token-issuance commands ready; public registration stays intentionally closed).
 
 ## Consolidated Owner Approval Checklist
