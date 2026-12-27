@@ -61,7 +61,8 @@
       "type": "recall",
       "prompt": "How do you say hello?",
       "answers": [
-        "你好"
+        "你好",
+        "您好"
       ],
       "hint": "nǐ hǎo",
       "explanation": "你好 is a common greeting.",
@@ -86,7 +87,8 @@
       "type": "recall",
       "prompt": "Greet a person in Mandarin.",
       "answers": [
-        "你好"
+        "你好",
+        "您好"
       ],
       "hint": "nǐ hǎo",
       "explanation": "Use 你好.",
@@ -103,7 +105,8 @@
       "prompt": "How do you say thank you?",
       "answers": [
         "谢谢",
-        "谢谢你"
+        "谢谢你",
+        "谢谢您"
       ],
       "hint": "xiè xie",
       "explanation": "谢谢 means thank you.",
@@ -120,7 +123,8 @@
       "prompt": "Thank a shop assistant in Mandarin.",
       "answers": [
         "谢谢",
-        "谢谢你"
+        "谢谢你",
+        "谢谢您"
       ],
       "hint": "xiè xie",
       "explanation": "谢谢 (谢谢你) means thank you.",
@@ -136,7 +140,8 @@
       "type": "recall",
       "prompt": "Greet a person you have just met in Mandarin.",
       "answers": [
-        "你好"
+        "你好",
+        "您好"
       ],
       "hint": "nǐ hǎo",
       "explanation": "你好 is a common greeting.",
@@ -153,7 +158,8 @@
       "prompt": "Thank someone who helped you.",
       "answers": [
         "谢谢",
-        "谢谢你"
+        "谢谢你",
+        "谢谢您"
       ],
       "hint": "xiè xie",
       "explanation": "谢谢 means thank you.",

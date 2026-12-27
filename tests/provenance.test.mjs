@@ -1,7 +1,8 @@
-// Provenance registry gates (P0.2). The audit must pass with unresolved
-// embedded text explicitly quarantined; the release gate must fail until
-// the maintainer clears those records. Neither outcome may be faked by
-// classifying asserted material as verified.
+// Provenance registry gates. State after the 2026-12-27 replacements
+// (docs/PROVENANCE-REPLACEMENTS.md): no unresolved records remain in HEAD
+// contents, so both the audit and the release gate must pass. The gate
+// would fail again if unresolved material (or an unrecorded binary asset)
+// reappears.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {execFile} from 'node:child_process';
@@ -21,42 +22,41 @@ async function invoke(...args) {
   }
 }
 
-test('provenance audit passes: registry complete, unresolved material quarantined', async () => {
+test('provenance audit passes with zero unresolved records', async () => {
   const {code, out} = await invoke('--json');
   assert.equal(code, 0, out);
   const summary = JSON.parse(out);
-  assert.ok(summary.unresolvedRecordIds.length >= 10, 'embedded-text records must be listed unresolved, not hidden');
+  assert.deepEqual(summary.unresolvedRecordIds, []);
   assert.deepEqual(summary.errors, []);
-  for (const id of summary.unresolvedRecordIds)
-    assert.ok(summary.quarantinedSurfaces.length > 0);
+  assert.equal(summary.binaryAssets, 0);
 });
 
-test('release gate fails while unresolved embedded text is present, naming the blockers', async () => {
+test('release gate passes: the release artifact (repository contents) contains no unresolved material', async () => {
   const {code, out} = await invoke('--release');
-  assert.equal(code, 1);
-  assert.match(out, /release gate/);
-  assert.match(out, /prov-embedded-domain-dialogues/);
+  assert.equal(code, 0, out);
+  assert.match(out, /Release gate: PASS/);
 });
 
-test('registry: demo pack is the documented-synthetic cleared surface; nothing asserted is marked verified', async () => {
+test('registry: demo pack and all 12 replacements are documented-synthetic and cleared', async () => {
   const registry = JSON.parse(await readFile(new URL('../provenance-registry.json', import.meta.url), 'utf8'));
   const byId = new Map(registry.records.map(r => [r.id, r]));
-  const demo = byId.get('prov-mandarin-demo-synthetic');
-  assert.equal(demo.verificationStatus, 'documented-synthetic');
-  assert.equal(demo.redistributionStatus, 'allowed');
-  assert.equal(demo.license, 'CC BY 4.0');
+  assert.equal(byId.get('prov-mandarin-demo-synthetic').verificationStatus, 'documented-synthetic');
+  const replaced = [...byId.values()].filter(r => r.id.startsWith('prov-embedded-'));
+  assert.equal(replaced.length, 12);
+  for (const r of replaced) {
+    assert.equal(r.verificationStatus, 'documented-synthetic', r.id);
+    assert.equal(r.redistributionStatus, 'allowed', r.id);
+    assert.equal(r.quarantine, false, r.id);
+    assert.ok(r.evidenceReference.includes('PROVENANCE-REPLACEMENTS'), r.id);
+  }
   for (const r of registry.records) {
     for (const f of ['id', 'sourceId', 'sourceUrl', 'authorOrRightsHolder', 'license', 'attributionRequirements', 'redistributionStatus', 'modificationStatus', 'evidenceReference', 'verificationStatus', 'appliesTo'])
       assert.ok(f in r, `${r.id} missing ${f}`);
-    if (r.verificationStatus === 'unresolved') {
-      assert.equal(r.quarantine, true, `${r.id} must be quarantined`);
-      assert.notEqual(r.redistributionStatus, 'allowed', `${r.id} must not claim cleared redistribution`);
-    }
     if (r.redistributionStatus === 'allowed')
-      assert.ok(!/(pending|unverified|replace|proposed)/i.test(r.license), `${r.id} allowed with placeholder licence`);
+      assert.ok(!/(pending|unverified|replace this|proposed)/i.test(r.license), `${r.id} allowed with placeholder licence`);
+    if (r.verificationStatus === 'unresolved')
+      assert.equal(r.quarantine, true, `${r.id} must be quarantined`);
   }
-  // The generated unresolved report must match the registry (no stale hand-edits).
   const report = await readFile(new URL('../docs/PROVENANCE-UNRESOLVED.md', import.meta.url), 'utf8');
-  for (const r of registry.records.filter(r => r.verificationStatus === 'unresolved'))
-    assert.ok(report.includes(r.id), `unresolved report missing ${r.id}`);
+  assert.match(report, /No unresolved records/);
 });

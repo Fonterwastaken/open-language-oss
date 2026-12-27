@@ -1,435 +1,125 @@
 import type {ReadingQuestion} from './reading-practice.js';
+// Synthetic replacement stories authored for the 2026-12-27 OSS release closure
+// (story IDs preserved; see docs/PROVENANCE-REPLACEMENTS.md).
 export const immersivePassages:readonly {id:string;title:string;translation:string;lines:readonly (readonly [string,string,string])[];questions:readonly ReadingQuestion[]}[]=[
   {
     "id": "xiaoyu-first-day",
-    "title": "小雨的一天",
-    "translation": "Xiaoyu’s first day",
+    "title": "小雨的新学期",
+    "translation": "Xiaoyu’s new term",
     "lines": [
-      [
-        "小雨今天很忙。",
-        "xiǎo yǔ jīn tiān hěn máng",
-        "Xiaoyu is busy today."
-      ],
-      [
-        "早上她先去学校，再去图书馆。",
-        "zǎo shang tā xiān qù xué xiào zài qù tú shū guǎn",
-        "In the morning she first goes to school, then to the library."
-      ],
-      [
-        "她下午跟朋友一起学习中文。",
-        "tā xià wǔ gēn péng you yī qǐ xué xí zhōng wén",
-        "In the afternoon she studies Chinese with a friend."
-      ],
-      [
-        "晚上她在家做饭。",
-        "wǎn shang tā zài jiā zuò fàn",
-        "In the evening she cooks at home."
-      ],
-      [
-        "虽然她很累，但是她很开心。",
-        "suī rán tā hěn lèi dàn shì tā hěn kāi xīn",
-        "Although she is tired, she is happy."
-      ]
+      ["今天是新学期的第一天，小雨很早就起床了。","jīn tiān shì xīn xué qī de dì yī tiān, xiǎo yǔ hěn zǎo jiù qǐ chuáng le","Today is the first day of the new term, and Xiaoyu got up very early."],
+      ["她洗脸以后吃了早饭，然后背上书包去学校。","tā xǐ liǎn yǐ hòu chī le zǎo fàn, rán hòu bēi shàng shū bāo qù xué xiào","After washing her face and eating breakfast, she put on her schoolbag and went to school."],
+      ["路上她看见了小明。小明说：你也这么早！","lù shang tā kàn jiàn le xiǎo míng. xiǎo míng shuō: nǐ yě zhè me zǎo!","On the way she saw Xiaoming. Xiaoming said: You are early too!"],
+      ["到了学校，老师欢迎大家，讲了新学期的安排。","dào le xué xiào, lǎo shī huān yíng dà jiā, jiǎng le xīn xué qī de ān pái","At school the teacher welcomed everyone and explained the new term’s arrangements."]
     ],
     "questions": [
-      {
-        "prompt": "小雨早上先去哪里？",
-        "translation": "Where does Xiaoyu go first in the morning?",
-        "choices": [
-          "学校",
-          "图书馆",
-          "家"
-        ],
-        "answer": 0
-      },
-      {
-        "prompt": "她晚上做什么？",
-        "translation": "What does she do in the evening?",
-        "choices": [
-          "学习中文",
-          "做饭",
-          "看电影"
-        ],
-        "answer": 1
-      }
+      {"prompt":"小雨今天为什么起得很早？","translation":"Why did Xiaoyu get up early today?","choices":["因为要早起吃饭","因为是新学期的第一天","因为要去图书馆"],"answer":1},
+      {"prompt":"小雨在路上遇见了谁？","translation":"Whom did Xiaoyu meet on the way?","choices":["小明","老师","她妈妈"],"answer":0}
     ]
   },
   {
     "id": "xiaoming-weekend-story",
-    "title": "小明的周末",
-    "translation": "Xiaoming’s weekend",
+    "title": "小明周末去爬山",
+    "translation": "Xiaoming goes hiking at the weekend",
     "lines": [
-      [
-        "小明周末不工作。",
-        "xiǎo míng zhōu mò bù gōng zuò",
-        "Xiaoming does not work this weekend."
-      ],
-      [
-        "星期六上午，他打算去公园运动。",
-        "xīng qī liù shàng wǔ tā dǎ suàn qù gōng yuán yùn dòng",
-        "On Saturday morning he plans to exercise in the park."
-      ],
-      [
-        "下午他要跟小雨见面。",
-        "xià wǔ tā yào gēn xiǎo yǔ jiàn miàn",
-        "In the afternoon he is going to meet Xiaoyu."
-      ],
-      [
-        "他们想一起喝咖啡。",
-        "tā men xiǎng yī qǐ hē kā fēi",
-        "They want to have coffee together."
-      ],
-      [
-        "星期天他准备在家休息。",
-        "xīng qī tiān tā zhǔn bèi zài jiā xiū xi",
-        "On Sunday he plans to rest at home."
-      ]
+      ["上个星期天，小明和朋友们一起去爬山。","shàng gè xīng qī tiān, xiǎo míng hé péng you men yì qǐ qù pá shān","Last Sunday, Xiaoming went hiking with his friends."],
+      ["他们坐车来到山脚下，天气很好，太阳不大。","tā men zuò chē lái dào shān jiǎo xià, tiān qì hěn hǎo, tài yáng bú dà","They took a vehicle to the foot of the mountain. The weather was fine and the sun was not strong."],
+      ["爬到半山腰的时候，大家累了，就坐下来休息。","pá dào bàn shān yāo de shí hou, dà jiā lèi le, jiù zuò xià lái xiū xi","Halfway up, everyone was tired, so they sat down to rest."],
+      ["最后他们爬到了山顶，在山上吃了午饭才下山。","zuì hòu tā men pá dào le shān dǐng, zài shān shang chī le wǔ fàn cái xià shān","At last they reached the top and ate lunch on the mountain before coming down."]
     ],
     "questions": [
-      {
-        "prompt": "小明什么时候跟小雨见面？",
-        "translation": "When will Xiaoming meet Xiaoyu?",
-        "choices": [
-          "星期六上午",
-          "星期六下午",
-          "星期天"
-        ],
-        "answer": 1
-      },
-      {
-        "prompt": "星期天他打算做什么？",
-        "translation": "What does he plan to do on Sunday?",
-        "choices": [
-          "运动",
-          "学习",
-          "休息"
-        ],
-        "answer": 2
-      }
+      {"prompt":"他们在半山腰休息，是因为什么？","translation":"Why did they rest halfway up?","choices":["因为下雨了","因为大家累了","因为要吃午饭"],"answer":1},
+      {"prompt":"他们什么时候吃午饭？","translation":"When did they eat lunch?","choices":["在山脚下","在半山腰","在山顶"],"answer":2}
     ]
   },
   {
     "id": "xiaoyu-train-story",
-    "title": "去上海",
-    "translation": "Xiaoyu travels to Shanghai",
+    "title": "小雨第一次坐火车",
+    "translation": "Xiaoyu takes a train for the first time",
     "lines": [
-      [
-        "小雨明天要去上海。",
-        "xiǎo yǔ míng tiān yào qù shàng hǎi",
-        "Xiaoyu is going to Shanghai tomorrow."
-      ],
-      [
-        "她已经买了火车票。",
-        "tā yǐ jīng mǎi le huǒ chē piào",
-        "She has already bought a train ticket."
-      ],
-      [
-        "她的家离车站很远。",
-        "tā de jiā lí chē zhàn hěn yuǎn",
-        "Her home is far from the station."
-      ],
-      [
-        "她打算先坐地铁，再坐火车。",
-        "tā dǎ suàn xiān zuò dì tiě zài zuò huǒ chē",
-        "She plans to take the subway first, then the train."
-      ],
-      [
-        "她希望下午到达上海。",
-        "tā xī wàng xià wǔ dào dá shàng hǎi",
-        "She hopes to arrive in Shanghai in the afternoon."
-      ]
+      ["小雨要去外地看奶奶，这是她第一次坐火车。","xiǎo yǔ yào qù wài dì kàn nǎi nai, zhè shì tā dì yī cì zuò huǒ chē","Xiaoyu is going out of town to see her grandmother; this is her first train ride."],
+      ["到了车站，她先买票，再找到自己的车厢。","dào le chē zhàn, tā xiān mǎi piào, zài zhǎo dào zì jǐ de chē xiāng","At the station she bought her ticket first, then found her carriage."],
+      ["火车上，她坐在窗边，看着外面的田野往后退。","huǒ chē shang, tā zuò zài chuāng biān, kàn zhe wài miàn de tián yě wǎng hòu tuì","On the train she sat by the window, watching the fields slide backwards outside."],
+      ["下了火车，奶奶在站口等她，两个人高兴地回家了。","xià le huǒ chē, nǎi nai zài zhàn kǒu děng tā, liǎng gè rén gāo xìng de huí jiā le","When she got off, Grandma was waiting at the station entrance, and the two happily went home."]
     ],
     "questions": [
-      {
-        "prompt": "小雨先坐什么车？",
-        "translation": "Which transport does Xiaoyu plan to take first?",
-        "choices": [
-          "火车",
-          "出租车",
-          "地铁"
-        ],
-        "answer": 2
-      },
-      {
-        "prompt": "她希望什么时候到上海？",
-        "translation": "When does she hope to arrive?",
-        "choices": [
-          "下午",
-          "早上",
-          "晚上"
-        ],
-        "answer": 0
-      }
+      {"prompt":"小雨坐火车去哪里？","translation":"Where is Xiaoyu going by train?","choices":["去看奶奶","去上大学","去旅游"],"answer":0},
+      {"prompt":"火车上小雨坐在什么地方？","translation":"Where did Xiaoyu sit on the train?","choices":["车厢门口","窗边","餐车里"],"answer":1}
     ]
   },
   {
     "id": "xiaoyu-hotel-story",
-    "title": "在酒店",
-    "translation": "At the hotel",
+    "title": "小雨住酒店",
+    "translation": "Xiaoyu stays at a hotel",
     "lines": [
-      [
-        "小雨下午到了酒店。",
-        "xiǎo yǔ xià wǔ dào le jiǔ diàn",
-        "Xiaoyu arrived at the hotel in the afternoon."
-      ],
-      [
-        "她预订了一个房间。",
-        "tā yù dìng le yī ge fáng jiān",
-        "She booked a room."
-      ],
-      [
-        "房间在三楼，里面有一张床。",
-        "fáng jiān zài sān lóu lǐ miàn yǒu yī zhāng chuáng",
-        "The room is on the third floor and contains a bed."
-      ],
-      [
-        "她觉得酒店很方便。",
-        "tā jué de jiǔ diàn hěn fāng biàn",
-        "She finds the hotel convenient."
-      ],
-      [
-        "她准备明天早上去市场。",
-        "tā zhǔn bèi míng tiān zǎo shang qù shì chǎng",
-        "She plans to go to the market tomorrow morning."
-      ]
+      ["小雨出门旅游，在一个小城市住进了一家酒店。","xiǎo yǔ chū mén lǚ yóu, zài yí gè xiǎo chéng shì zhù jìn le yì jiā jiǔ diàn","Xiaoyu travelled out of town and checked into a hotel in a small city."],
+      ["前台的阿姨给了她房卡，还告诉她早餐的时间。","qián tái de ā yí gěi le tā fáng kǎ, hái gào su tā zǎo cān de shí jiān","The receptionist gave her the key card and also told her the breakfast time."],
+      ["房间不大，但是很干净，窗外能看见一条河。","fáng jiān bú dà, dàn shì hěn gān jìng, chuāng wài néng kàn jiàn yì tiáo hé","The room was not big, but very clean, and a river could be seen from the window."],
+      ["第二天早上，小雨在酒店吃了早饭才去景点。","dì èr tiān zǎo shang, xiǎo yǔ zài jiǔ diàn chī le zǎo fàn cái qù jǐng diǎn","The next morning Xiaoyu ate breakfast at the hotel before going to the sights."]
     ],
     "questions": [
-      {
-        "prompt": "房间在几楼？",
-        "translation": "Which floor is the room on?",
-        "choices": [
-          "一楼",
-          "三楼",
-          "五楼"
-        ],
-        "answer": 1
-      },
-      {
-        "prompt": "小雨明天早上去哪里？",
-        "translation": "Where will Xiaoyu go tomorrow morning?",
-        "choices": [
-          "机场",
-          "医院",
-          "市场"
-        ],
-        "answer": 2
-      }
+      {"prompt":"酒店前台告诉小雨什么？","translation":"What did the hotel receptionist tell Xiaoyu?","choices":["房间的价格","早餐的时间","明天几点退房"],"answer":1},
+      {"prompt":"从窗外能看见什么？","translation":"What could be seen from the window?","choices":["一条河","一座山","一个公园"],"answer":0}
     ]
   },
   {
     "id": "xiaoming-meal-story",
-    "title": "一起吃饭",
-    "translation": "Dinner together",
+    "title": "小明请同事吃饭",
+    "translation": "Xiaoming treats his colleagues to a meal",
     "lines": [
-      [
-        "小明和小雨晚上一起去饭店。",
-        "xiǎo míng hé xiǎo yǔ wǎn shang yī qǐ qù fàn diàn",
-        "Xiaoming and Xiaoyu go to a restaurant together in the evening."
-      ],
-      [
-        "小明想吃米饭和豆腐。",
-        "xiǎo míng xiǎng chī mǐ fàn hé dòu fu",
-        "Xiaoming wants rice and tofu."
-      ],
-      [
-        "小雨想吃蔬菜，还想喝茶。",
-        "xiǎo yǔ xiǎng chī shū cài hái xiǎng hē chá",
-        "Xiaoyu wants vegetables and also wants tea."
-      ],
-      [
-        "他们觉得豆腐很好吃。",
-        "tā men jué de dòu fu hěn hǎo chī",
-        "They think the tofu is delicious."
-      ],
-      [
-        "然后，他们一起买单。",
-        "rán hòu tā men yī qǐ mǎi dān",
-        "Then they pay the bill together."
-      ]
+      ["小明升职了，他请同事们一起吃晚饭祝贺一下。","xiǎo míng shēng zhí le, tā qǐng tóng shì men yì qǐ chī wǎn fàn zhù hè yí xià","Xiaoming was promoted, so he invited his colleagues to dinner to celebrate."],
+      ["他订了一家安静的餐馆，点了几个大家都爱吃的菜。","tā dìng le yì jiā ān jìng de cān guǎn, diǎn le jǐ gè dà jiā dōu ài chī de cài","He booked a quiet restaurant and ordered several dishes everyone likes."],
+      ["吃饭的时候，大家聊天、笑得很高兴。","chī fàn de shí hou, dà jiā liáo tiān, xiào de hěn gāo xìng","During the meal everyone chatted and laughed happily."],
+      ["临走的时候，小明去前台把账单结了。","lín zǒu de shí hou, xiǎo míng qù qián tái bǎ zhàng dān jié le","When leaving, Xiaoming went to the desk and settled the bill."]
     ],
     "questions": [
-      {
-        "prompt": "谁想吃蔬菜？",
-        "translation": "Who wants vegetables?",
-        "choices": [
-          "小明",
-          "小雨",
-          "服务员"
-        ],
-        "answer": 1
-      },
-      {
-        "prompt": "他们觉得什么好吃？",
-        "translation": "What do they find delicious?",
-        "choices": [
-          "米饭",
-          "蔬菜",
-          "豆腐"
-        ],
-        "answer": 2
-      }
+      {"prompt":"小明为什么请同事吃饭？","translation":"Why did Xiaoming treat his colleagues?","choices":["因为他升职了","因为同事帮了他","因为是周末"],"answer":0},
+      {"prompt":"离开的时候小明做了什么？","translation":"What did Xiaoming do when leaving?","choices":["订了餐馆","把账单结了","送同事回家"],"answer":1}
     ]
   },
   {
     "id": "xiaoming-lost-key",
-    "title": "钥匙在哪里？",
-    "translation": "The missing key",
+    "title": "小明丢了钥匙",
+    "translation": "Xiaoming lost his key",
     "lines": [
-      [
-        "小明准备出门，但是他找不到钥匙。",
-        "xiǎo míng zhǔn bèi chū mén dàn shì tā zhǎo bu dào yào shi",
-        "Xiaoming is getting ready to leave, but cannot find his key."
-      ],
-      [
-        "他先去卧室找。",
-        "tā xiān qù wò shì zhǎo",
-        "He first looks in the bedroom."
-      ],
-      [
-        "然后，他去厨房找。",
-        "rán hòu tā qù chú fáng zhǎo",
-        "Then he looks in the kitchen."
-      ],
-      [
-        "他终于在客厅找到了钥匙。",
-        "tā zhōng yú zài kè tīng zhǎo dào le yào shi",
-        "Finally he finds the key in the living room."
-      ],
-      [
-        "现在他可以出门了。",
-        "xiàn zài tā kě yǐ chū mén le",
-        "Now he can leave."
-      ]
+      ["晚上回到家，小明发现钥匙不在口袋里了。","wǎn shang huí dào jiā, xiǎo míng fā xiàn yào shi bú zài kǒu dai lǐ le","Coming home in the evening, Xiaoming found his key was not in his pocket."],
+      ["他把书包翻了一遍，又打开手机找了一遍。","tā bǎ shū bāo fān le yí biàn, yòu dǎ kāi shǒu jī zhǎo le yí biàn","He turned his bag inside out and then searched with his phone torch."],
+      ["这时候门开了，原来钥匙在妈妈手里。","zhè shí hou mén kāi le, yuán lái yào shi zài mā ma shǒu lǐ","Just then the door opened; the key turned out to be in his mother’s hand."],
+      ["原来早上出门的时候，妈妈顺手把钥匙带走了。","yuán lái zǎo shang chū mén de shí hou, mā ma shùn shǒu bǎ yào shi dài zǒu le","It turned out that when leaving that morning, his mother had taken the key with her."]
     ],
     "questions": [
-      {
-        "prompt": "小明先在哪里找钥匙？",
-        "translation": "Where does Xiaoming look first?",
-        "choices": [
-          "厨房",
-          "卧室",
-          "客厅"
-        ],
-        "answer": 1
-      },
-      {
-        "prompt": "他在哪里找到了钥匙？",
-        "translation": "Where does he finally find the key?",
-        "choices": [
-          "客厅",
-          "学校",
-          "厨房"
-        ],
-        "answer": 0
-      }
+      {"prompt":"小明在哪里找钥匙？","translation":"Where did Xiaoming look for the key?","choices":["在书包里","在桌子上","在车上"],"answer":0},
+      {"prompt":"钥匙最后在哪里？","translation":"Where was the key in the end?","choices":["在口袋里","在妈妈手里","在书包里"],"answer":1}
     ]
   },
   {
     "id": "xiaoyu-health",
-    "title": "小雨不舒服",
-    "translation": "Xiaoyu feels unwell",
+    "title": "小雨感冒了",
+    "translation": "Xiaoyu has a cold",
     "lines": [
-      [
-        "今天早上小雨觉得不舒服。",
-        "jīn tiān zǎo shang xiǎo yǔ jué de bù shū fu",
-        "Xiaoyu feels unwell this morning."
-      ],
-      [
-        "她很累，头也有点儿疼。",
-        "tā hěn lèi tóu yě yǒu diǎn er téng",
-        "She is tired, and her head also aches a little."
-      ],
-      [
-        "她给同事打电话。",
-        "tā gěi tóng shì dǎ diàn huà",
-        "She calls her colleague."
-      ],
-      [
-        "她今天不去公司，在家休息。",
-        "tā jīn tiān bù qù gōng sī zài jiā xiū xi",
-        "Today she does not go to the company; she rests at home."
-      ],
-      [
-        "下午她觉得好多了。",
-        "xià wǔ tā jué de hǎo duō le",
-        "In the afternoon she feels much better."
-      ]
+      ["昨天小雨淋了雨，今天早上头疼，嗓子也不舒服。","zuó tiān xiǎo yǔ lín le yǔ, jīn tiān zǎo shang tóu téng, sǎng zi yě bù shū fu","Yesterday Xiaoyu got rained on; this morning her head hurt and her throat felt unwell too."],
+      ["妈妈带她去看医生。医生说要多休息，多喝水。","mā ma dài tā qù kàn yī shēng. yī shēng shuō yào duō xiū xi, duō hē shuǐ","Her mother took her to see the doctor, who said to rest more and drink more water."],
+      ["小雨今天没有去学校，在家好好休息了一天。","xiǎo yǔ jīn tiān méi yǒu qù xué xiào, zài jiā hǎo hǎo xiū xi le yì tiān","Xiaoyu did not go to school today and rested properly at home for a day."],
+      ["到了晚上，她觉得好多了，头也不疼了。","dào le wǎn shang, tā jué de hǎo duō le, tóu yě bù téng le","By evening she felt much better, and her head no longer hurt."]
     ],
     "questions": [
-      {
-        "prompt": "小雨给谁打电话？",
-        "translation": "Who does Xiaoyu call?",
-        "choices": [
-          "老师",
-          "同事",
-          "司机"
-        ],
-        "answer": 1
-      },
-      {
-        "prompt": "她今天在哪里休息？",
-        "translation": "Where does she rest today?",
-        "choices": [
-          "公司",
-          "医院",
-          "家"
-        ],
-        "answer": 2
-      }
+      {"prompt":"医生让小雨怎么做？","translation":"What did the doctor tell Xiaoyu to do?","choices":["多休息，多喝水","多运动","多看书"],"answer":0},
+      {"prompt":"小雨今天为什么没去学校？","translation":"Why did Xiaoyu not go to school today?","choices":["因为生病了","因为放假了","因为要旅游"],"answer":0}
     ]
   },
   {
     "id": "xiaoming-language",
-    "title": "学习的理由",
-    "translation": "Why Xiaoming studies",
+    "title": "小明练中文",
+    "translation": "Xiaoming practises Chinese",
     "lines": [
-      [
-        "小明常常跟小雨练习中文。",
-        "xiǎo míng cháng cháng gēn xiǎo yǔ liàn xí zhōng wén",
-        "Xiaoming often practices Chinese with Xiaoyu."
-      ],
-      [
-        "他觉得中文很有意思，但是有点儿难。",
-        "tā jué de zhōng wén hěn yǒu yì si dàn shì yǒu diǎn er nán",
-        "He thinks Chinese is interesting, but a little difficult."
-      ],
-      [
-        "他希望能认识更多朋友。",
-        "tā xī wàng néng rèn shi gèng duō péng you",
-        "He hopes to meet more friends."
-      ],
-      [
-        "他每天先复习，再学习中文。",
-        "tā měi tiān xiān fù xí zài xué xí zhōng wén",
-        "Every day he reviews first, then studies Chinese."
-      ],
-      [
-        "明年他打算去中国旅行。",
-        "míng nián tā dǎ suàn qù zhōng guó lǚ xíng",
-        "Next year he plans to travel in China."
-      ]
+      ["小明在学中文，他每天都花半小时练习。","xiǎo míng zài xué zhōng wén, tā měi tiān dōu huā bàn xiǎo shí liàn xí","Xiaoming is learning Chinese; he spends half an hour practising every day."],
+      ["早上他听录音，晚上他读课文，还写几个生字。","zǎo shang tā tīng lù yīn, wǎn shang tā dú kè wén, hái xiě jǐ gè shēng zì","In the morning he listens to recordings; in the evening he reads the text and writes a few new words."],
+      ["每个星期天，他和朋友用中文聊天一个小时。","měi gè xīng qī tiān, tā hé péng you yòng zhōng wén liáo tiān yí gè xiǎo shí","Every Sunday he chats in Chinese with a friend for one hour."],
+      ["现在他能说简单的句子，也能看懂短的文章了。","xiàn zài tā néng shuō jiǎn dān de jù zi, yě néng kàn dǒng duǎn de wén zhāng le","Now he can say simple sentences and can also understand short texts."]
     ],
     "questions": [
-      {
-        "prompt": "小明每天先做什么？",
-        "translation": "What does Xiaoming do first every day?",
-        "choices": [
-          "复习",
-          "旅行",
-          "运动"
-        ],
-        "answer": 0
-      },
-      {
-        "prompt": "他明年打算去哪里？",
-        "translation": "Where does he plan to go next year?",
-        "choices": [
-          "学校",
-          "中国",
-          "医院"
-        ],
-        "answer": 1
-      }
+      {"prompt":"小明每天练习多长时间？","translation":"How long does Xiaoming practise every day?","choices":["半小时","一个小时","两个小时"],"answer":0},
+      {"prompt":"星期天小明做什么？","translation":"What does Xiaoming do on Sundays?","choices":["听录音","和朋友用中文聊天","写生字"],"answer":1}
     ]
   }
 ];

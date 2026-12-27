@@ -1,5 +1,5 @@
 Open Language Core
 Copyright 2026 Konrad Spyrka and Open Language contributors.
 
-Original software is Apache-2.0. Original embedded practice text and exercises and examples are CC BY 4.0 to the extent rights are controlled by the project. Third-party source recordings, datasets and character glyph/stroke data are not included. Other material retains its applicable license and attribution. See CONTENT-LICENSE.md, RELEASE-SCOPE.md and provenance-registry.json (per-surface verification status; embedded practice text is repository-asserted and recorded as unresolved pending per-record evidence).
+Original software is Apache-2.0. Original embedded practice text and exercises and examples are CC BY 4.0 to the extent rights are controlled by the project. Third-party source recordings, datasets and character glyph/stroke data are not included. Other material retains its applicable license and attribution. See CONTENT-LICENSE.md, RELEASE-SCOPE.md and provenance-registry.json (per-surface verification status; embedded practice text in HEAD is documented-synthetic following the 2026-12-27 replacements — see docs/PROVENANCE-REPLACEMENTS.md).
 

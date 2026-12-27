@@ -22,31 +22,39 @@ a `quarantine` flag. Verification statuses distinguish:
   (the audio metadata gates in `audio.ts`; no recordings ship).
 - `unresolved` — embedded practice text whose authorship is asserted at
   repository level in `NOTICE`/`RELEASE-SCOPE.md` but has no per-record
-  source registry. These records are quarantined.
+  source registry. These records are quarantined. **Currently none:** the
+  twelve formerly unresolved modules were replaced with newly authored
+  synthetic text on 2026-12-27 (see
+  [PROVENANCE-REPLACEMENTS.md](PROVENANCE-REPLACEMENTS.md)); the gate
+  would fail again if unresolved material reappears.
 - `prohibited` — must not be redistributed (currently: the audio
   references as assets; none are included).
 
 Material is **never** classified as original merely because it exists in
 the repository. Where evidence is only a repository-level assertion, the
-record says so and stays unresolved. The actionable list for the
-maintainer is generated in [PROVENANCE-UNRESOLVED.md](PROVENANCE-UNRESOLVED.md).
+record says so and stays unresolved. (As of 2026-12-27 the actionable list
+is empty.) The generated status report is
+[PROVENANCE-UNRESOLVED.md](PROVENANCE-UNRESOLVED.md).
 
 ## Gates
 
 ```sh
 npm run provenance          # audit: completeness + consistency (CI)
-npm run provenance:release  # cleared-export gate: FAILS while unresolved/
-                            # prohibited material is present in the repo
+npm run provenance:release  # cleared-export gate: FAILS if unresolved
+                            # records or quarantined surfaces are present,
+                            # or an unrecorded binary asset appears
 ```
 
 Quarantined (unresolved/prohibited) material must not enter legally
-cleared release exports or public contributor assignments. Until the
-maintainer supplies a per-record registry for the embedded modules
-(original source, rights holder, licence, redistribution/modification
-rights, attribution, evidence), the `--release` gate correctly fails;
-that failure is the control working, not a broken build. The default
-audit passes only when coverage is complete and every unresolved record
-is explicitly quarantined — nothing is silently cleared.
+cleared release exports or public contributor assignments. The twelve
+embedded modules were formerly unresolved for exactly this reason; they
+were replaced with documented synthetic material (see
+[PROVENANCE-REPLACEMENTS.md](PROVENANCE-REPLACEMENTS.md)), so the gate
+now passes on the repository contents. The default audit passes only
+when coverage is complete and every unresolved record is explicitly
+quarantined — nothing is silently cleared. If unresolved material
+reappears, the gate fails again and that failure is the control working,
+not a broken build.
 
 To clear a record: add the per-record evidence to
 `provenance-registry.json`, set its statuses, regenerate

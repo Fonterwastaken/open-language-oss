@@ -93,10 +93,12 @@ Experimental or absent: any complete course (the demo pack has two
 units); learner-ready Arabic/Spanish/Japanese/Korean/Polish content
 (catalogue entries are previews only); calibrated pronunciation scoring;
 fitted memory parameters (priors, not learner-data fits); and the large
-embedded practice-text modules, whose per-record provenance is still
-**unresolved and quarantined** — see
-[docs/PROVENANCE.md](docs/PROVENANCE.md) and
-[docs/PROVENANCE-UNRESOLVED.md](docs/PROVENANCE-UNRESOLVED.md). No
+embedded practice-text modules, whose original per-record provenance
+could not be established and which were therefore replaced with newly
+authored synthetic text (2026-12-27) and recorded as
+documented-synthetic — see [docs/PROVENANCE-REPLACEMENTS.md](docs/PROVENANCE-REPLACEMENTS.md)
+and [docs/PROVENANCE.md](docs/PROVENANCE.md). The original text remains
+in git history; see that document for the residual exposure. No
 learning-effectiveness claims are made; effectiveness is a hypothesis
 under test (Core `docs/SCIENCE-AGENDA.md`).
 
@@ -115,10 +117,11 @@ curriculum. Never fabricate contributors, reviews or source evidence.
 
 Original software: Apache-2.0 ([LICENSE](LICENSE)). The synthetic demo
 pack: CC BY 4.0 ([CONTENT-LICENSE.md](CONTENT-LICENSE.md)). Embedded
-practice text is asserted CC BY 4.0 at repository level but is recorded
-as unresolved in [`provenance-registry.json`](provenance-registry.json)
-until per-record evidence exists; it must not enter cleared exports or
-contributor assignments. Third-party assets require their own records.
+practice text in HEAD is documented-synthetic CC BY 4.0 in
+[`provenance-registry.json`](provenance-registry.json) (replacements of
+2026-12-27; see [docs/PROVENANCE-REPLACEMENTS.md](docs/PROVENANCE-REPLACEMENTS.md)).
+Unresolved material, if reintroduced, is quarantined and blocked by the
+release gate. Third-party assets require their own records.
 Report security issues per [SECURITY.md](SECURITY.md).
 
 ## Known limitations

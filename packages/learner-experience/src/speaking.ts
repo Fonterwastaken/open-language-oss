@@ -6,40 +6,42 @@ export type SpeakingTask={id:string;topic:string;stage:SpeakingStage;cue:string;
 export type SpeakingMethod='self-report'|'recording'|'local-transcript';
 export type SpeakingReflection='comfortable'|'need-practice'|'unsure';
 export type SpeakingAttempt={id:string;packVersion:string;at:number;taskId:string;stage:SpeakingStage;support:'model'|'revealed'|'none';method:SpeakingMethod;comparison:'not-checked'|'reference-match'|'unverified';reflection:SpeakingReflection};
-// Practice drafts, not an independent exam or a pronunciation corpus.
+// Synthetic replacement practice drafts authored for the 2026-12-27 OSS release
+// closure (topic/stage structure preserved; see docs/PROVENANCE-REPLACEMENTS.md).
+// Practice material only: not an independent exam or a pronunciation corpus.
 const sets=[
  ['introductions','Introduce yourself',[
- ['Say hello to someone you just met.','你好','nǐ hǎo',['你好']],
- ['Introduce yourself as Xiaoyu.','我叫小雨','wǒ jiào xiǎo yǔ',['我','叫']],
- ['Tell your new acquaintance you are a student.','我是学生','wǒ shì xué sheng',['我','是','学生']]]],
+ ['Greet an elderly neighbour politely.','您好','nín hǎo',['您好']],
+ ['Say that your surname is Li.','我姓李','wǒ xìng lǐ',['我','姓','李']],
+ ['Introduce your friend Anna to a teacher.','这是我的朋友安娜','zhè shì wǒ de péng you ān nà',['这是','我的','朋友']]]],
  ['food','Order food and drinks',[
- ['Ask for a cup of tea.','请给我一杯茶','qǐng gěi wǒ yī bēi chá',['请','给','我','一','杯','茶']],
- ['Say you would like to drink water.','我想喝水','wǒ xiǎng hē shuǐ',['我','想','喝','水']],
- ['Tell a server you do not want coffee.','我不想喝咖啡','wǒ bù xiǎng hē kā fēi',['我','不','想','喝','咖啡']]]],
+ ['Ask for a bowl of rice, please.','请给我一碗米饭','qǐng gěi wǒ yì wǎn mǐ fàn',['请','给我','一碗','米饭']],
+ ['Say you would like some hot water.','我想喝热水','wǒ xiǎng hē rè shuǐ',['我','想','喝','热水']],
+ ['Tell the waiter the noodles are too spicy for you.','面条太辣了，我吃不了','miàn tiáo tài là le, wǒ chī bù liǎo',['面条','太','辣']]]],
  ['directions','Find your way',[
- ['Ask where the subway station is.','请问地铁站在哪里','qǐng wèn dì tiě zhàn zài nǎ lǐ',['请','问','地铁站','在','哪里']],
- ['Say you are going to the airport.','我要去机场','wǒ yào qù jī chǎng',['我','要','去','机场']],
- ['Tell a friend you are waiting at the hotel entrance.','我在酒店门口等你','wǒ zài jiǔ diàn mén kǒu děng nǐ',['我','在','酒店','门口','等','你']]]],
+ ['Ask where the bus stop is.','请问，公交车站在哪里','qǐng wèn, gōng jiāo chē zhàn zài nǎ lǐ',['请问','公交车站','在哪里']],
+ ['Say you want to go to the train station.','我要去火车站','wǒ yào qù huǒ chē zhàn',['我','要去','火车站']],
+ ['Ask whether the museum is far from here.','博物馆离这里远吗','bó wù guǎn lí zhè lǐ yuǎn ma',['博物馆','离','这里','远']]]],
  ['shopping','Buy something',[
- ['Ask how much this costs.','这个多少钱','zhè ge duō shao qián',['这','个','多少','钱']],
- ['Say you want to buy two books.','我想买两本书','wǒ xiǎng mǎi liǎng běn shū',['我','想','买','两','本','书']],
- ['Tell the seller this is too expensive.','这个太贵了','zhè ge tài guì le',['这','个','太','贵','了']]]],
+ ['Ask how much this wallet costs.','这个钱包多少钱','zhè ge qián bāo duō shao qián',['这个','钱包','多少钱']],
+ ['Say you want to buy a blue notebook.','我想买一个蓝色的笔记本','wǒ xiǎng mǎi yí gè lán sè de bǐ jì běn',['我想买','一个','笔记本']],
+ ['Tell the shop assistant it is a bit expensive.','有点儿贵，可以便宜一点儿吗','yǒu diǎnr guì, kě yǐ pián yi yì diǎnr ma',['有点儿','贵','便宜']]]],
  ['time','Make plans',[
- ['Ask if someone is free tomorrow.','你明天有时间吗','nǐ míng tiān yǒu shí jiān ma',['你','明天','有','时间','吗']],
- ['Say you will go to school in the morning.','我上午去学校','wǒ shàng wǔ qù xué xiào',['我','上午','去','学校']],
- ['Suggest meeting at three tomorrow afternoon.','我们明天下午三点见面吧','wǒ men míng tiān xià wǔ sān diǎn jiàn miàn ba',['我们','明天','下午','三','点','见面','吧']]]],
+ ['Ask if your classmate is free this Sunday.','你这个星期天有空吗','nǐ zhè ge xīng qī tiān yǒu kòng ma',['你','这个星期天','有空']],
+ ['Suggest meeting at three in the afternoon.','我们下午三点见面吧','wǒ men xià wǔ sān diǎn jiàn miàn ba',['我们','下午','见面']],
+ ['Say you will arrive ten minutes early.','我会提前十分钟到','wǒ huì tí qián shí fēn zhōng dào',['我会','提前','到']]]],
  ['daily','Talk about your day',[
- ['Say you get up at seven every day.','我每天七点起床','wǒ měi tiān qī diǎn qǐ chuáng',['我','每天','七','点','起床']],
- ['Say you study Mandarin in the evening.','我晚上学中文','wǒ wǎn shang xué zhōng wén',['我','晚上','学','中文']],
- ['Tell a friend you were very busy yesterday.','我昨天很忙','wǒ zuó tiān hěn máng',['我','昨天','很','忙']]]],
+ ['Say you get up at seven every morning.','我每天早上七点起床','wǒ měi tiān zǎo shang qī diǎn qǐ chuáng',['我','每天','早上','起床']],
+ ['Say you usually take the bus to work.','我平时坐公交车去上班','wǒ píng shí zuò gōng jiāo chē qù shàng bān',['我','平时','坐公交车','上班']],
+ ['Say you read a little before going to bed.','睡觉前我看一会儿书','shuì jiào qián wǒ kàn yí huìr shū',['睡觉前','我看','书']]]],
  ['help','Ask for help',[
- ['Ask someone to say it again.','请再说一遍','qǐng zài shuō yī biàn',['请','再','说','一','遍']],
- ['Say you do not understand.','我不懂','wǒ bù dǒng',['我','不','懂']],
- ['Ask if someone can help you.','你能帮我吗','nǐ néng bāng wǒ ma',['你','能','帮','我','吗']]]],
+ ['Ask someone to please say that again slowly.','请您慢一点儿再说一次','qǐng nín màn yì diǎnr zài shuō yí cì',['请','慢一点儿','再说一次']],
+ ['Ask whether anyone can help you move this box.','有人能帮我搬这个箱子吗','yǒu rén néng bāng wǒ bān zhè ge xiāng zi ma',['有人','能帮我','搬']],
+ ['Tell a stranger your phone battery is dead.','我的手机没电了','wǒ de shǒu jī méi diàn le',['我的','手机','没电了']]]],
  ['preferences','Express preferences',[
- ['Say you like Chinese food.','我喜欢中国菜','wǒ xǐ huan zhōng guó cài',['我','喜欢','中国','菜']],
- ['Say you do not like coffee.','我不喜欢咖啡','wǒ bù xǐ huan kā fēi',['我','不','喜欢','咖啡']],
- ['Explain that you are not going because you are tired.','因为我很累所以不去','yīn wèi wǒ hěn lèi suǒ yǐ bù qù',['因为','我','很','累','所以','不','去']]]]
+ ['Say you prefer tea to coffee.','我更喜欢茶，不喜欢咖啡','wǒ gèng xǐ huan chá, bù xǐ huan kā fēi',['我','更喜欢','茶','咖啡']],
+ ['Say summer is your favourite season.','我最喜欢夏天','wǒ zuì xǐ huan xià tiān',['我','最喜欢','夏天']],
+ ['Say you do not like watching television.','我不喜欢看电视','wǒ bù xǐ huan kàn diàn shì',['我','不喜欢','看电视']]]],
 ] as const;
 const stages:SpeakingStage[]=['model','recall','transfer'];
 export const speakingTopics=sets.map(([id,title,rows])=>({id,title,tasks:rows.map(([cue,reference,pinyin,needs],i):SpeakingTask=>({id:id+'-'+stages[i],topic:id,stage:stages[i],cue,reference,pinyin,needs}))}));

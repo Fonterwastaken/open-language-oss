@@ -66,6 +66,8 @@ test('independent recall: hinted/guided answers do not count as unassisted demon
 test('alternative valid answers accepted; unrelated/empty answers rejected (no false positives)', () => {
   assert.equal(evaluate(pack, byId('thanks-1'), '谢谢'), true);
   assert.equal(evaluate(pack, byId('thanks-1'), '谢谢你'), true, 'authored alternative 谢谢你 must be accepted');
+  assert.equal(evaluate(pack, byId('thanks-1'), '谢谢您'), true, 'polite 谢谢您 is a valid alternative (linguistic review 2026-12-27)');
+  assert.equal(evaluate(pack, byId('hello-1'), '您好'), true, 'polite 您好 is a valid greeting alternative');
   assert.equal(evaluate(pack, byId('thanks-1'), '您好'), false);
   assert.equal(evaluate(pack, byId('hello-1'), '谢谢'), false);
   assert.equal(evaluate(pack, byId('hello-1'), ''), false);
