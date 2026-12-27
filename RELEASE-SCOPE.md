@@ -8,3 +8,5 @@ Excluded: full language packs and imported candidate datasets; external recordin
 
 The code includes generic mechanisms for handling study evidence and for optional audio metadata; no actual learner record or third-party audio file is provided. Preserve the existing source-specific rights if separately providing external content. This is not a consumer release acceptance certificate or efficacy study.
 
+Launch-readiness addendum (2026-12-27): the root package is now `open-language-oss` (no longer colliding with Core); `provenance-registry.json` records every educational surface — the synthetic demo pack is documented-synthetic/CC BY 4.0, while the embedded practice-text modules remain unresolved and quarantined pending per-record evidence (see `docs/PROVENANCE-UNRESOLVED.md`); `docs/SHARED-SOURCES.json` + `npm run sync:check` guard drift against `open-language-core`. The demo pack gained a second `thanks` practice exercise (the competency was previously unreachable), alternative answers, and held-out assessment items. Only the Mandarin demo is learner-facing here; ar/es/ja/ko/pl are contract fixtures, not courses.
+

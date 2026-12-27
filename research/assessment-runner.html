@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Independent Mandarin assessment</title>
+<style>
+*{box-sizing:border-box}body{max-width:680px;margin:32px auto;padding:0 20px;font:16px/1.6 system-ui;color:#192e2a;background:#f7f8f5}main{background:white;border:1px solid #d6ddd8;border-radius:20px;padding:24px}h1{font-size:27px;line-height:1.2}h2{font-size:21px;font-weight:600}label{display:block;margin:16px 0 6px}input,select,textarea,button{font:inherit}textarea{width:100%;min-height:130px;padding:12px;border:1px solid #8b9b93;border-radius:10px}button{background:#245c47;color:white;border:0;border-radius:10px;padding:10px 18px;cursor:pointer}button:disabled{opacity:.5;cursor:default}button.secondary{color:#245c47;background:#edf3ee}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #457b68;outline-offset:3px}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}progress{width:100%}#message{min-height:2em;color:#a04424}small{color:#53645d}pre{white-space:pre-wrap}[hidden]{display:none!important}
+</style>
+<main>
+<h1>Independent Mandarin assessment</h1>
+<p>Offline test. No hints, automatic scoring, or feedback. Your study coordinator will collect the exported responses.</p>
+<section id="setup">
+<label for="form">Participant form (JSON provided by the coordinator)</label><input id="form" type="file" accept=".json,application/json">
+<label for="audio">Listening files (select every file for this form)</label><input id="audio" type="file" accept="audio/*,.wav,.mp3,.ogg,.m4a" multiple>
+<p><small>Do not load a rubric or the complete item bank. Only the assigned participant form.</small></p>
+<button id="start" type="button">Start assessment</button>
+</section>
+<section id="test" hidden>
+<progress id="progress" max="1" value="0"></progress><p id="count"></p>
+<h2 id="prompt"></h2>
+<button id="play" type="button" class="secondary" hidden>Play recording</button><p id="audioStatus" role="status"></p>
+<label for="answer">Your answer (leave blank if you do not know)</label><textarea id="answer" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+<div class="row"><button id="next" type="button">Next</button><button id="blank" type="button" class="secondary">Skip / blank</button></div>
+</section>
+<section id="done" hidden><h2>Assessment complete</h2><p>No scores are shown. Export the response file and hand it to the coordinator. Keep this page open until they confirm receipt.</p><button id="export" type="button">Export responses</button></section>
+<p id="message" role="alert"></p>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);let bank=null,files=new Map(),index=0,startedAt=0,endedAt=0,answers=[],player=null,url='',played=false,finished=false;
+const msg=s=>$('message').textContent=s;
+function valid(b){return b&&typeof b==='object'&&Object.keys(b).every(k=>['commitment','form','participantId','visit','items'].includes(k))&&/^[a-f0-9]{64}$/.test(b.commitment)&&/^[A-D]$/.test(b.form)&&/^[a-f0-9]{32}$/.test(b.participantId)&&['baseline','immediate','day21','day44'].includes(b.visit)&&Array.isArray(b.items)&&b.items.length===32&&new Set(b.items.map(i=>i.id)).size===32&&b.items.every(i=>i&&Object.keys(i).every(k=>['id','kind','prompt','audioPath'].includes(k))&&typeof i.id==='string'&&typeof i.prompt==='string'&&i.prompt.trim()&&['written','transfer','listening'].includes(i.kind)&&(i.kind==='listening'?/^private-study\/audio\/[a-zA-Z0-9._-]+$/.test(i.audioPath):i.audioPath===undefined))}
+function stop(){if(player){player.pause();player.onended=null;player.onerror=null;player=null}if(url){URL.revokeObjectURL(url);url=''}}
+function render(){stop();played=false;const item=bank.items[index];$('progress').max=bank.items.length;$('progress').value=index;$('count').textContent='Question '+(index+1)+' of '+bank.items.length;$('prompt').textContent=item.prompt;$('answer').value='';$('audioStatus').textContent='';$('play').hidden=item.kind!=='listening';$('play').disabled=false;$('next').disabled=item.kind==='listening';$('blank').disabled=false;$('prompt').tabIndex=-1;$('prompt').focus()}
+$('start').onclick=async()=>{try{
+ const form=$('form').files[0];if(!form||form.size>1000000)throw Error('Select the assigned form JSON.');
+ const b=JSON.parse(await form.text());if(!valid(b))throw Error('Invalid participant form. Ask your coordinator.');
+ const chosen=[...$('audio').files];files=new Map(chosen.map(f=>[f.name,f]));if(files.size!==chosen.length)throw Error('Duplicate audio filenames.');
+ for(const item of b.items.filter(i=>i.kind==='listening')){const name=item.audioPath.split('/').pop();if(!files.has(name))throw Error('A listening file is missing. Ask your coordinator.')}
+ bank=b;startedAt=Date.now();$('setup').hidden=true;$('test').hidden=false;msg('');render();
+}catch(e){msg(e.message)}};
+$('play').onclick=()=>{if(played||player)return;const item=bank.items[index];if(item.kind!=='listening')return;const file=files.get(item.audioPath.split('/').pop());url=URL.createObjectURL(file);player=new Audio(url);$('play').disabled=true;$('blank').disabled=true;$('audioStatus').textContent='Playing…';
+ const failure=()=>{stop();$('play').disabled=false;$('blank').disabled=false;$('audioStatus').textContent='Audio failed. Ask the coordinator before retrying.'};
+ player.onended=()=>{played=true;$('next').disabled=false;$('blank').disabled=false;$('audioStatus').textContent='Recording finished.';stop()};player.onerror=failure;player.play().catch(failure);
+};
+function advance(skip){if(finished||!bank)return;const i=bank.items[index];if(!skip&&i.kind==='listening'&&!played)return;if(skip&&player)return;answers.push({itemId:i.id,answer:skip?'':$('answer').value.slice(0,4000)});index++;if(index===bank.items.length){stop();endedAt=Math.max(startedAt+1,Date.now());finished=true;$('test').hidden=true;$('done').hidden=false}else render()}
+$('next').onclick=()=>advance(false);$('blank').onclick=()=>advance(true);
+$('export').onclick=()=>{if(!finished)return;const out={participantId:bank.participantId,visit:bank.visit,submission:{startedAt,endedAt,responses:answers}};const blob=new Blob([JSON.stringify(out,null,2)],{type:'application/json'}),link=document.createElement('a'),download=URL.createObjectURL(blob);link.href=download;link.download='assessment-'+bank.visit+'.json';link.click();setTimeout(()=>URL.revokeObjectURL(download),1000)};
+window.addEventListener('beforeunload',event=>{if(bank){event.preventDefault();event.returnValue=''}});
+</script></html>

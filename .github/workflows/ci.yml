@@ -1,19 +1,67 @@
-name: Core CI
+name: Monorepo CI
+
 on:
   push:
   pull_request:
+  workflow_dispatch:
+
 permissions:
   contents: read
+
+concurrency:
+  group: monorepo-ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: npm run provenance
+      - run: npm run provenance:release
       - run: npm test
       - run: npm run demo
-
+      - name: Contributor lifecycle (local synthetic MCP server)
+        shell: bash
+        run: |
+          node apps/contributor/local.mjs > /tmp/contributor.log 2>&1 &
+          echo $! > /tmp/contributor.pid
+          for i in $(seq 1 30); do
+            curl -s -o /dev/null http://127.0.0.1:8788/mcp && break || sleep 1
+          done
+          # The local server prints ephemeral synthetic demo tokens at
+          # startup; the lifecycle demo requires them via env vars.
+          get_token() { sed -n "s/.*$1: \([A-Za-z0-9_-]*\).*/\1/p" /tmp/contributor.log | head -n1; }
+          for i in $(seq 1 30); do
+            OL_DEMO_AUTHOR_TOKEN="$(get_token author)"
+            OL_DEMO_REVIEWER_A_TOKEN="$(get_token reviewer-a)"
+            OL_DEMO_REVIEWER_B_TOKEN="$(get_token reviewer-b)"
+            [[ -n "$OL_DEMO_AUTHOR_TOKEN" && -n "$OL_DEMO_REVIEWER_A_TOKEN" && -n "$OL_DEMO_REVIEWER_B_TOKEN" ]] && break
+            sleep 1
+          done
+          export OL_DEMO_AUTHOR_TOKEN OL_DEMO_REVIEWER_A_TOKEN OL_DEMO_REVIEWER_B_TOKEN
+          test -n "$OL_DEMO_AUTHOR_TOKEN" && test -n "$OL_DEMO_REVIEWER_A_TOKEN" && test -n "$OL_DEMO_REVIEWER_B_TOKEN"
+          status=0
+          npm run contributor:demo || status=$?
+          kill "$(cat /tmp/contributor.pid)" || true
+          if [[ $status -ne 0 ]]; then cat /tmp/contributor.log; fi
+          exit $status
+      # Transitional drift guard: until open-language-core is archived by the
+      # owner, the 26 formerly-shared files are still compared against Core
+      # main. Remove this checkout + the sync step when archival happens
+      # (see docs/MONOREPO-MIGRATION.md).
+      - uses: actions/checkout@v4
+        with:
+          repository: Fonterwastaken/open-language-core
+          ref: main
+          path: .core-sibling
+      - name: Cross-repo drift guard (transitional, remove at Core archival)
+        run: npm run sync:check -- --core .core-sibling

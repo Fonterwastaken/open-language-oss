@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: open-language-preview
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install --ignore-scripts && npm test
+    startCommand: npm run platform
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: HOST
+        value: 0.0.0.0
+      - key: LOCAL_ONLY
+        value: '1'

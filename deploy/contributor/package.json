@@ -1,0 +1,9 @@
+{
+  "name": "open-language-contributor-pilot-tests",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3"
+  },
+  "scripts": {"test:sdk": "node sdk-smoke.mjs"}
+}
