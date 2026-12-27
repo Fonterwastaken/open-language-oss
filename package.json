@@ -20,7 +20,13 @@
     "pack": "node packages/sdk/pack.mjs",
     "contributor": "node apps/contributor/local.mjs",
     "contributor:tool": "node apps/contributor/runner.mjs",
-    "contributor:demo": "node examples/contributor-lifecycle.mjs"
+    "contributor:demo": "node examples/contributor-lifecycle.mjs",
+    "benchmark:learning": "npm run build && node research/benchmark/cli.mjs learning",
+    "benchmark:compare": "npm run build && node research/benchmark/cli.mjs compare",
+    "benchmark:report": "npm run build && node research/benchmark/cli.mjs report",
+    "benchmark:robust": "npm run build && node research/benchmark/cli.mjs robust",
+    "benchmark:interventions": "npm run build && node research/benchmark/cli.mjs interventions",
+    "benchmark:release-eval": "npm run build && node --test tests/benchmark-regression-contract.test.mjs tests/benchmark-counterexamples.test.mjs tests/benchmark-faithful.test.mjs tests/benchmark-starvation.test.mjs tests/benchmark-adversarial.test.mjs tests/benchmark-assessment-integrity.test.mjs tests/benchmark-phase3.test.mjs"
   },
   "devDependencies": {
     "typescript": "5.8.3",
