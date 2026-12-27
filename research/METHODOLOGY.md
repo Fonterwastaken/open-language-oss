@@ -1,0 +1,247 @@
+# Benchmark methodology
+
+## Purpose and independence
+
+This benchmark exists to detect scheduler pathologies that conventional
+engineering metrics (exercise accuracy, attempts completed, content
+shipped) cannot see. It is independent of the production scheduler in both
+directions: changing production code cannot change benchmark truth, and
+the benchmark never modifies production behavior. The production
+scheduler is evaluated through a read-only adapter; reference policies
+live only in `research/benchmark/`.
+
+The known defect motivating the design: with the production curriculum, a
+perfect simulated learner completed only **492 of 2,287 competencies after
+5,000 attempts** (1,795 unvisited), because previously demonstrated
+competencies permanently outscore eligible new ones. Any credible
+benchmark must reproduce that failure mode *and* distinguish it from
+others (hint dependence, prompt memorization, recognition illusions,
+calibration failure). The suite below is built to do both.
+
+## Design principles
+
+1. **Ground-truth separation.** The simulated learner's true state
+   (stability, variant familiarity, productive gap) is never exposed to
+   policies. Policies receive an estimate-only view built from observed
+   outcomes. Inflated-mastery pathologies are therefore measurable
+   instead of definitional.
+2. **Identical conditions.** Every policy faces the same curriculum
+   fixture, learner profile, seeds, time budgets, and probe schedule.
+   Differences in outcomes are scheduler effects, not fixture luck;
+   seeds are varied and distributions reported.
+3. **Delayed, held-out probes.** Success is measured on unseen prompt
+   variants (transfer probes), unaided (no hints), at +1/+7/+30/+90 days
+   after training ends. Same-session accuracy is recorded only as a
+   diagnostic — and as a trap detector.
+4. **No composite score.** Metrics are reported side by side with
+   distributions (median, p10–p90 across seeds). Trade-offs (e.g.,
+   coverage vs retention vs burden) stay visible by construction.
+5. **Determinism.** All stochasticity flows from named seeded streams
+   (learner, policy, schedule, curriculum). Identical configuration →
+   identical metrics, bit-for-bit in derived values.
+
+## Curriculum fixture
+
+Synthetic, rights-cleared, generated (`benchmark/curriculum.mjs`):
+seeded prerequisite DAG (1–3 prerequisites, lower-index only), clusters
+of 8 (interference structure), modality mix (recall .45 / production .25
+/ recognition .20 / pronunciation .10), choice items for recognition,
+constructed otherwise, weights 0.8–1.4. Each competency has 2 trained
+prompt variants and 2 held-out transfer variants; transfer variants are
+never trainable. The fixture is identified by a SHA-256 over its canonical
+form and recorded in every output document.
+
+The fixture is deliberately **not** the production Mandarin curriculum.
+Claims are fixture-relative. Scale 2,287 approximates the production
+curriculum's size for the reproduction configuration only.
+
+## Policies under test
+
+Common contract (`benchmark/policies.mjs`): a policy exposes
+`select(view, rng, ctx) -> {competencyId, variant?, mode?, hint?}` and may
+expose `observe(assignment, outcome)` and `estimate(itemView, nowDay)`.
+The view contains only outcome-derived estimates, prerequisite-eligibility
+flags, clock/budget state, and static curriculum metadata.
+
+| Policy | Kind | Behavior |
+| --- | --- | --- |
+| sequential | reference | First eligible new item; else lowest estimated recall |
+| random-eligible | reference | Uniform over eligible-new ∪ attempted |
+| fixed-allocation | reference | Alternating new/review (50/50) |
+| leitner | reference | 3 boxes, day thresholds [0,1,3], promote on unaided correct |
+| evidence-baseline | reference | Coverage pacing (complete by 75% of horizon) + reviews at estimated recall <0.85, most-overdue first, "establishing" items prioritized, failure-streak deprioritization after 3 |
+| open-language-existing-scheduler | production (adapter) | Real `chooseNext` scoring, driven read-only from `dist/` |
+
+All reference policies are benchmark instruments, not production
+candidates. The evidence baseline in particular encodes *design
+commitments* (anti-starvation pacing, delayed-retrieval priority) so the
+production scheduler has a meaningful contrast — its own pacing flaw
+(deadlock on attempted-but-never-successful prerequisites) was found by
+this benchmark during development and fixed in the baseline; the lesson
+is recorded in `policies.mjs`.
+
+### Evaluating a new production scheduler (e.g. Antigravity's fix)
+
+1. Build the branch containing the candidate scheduler (`npm run build`
+   produces the `dist/` the adapter imports).
+2. Point the adapter at it: `existing-scheduler.mjs` imports
+   `POLICY_VERSION`, `chooseNext`, `EvidenceProjection`, `masteryEstimate`
+   from `dist/packages/learning-runtime/src/index.js`. A scheduler that
+   keeps the `Evidence`/`chooseNext` contract needs **no benchmark
+   changes** — only the new build. If the contract changes, adapt
+   `existing-scheduler.mjs` (benchmark-side) and record the mapping.
+3. Run `npm run benchmark:learning` (reproduction config) and
+   `npm run benchmark:compare`; compare against the committed reference
+   artifacts. The starvation regression test
+   (`tests/benchmark-starvation.test.mjs`) is *expected* to fail once the
+   defect is fixed — update its thresholds with the fix, documenting the
+   before/after coverage in the PR.
+
+Adapter fidelity notes: the fixture pack maps synthetic `pronunciation`
+to production `production` modality (see finding below), uses uniform
+20s exercises, 2 variants/competency, milestone chunks of 40. The
+adapter calls `chooseNext` per attempt without session exclusion lists
+(the app's session layer is out of scope; the scheduler's scoring is not).
+
+## Metrics
+
+All headline metrics derive from **true** learner state at probe times.
+"Acquired" = true unaided recall probability ≥ 0.80 on an **unseen**
+variant in the competency's own modality at end of training (productive
+variant reported separately).
+
+| Metric | Definition | Detects |
+| --- | --- | --- |
+| Acquired / hour | acquiredOwn (and Prod) count ÷ simulated study hours | The primary objective |
+| Retention @1/7/30/90d | Mean true recall prob. (and frac ≥0.8/≥0.5) over acquired set, probed at horizon without further training | Durable learning vs cramming |
+| Unaided recall | All probes are unaided; genuine-unaided accuracy tracked separately from hinted/guessed successes | Hint dependence, guessing inflation |
+| Transfer gap | Trained-variant recall minus unseen-variant recall (end; and delayed +7d) | Prompt memorization, assessment leakage |
+| Productive gap | Recognition-mode minus production-mode true recall (delayed +7d reported) | Recognition mistaken for production |
+| Acquisition starvation | Fraction of competencies never attempted; eligible-starved subset (prerequisites attempted, item never reached) | The known defect |
+| Review starvation | Ever-mastered items decayed <0.3 with no attempt in final 25% of attempts | Neglect after acquisition |
+| Time to mastery | Study hours/fonts days until true recall first ≥0.8 (median, p90) | Efficiency of sequencing |
+| Coverage | Attempted-ever fraction | Frontier progress |
+| Review burden | Review attempts ÷ total attempts | Endless-review pathology; cost per acquisition |
+| Failure loops | Attempts inside ≥4-failure streaks ÷ total; max streak; items with ≥5 streak | Corrective-feedback failure |
+| Calibration | Brier score + ECE(10 bins) of predicted vs actual on unaided attempts; end-state estimator bias | Overconfidence, lucky-guess mastery |
+| Per-profile breakdowns | All metrics per learner profile | One-size-fits-all illusions |
+| Sensitivity | Rankings under perturbed learner parameters (forgetting ×0.5/×2, spacing 0, guessing 0.7, productiveGap 0.3) | Model-assumption fragility |
+
+Distributions across seeds: median with p10–p90 (and n). Single-run
+values are never presented as findings.
+
+## Adversarial suite
+
+Rigged policies/conditions that look successful naively, each asserting a
+specific separating signature (`tests/benchmark-adversarial.test.mjs`,
+identical budgets, honest baseline as control):
+
+- **Hint-dependent reviews** — near-perfect unhinted accuracy on
+  introductions, true acquisitions collapse (assisted practice builds
+  almost no stability). Signature: accuracy ↑, acquired ↓↓.
+- **Blocked massed drilling** (10× same variant back-to-back) —
+  accuracy ≈0.99, acquisitions and +7d retention collapse.
+- **Endless review** — coverage ≤0.2, burden >0.95.
+- **Prerequisite blindness** — fewer acquisitions/hour than sequencing
+  at equal budget (fragile encoding without foundations).
+- **Naive last-outcome estimator** — ECE/Brier far worse than the shared
+  estimator (lucky guesses read as mastery).
+- **Recognition-strong learner** — productive gap (delayed) widens;
+  productive acquisitions fall while recognition metrics look fine.
+
+## Findings (reference runs, 2026-12-27, commit `edb9d26`)
+
+**Reproduction (2,287 competencies, 5,000 attempts, perfect learner):**
+existing scheduler coverage **0.548** (1,254 attempted/acquired, review
+burden 0.749, 165 eligible-but-unreached) vs evidence baseline coverage
+**1.000** (2,287/2,287, burden 0.543). Same failure mode as the prior
+production measurement (492/2,287 demonstrated). Magnitudes differ
+because the fixture differs (synthetic DAG, 2 exercises/competency,
+uniform durations, demonstrated-proxy attempted-based coverage here vs
+demonstrated-count there) — the benchmark claims qualitative
+reproduction of the mechanism, not the exact production numbers.
+
+Mechanism, for the production track: in `rankCandidates`, a decayed
+introduced skill scores retention up to 12.75×weight (× focus multiplier
+up to ~2.1) vs acquisition 8–10×weight, so once the introduced backlog
+decays, new competencies can lose permanently. The adapter also logs zero
+fallbacks/rejected events at this scale — the loop is the scheduler's
+own scoring, not adapter error.
+
+**Compare suite (240 competencies, 45 days, 10 profiles × 3 seeds):** at
+this generous budget the existing scheduler matches the evidence baseline
+on median acquisitions/hour across profiles (7.6 vs 7.5; sequential 4.5),
+and on the typical profile seed 1 it is marginally ahead (10.2 vs 9.8/hr).
+Starvation is scale/budget-dependent: it emerges when the backlog of
+decaying introduced items outruns the attempt budget. Sensitivity runs
+preserve most orderings under forgetting/guessing/productive-gap
+perturbations; removing spacing-driven stability growth collapses
+threshold-based acquisition counts for *all* policies (a threshold
+artifact of the 0.8 criterion — mean-recall retention metrics remain
+informative and are reported alongside).
+
+**Adapter finding (pronunciation evidence):** production
+`applyEvidence` skips `listening`/`pronunciation` competencies entirely
+(no attempt recorded). With pronunciation-only exercises, the scheduler
+would re-select them indefinitely. Severity in production depends on
+pack composition (whether pronunciation competencies share exercises
+with tracked modalities); flagged here for the production track, not
+fixed (out of benchmark scope).
+
+## Reproducibility
+
+- Entrypoints: `npm run benchmark:learning | compare | report`.
+- Every output JSON embeds: resolved config, curriculum SHA-256 and seed,
+  per-run seeds, policy versions, learner-parameter digest, git HEAD,
+  Node/platform, generation timestamp.
+- Reference artifacts were generated at commit `edb9d26`; regenerating
+  the same commands at that commit reproduces identical metrics
+  (timestamps/wall-times differ). `research/reports/reference-*` are the
+  committed instances; other outputs are git-ignored.
+- Unit/regression tests run in the normal suite (`npm test`): determinism
+  (same seed → identical metrics), DAG/contract/view-isolation checks,
+  adversarial signatures, scaled starvation reproduction (~2.5s).
+
+## Limitations
+
+1. **Simulated learners are not humans.** Every quantitative claim is
+   conditional on LEARNER-MODEL.md assumptions. The model captures
+   scheduling-relevant dynamics (spacing, retrieval, forgetting,
+   interference, transfer, productive gap) in stylized form; it does not
+   capture motivation, instruction quality, L1 effects, or motor-skill
+   learning curves. Rankings that flip under sensitivity perturbations
+   must not be stated as conclusions (the report flags flips).
+2. **Synthetic fixture.** No production-curriculum structure (real
+   prerequisite semantics, exercise-type diversity, durations, milestone
+   focus effects beyond chunking) and no claim of full-course coverage.
+   The 492/2,287 production figure is *not* reproduced numerically; the
+   mechanism is.
+3. **Exponential forgetting** is a simplification against the
+   forgetting-curve literature's preferred power/log fits (registry
+   Murre & Dros 2015). Sensitivity multipliers mitigate but do not
+   eliminate this.
+4. **Hint modeling is load-bearing.** The hintStabilityCapMult=2 cap
+   drives the hint-adversary separation; production treats assisted
+   evidence as zero memory update, so if anything the benchmark is
+   generous to hint-heavy policies. The assumption is documented and
+   parameterizable.
+5. **No session semantics in the adapter drive.** Production sessions
+   exclude recently-seen exercises; the benchmark calls `chooseNext`
+   per attempt. Session constraints would change short-run behavior;
+   they do not change the long-run scoring imbalance that causes
+   starvation, but exact coverage numbers are drive-dependent.
+6. **Threshold sensitivity.** "Acquired" uses a fixed 0.8 true-recall
+   criterion; acquisition counts compress near parameter extremes
+   (see no-spacing sensitivity). Mean-recall metrics are always reported
+   alongside.
+7. **Estimator simplicity.** Reference policies share one transparent
+   estimator; calibration comparisons therefore measure policy-induced
+   prediction quality, not estimator sophistication. Production
+   calibration uses its own Beta-posterior estimate.
+8. **Single curriculum seed in reference artifacts.** Distributions are
+   over learner/policy seeds at a fixed fixture seed; fixture-seed
+   variation is supported (`--curriculum-seed`) but not in the reference
+   set.
+9. **No human validation.** Nothing here validates that simulated
+   rankings transfer to real learners. That is the job of
+   HUMAN-RESEARCH-PROTOCOL.md, which has not been conducted.
