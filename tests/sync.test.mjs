@@ -22,7 +22,7 @@ test('sync check without Core passes: identity, manifest, contract, exports', as
   const s = JSON.parse(out);
   assert.equal(s.package, 'open-language-oss');
   assert.equal(s.sharedFiles, 25);
-  assert.equal(s.ossOnlyFiles, 82); // learner-experience + scientific/language-intelligence + OSS-canonical runtime index + integration files
+  assert.equal(s.ossOnlyFiles, 86); // learner-experience + scientific/language-intelligence + OSS-canonical runtime index + integration files
   assert.equal(s.exportsChecked, 26);
 });
 

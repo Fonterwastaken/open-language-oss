@@ -1,4 +1,4 @@
-# Status — phase 2 language intelligence
+# Status — phase 3 autonomous language factory
 
 Updated 2026-12-27. This is a **status report, not a release certificate**.
 Structural validity is not linguistic truth; staged contribution is not
@@ -8,95 +8,89 @@ published curriculum; coverage is not mastery.
 
 | # | Deliverable | Status | Evidence / boundary |
 | --- | --- | --- | --- |
-| 1 | Project OS: README, vision, principles, roadmap, status, contributing, ADRs, machine-readable registries | **PASS** | root docs; `languages/programs.json`, `languages/task-contracts.json`, `science/*.json`; `docs/adr/` |
-| 2 | Four graph models: Language, Competency, Acquisition, Personal Knowledge | **PASS** | `packages/language-intelligence/src/{graph,competency,personalization}.ts`; phase-1 acquisition reused |
-| 3 | Semantic architecture without an English pivot; shared/language-specific concepts; many-to-many mappings; resource evaluation | **PARTIAL** | graph model + validation + `docs/SEMANTIC-RESOURCES.md`; no external resource import, alignment pipeline or grounding UI |
-| 4 | Construction intelligence: form/meaning/function, slots, constraints, counterexamples, register, frequency, productivity, confusables, competency mapping | **PASS** | `construction.ts`; Mandarin/Spanish fixtures; `realizeConstruction`; no learner-generalisation claim |
-| 5 | Corpus analytics with provenance, normalization, limitations, coverage and gap analysis | **PARTIAL** | `corpus.ts`; synthetic Spanish/Mandarin counts; **no real corpus data** |
-| 6 | Competency mappings and learning objectives | **PASS** | `competency.ts`; Spanish graph/objectives; gap detection |
-| 7 | Four learner models and personal routes over one competency space | **PARTIAL** | `personalization.ts` validator/planner and synthetic demo; **not production-integrated** |
-| 8 | Learning orchestrator interfaces, starvation/failure-loop logging, experimental comparison | **PARTIAL** | `docs/LEARNING-ORCHESTRATOR.md`; reference `planRoute`; production scheduler deliberately untouched |
-| 9 | Learning Experience 2.0 contract and six testable journeys | **PARTIAL** | `docs/LEARNING-EXPERIENCE-V2.md`; no new learner UI or studies |
-| 10 | Adaptive conversation contract | **PARTIAL** | contract in `docs/LEARNING-EXPERIENCE-V2.md`; no dialogue engine, ASR or generative partner |
-| 11 | Immersion bridge contract | **PARTIAL** | pre/post/consent/privacy contract; no recorder or uploader |
-| 12 | Language Factory V1: specs, validation, CLI, readiness, task generation | **PASS** | `language-spec.ts`, `factory.ts`, `scripts/language-factory.mjs`; `language:check` and `language:demo` |
-| 13 | Adapters: Mandarin, Spanish, Japanese, Arabic (RTL), Korean, Polish | **PASS** | six specs; Mandarin/Spanish graphs; non-whitespace/RTL/morphology fixtures; **fixtures, not courses** |
-| 14 | Original rights-cleared Spanish demo + Mandarin fixtures | **PASS** | `languages/es/pack.json` (synthetic, CC BY 4.0); `languages/zh/*`; **not a course** |
-| 15 | Contributor task contracts, validation and gap-driven generation | **PASS** | `tasks.ts`; 12 generated Spanish tasks; `languages/task-contracts.json` |
-| 16 | MCP-first integration with the existing contributor engine | **PARTIAL** | 7 read-only language tools + proposal tool added to existing worker; local in-process demo; **hosted catalog not deployed** |
-| 17 | Reproducible end-to-end gap→task→claim→submit→review→stage demo | **PASS** | `npm run language:contribution`; synthetic reports; staged-only |
-| 18 | Verification architecture L0–L4 | **PARTIAL** | L0 structural and L3 leakage/scoring checks automated; L1/L2/L4 human processes not operational |
-| 19 | Open Language Lab contracts + minimal read-only demo | **PARTIAL** | `lab.ts`, static `apps/lab-explorer/`; no hosted Lab/auth/onboarding |
-| 20 | Roadmap R0–R8, stable IDs, launch vs research separation, metrics | **PASS** | `ROADMAP.md`, `docs/ROADMAP.md`, `docs/PHASE2-ARCHITECTURE.md` |
-| 21 | Tests, CI and provenance gates | **PASS** | deterministic tests; `language:check`; CI includes `science:check`, `language:check`, provenance and sync |
-| 22 | Separate PR, CI evidence and handoff | **PASS** | PR #3; CI run `52159835221` passed all steps, including the cross-repo guard after the documented anti-starvation divergence |
+| 1 | Preserve architecture; `AGENTS.md` sufficient for a new autonomous agent | **PASS** | Existing contracts retained; `AGENTS.md` autonomous start + F3 loop; stable `PROG-*/RES-*/ASSIGN-*/TASK-*/EXP-*` IDs |
+| 2 | Six real program profiles (Mandarin primary, Spanish validation, Japanese/Arabic/Korean/Polish stress tests) | **PASS** | `languages/programs.json`; nine-area coverage, research requirements, sources, audio requirements, L0–L4, dependencies, assignments; **not six courses** |
+| 3 | Rights-cleared corpus intelligence | **PASS** | `corpora/derived/ud-es-gsd.json`; UD Spanish-GSD v2.18, CC BY-SA 4.0, exact commit, hashes, aggregate-only; raw corpus outside Git; `prov-ud-es-gsd-derived` |
+| 4 | Reproducible graph-expansion pipeline | **PASS** | `expansion.ts`; candidate extraction separated from integration; deterministic validation; bounded Spanish + Mandarin structural links; no linguistic review claimed |
+| 5 | Operational gap-driven task generation | **PASS** | `languages/tasks.json`; 45 tasks, dependency correctness, seven explained priority factors, no filler, blocked work visible |
+| 6 | MCP-first onboarding on the existing protocol | **PASS** | New `get_program`, `get_task_dependencies`, `get_evidence`, `validate_submission`; exact contracts/examples/client setup/minimal prompt in `docs/MCP-ONBOARDING.md`; proposals never create |
+| 7 | Stronger L0–L4 verification | **PASS** | `verification.ts`; schema/referential/duplicate/provenance/licensing/leakage/claim/transition/reviewer checks; deterministic vs linguistic vs human evidence; rejection/disagreement/attribution |
+| 8 | Reproducible contribution demo from a genuine gap | **PASS** | `examples/factory-contribution.mjs`; corpus mismatch → artifact hash → dry run → claim → submit → two local synthetic reviews → staged; `externalContributors: 0` |
+| 9 | Functional read-only Lab developer preview | **PASS** | `apps/lab-explorer/` snapshot v2; six programs, coverage, tasks, gaps, evidence, verification, human+agent entry points; activity empty |
+| 10 | Complete Factory CLI with integration tests | **PASS** | `scripts/factory-cli.mjs`; init/inspect/validate/analyze/gaps/tasks/provenance/prepare/submit-dry-run/readiness/lab; `tests/factory-phase3.test.mjs` |
+| 11 | Permanent autonomous operating procedure | **PASS** | `AGENTS.md`, `ROADMAP.md` F3, this status, `docs/{MCP-ONBOARDING,VERIFICATION,LANGUAGE-PROGRAMS,CORPUS-INTELLIGENCE,GRAPH-EXPANSION,FACTORY-CLI,PHASE3-DELIVERY}.md` |
+| 12 | Automated tests, CI evidence, provenance gates | **PASS** | `npm test` (see evidence), `language:verify`, `tasks:check`, `graph:check`, `lab:check`, `npm run provenance`; CI updated; run id recorded in the PR/delivery report |
+| 13 | Exact hosted deployment requirements | **PASS (documented, not deployed)** | `docs/PHASE3-DELIVERY.md` §Deployment: services, env, auth, storage, privacy, observability, rollout gates |
+| 14 | Remaining scientific/linguistic limitations | **PASS (documented)** | No L1 linguistic review, L4 learner evidence, reviewed audio, hosted Lab/auth, production write, or claim of complete courses |
 
-No deliverable is marked PASS on the basis of docs alone: a PASS requires
-implemented code plus deterministic checks. Items 3–11, 16, 18, 19 and 22 are
-intentionally partial because the phase does not ship external data, a
-production learner UI, a hosted Lab, human evidence or deployment.
+No deliverable is marked PASS on docs alone. PASS means implemented code plus
+deterministic checks. Items 7, 9 and 13 are intentionally limited: verification
+automates L0 and parts of L2/L3 but cannot establish linguistic truth; the Lab is
+local-only; deployment is documented, not performed.
 
 ## Implemented and tested
 
-- Language Graph, construction and language-spec validation.
-- Corpus metadata/statistics arithmetic and coverage.
-- Competency graph/objective validation and gap detection.
-- Four learner models, goal-change evidence preservation, diagnostic bypass and
-  a deterministic reference route.
-- Spanish synthetic vertical slice: spec → graph → competency → objective →
-  pack → held-out assessment → corpus → gap → generated tasks.
-- Contributor task graph, stable IDs, state transitions and seed conversion.
-- Read-only MCP language tools and proposal without writing.
-- In-process contributor lifecycle to staged acceptance.
-- Lab snapshot/public-task redaction and static read-only view.
-- Scientific phase-1 checks remain green.
+- Program registry validation, coverage summaries, readiness and next
+  assignments.
+- Rights-cleared corpus derivation with licence verification, commit pinning,
+  SHA-256 input hashes and reproducible aggregate statistics.
+- Candidate extraction, batch/review validation, structural integration and
+  idempotence for Spanish and Mandarin.
+- Dependency-aware operational task plan with explained scores and no filler.
+- Cross-artifact verification: registry, graphs, packs, corpora, tasks,
+  expansion batches, leakage, claims, review independence and staged acceptance.
+- MCP program/dependency/evidence/dry-run tools on the existing protocol.
+- Local synthetic contribution demo with artifact hash and attribution.
+- Read-only Lab snapshot v2 and human/agent navigation.
+- Factory CLI with integration tests.
 
-## Experimental
+## Experimental / partial
 
-- `planRoute` and the intervention list. They are not the production scheduler.
-- Language Factory readiness and task generation. They are reference contracts,
-  not a production service.
-- Lab MCP catalog injection. Local only until a host binding is configured.
-- Construction pedagogy and all learning-experience journeys. These are
-  hypotheses, not established methods.
-
-## Planned
-
-- Independent linguistic review of every fixture.
-- Real rights-cleared corpora and audio.
-- Adaptive conversation engine and immersion bridge implementation.
-- Production orchestrator adapter (with scheduler-owner review).
-- Hosted Lab/auth/onboarding and real activity feed.
-- Human learner studies for durable communicative competence, delayed retention
-  and transfer.
+- Priority scores are deterministic heuristics, not measured learner value or
+  scientific impact.
+- Graph expansion's structural links are form-occurrence checks; they are not
+  semantic or constructional verification.
+- The corpus derivation describes written Spanish newspaper/encyclopedic text
+  only.
+- The Lab is a static developer preview, not a hosted public service.
+- MCP hosted catalog injection remains local-only.
 
 ## Blocked
 
+- **L1 independent linguistic review**: no reviewer sign-off for any program.
 - **L4 human learner evidence**: no study results; efficacy claims are blocked.
-- **L1 independent linguistic review**: no reviewer sign-off.
-- **Real corpus statistics**: no rights-cleared corpus and no sampling review.
-- **Audio/listening assessment**: no reviewed audio assets.
-- **Production scheduler adapter**: must not modify the active scheduler here.
-- **Hosted Lab/deployment/public registration**: requires authorization and
-  privacy review.
-- **PR CI**: verify on GitHub; do not infer a pass from local commands.
+- **Reviewed audio/listening assessment**: no consenting recordings.
+- **Hosted Lab/deployment/public registration/credentials**: requires owner
+  authorization, privacy/security review and infrastructure; not done here.
+- **Production scheduler or curriculum write**: deliberately outside this
+  branch.
+- **CI**: verify on GitHub; do not infer a pass from local commands.
 
 ## Evidence commands
 
 ```sh
 npm test
 npm run science:check
-npm run science:baseline
 npm run language:check
-npm run language:demo
+npm run language:verify
 npm run language:contribution
-npm run lab:demo
-npm run sync:check
+npm run demo:factory
+npm run tasks:check
+npm run graph:check
+npm run lab:check
 npm run provenance
 npm run provenance:release
+npm run sync:check
+node scripts/factory-cli.mjs validate
+node scripts/factory-cli.mjs readiness
 ```
 
+Current local report: `languages/verification-report.json` has 17 pass, 0 fail,
+12 attention, 13 not-run; staged acceptance is **L0**, blocked by absent L1
+review and L4 evidence. `languages/tasks.json` has 45 tasks: 27 ready, 18
+blocked. `languages/expansions/report.json` passes with `linguisticReview:
+"absent"`.
+
 Local results are recorded in the PR description, not fabricated here. A local
-pass is not a deployment or an independent verification. CI run `52159835221`
-(PR #3) is the current automated evidence; re-check it before relying on this
-file.
+pass is not a deployment or an independent verification. Re-check CI before
+relying on this file.

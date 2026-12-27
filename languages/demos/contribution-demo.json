@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "id": "DEMO-FACTORY-CONTRIBUTION-001",
+  "synthetic": true,
+  "localOnly": true,
+  "genuineGap": {
+    "taskId": "TASK-CORPUS-ES-RECONCILE",
+    "programId": "PROG-LANG-ES-01",
+    "derivation": "CORPUS-UD-ES-GSD-STATS",
+    "missingForms": [
+      "gracias",
+      "por favor"
+    ],
+    "sourceCommit": "1b694f5c6bbeed3b130c6eeae75d70836a360832"
+  },
+  "artifact": {
+    "id": "ARTIFACT-ES-RECONCILE-001",
+    "sha256": "eef00ce2192117adda7918367b72b386613bb0f989d6cbe951afa0d8de7eecb7",
+    "path": "work/factory-demo/reconciliation.json",
+    "containsRawCorpusText": false
+  },
+  "steps": [
+    {
+      "step": "discover",
+      "task_id": "TASK-CORPUS-ES-RECONCILE",
+      "program_id": "PROG-LANG-ES-01",
+      "kind": "corpus-analysis"
+    },
+    {
+      "step": "dependencies",
+      "ready": true,
+      "dependencies": []
+    },
+    {
+      "step": "evidence",
+      "sources": 0,
+      "derivation": "CORPUS-UD-ES-GSD-STATS"
+    },
+    {
+      "step": "local_validation",
+      "writes": 0,
+      "would_enter_review": true,
+      "errors": []
+    },
+    {
+      "step": "claim",
+      "task_id": "TASK-CORPUS-ES-RECONCILE",
+      "lease": true
+    },
+    {
+      "step": "submit",
+      "status": "review"
+    }
+  ],
+  "reviews": [
+    "review",
+    "accepted"
+  ],
+  "final_status": "accepted",
+  "receipt": {
+    "status": "accepted",
+    "publication": "staged only"
+  },
+  "attribution": {
+    "author": "local-synthetic-author",
+    "reviewers": [
+      "local-synthetic-reviewer-a",
+      "local-synthetic-reviewer-b"
+    ],
+    "externalContributors": 0,
+    "note": "Local synthetic identities. No external person participated."
+  },
+  "boundary": [
+    "No production curriculum write",
+    "No learner data",
+    "No fabricated external contributor",
+    "Accepted means staged report only",
+    "No linguistic truth claimed",
+    "Artifact kept under gitignored work/"
+  ],
+  "limitations": [
+    "Local synthetic lifecycle demo.",
+    "No human linguistic review.",
+    "Derived statistics are CC BY-SA 4.0 and keep their attribution."
+  ]
+}

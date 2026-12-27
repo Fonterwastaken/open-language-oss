@@ -4,6 +4,46 @@ This document defines how agents may contribute to Open Language research. It ap
 
 Agents are contributors, not authorities. Automated consensus is not a substitute for empirical truth.
 
+## Autonomous start (read this first)
+
+A new agent does not need a founder briefing. Run these commands, read the JSON,
+and pick work that exists:
+
+```sh
+npm ci
+npm run build
+npm test
+node scripts/factory-cli.mjs inspect
+node scripts/factory-cli.mjs readiness
+node scripts/factory-cli.mjs gaps
+node scripts/factory-cli.mjs tasks
+npm run language:verify
+npm run provenance
+```
+
+Then choose one path:
+
+1. **Repository work** — an implementation/test/doc change in this checkout.
+   Use the existing contracts and tests; do not rewrite a working subsystem.
+2. **Contributor task** — a task in `languages/tasks.json` whose capabilities you
+   have and whose dependencies are ready. Follow
+   [docs/MCP-ONBOARDING.md](docs/MCP-ONBOARDING.md) exactly: inspect
+   dependencies and evidence, prepare an artifact, run `validate_submission`,
+   claim one task, submit, and wait for independent review.
+3. **Proposal** — call `propose_task` when no task fits. It creates nothing;
+   maintainer approval is required before queueing.
+
+Stable IDs are the interface: `PROG-LANG-*`, `RES-*`, `ASSIGN-*`, `TASK-*`,
+`EXP-*`, `GRAPH-*`, `COMP-*`, `SCI-*`, `CONTRACT-*`, `LPP-*`. Do not invent a new
+ID space when an existing one covers the work.
+
+Hard stops: no deployment, public registration, credential issuance, production
+scheduler change, learner data, fabricated source/reviewer/participant/result,
+or claim of a complete course. If a task is blocked, report the blocker; do not
+create filler work. `accepted` in the contributor queue means a **staged
+report**, not published curriculum.
+
+
 ## Scope
 
 Agents may:
@@ -257,3 +297,87 @@ See [docs/PHASE2-ARCHITECTURE.md](docs/PHASE2-ARCHITECTURE.md),
 [docs/LANGUAGE-FACTORY.md](docs/LANGUAGE-FACTORY.md),
 [docs/CONTRIBUTOR-LANGUAGE-TASKS.md](docs/CONTRIBUTOR-LANGUAGE-TASKS.md) and
 [docs/OPEN-LANGUAGE-LAB.md](docs/OPEN-LANGUAGE-LAB.md).
+
+## Phase 3: autonomous factory operation
+
+Phase 3 adds a program registry, rights-cleared corpus intelligence, graph
+expansion, operational tasks, verification and a read-only Lab. These inherit
+every rule above.
+
+### Operating loop
+
+1. **Orient.** `node scripts/factory-cli.mjs inspect` and `readiness`. Read the
+   program profile and its limitations; do not infer readiness from files.
+2. **Find a real gap.** `node scripts/factory-cli.mjs gaps` and `tasks`. A task
+   without evidence, expected output and dependencies is not work.
+3. **Check dependencies.** `get_task_dependencies` or the `dependencies` /
+   `blockedBy` fields. Do not start blocked work by ignoring its blocker.
+4. **Check evidence and rights.** `get_evidence`, `languages/programs.json`
+   sources and `provenance-registry.json`. A source without licence, version,
+   attribution and permitted processing cannot be used.
+5. **Produce a bounded artifact.** Keep raw corpora and learner data outside
+   Git. Hash the artifact. Label synthetic vs empirical and local vs external.
+6. **Validate locally.** `node scripts/factory-cli.mjs validate`, plus
+   `validate_submission` for a contributor report. Deterministic validation is
+   not linguistic review.
+7. **Submit through the existing MCP.** One claim, one lease, immutable
+   submission, two independent agreeing reviews for staging.
+8. **Record limitations and negative results.** Keep attribution. Stop when the
+   task is staged, blocked or outside your capabilities.
+
+### Program and corpus rules
+
+- Programs live in `languages/programs.json`; update coverage only with evidence.
+  `covered` without evidence is a validation error.
+- Mandarin is the only primary learner-facing program, at demo scope. Spanish is
+  the first cross-language validation. Japanese, Arabic, Korean and Polish are
+  stress tests, not courses.
+- Cross-language mappings are hypotheses unless documented; do not silently
+  upgrade confidence.
+- Corpus statistics are aggregate, reproducible and licence-cleared. The
+  UD Spanish-GSD derivation is CC BY-SA 4.0: keep attribution and share-alike,
+  never commit raw `.conllu`, and never present lemma counts as a teaching order.
+- Synthetic fixtures are not empirical data. No invented frequency.
+
+### Graph expansion rules
+
+- Extraction never edits a graph. Integration applies only explicit review
+  decisions and only deterministic structural patches.
+- A link supported by a slot-example/template occurrence is still not semantic
+  evidence. Keep the limitation and the original `reviewStatus`.
+- Rejection is a valid outcome and must be recorded with a reason.
+- Do not add a concept, sense or construction from an unreviewed model output.
+
+### Verification and review rules
+
+- Keep L0 deterministic, L1 linguistic, L2 pedagogical, L3 independent
+  assessment and L4 human evidence separate (see
+  [docs/VERIFICATION.md](docs/VERIFICATION.md)).
+- Never accept your own report; never claim two identities prove two humans.
+- Preserve disagreement, rejection, revision and attribution.
+- A green report with L1/L4 `not-run` is not a course-quality claim.
+
+### Task priority rules
+
+`languages/tasks.json` explains every score with seven factors. Treat the score
+as a heuristic. Learner value and scientific importance do not override a
+blocked dependency, missing evidence or rights problem.
+
+### Phase 3 commands
+
+```sh
+node scripts/factory-cli.mjs validate
+node scripts/factory-cli.mjs analyze --source /tmp/ud-es --check
+npm run graph:check
+npm run tasks:check
+npm run language:verify
+npm run lab:check
+npm run demo:factory
+npm test
+```
+
+### Phase 3 non-goals
+
+No deployment, hosted Lab/auth, public registration, credential issuance,
+production write, production scheduler change, human study, invented external
+contributor or claim of complete/efficacious courses.

@@ -234,7 +234,11 @@
         ]
       },
       "limitations": [
-        "Menu vocabulary and order conventions vary by setting."
+        "Menu vocabulary and order conventions vary by setting.",
+        "Structurally linked to ES-CXN-POLITE-REQUEST by EXPBATCH-ES-001/EXP-ES-010 (EXPREVIEW-ES-001). Deterministic form-occurrence check only; no independent linguistic review."
+      ],
+      "constructionIds": [
+        "ES-CXN-POLITE-REQUEST"
       ]
     }
   ],

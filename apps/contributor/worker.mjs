@@ -29,6 +29,10 @@ const tools = [
  {name:'get_task',description:'Read public task metadata. Does not expose private context, leases or submissions.',inputSchema:obj({task_id:str(1,100)})},
  {name:'get_program_progress',description:'Read aggregate task counts for a program. No private records.',inputSchema:obj({program_id:str(1,100)},[])},
  {name:'propose_task',description:'Draft a bounded task proposal from a catalog gap. This never creates a task automatically.',inputSchema:obj({gap_id:str(1,100),objective:str(10,300),language:str(2,10),kind:{type:'string',enum:['linguistic-verification','graph-modeling','semantic-mapping','competency-mapping','content-authoring','assessment-authoring','pronunciation-review','corpus-analysis','independent-review','lab-data-review']}})},
+ {name:'get_program',description:'Read one program profile: coverage, verification, sources, dependencies and next assignments. Read-only; no private data.',inputSchema:obj({program_id:str(1,100)})},
+ {name:'get_task_dependencies',description:'Read the dependency chain and blockers for a catalog task. Read-only.',inputSchema:obj({task_id:str(1,100)})},
+ {name:'get_evidence',description:'Read public evidence metadata (sources, licences, derived statistics, limitations) for a program and task. No private or learner data.',inputSchema:obj({program_id:str(1,100),task_id:str(1,100)})},
+ {name:'validate_submission',description:'Dry-run deterministic validation of a would-be report. Performs no write and does not accept the submission.',inputSchema:obj({task_id:str(1,100),verdict,explanation:str(15,1500),suggestion:str(0,500),source_url:source})},
  {name:'get_lab_snapshot',description:'Read the public read-only Lab snapshot supplied by the host, if any.',inputSchema:empty},
  {name:'get_progress',description:'Read aggregate queue counts, not private records.',inputSchema:empty},
  {name:'list_tasks',description:'List available task identifiers, language and type (no private context).',inputSchema:filter},
@@ -89,6 +93,31 @@ async function invoke(db,id,name,a,env){
  if(name==='propose_task'){
   const c=catalog(env);check(c,'No language catalog configured');const gap=(c.gaps??[]).find(g=>g?.id===a.gap_id);check(gap,'Unknown gap');const program=(c.programs??[]).find(p=>p?.language===a.language||p?.language?.split('-')[0]===a.language);check(program,'Unknown program language');
   return {proposal:true,created:false,requires_maintainer_approval:true,proposal_id:'PROPOSAL-'+gap.id,program_id:program.id,gap_id:gap.id,kind:a.kind,objective:a.objective,language:a.language,acceptance_criteria:['Scope limited to gap '+gap.id,'Claims stay within recorded evidence level','Provenance and limitations recorded'],evidence_requirements:['Public rights-cleared source or explicitly synthetic fixture','No private learner data','No invented citation'],verification_procedure:'Structural validation, evidence comparison, then independent review before staging.',note:'No task was written. This proposal must be approved by a maintainer and then pass the normal contributor lifecycle.'};
+ }
+ if(name==='get_program'){
+  const c=catalog(env);check(c,'No language catalog configured');const p=(c.programs??[]).find(x=>x?.id===a.program_id);check(p,'Unknown program');
+  return {program_id:p.id,title:p.title,language:p.language,status:p.status,qualityStatus:p.qualityStatus,primary_learner_facing:p.primaryLearnerFacing??false,coverage:p.coverage??null,verification:p.verification??null,sources:p.sources??[],dependencies:p.dependencies??[],next_assignments:p.nextAssignments??[],limitations:p.limitations??[],note:'Program metadata only. Coverage/verification are the recorded statuses, not claims of completeness.'};
+ }
+ if(name==='get_task_dependencies'){
+  const c=catalog(env);check(c,'No language catalog configured');const t=(c.operationalTasks??[]).find(x=>x?.id===a.task_id);check(t,'Unknown catalog task');
+  const byId=new Map((c.operationalTasks??[]).map(x=>[x.id,x]));
+  const chain=[];const queue=[...t.dependencies];
+  while(queue.length){const id=queue.shift();const dep=byId.get(id);if(!dep||chain.some(x=>x.id===id))continue;chain.push({id:dep.id,title:dep.title,status:dep.status,program_id:dep.program_id});queue.push(...dep.dependencies);}
+  return {task_id:t.id,status:t.status,dependencies:t.dependencies,blocked_by:t.blockedBy,chain,ready:t.status==='ready',note:'Dependencies are catalog facts. Readiness is operational, not evidence that the work is scientifically sufficient.'};
+ }
+ if(name==='get_evidence'){
+  const c=catalog(env);check(c,'No language catalog configured');const p=(c.programs??[]).find(x=>x?.id===a.program_id);check(p,'Unknown program');
+  const t=(c.operationalTasks??[]).find(x=>x?.id===a.task_id);check(t,'Unknown catalog task');
+  const deriv=(c.evidence?.programs??[]).find(x=>x.id===p.id);
+  return {program_id:p.id,task_id:t.id,evidence_needed:t.evidenceNeeded,expected_output:t.expectedOutput,program_sources:p.sources??[],program_verification:p.verification??null,corpus_derivation:p.language?.startsWith('es')?c.evidence?.derivation??null:null,limitations:[...(p.limitations??[]),...(t.limitations??[])],note:'Evidence metadata is public. Raw corpora are not served; derived statistics carry their own licence and limitations.'};
+ }
+ if(name==='validate_submission'){
+  const c=catalog(env);const t=(c?.operationalTasks??[]).find(x=>x?.id===a.task_id);
+  const errors=[];
+  if(!evidenceURL(a.source_url))errors.push('Use a public HTTPS source URL without query/fragment');
+  if(a.verdict==='issue'&&!a.suggestion.trim())errors.push('An issue report requires a suggestion');
+  if(a.verdict==='uncertain'&&a.explanation.trim().length<30)errors.push('An uncertain report needs a substantive explanation');
+  return {task_id:a.task_id,known_catalog_task:!!t,writes:0,accepted:false,would_enter_review:errors.length===0,errors,checks:{source_url:evidenceURL(a.source_url)?'public_https':'invalid',verdict:a.verdict,explanation_length:a.explanation.trim().length,evidence_required:t?.evidenceNeeded??[]},note:'Local deterministic dry run only. Nothing was submitted, claimed or accepted; independent reviews and staged acceptance still apply.'};
  }
  if(name==='get_lab_snapshot'){
   const c=catalog(env);return {available:!!c&&!!c.lab,snapshot:c?.lab??null,note:'Read-only Lab snapshot. Empty activity is shown as empty.'};

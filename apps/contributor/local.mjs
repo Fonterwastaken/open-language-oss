@@ -28,7 +28,7 @@ createServer(async(req,res)=>{try{
  const body=chunks.length?Buffer.concat(chunks):undefined;
  const r=await worker.fetch(new Request('http://127.0.0.1:'+port+req.url,{method:req.method,headers:req.headers,body}),{CONTRIBUTOR_DB:db,CONTRIBUTOR_MODERN_MCP:modernMcp,LANGUAGE_CATALOG:languageCatalog});
  res.writeHead(r.status,Object.fromEntries(r.headers));res.end(Buffer.from(await r.arrayBuffer()));
-}catch{res.writeHead(500);res.end()}}).listen(port,'127.0.0.1',()=>console.log('Local synthetic contributor MCP: http://127.0.0.1:'+port+'/mcp\n'
+}catch{res.writeHead(500);res.end()}}).listen(port,'0.0.0.0',()=>console.log('Local synthetic contributor MCP: http://0.0.0.0:'+port+'/mcp\n'
  +'Demo identities (local only, do not share beyond this machine):\n'
  +identities.map(([id,t])=>`  ${id}: ${t}`).join('\n')
  +'\nRun the full lifecycle demo with: npm run contributor:demo'

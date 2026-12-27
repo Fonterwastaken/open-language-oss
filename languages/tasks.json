@@ -1,0 +1,1780 @@
+{
+  "schemaVersion": 1,
+  "id": "TASKPLAN-001",
+  "inputs": [
+    {
+      "path": "languages/programs.json",
+      "role": "program registry, research requirements and assignments"
+    },
+    {
+      "path": "languages/expansions/expbatch-es-001.json",
+      "role": "expansion candidates"
+    },
+    {
+      "path": "languages/expansions/expbatch-zh-001.json",
+      "role": "expansion candidates"
+    },
+    {
+      "path": "corpora/derived/ud-es-gsd.json",
+      "role": "derived corpus statistics"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "TASK-RES-ES-01",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Research: Which Spanish senses and constructions should be represented first for a travel/service communicative goal?",
+      "kind": "research",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Independent linguistic review",
+        "Corpus/lexicographic source with licence",
+        "Counterexamples and register notes"
+      ],
+      "expectedOutput": "A reviewed answer or an explicit \"not answered\" record for RES-ES-01, with sources and limitations.",
+      "capabilities": [
+        "linguistic research",
+        "source evaluation"
+      ],
+      "provenanceRequirement": "Every source needs licence, version, rights status and attribution before use.",
+      "priority": {
+        "score": 70,
+        "band": "P0",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 5,
+          "dependencyCentrality": 4,
+          "evidenceQuality": 3,
+          "readiness": 5,
+          "verificationFeasibility": 2,
+          "effort": 3
+        },
+        "rationale": "learner value 2/5; scientific importance 5/5; dependency centrality 4/5; available evidence quality 3/5; readiness 5/5; verification feasibility 2/5; effort 3/5 (inverted)."
+      },
+      "limitations": [
+        "Research tasks are not learner experiments; they produce evidence requirements or reviewed findings.",
+        "No external contributor is assigned by this plan."
+      ]
+    },
+    {
+      "id": "TASK-RES-ZH-01",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Research: Which characters, tones and constructions are required for the first communicative goals?",
+      "kind": "research",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Reviewed character/tone data",
+        "Construction examples",
+        "Learner task analysis"
+      ],
+      "expectedOutput": "A reviewed answer or an explicit \"not answered\" record for RES-ZH-01, with sources and limitations.",
+      "capabilities": [
+        "linguistic research",
+        "source evaluation"
+      ],
+      "provenanceRequirement": "Every source needs licence, version, rights status and attribution before use.",
+      "priority": {
+        "score": 68,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 3,
+          "scientificImportance": 5,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 3,
+          "readiness": 5,
+          "verificationFeasibility": 2,
+          "effort": 3
+        },
+        "rationale": "learner value 3/5; scientific importance 5/5; dependency centrality 2/5; available evidence quality 3/5; readiness 5/5; verification feasibility 2/5; effort 3/5 (inverted)."
+      },
+      "limitations": [
+        "Research tasks are not learner experiments; they produce evidence requirements or reviewed findings.",
+        "No external contributor is assigned by this plan."
+      ]
+    },
+    {
+      "id": "TASK-RES-ZH-02",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Research: How should Mandarin word segmentation and tone sandhi be represented for coverage statistics?",
+      "kind": "research",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Reviewed segmenter comparison",
+        "Tone sandhi source",
+        "Held-out segmentation test"
+      ],
+      "expectedOutput": "A reviewed answer or an explicit \"not answered\" record for RES-ZH-02, with sources and limitations.",
+      "capabilities": [
+        "linguistic research",
+        "source evaluation"
+      ],
+      "provenanceRequirement": "Every source needs licence, version, rights status and attribution before use.",
+      "priority": {
+        "score": 68,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 3,
+          "scientificImportance": 5,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 3,
+          "readiness": 5,
+          "verificationFeasibility": 2,
+          "effort": 3
+        },
+        "rationale": "learner value 3/5; scientific importance 5/5; dependency centrality 2/5; available evidence quality 3/5; readiness 5/5; verification feasibility 2/5; effort 3/5 (inverted)."
+      },
+      "limitations": [
+        "Research tasks are not learner experiments; they produce evidence requirements or reviewed findings.",
+        "No external contributor is assigned by this plan."
+      ]
+    },
+    {
+      "id": "TASK-RES-AR-02",
+      "programId": "PROG-LANG-AR-01",
+      "title": "Research: How do RTL shaping, optional short vowels and clitics affect tokenization and assessment?",
+      "kind": "research",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Bidi rendering tests",
+        "Morphological analyzer",
+        "Held-out text"
+      ],
+      "expectedOutput": "A reviewed answer or an explicit \"not answered\" record for RES-AR-02, with sources and limitations.",
+      "capabilities": [
+        "linguistic research",
+        "source evaluation"
+      ],
+      "provenanceRequirement": "Every source needs licence, version, rights status and attribution before use.",
+      "priority": {
+        "score": 64,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 5,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 3,
+          "readiness": 5,
+          "verificationFeasibility": 2,
+          "effort": 3
+        },
+        "rationale": "learner value 2/5; scientific importance 5/5; dependency centrality 2/5; available evidence quality 3/5; readiness 5/5; verification feasibility 2/5; effort 3/5 (inverted)."
+      },
+      "limitations": [
+        "Research tasks are not learner experiments; they produce evidence requirements or reviewed findings.",
+        "No external contributor is assigned by this plan."
+      ]
+    },
+    {
+      "id": "TASK-RES-JA-01",
+      "programId": "PROG-LANG-JA-01",
+      "title": "Research: How do mixed scripts, mora timing and pitch accent change tokenization and coverage requirements?",
+      "kind": "research",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Reviewed morphological segmenter",
+        "Pitch-accent source",
+        "Held-out text"
+      ],
+      "expectedOutput": "A reviewed answer or an explicit \"not answered\" record for RES-JA-01, with sources and limitations.",
+      "capabilities": [
+        "linguistic research",
+        "source evaluation"
+      ],
+      "provenanceRequirement": "Every source needs licence, version, rights status and attribution before use.",
+      "priority": {
+        "score": 64,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 5,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 3,
+          "readiness": 5,
+          "verificationFeasibility": 2,
+          "effort": 3
+        },
+        "rationale": "learner value 2/5; scientific importance 5/5; dependency centrality 2/5; available evidence quality 3/5; readiness 5/5; verification feasibility 2/5; effort 3/5 (inverted)."
+      },
+      "limitations": [
+        "Research tasks are not learner experiments; they produce evidence requirements or reviewed findings.",
+        "No external contributor is assigned by this plan."
+      ]
+    },
+    {
+      "id": "TASK-RES-KO-01",
+      "programId": "PROG-LANG-KO-01",
+      "title": "Research: How do Hangul syllable blocks and agglutinative endings affect tokenization and item design?",
+      "kind": "research",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Reviewed analyzer",
+        "Held-out text"
+      ],
+      "expectedOutput": "A reviewed answer or an explicit \"not answered\" record for RES-KO-01, with sources and limitations.",
+      "capabilities": [
+        "linguistic research",
+        "source evaluation"
+      ],
+      "provenanceRequirement": "Every source needs licence, version, rights status and attribution before use.",
+      "priority": {
+        "score": 64,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 5,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 3,
+          "readiness": 5,
+          "verificationFeasibility": 2,
+          "effort": 3
+        },
+        "rationale": "learner value 2/5; scientific importance 5/5; dependency centrality 2/5; available evidence quality 3/5; readiness 5/5; verification feasibility 2/5; effort 3/5 (inverted)."
+      },
+      "limitations": [
+        "Research tasks are not learner experiments; they produce evidence requirements or reviewed findings.",
+        "No external contributor is assigned by this plan."
+      ]
+    },
+    {
+      "id": "TASK-RES-PL-01",
+      "programId": "PROG-LANG-PL-01",
+      "title": "Research: How do case and aspect paradigms affect item design and assessment?",
+      "kind": "research",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Reviewed paradigm sources",
+        "Held-out items"
+      ],
+      "expectedOutput": "A reviewed answer or an explicit \"not answered\" record for RES-PL-01, with sources and limitations.",
+      "capabilities": [
+        "linguistic research",
+        "source evaluation"
+      ],
+      "provenanceRequirement": "Every source needs licence, version, rights status and attribution before use.",
+      "priority": {
+        "score": 64,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 5,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 3,
+          "readiness": 5,
+          "verificationFeasibility": 2,
+          "effort": 3
+        },
+        "rationale": "learner value 2/5; scientific importance 5/5; dependency centrality 2/5; available evidence quality 3/5; readiness 5/5; verification feasibility 2/5; effort 3/5 (inverted)."
+      },
+      "limitations": [
+        "Research tasks are not learner experiments; they produce evidence requirements or reviewed findings.",
+        "No external contributor is assigned by this plan."
+      ]
+    },
+    {
+      "id": "TASK-RES-JA-02",
+      "programId": "PROG-LANG-JA-01",
+      "title": "Research: Which politeness/speech-level dimensions belong in the competency model?",
+      "kind": "research",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Pragmatic sources",
+        "Scenario review"
+      ],
+      "expectedOutput": "A reviewed answer or an explicit \"not answered\" record for RES-JA-02, with sources and limitations.",
+      "capabilities": [
+        "linguistic research",
+        "source evaluation"
+      ],
+      "provenanceRequirement": "Every source needs licence, version, rights status and attribution before use.",
+      "priority": {
+        "score": 60,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 4,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 3,
+          "readiness": 5,
+          "verificationFeasibility": 2,
+          "effort": 3
+        },
+        "rationale": "learner value 2/5; scientific importance 4/5; dependency centrality 2/5; available evidence quality 3/5; readiness 5/5; verification feasibility 2/5; effort 3/5 (inverted)."
+      },
+      "limitations": [
+        "Research tasks are not learner experiments; they produce evidence requirements or reviewed findings.",
+        "No external contributor is assigned by this plan."
+      ]
+    },
+    {
+      "id": "TASK-RES-KO-02",
+      "programId": "PROG-LANG-KO-01",
+      "title": "Research: How are speech levels and honorifics represented as competencies?",
+      "kind": "research",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Pragmatic sources",
+        "Scenario review"
+      ],
+      "expectedOutput": "A reviewed answer or an explicit \"not answered\" record for RES-KO-02, with sources and limitations.",
+      "capabilities": [
+        "linguistic research",
+        "source evaluation"
+      ],
+      "provenanceRequirement": "Every source needs licence, version, rights status and attribution before use.",
+      "priority": {
+        "score": 60,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 4,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 3,
+          "readiness": 5,
+          "verificationFeasibility": 2,
+          "effort": 3
+        },
+        "rationale": "learner value 2/5; scientific importance 4/5; dependency centrality 2/5; available evidence quality 3/5; readiness 5/5; verification feasibility 2/5; effort 3/5 (inverted)."
+      },
+      "limitations": [
+        "Research tasks are not learner experiments; they produce evidence requirements or reviewed findings.",
+        "No external contributor is assigned by this plan."
+      ]
+    },
+    {
+      "id": "TASK-RES-PL-02",
+      "programId": "PROG-LANG-PL-01",
+      "title": "Research: How should diacritics be normalized for assessment without erasing orthographic distinctions?",
+      "kind": "research",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Orthography source",
+        "Answer-matching tests"
+      ],
+      "expectedOutput": "A reviewed answer or an explicit \"not answered\" record for RES-PL-02, with sources and limitations.",
+      "capabilities": [
+        "linguistic research",
+        "source evaluation"
+      ],
+      "provenanceRequirement": "Every source needs licence, version, rights status and attribution before use.",
+      "priority": {
+        "score": 60,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 4,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 3,
+          "readiness": 5,
+          "verificationFeasibility": 2,
+          "effort": 3
+        },
+        "rationale": "learner value 2/5; scientific importance 4/5; dependency centrality 2/5; available evidence quality 3/5; readiness 5/5; verification feasibility 2/5; effort 3/5 (inverted)."
+      },
+      "limitations": [
+        "Research tasks are not learner experiments; they produce evidence requirements or reviewed findings.",
+        "No external contributor is assigned by this plan."
+      ]
+    },
+    {
+      "id": "TASK-CORPUS-ES-RECONCILE",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Reconcile 2 graph form(s) absent from the derived corpus statistics",
+      "kind": "corpus-analysis",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Derivation file and source commit",
+        "Inflection/multiword explanation",
+        "Human review"
+      ],
+      "expectedOutput": "Annotated reconciliation of gracias, por favor: inflected form, multiword, sample artefact or genuine gap.",
+      "capabilities": [
+        "corpus analysis",
+        "Spanish morphology"
+      ],
+      "provenanceRequirement": "CORPUS-UD-ES-GSD-STATS is CC BY-SA 4.0; derived output must keep attribution and share-alike.",
+      "priority": {
+        "score": 57,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 3,
+          "dependencyCentrality": 1,
+          "evidenceQuality": 3,
+          "readiness": 5,
+          "verificationFeasibility": 4,
+          "effort": 3
+        },
+        "rationale": "learner value 2/5; scientific importance 3/5; dependency centrality 1/5; available evidence quality 3/5; readiness 5/5; verification feasibility 4/5; effort 3/5 (inverted)."
+      },
+      "limitations": [
+        "Absence from a lemma column is not evidence that a form is absent from Spanish.",
+        "Do not turn counts into a teaching order."
+      ]
+    },
+    {
+      "id": "TASK-ASSIGN-ZH-01",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Build a competency graph for the bounded Mandarin demo goals",
+      "kind": "competency-design",
+      "status": "blocked",
+      "dependencies": [
+        "TASK-RES-ZH-01"
+      ],
+      "blockedBy": [
+        "RES-ZH-01 is not answered"
+      ],
+      "evidenceNeeded": [
+        "Linguistic review",
+        "Assessment design"
+      ],
+      "expectedOutput": "Competency graph and objectives with held-out assessment requirements",
+      "capabilities": [
+        "Mandarin pedagogy",
+        "competency design"
+      ],
+      "provenanceRequirement": "Output must carry source, licence, reviewer ids and limitations before integration.",
+      "priority": {
+        "score": 55,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 4,
+          "scientificImportance": 5,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 1,
+          "readiness": 1,
+          "verificationFeasibility": 2,
+          "effort": 2
+        },
+        "rationale": "learner value 4/5; scientific importance 5/5; dependency centrality 2/5; available evidence quality 1/5; readiness 1/5; verification feasibility 2/5; effort 2/5 (inverted)."
+      },
+      "limitations": [
+        "Assignment readiness is operational, not evidence that the work can be completed without an expert."
+      ]
+    },
+    {
+      "id": "TASK-EXP-ES-COLLOCATION",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Review 3 collocation candidate(s) from EXPBATCH-ES-001",
+      "kind": "expansion-review",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Candidate batch",
+        "Reviewed source or explicit rejection reason"
+      ],
+      "expectedOutput": "Decisions for 3 candidate(s), with accepted patches or documented rejections; no confidence upgrades without evidence.",
+      "capabilities": [
+        "linguistic review",
+        "graph curation"
+      ],
+      "provenanceRequirement": "Candidates remain synthetic until reviewed; integrated patches keep their original provenance status.",
+      "priority": {
+        "score": 55,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 3,
+          "dependencyCentrality": 1,
+          "evidenceQuality": 2,
+          "readiness": 5,
+          "verificationFeasibility": 4,
+          "effort": 2
+        },
+        "rationale": "learner value 2/5; scientific importance 3/5; dependency centrality 1/5; available evidence quality 2/5; readiness 5/5; verification feasibility 4/5; effort 2/5 (inverted)."
+      },
+      "limitations": [
+        "Candidate extraction is not linguistic analysis.",
+        "Review task completion does not imply learner efficacy."
+      ]
+    },
+    {
+      "id": "TASK-EXP-ES-CONCEPT",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Review 5 concept candidate(s) from EXPBATCH-ES-001",
+      "kind": "expansion-review",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Candidate batch",
+        "Reviewed source or explicit rejection reason"
+      ],
+      "expectedOutput": "Decisions for 5 candidate(s), with accepted patches or documented rejections; no confidence upgrades without evidence.",
+      "capabilities": [
+        "linguistic review",
+        "graph curation"
+      ],
+      "provenanceRequirement": "Candidates remain synthetic until reviewed; integrated patches keep their original provenance status.",
+      "priority": {
+        "score": 55,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 3,
+          "dependencyCentrality": 1,
+          "evidenceQuality": 2,
+          "readiness": 5,
+          "verificationFeasibility": 4,
+          "effort": 2
+        },
+        "rationale": "learner value 2/5; scientific importance 3/5; dependency centrality 1/5; available evidence quality 2/5; readiness 5/5; verification feasibility 4/5; effort 2/5 (inverted)."
+      },
+      "limitations": [
+        "Candidate extraction is not linguistic analysis.",
+        "Review task completion does not imply learner efficacy."
+      ]
+    },
+    {
+      "id": "TASK-EXP-ES-LANGUAGE-SPECIFIC-CONCEPT",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Review 1 language-specific-concept candidate(s) from EXPBATCH-ES-001",
+      "kind": "expansion-review",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Candidate batch",
+        "Reviewed source or explicit rejection reason"
+      ],
+      "expectedOutput": "Decisions for 1 candidate(s), with accepted patches or documented rejections; no confidence upgrades without evidence.",
+      "capabilities": [
+        "linguistic review",
+        "graph curation"
+      ],
+      "provenanceRequirement": "Candidates remain synthetic until reviewed; integrated patches keep their original provenance status.",
+      "priority": {
+        "score": 55,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 3,
+          "dependencyCentrality": 1,
+          "evidenceQuality": 2,
+          "readiness": 5,
+          "verificationFeasibility": 4,
+          "effort": 2
+        },
+        "rationale": "learner value 2/5; scientific importance 3/5; dependency centrality 1/5; available evidence quality 2/5; readiness 5/5; verification feasibility 4/5; effort 2/5 (inverted)."
+      },
+      "limitations": [
+        "Candidate extraction is not linguistic analysis.",
+        "Review task completion does not imply learner efficacy."
+      ]
+    },
+    {
+      "id": "TASK-EXP-ES-PARTIAL-EQUIVALENCE",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Review 1 partial-equivalence candidate(s) from EXPBATCH-ES-001",
+      "kind": "expansion-review",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Candidate batch",
+        "Reviewed source or explicit rejection reason"
+      ],
+      "expectedOutput": "Decisions for 1 candidate(s), with accepted patches or documented rejections; no confidence upgrades without evidence.",
+      "capabilities": [
+        "linguistic review",
+        "graph curation"
+      ],
+      "provenanceRequirement": "Candidates remain synthetic until reviewed; integrated patches keep their original provenance status.",
+      "priority": {
+        "score": 55,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 3,
+          "dependencyCentrality": 1,
+          "evidenceQuality": 2,
+          "readiness": 5,
+          "verificationFeasibility": 4,
+          "effort": 2
+        },
+        "rationale": "learner value 2/5; scientific importance 3/5; dependency centrality 1/5; available evidence quality 2/5; readiness 5/5; verification feasibility 4/5; effort 2/5 (inverted)."
+      },
+      "limitations": [
+        "Candidate extraction is not linguistic analysis.",
+        "Review task completion does not imply learner efficacy."
+      ]
+    },
+    {
+      "id": "TASK-EXP-ES-PROVENANCE",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Review 5 provenance candidate(s) from EXPBATCH-ES-001",
+      "kind": "expansion-review",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Candidate batch",
+        "Reviewed source or explicit rejection reason"
+      ],
+      "expectedOutput": "Decisions for 5 candidate(s), with accepted patches or documented rejections; no confidence upgrades without evidence.",
+      "capabilities": [
+        "linguistic review",
+        "graph curation"
+      ],
+      "provenanceRequirement": "Candidates remain synthetic until reviewed; integrated patches keep their original provenance status.",
+      "priority": {
+        "score": 55,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 3,
+          "dependencyCentrality": 1,
+          "evidenceQuality": 2,
+          "readiness": 5,
+          "verificationFeasibility": 4,
+          "effort": 2
+        },
+        "rationale": "learner value 2/5; scientific importance 3/5; dependency centrality 1/5; available evidence quality 2/5; readiness 5/5; verification feasibility 4/5; effort 2/5 (inverted)."
+      },
+      "limitations": [
+        "Candidate extraction is not linguistic analysis.",
+        "Review task completion does not imply learner efficacy."
+      ]
+    },
+    {
+      "id": "TASK-EXP-ES-REGISTER",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Review 1 register candidate(s) from EXPBATCH-ES-001",
+      "kind": "expansion-review",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Candidate batch",
+        "Reviewed source or explicit rejection reason"
+      ],
+      "expectedOutput": "Decisions for 1 candidate(s), with accepted patches or documented rejections; no confidence upgrades without evidence.",
+      "capabilities": [
+        "linguistic review",
+        "graph curation"
+      ],
+      "provenanceRequirement": "Candidates remain synthetic until reviewed; integrated patches keep their original provenance status.",
+      "priority": {
+        "score": 55,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 3,
+          "dependencyCentrality": 1,
+          "evidenceQuality": 2,
+          "readiness": 5,
+          "verificationFeasibility": 4,
+          "effort": 2
+        },
+        "rationale": "learner value 2/5; scientific importance 3/5; dependency centrality 1/5; available evidence quality 2/5; readiness 5/5; verification feasibility 4/5; effort 2/5 (inverted)."
+      },
+      "limitations": [
+        "Candidate extraction is not linguistic analysis.",
+        "Review task completion does not imply learner efficacy."
+      ]
+    },
+    {
+      "id": "TASK-EXP-ES-SENSE",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Review 1 sense candidate(s) from EXPBATCH-ES-001",
+      "kind": "expansion-review",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Candidate batch",
+        "Reviewed source or explicit rejection reason"
+      ],
+      "expectedOutput": "Decisions for 1 candidate(s), with accepted patches or documented rejections; no confidence upgrades without evidence.",
+      "capabilities": [
+        "linguistic review",
+        "graph curation"
+      ],
+      "provenanceRequirement": "Candidates remain synthetic until reviewed; integrated patches keep their original provenance status.",
+      "priority": {
+        "score": 55,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 3,
+          "dependencyCentrality": 1,
+          "evidenceQuality": 2,
+          "readiness": 5,
+          "verificationFeasibility": 4,
+          "effort": 2
+        },
+        "rationale": "learner value 2/5; scientific importance 3/5; dependency centrality 1/5; available evidence quality 2/5; readiness 5/5; verification feasibility 4/5; effort 2/5 (inverted)."
+      },
+      "limitations": [
+        "Candidate extraction is not linguistic analysis.",
+        "Review task completion does not imply learner efficacy."
+      ]
+    },
+    {
+      "id": "TASK-EXP-ES-SLOT-CONSTRAINT",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Review 2 slot-constraint candidate(s) from EXPBATCH-ES-001",
+      "kind": "expansion-review",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Candidate batch",
+        "Reviewed source or explicit rejection reason"
+      ],
+      "expectedOutput": "Decisions for 2 candidate(s), with accepted patches or documented rejections; no confidence upgrades without evidence.",
+      "capabilities": [
+        "linguistic review",
+        "graph curation"
+      ],
+      "provenanceRequirement": "Candidates remain synthetic until reviewed; integrated patches keep their original provenance status.",
+      "priority": {
+        "score": 55,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 3,
+          "dependencyCentrality": 1,
+          "evidenceQuality": 2,
+          "readiness": 5,
+          "verificationFeasibility": 4,
+          "effort": 2
+        },
+        "rationale": "learner value 2/5; scientific importance 3/5; dependency centrality 1/5; available evidence quality 2/5; readiness 5/5; verification feasibility 4/5; effort 2/5 (inverted)."
+      },
+      "limitations": [
+        "Candidate extraction is not linguistic analysis.",
+        "Review task completion does not imply learner efficacy."
+      ]
+    },
+    {
+      "id": "TASK-EXP-ZH-COLLOCATION",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Review 3 collocation candidate(s) from EXPBATCH-ZH-001",
+      "kind": "expansion-review",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Candidate batch",
+        "Reviewed source or explicit rejection reason"
+      ],
+      "expectedOutput": "Decisions for 3 candidate(s), with accepted patches or documented rejections; no confidence upgrades without evidence.",
+      "capabilities": [
+        "linguistic review",
+        "graph curation"
+      ],
+      "provenanceRequirement": "Candidates remain synthetic until reviewed; integrated patches keep their original provenance status.",
+      "priority": {
+        "score": 55,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 3,
+          "dependencyCentrality": 1,
+          "evidenceQuality": 2,
+          "readiness": 5,
+          "verificationFeasibility": 4,
+          "effort": 2
+        },
+        "rationale": "learner value 2/5; scientific importance 3/5; dependency centrality 1/5; available evidence quality 2/5; readiness 5/5; verification feasibility 4/5; effort 2/5 (inverted)."
+      },
+      "limitations": [
+        "Candidate extraction is not linguistic analysis.",
+        "Review task completion does not imply learner efficacy."
+      ]
+    },
+    {
+      "id": "TASK-EXP-ZH-CONCEPT",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Review 3 concept candidate(s) from EXPBATCH-ZH-001",
+      "kind": "expansion-review",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Candidate batch",
+        "Reviewed source or explicit rejection reason"
+      ],
+      "expectedOutput": "Decisions for 3 candidate(s), with accepted patches or documented rejections; no confidence upgrades without evidence.",
+      "capabilities": [
+        "linguistic review",
+        "graph curation"
+      ],
+      "provenanceRequirement": "Candidates remain synthetic until reviewed; integrated patches keep their original provenance status.",
+      "priority": {
+        "score": 55,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 3,
+          "dependencyCentrality": 1,
+          "evidenceQuality": 2,
+          "readiness": 5,
+          "verificationFeasibility": 4,
+          "effort": 2
+        },
+        "rationale": "learner value 2/5; scientific importance 3/5; dependency centrality 1/5; available evidence quality 2/5; readiness 5/5; verification feasibility 4/5; effort 2/5 (inverted)."
+      },
+      "limitations": [
+        "Candidate extraction is not linguistic analysis.",
+        "Review task completion does not imply learner efficacy."
+      ]
+    },
+    {
+      "id": "TASK-EXP-ZH-LANGUAGE-SPECIFIC-CONCEPT",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Review 1 language-specific-concept candidate(s) from EXPBATCH-ZH-001",
+      "kind": "expansion-review",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Candidate batch",
+        "Reviewed source or explicit rejection reason"
+      ],
+      "expectedOutput": "Decisions for 1 candidate(s), with accepted patches or documented rejections; no confidence upgrades without evidence.",
+      "capabilities": [
+        "linguistic review",
+        "graph curation"
+      ],
+      "provenanceRequirement": "Candidates remain synthetic until reviewed; integrated patches keep their original provenance status.",
+      "priority": {
+        "score": 55,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 3,
+          "dependencyCentrality": 1,
+          "evidenceQuality": 2,
+          "readiness": 5,
+          "verificationFeasibility": 4,
+          "effort": 2
+        },
+        "rationale": "learner value 2/5; scientific importance 3/5; dependency centrality 1/5; available evidence quality 2/5; readiness 5/5; verification feasibility 4/5; effort 2/5 (inverted)."
+      },
+      "limitations": [
+        "Candidate extraction is not linguistic analysis.",
+        "Review task completion does not imply learner efficacy."
+      ]
+    },
+    {
+      "id": "TASK-EXP-ZH-MORPHOLOGY",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Review 2 morphology candidate(s) from EXPBATCH-ZH-001",
+      "kind": "expansion-review",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Candidate batch",
+        "Reviewed source or explicit rejection reason"
+      ],
+      "expectedOutput": "Decisions for 2 candidate(s), with accepted patches or documented rejections; no confidence upgrades without evidence.",
+      "capabilities": [
+        "linguistic review",
+        "graph curation"
+      ],
+      "provenanceRequirement": "Candidates remain synthetic until reviewed; integrated patches keep their original provenance status.",
+      "priority": {
+        "score": 55,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 3,
+          "dependencyCentrality": 1,
+          "evidenceQuality": 2,
+          "readiness": 5,
+          "verificationFeasibility": 4,
+          "effort": 2
+        },
+        "rationale": "learner value 2/5; scientific importance 3/5; dependency centrality 1/5; available evidence quality 2/5; readiness 5/5; verification feasibility 4/5; effort 2/5 (inverted)."
+      },
+      "limitations": [
+        "Candidate extraction is not linguistic analysis.",
+        "Review task completion does not imply learner efficacy."
+      ]
+    },
+    {
+      "id": "TASK-EXP-ZH-POLYSEMY",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Review 1 polysemy candidate(s) from EXPBATCH-ZH-001",
+      "kind": "expansion-review",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Candidate batch",
+        "Reviewed source or explicit rejection reason"
+      ],
+      "expectedOutput": "Decisions for 1 candidate(s), with accepted patches or documented rejections; no confidence upgrades without evidence.",
+      "capabilities": [
+        "linguistic review",
+        "graph curation"
+      ],
+      "provenanceRequirement": "Candidates remain synthetic until reviewed; integrated patches keep their original provenance status.",
+      "priority": {
+        "score": 55,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 3,
+          "dependencyCentrality": 1,
+          "evidenceQuality": 2,
+          "readiness": 5,
+          "verificationFeasibility": 4,
+          "effort": 2
+        },
+        "rationale": "learner value 2/5; scientific importance 3/5; dependency centrality 1/5; available evidence quality 2/5; readiness 5/5; verification feasibility 4/5; effort 2/5 (inverted)."
+      },
+      "limitations": [
+        "Candidate extraction is not linguistic analysis.",
+        "Review task completion does not imply learner efficacy."
+      ]
+    },
+    {
+      "id": "TASK-EXP-ZH-PROVENANCE",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Review 5 provenance candidate(s) from EXPBATCH-ZH-001",
+      "kind": "expansion-review",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Candidate batch",
+        "Reviewed source or explicit rejection reason"
+      ],
+      "expectedOutput": "Decisions for 5 candidate(s), with accepted patches or documented rejections; no confidence upgrades without evidence.",
+      "capabilities": [
+        "linguistic review",
+        "graph curation"
+      ],
+      "provenanceRequirement": "Candidates remain synthetic until reviewed; integrated patches keep their original provenance status.",
+      "priority": {
+        "score": 55,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 3,
+          "dependencyCentrality": 1,
+          "evidenceQuality": 2,
+          "readiness": 5,
+          "verificationFeasibility": 4,
+          "effort": 2
+        },
+        "rationale": "learner value 2/5; scientific importance 3/5; dependency centrality 1/5; available evidence quality 2/5; readiness 5/5; verification feasibility 4/5; effort 2/5 (inverted)."
+      },
+      "limitations": [
+        "Candidate extraction is not linguistic analysis.",
+        "Review task completion does not imply learner efficacy."
+      ]
+    },
+    {
+      "id": "TASK-EXP-ZH-REGISTER",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Review 2 register candidate(s) from EXPBATCH-ZH-001",
+      "kind": "expansion-review",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Candidate batch",
+        "Reviewed source or explicit rejection reason"
+      ],
+      "expectedOutput": "Decisions for 2 candidate(s), with accepted patches or documented rejections; no confidence upgrades without evidence.",
+      "capabilities": [
+        "linguistic review",
+        "graph curation"
+      ],
+      "provenanceRequirement": "Candidates remain synthetic until reviewed; integrated patches keep their original provenance status.",
+      "priority": {
+        "score": 55,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 3,
+          "dependencyCentrality": 1,
+          "evidenceQuality": 2,
+          "readiness": 5,
+          "verificationFeasibility": 4,
+          "effort": 2
+        },
+        "rationale": "learner value 2/5; scientific importance 3/5; dependency centrality 1/5; available evidence quality 2/5; readiness 5/5; verification feasibility 4/5; effort 2/5 (inverted)."
+      },
+      "limitations": [
+        "Candidate extraction is not linguistic analysis.",
+        "Review task completion does not imply learner efficacy."
+      ]
+    },
+    {
+      "id": "TASK-EXP-ZH-SLOT-CONSTRAINT",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Review 2 slot-constraint candidate(s) from EXPBATCH-ZH-001",
+      "kind": "expansion-review",
+      "status": "ready",
+      "dependencies": [],
+      "blockedBy": [],
+      "evidenceNeeded": [
+        "Candidate batch",
+        "Reviewed source or explicit rejection reason"
+      ],
+      "expectedOutput": "Decisions for 2 candidate(s), with accepted patches or documented rejections; no confidence upgrades without evidence.",
+      "capabilities": [
+        "linguistic review",
+        "graph curation"
+      ],
+      "provenanceRequirement": "Candidates remain synthetic until reviewed; integrated patches keep their original provenance status.",
+      "priority": {
+        "score": 55,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 3,
+          "dependencyCentrality": 1,
+          "evidenceQuality": 2,
+          "readiness": 5,
+          "verificationFeasibility": 4,
+          "effort": 2
+        },
+        "rationale": "learner value 2/5; scientific importance 3/5; dependency centrality 1/5; available evidence quality 2/5; readiness 5/5; verification feasibility 4/5; effort 2/5 (inverted)."
+      },
+      "limitations": [
+        "Candidate extraction is not linguistic analysis.",
+        "Review task completion does not imply learner efficacy."
+      ]
+    },
+    {
+      "id": "TASK-ASSIGN-ES-01",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Independently review the Spanish graph and construction counterexamples",
+      "kind": "linguistic-review",
+      "status": "blocked",
+      "dependencies": [
+        "TASK-RES-ES-01"
+      ],
+      "blockedBy": [
+        "RES-ES-01 is not answered"
+      ],
+      "evidenceNeeded": [
+        "Linguistic source",
+        "Counterexamples"
+      ],
+      "expectedOutput": "Reviewed graph with source-backed corrections and limitations",
+      "capabilities": [
+        "Spanish linguistics"
+      ],
+      "provenanceRequirement": "Output must carry source, licence, reviewer ids and limitations before integration.",
+      "priority": {
+        "score": 50,
+        "band": "P1",
+        "factors": {
+          "learnerValue": 3,
+          "scientificImportance": 5,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 1,
+          "readiness": 1,
+          "verificationFeasibility": 2,
+          "effort": 3
+        },
+        "rationale": "learner value 3/5; scientific importance 5/5; dependency centrality 2/5; available evidence quality 1/5; readiness 1/5; verification feasibility 2/5; effort 3/5 (inverted)."
+      },
+      "limitations": [
+        "Assignment readiness is operational, not evidence that the work can be completed without an expert."
+      ]
+    },
+    {
+      "id": "TASK-ASSIGN-ZH-02",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Compare segmenters and tone-sandhi handling on held-out Mandarin text",
+      "kind": "corpus-analysis",
+      "status": "blocked",
+      "dependencies": [
+        "TASK-RES-ZH-02"
+      ],
+      "blockedBy": [
+        "RES-ZH-02 is not answered"
+      ],
+      "evidenceNeeded": [
+        "Held-out text",
+        "Segmenter versions"
+      ],
+      "expectedOutput": "Reproducible comparison with limitations",
+      "capabilities": [
+        "Mandarin corpus analysis"
+      ],
+      "provenanceRequirement": "Output must carry source, licence, reviewer ids and limitations before integration.",
+      "priority": {
+        "score": 48,
+        "band": "P2",
+        "factors": {
+          "learnerValue": 4,
+          "scientificImportance": 3,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 1,
+          "readiness": 1,
+          "verificationFeasibility": 2,
+          "effort": 1
+        },
+        "rationale": "learner value 4/5; scientific importance 3/5; dependency centrality 2/5; available evidence quality 1/5; readiness 1/5; verification feasibility 2/5; effort 1/5 (inverted)."
+      },
+      "limitations": [
+        "Assignment readiness is operational, not evidence that the work can be completed without an expert."
+      ]
+    },
+    {
+      "id": "TASK-ASSIGN-AR-01",
+      "programId": "PROG-LANG-AR-01",
+      "title": "Record the teaching-variety decision with evidence and limitations",
+      "kind": "program-design",
+      "status": "blocked",
+      "dependencies": [
+        "TASK-RES-AR-01"
+      ],
+      "blockedBy": [
+        "Assignment is explicitly marked blocked by the program owner."
+      ],
+      "evidenceNeeded": [
+        "Community review",
+        "Source evidence"
+      ],
+      "expectedOutput": "Explicit variety/register decision record",
+      "capabilities": [
+        "Arabic sociolinguistics"
+      ],
+      "provenanceRequirement": "Output must carry source, licence, reviewer ids and limitations before integration.",
+      "priority": {
+        "score": 46,
+        "band": "P2",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 5,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 1,
+          "readiness": 1,
+          "verificationFeasibility": 2,
+          "effort": 3
+        },
+        "rationale": "learner value 2/5; scientific importance 5/5; dependency centrality 2/5; available evidence quality 1/5; readiness 1/5; verification feasibility 2/5; effort 3/5 (inverted)."
+      },
+      "limitations": [
+        "Assignment readiness is operational, not evidence that the work can be completed without an expert."
+      ]
+    },
+    {
+      "id": "TASK-ASSIGN-JA-01",
+      "programId": "PROG-LANG-JA-01",
+      "title": "Build a bounded Japanese graph from a reviewed mixed-script evidence set",
+      "kind": "graph-bootstrap",
+      "status": "blocked",
+      "dependencies": [
+        "TASK-RES-JA-01"
+      ],
+      "blockedBy": [
+        "RES-JA-01 is not answered"
+      ],
+      "evidenceNeeded": [
+        "Reviewed source",
+        "Segmenter evidence"
+      ],
+      "expectedOutput": "Graph slice with provenance and limitations",
+      "capabilities": [
+        "Japanese linguistics",
+        "segmentation"
+      ],
+      "provenanceRequirement": "Output must carry source, licence, reviewer ids and limitations before integration.",
+      "priority": {
+        "score": 46,
+        "band": "P2",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 5,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 1,
+          "readiness": 1,
+          "verificationFeasibility": 2,
+          "effort": 3
+        },
+        "rationale": "learner value 2/5; scientific importance 5/5; dependency centrality 2/5; available evidence quality 1/5; readiness 1/5; verification feasibility 2/5; effort 3/5 (inverted)."
+      },
+      "limitations": [
+        "Assignment readiness is operational, not evidence that the work can be completed without an expert."
+      ]
+    },
+    {
+      "id": "TASK-ASSIGN-KO-01",
+      "programId": "PROG-LANG-KO-01",
+      "title": "Build a bounded Korean graph with reviewed Hangul segmentation evidence",
+      "kind": "graph-bootstrap",
+      "status": "blocked",
+      "dependencies": [
+        "TASK-RES-KO-01"
+      ],
+      "blockedBy": [
+        "RES-KO-01 is not answered"
+      ],
+      "evidenceNeeded": [
+        "Reviewed source",
+        "Analyzer evidence"
+      ],
+      "expectedOutput": "Graph slice with provenance",
+      "capabilities": [
+        "Korean linguistics"
+      ],
+      "provenanceRequirement": "Output must carry source, licence, reviewer ids and limitations before integration.",
+      "priority": {
+        "score": 46,
+        "band": "P2",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 5,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 1,
+          "readiness": 1,
+          "verificationFeasibility": 2,
+          "effort": 3
+        },
+        "rationale": "learner value 2/5; scientific importance 5/5; dependency centrality 2/5; available evidence quality 1/5; readiness 1/5; verification feasibility 2/5; effort 3/5 (inverted)."
+      },
+      "limitations": [
+        "Assignment readiness is operational, not evidence that the work can be completed without an expert."
+      ]
+    },
+    {
+      "id": "TASK-ASSIGN-PL-01",
+      "programId": "PROG-LANG-PL-01",
+      "title": "Build a bounded Polish graph around one communicative goal",
+      "kind": "graph-bootstrap",
+      "status": "blocked",
+      "dependencies": [
+        "TASK-RES-PL-01"
+      ],
+      "blockedBy": [
+        "RES-PL-01 is not answered"
+      ],
+      "evidenceNeeded": [
+        "Reviewed source"
+      ],
+      "expectedOutput": "Graph slice with provenance",
+      "capabilities": [
+        "Polish linguistics"
+      ],
+      "provenanceRequirement": "Output must carry source, licence, reviewer ids and limitations before integration.",
+      "priority": {
+        "score": 46,
+        "band": "P2",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 5,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 1,
+          "readiness": 1,
+          "verificationFeasibility": 2,
+          "effort": 3
+        },
+        "rationale": "learner value 2/5; scientific importance 5/5; dependency centrality 2/5; available evidence quality 1/5; readiness 1/5; verification feasibility 2/5; effort 3/5 (inverted)."
+      },
+      "limitations": [
+        "Assignment readiness is operational, not evidence that the work can be completed without an expert."
+      ]
+    },
+    {
+      "id": "TASK-ASSIGN-ZH-03",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Audit the demo pack for tone/pronunciation claims and audio gaps",
+      "kind": "pronunciation-review",
+      "status": "blocked",
+      "dependencies": [
+        "TASK-RES-ZH-03"
+      ],
+      "blockedBy": [
+        "Assignment is explicitly marked blocked by the program owner."
+      ],
+      "evidenceNeeded": [
+        "Human review",
+        "Audio licence"
+      ],
+      "expectedOutput": "Reviewed claim boundary and asset requirements",
+      "capabilities": [
+        "Phonology",
+        "audio review"
+      ],
+      "provenanceRequirement": "Output must carry source, licence, reviewer ids and limitations before integration.",
+      "priority": {
+        "score": 46,
+        "band": "P2",
+        "factors": {
+          "learnerValue": 4,
+          "scientificImportance": 3,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 1,
+          "readiness": 1,
+          "verificationFeasibility": 2,
+          "effort": 3
+        },
+        "rationale": "learner value 4/5; scientific importance 3/5; dependency centrality 2/5; available evidence quality 1/5; readiness 1/5; verification feasibility 2/5; effort 3/5 (inverted)."
+      },
+      "limitations": [
+        "Assignment readiness is operational, not evidence that the work can be completed without an expert."
+      ]
+    },
+    {
+      "id": "TASK-ASSIGN-AR-02",
+      "programId": "PROG-LANG-AR-01",
+      "title": "Test RTL/bidi rendering and tokenization on a bounded fixture",
+      "kind": "engineering-validation",
+      "status": "blocked",
+      "dependencies": [
+        "TASK-RES-AR-02"
+      ],
+      "blockedBy": [
+        "RES-AR-02 is not answered"
+      ],
+      "evidenceNeeded": [
+        "Screenshots",
+        "Tokenizer output"
+      ],
+      "expectedOutput": "Bidi/tokenization test report",
+      "capabilities": [
+        "RTL UI testing",
+        "tokenization"
+      ],
+      "provenanceRequirement": "Output must carry source, licence, reviewer ids and limitations before integration.",
+      "priority": {
+        "score": 44,
+        "band": "P2",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 3,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 1,
+          "readiness": 1,
+          "verificationFeasibility": 5,
+          "effort": 3
+        },
+        "rationale": "learner value 2/5; scientific importance 3/5; dependency centrality 2/5; available evidence quality 1/5; readiness 1/5; verification feasibility 5/5; effort 3/5 (inverted)."
+      },
+      "limitations": [
+        "Assignment readiness is operational, not evidence that the work can be completed without an expert."
+      ]
+    },
+    {
+      "id": "TASK-ASSIGN-ES-02",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Validate derived UD Spanish statistics and map observed lemmas to graph units",
+      "kind": "corpus-analysis",
+      "status": "blocked",
+      "dependencies": [
+        "TASK-RES-ES-01"
+      ],
+      "blockedBy": [
+        "RES-ES-01 is not answered"
+      ],
+      "evidenceNeeded": [
+        "Commit and licence record",
+        "Mapping rationale"
+      ],
+      "expectedOutput": "Reviewed derivation note and updated coverage",
+      "capabilities": [
+        "Corpus analysis",
+        "UD"
+      ],
+      "provenanceRequirement": "Output must carry source, licence, reviewer ids and limitations before integration.",
+      "priority": {
+        "score": 44,
+        "band": "P2",
+        "factors": {
+          "learnerValue": 3,
+          "scientificImportance": 3,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 1,
+          "readiness": 1,
+          "verificationFeasibility": 2,
+          "effort": 1
+        },
+        "rationale": "learner value 3/5; scientific importance 3/5; dependency centrality 2/5; available evidence quality 1/5; readiness 1/5; verification feasibility 2/5; effort 1/5 (inverted)."
+      },
+      "limitations": [
+        "Assignment readiness is operational, not evidence that the work can be completed without an expert."
+      ]
+    },
+    {
+      "id": "TASK-ASSIGN-PL-02",
+      "programId": "PROG-LANG-PL-01",
+      "title": "Define diacritic normalization policy and tests",
+      "kind": "engineering-validation",
+      "status": "blocked",
+      "dependencies": [
+        "TASK-RES-PL-02"
+      ],
+      "blockedBy": [
+        "RES-PL-02 is not answered"
+      ],
+      "evidenceNeeded": [
+        "Review",
+        "Test outputs"
+      ],
+      "expectedOutput": "Normalization policy with tests",
+      "capabilities": [
+        "Orthography",
+        "test design"
+      ],
+      "provenanceRequirement": "Output must carry source, licence, reviewer ids and limitations before integration.",
+      "priority": {
+        "score": 44,
+        "band": "P2",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 3,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 1,
+          "readiness": 1,
+          "verificationFeasibility": 5,
+          "effort": 3
+        },
+        "rationale": "learner value 2/5; scientific importance 3/5; dependency centrality 2/5; available evidence quality 1/5; readiness 1/5; verification feasibility 5/5; effort 3/5 (inverted)."
+      },
+      "limitations": [
+        "Assignment readiness is operational, not evidence that the work can be completed without an expert."
+      ]
+    },
+    {
+      "id": "TASK-ASSIGN-ES-03",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Design a delayed transfer assessment for polite requests",
+      "kind": "assessment-design",
+      "status": "blocked",
+      "dependencies": [
+        "TASK-RES-ES-02"
+      ],
+      "blockedBy": [
+        "RES-ES-02 is not answered"
+      ],
+      "evidenceNeeded": [
+        "Leakage audit",
+        "Delayed/transfer rationale"
+      ],
+      "expectedOutput": "Bounded assessment proposal with rubric",
+      "capabilities": [
+        "Assessment design",
+        "Spanish"
+      ],
+      "provenanceRequirement": "Output must carry source, licence, reviewer ids and limitations before integration.",
+      "priority": {
+        "score": 43,
+        "band": "P2",
+        "factors": {
+          "learnerValue": 3,
+          "scientificImportance": 3,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 1,
+          "readiness": 1,
+          "verificationFeasibility": 2,
+          "effort": 2
+        },
+        "rationale": "learner value 3/5; scientific importance 3/5; dependency centrality 2/5; available evidence quality 1/5; readiness 1/5; verification feasibility 2/5; effort 2/5 (inverted)."
+      },
+      "limitations": [
+        "Assignment readiness is operational, not evidence that the work can be completed without an expert."
+      ]
+    },
+    {
+      "id": "TASK-RES-AR-01",
+      "programId": "PROG-LANG-AR-01",
+      "title": "Research: Which Arabic variety and register is the teaching target, and how is that recorded?",
+      "kind": "research",
+      "status": "blocked",
+      "dependencies": [],
+      "blockedBy": [
+        "No cleared source or decision exists yet"
+      ],
+      "evidenceNeeded": [
+        "Variety decision",
+        "Register sources",
+        "Community review"
+      ],
+      "expectedOutput": "A reviewed answer or an explicit \"not answered\" record for RES-AR-01, with sources and limitations.",
+      "capabilities": [
+        "linguistic research",
+        "source evaluation"
+      ],
+      "provenanceRequirement": "Every source needs licence, version, rights status and attribution before use.",
+      "priority": {
+        "score": 43,
+        "band": "P2",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 5,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 0,
+          "readiness": 1,
+          "verificationFeasibility": 2,
+          "effort": 3
+        },
+        "rationale": "learner value 2/5; scientific importance 5/5; dependency centrality 2/5; available evidence quality 0/5; readiness 1/5; verification feasibility 2/5; effort 3/5 (inverted)."
+      },
+      "limitations": [
+        "Research tasks are not learner experiments; they produce evidence requirements or reviewed findings.",
+        "No external contributor is assigned by this plan."
+      ]
+    },
+    {
+      "id": "TASK-RES-ES-02",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Research: How well do held-out assessment items measure transfer rather than practice-string recall?",
+      "kind": "research",
+      "status": "blocked",
+      "dependencies": [],
+      "blockedBy": [
+        "No cleared source or decision exists yet"
+      ],
+      "evidenceNeeded": [
+        "Pilot with human learners",
+        "Delayed post-test",
+        "Independent scoring rubric"
+      ],
+      "expectedOutput": "A reviewed answer or an explicit \"not answered\" record for RES-ES-02, with sources and limitations.",
+      "capabilities": [
+        "linguistic research",
+        "source evaluation"
+      ],
+      "provenanceRequirement": "Every source needs licence, version, rights status and attribution before use.",
+      "priority": {
+        "score": 43,
+        "band": "P2",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 5,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 0,
+          "readiness": 1,
+          "verificationFeasibility": 2,
+          "effort": 3
+        },
+        "rationale": "learner value 2/5; scientific importance 5/5; dependency centrality 2/5; available evidence quality 0/5; readiness 1/5; verification feasibility 2/5; effort 3/5 (inverted)."
+      },
+      "limitations": [
+        "Research tasks are not learner experiments; they produce evidence requirements or reviewed findings.",
+        "No external contributor is assigned by this plan."
+      ]
+    },
+    {
+      "id": "TASK-RES-ZH-03",
+      "programId": "PROG-LANG-ZH-01",
+      "title": "Research: What listening and pronunciation evidence is feasible without ASR grading?",
+      "kind": "research",
+      "status": "blocked",
+      "dependencies": [],
+      "blockedBy": [
+        "No cleared source or decision exists yet"
+      ],
+      "evidenceNeeded": [
+        "Reviewed recordings",
+        "Human rating protocol",
+        "Consent"
+      ],
+      "expectedOutput": "A reviewed answer or an explicit \"not answered\" record for RES-ZH-03, with sources and limitations.",
+      "capabilities": [
+        "linguistic research",
+        "source evaluation"
+      ],
+      "provenanceRequirement": "Every source needs licence, version, rights status and attribution before use.",
+      "priority": {
+        "score": 43,
+        "band": "P2",
+        "factors": {
+          "learnerValue": 3,
+          "scientificImportance": 4,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 0,
+          "readiness": 1,
+          "verificationFeasibility": 2,
+          "effort": 3
+        },
+        "rationale": "learner value 3/5; scientific importance 4/5; dependency centrality 2/5; available evidence quality 0/5; readiness 1/5; verification feasibility 2/5; effort 3/5 (inverted)."
+      },
+      "limitations": [
+        "Research tasks are not learner experiments; they produce evidence requirements or reviewed findings.",
+        "No external contributor is assigned by this plan."
+      ]
+    },
+    {
+      "id": "TASK-ASSIGN-KO-02",
+      "programId": "PROG-LANG-KO-01",
+      "title": "Map speech levels to observable competencies",
+      "kind": "competency-design",
+      "status": "blocked",
+      "dependencies": [
+        "TASK-RES-KO-02"
+      ],
+      "blockedBy": [
+        "Assignment is explicitly marked blocked by the program owner."
+      ],
+      "evidenceNeeded": [
+        "Pragmatic source"
+      ],
+      "expectedOutput": "Competency mapping proposal",
+      "capabilities": [
+        "Korean pragmatics"
+      ],
+      "provenanceRequirement": "Output must carry source, licence, reviewer ids and limitations before integration.",
+      "priority": {
+        "score": 39,
+        "band": "P2",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 3,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 1,
+          "readiness": 1,
+          "verificationFeasibility": 2,
+          "effort": 2
+        },
+        "rationale": "learner value 2/5; scientific importance 3/5; dependency centrality 2/5; available evidence quality 1/5; readiness 1/5; verification feasibility 2/5; effort 2/5 (inverted)."
+      },
+      "limitations": [
+        "Assignment readiness is operational, not evidence that the work can be completed without an expert."
+      ]
+    },
+    {
+      "id": "TASK-ASSIGN-JA-02",
+      "programId": "PROG-LANG-JA-01",
+      "title": "Document speech-level requirements for future competencies",
+      "kind": "linguistic-analysis",
+      "status": "blocked",
+      "dependencies": [
+        "TASK-RES-JA-02"
+      ],
+      "blockedBy": [
+        "Assignment is explicitly marked blocked by the program owner."
+      ],
+      "evidenceNeeded": [
+        "Pragmatic source"
+      ],
+      "expectedOutput": "Reviewed speech-level mapping",
+      "capabilities": [
+        "Japanese pragmatics"
+      ],
+      "provenanceRequirement": "Output must carry source, licence, reviewer ids and limitations before integration.",
+      "priority": {
+        "score": 38,
+        "band": "P2",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 3,
+          "dependencyCentrality": 2,
+          "evidenceQuality": 1,
+          "readiness": 1,
+          "verificationFeasibility": 2,
+          "effort": 3
+        },
+        "rationale": "learner value 2/5; scientific importance 3/5; dependency centrality 2/5; available evidence quality 1/5; readiness 1/5; verification feasibility 2/5; effort 3/5 (inverted)."
+      },
+      "limitations": [
+        "Assignment readiness is operational, not evidence that the work can be completed without an expert."
+      ]
+    },
+    {
+      "id": "TASK-RES-ES-03",
+      "programId": "PROG-LANG-ES-01",
+      "title": "Research: What pronunciation and listening evidence can be supported without treating ASR as a grade?",
+      "kind": "research",
+      "status": "blocked",
+      "dependencies": [],
+      "blockedBy": [
+        "No cleared source or decision exists yet"
+      ],
+      "evidenceNeeded": [
+        "Reviewed recordings",
+        "Speaker metadata and consent",
+        "Acoustic or human rating protocol"
+      ],
+      "expectedOutput": "A reviewed answer or an explicit \"not answered\" record for RES-ES-03, with sources and limitations.",
+      "capabilities": [
+        "linguistic research",
+        "source evaluation"
+      ],
+      "provenanceRequirement": "Every source needs licence, version, rights status and attribution before use.",
+      "priority": {
+        "score": 33,
+        "band": "P2",
+        "factors": {
+          "learnerValue": 2,
+          "scientificImportance": 4,
+          "dependencyCentrality": 0,
+          "evidenceQuality": 0,
+          "readiness": 1,
+          "verificationFeasibility": 2,
+          "effort": 3
+        },
+        "rationale": "learner value 2/5; scientific importance 4/5; dependency centrality 0/5; available evidence quality 0/5; readiness 1/5; verification feasibility 2/5; effort 3/5 (inverted)."
+      },
+      "limitations": [
+        "Research tasks are not learner experiments; they produce evidence requirements or reviewed findings.",
+        "No external contributor is assigned by this plan."
+      ]
+    }
+  ],
+  "summary": {
+    "total": 45,
+    "ready": 27,
+    "blocked": 18,
+    "complete": 0,
+    "byKind": {
+      "research": 14,
+      "corpus-analysis": 3,
+      "competency-design": 2,
+      "expansion-review": 16,
+      "linguistic-review": 1,
+      "program-design": 1,
+      "graph-bootstrap": 3,
+      "pronunciation-review": 1,
+      "engineering-validation": 2,
+      "assessment-design": 1,
+      "linguistic-analysis": 1
+    },
+    "topReady": [
+      "TASK-RES-ES-01",
+      "TASK-RES-ZH-01",
+      "TASK-RES-ZH-02",
+      "TASK-RES-AR-02",
+      "TASK-RES-JA-01"
+    ]
+  },
+  "limitations": [
+    "A task plan is a proposal, not an assignment to a person or external contributor.",
+    "Scores are deterministic heuristics, not measured learner value or scientific impact.",
+    "Blocked tasks stay in the plan so dependencies remain visible; they are not a backlog to be cleared by volume.",
+    "No task claims a complete course, proven efficacy or independent review that has not happened."
+  ],
+  "provenance": {
+    "author": "Open Language contributors / scripts/operational-tasks.mjs",
+    "license": "CC BY 4.0",
+    "reviewStatus": "synthetic",
+    "notes": "Generated from the program registry, expansion candidates and a rights-cleared corpus derivation.",
+    "limitations": [
+      "Generated plan; review before claiming any priority as external truth."
+    ]
+  }
+}

@@ -63,6 +63,12 @@ npm run language:contribution  # in-process gap -> task -> claim -> submit -> tw
 npm run lab:demo           # print the read-only Open Language Lab snapshot
 npm run contributor        # local synthetic contributor MCP server (127.0.0.1:8788)
 npm run contributor:demo   # contributor lifecycle against the local server
+npm run language:verify    # L0 determinism vs L1-L4 not-run; no false promotion
+npm run demo:factory       # genuine corpus gap -> artifact -> local reviews -> staged
+npm run tasks:check        # dependency-aware operational task plan
+npm run graph:check        # candidate extraction/integration demo
+npm run lab:check          # read-only Lab snapshot matches registry
+node scripts/factory-cli.mjs help
 ```
 
 The Mandarin demo validates [examples/mandarin-demo.json](examples/mandarin-demo.json),
@@ -159,11 +165,36 @@ and quarantine are enforced by the worker. See
 [docs/CONTRIBUTOR-LANGUAGE-TASKS.md](docs/CONTRIBUTOR-LANGUAGE-TASKS.md) and
 [SECURITY.md](SECURITY.md).
 
+## Phase 3: operational language factory
+
+`languages/programs.json` registers six bounded programs: Mandarin (the only
+primary learner-facing program, at demo scope), Spanish (first cross-language
+validation) and Japanese, Arabic, Korean and Polish (typological stress tests).
+Each records research requirements, sources/rights, nine-area coverage, audio
+requirements, L0–L4 status, dependencies and next assignments. They are **not six
+courses**.
+
+Rights-cleared corpus intelligence uses a reproducible, aggregate-only
+derivation of UD Spanish-GSD v2.18 (CC BY-SA 4.0, pinned commit); raw corpora
+stay outside Git. Graph expansion separates candidate extraction from
+structurally validated integration. `languages/tasks.json` is a dependency-aware
+task plan with explained priorities, and `languages/verification-report.json`
+separates deterministic checks from linguistic judgement and human evidence.
+
+Read [docs/LANGUAGE-PROGRAMS.md](docs/LANGUAGE-PROGRAMS.md),
+[docs/CORPUS-INTELLIGENCE.md](docs/CORPUS-INTELLIGENCE.md),
+[docs/GRAPH-EXPANSION.md](docs/GRAPH-EXPANSION.md),
+[docs/MCP-ONBOARDING.md](docs/MCP-ONBOARDING.md),
+[docs/VERIFICATION.md](docs/VERIFICATION.md),
+[docs/FACTORY-CLI.md](docs/FACTORY-CLI.md) and
+[docs/PHASE3-DELIVERY.md](docs/PHASE3-DELIVERY.md).
+
 ## Open Language Lab
 
-The Lab is a read-only public research interface separate from the learner app.
-It shows programs, structural gaps, task counts, corpus provenance and
-verification status. Empty activity is displayed as empty. The static demo is
+The Lab is a read-only developer preview separate from the learner app. It shows
+six programs, coverage, operational tasks, candidate gaps, corpus provenance,
+verification checks and human/agent entry points. Empty activity is displayed
+as empty and there is no leaderboard. The static preview is
 [`apps/lab-explorer/index.html`](apps/lab-explorer/index.html), reading
 [`apps/lab-explorer/snapshot.json`](apps/lab-explorer/snapshot.json); the
 contract is [docs/OPEN-LANGUAGE-LAB.md](docs/OPEN-LANGUAGE-LAB.md).
@@ -210,7 +241,7 @@ Experimental, partial or absent: any complete course; learner-ready
 Arabic/Spanish/Japanese/Korean/Polish content (fixtures are not courses);
 calibrated pronunciation scoring; fitted memory parameters; an adaptive
 conversation engine; a learner-facing Learning Experience 2.0; a production
-learning orchestrator; real corpus statistics; human learner evidence;
+learning orchestrator; spoken or independent corpus statistics; human learner evidence;
 independent linguistic review; public registration; and deployment. Only the
 Mandarin demo is learner-facing here. The Spanish pack is a synthetic
 vertical-slice fixture. See [STATUS.md](STATUS.md).

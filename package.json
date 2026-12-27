@@ -29,7 +29,19 @@
     "language:tasks": "npm run build && node scripts/language-factory.mjs tasks",
     "language:contribution": "npm run build && node examples/language-contribution.mjs",
     "lab:demo": "npm run build && node scripts/language-factory.mjs lab",
-    "lab:snapshot": "npm run build && node scripts/language-factory.mjs lab --write languages/lab-snapshot.json"
+    "lab:snapshot": "npm run build && node scripts/language-factory.mjs lab --write languages/lab-snapshot.json",
+    "factory": "node scripts/factory-cli.mjs",
+    "factory:verify": "npm run build && node scripts/factory-verify.mjs --check",
+    "language:verify": "npm run build && node scripts/factory-verify.mjs --check",
+    "tasks:plan": "node scripts/operational-tasks.mjs --write languages/tasks.json",
+    "tasks:check": "node scripts/operational-tasks.mjs --check",
+    "graph:demo": "node scripts/graph-expansion.mjs demo --write",
+    "graph:check": "node scripts/graph-expansion.mjs demo",
+    "corpus:derive": "node scripts/corpus-derive.mjs",
+    "lab:export": "node scripts/export-lab.mjs --write apps/lab-explorer/snapshot.json",
+    "lab:check": "node scripts/export-lab.mjs --check",
+    "demo:factory": "node examples/factory-contribution.mjs --write",
+    "lab:serve": "node scripts/serve-lab.mjs"
   },
   "devDependencies": {
     "typescript": "5.8.3",

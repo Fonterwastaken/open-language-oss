@@ -1,0 +1,112 @@
+{
+  "generatedBy": "scripts/graph-expansion.mjs demo",
+  "linguisticReview": "absent",
+  "programs": [
+    {
+      "language": "es",
+      "graph": "GRAPH-ES-01",
+      "valid": true,
+      "historicalBatch": {
+        "id": "EXPBATCH-ES-001",
+        "total": 20,
+        "patchable": 1
+      },
+      "review": {
+        "id": "EXPREVIEW-ES-001",
+        "accepted": [
+          "EXP-ES-010"
+        ],
+        "rejected": []
+      },
+      "integration": {
+        "linked": [
+          {
+            "candidate": "EXP-ES-010",
+            "unitId": "ES-LEX-CAFE",
+            "constructionId": "ES-CXN-POLITE-REQUEST",
+            "present": true
+          }
+        ],
+        "idempotent": true,
+        "pendingReapply": []
+      },
+      "remainingCandidates": {
+        "total": 19,
+        "patchable": 0,
+        "byKind": {
+          "collocation": 3,
+          "concept": 5,
+          "language-specific-concept": 1,
+          "partial-equivalence": 1,
+          "provenance": 5,
+          "register": 1,
+          "sense": 1,
+          "slot-constraint": 2
+        }
+      },
+      "remainingGapKinds": [
+        "collocation",
+        "concept",
+        "language-specific-concept",
+        "partial-equivalence",
+        "provenance",
+        "register",
+        "sense",
+        "slot-constraint"
+      ]
+    },
+    {
+      "language": "zh",
+      "graph": "GRAPH-ZH-01",
+      "valid": true,
+      "historicalBatch": {
+        "id": "EXPBATCH-ZH-001",
+        "total": 20,
+        "patchable": 1
+      },
+      "review": {
+        "id": "EXPREVIEW-ZH-001",
+        "accepted": [
+          "EXP-ZH-008"
+        ],
+        "rejected": []
+      },
+      "integration": {
+        "linked": [
+          {
+            "candidate": "EXP-ZH-008",
+            "unitId": "ZH-LEX-XIEXIE",
+            "constructionId": "ZH-CXN-THANKS",
+            "present": true
+          }
+        ],
+        "idempotent": true,
+        "pendingReapply": []
+      },
+      "remainingCandidates": {
+        "total": 19,
+        "patchable": 0,
+        "byKind": {
+          "collocation": 3,
+          "concept": 3,
+          "language-specific-concept": 1,
+          "morphology": 2,
+          "polysemy": 1,
+          "provenance": 5,
+          "register": 2,
+          "slot-constraint": 2
+        }
+      },
+      "remainingGapKinds": [
+        "collocation",
+        "concept",
+        "language-specific-concept",
+        "morphology",
+        "polysemy",
+        "provenance",
+        "register",
+        "slot-constraint"
+      ]
+    }
+  ]
+}

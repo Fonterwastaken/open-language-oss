@@ -318,11 +318,12 @@
       "verificationStatus": "documented-synthetic",
       "appliesTo": [
         "languages/**",
-        "corpora/**",
-        "apps/lab-explorer/snapshot.json"
+        "apps/lab-explorer/snapshot.json",
+        "corpora/es-synthetic.json",
+        "corpora/zh-synthetic.json"
       ],
       "quarantine": false,
-      "notes": "Synthetic language graphs, specs, competencies, objectives, demo pack, task registry and corpus counts. Not courses, not real corpus data and not learner evidence. The generated Lab snapshot is read-only and contains no learner data."
+      "notes": "Synthetic language graphs, specs, competencies, objectives, demo pack, task registry and corpus counts. Not courses, not real corpus data and not learner evidence. The generated Lab snapshot is read-only and contains no learner data. Excludes corpora/derived/**, which has its own CC BY-SA 4.0 record."
     },
     {
       "id": "prov-science-fixtures-synthetic",
@@ -340,6 +341,23 @@
       ],
       "quarantine": false,
       "notes": "Synthetic diagnostic and transfer fixtures. Draft, not independently validated instruction or human evidence."
+    },
+    {
+      "id": "prov-ud-es-gsd-derived",
+      "sourceId": "src-ud-es-gsd-derived",
+      "sourceUrl": "https://github.com/UniversalDependencies/UD_Spanish-GSD",
+      "authorOrRightsHolder": "Universal Dependencies Spanish-GSD contributors (AnCora-derived); aggregate derivation by Open Language contributors",
+      "license": "CC BY-SA 4.0",
+      "attributionRequirements": "Attribute Universal Dependencies Spanish-GSD and Open Language contributors, link to https://creativecommons.org/licenses/by-sa/4.0/, indicate modifications, and distribute adaptations under CC BY-SA 4.0.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Source LICENSE.txt contains Attribution-ShareAlike 4.0 International; corpora/derived/ud-es-gsd.json records commit 1b694f5c6bbeed3b130c6eeae75d70836a360832, v2.18, input SHA-256 hashes and derivation command; scripts/corpus-derive.mjs verifies the licence before deriving.",
+      "verificationStatus": "verified-third-party",
+      "appliesTo": [
+        "corpora/derived/ud-es-gsd.json"
+      ],
+      "quarantine": false,
+      "notes": "Aggregate statistics only; no raw sentences or token sequences. Raw .conllu files are not committed and are fetched/cloned outside Git. Share-alike applies to this derivation."
     }
   ]
 }

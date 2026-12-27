@@ -1,86 +1,121 @@
 # Open Language Lab — public research contract
 
-The Lab is a read-only public interface for inspecting the research program. It
-is separate from the learner app and must never expose learner records, private
-contributor identities or unreviewed production data.
+The Lab is a read-only developer preview for inspecting the research program.
+It is separate from the learner app and must never expose learner records,
+private contributor identities, leases or unreviewed production data.
 
 ## Data contract
 
-`LabSnapshot` (`packages/language-intelligence/src/lab.ts`):
+The phase-3 exporter (`scripts/export-lab.mjs`) writes a `schemaVersion: 2`
+snapshot:
 
 ```json
 {
-  "schemaVersion": 1,
-  "dataVersion": "2026-12-27.lab.1",
+  "schemaVersion": 2,
+  "dataVersion": "2026-12-27.factory.1",
   "readOnly": true,
   "synthetic": true,
   "noLearnerData": true,
-  "generatedFrom": ["languages/es/program.json", "..."],
+  "generatedFrom": ["languages/programs.json", "..."],
+  "entryPoints": {
+    "human": [{"label": "...", "href": "../../docs/..."}],
+    "agent": {"protocol": "MCP", "localEndpoint": "http://127.0.0.1:8788/mcp", "tools": [], "onboardingPrompt": "..."}
+  },
+  "summary": {"programs": 6, "tasks": 45, "readyTasks": 27, "blockedTasks": 18},
   "programs": [],
   "gaps": [],
-  "tasks": {"total": 0, "byStatus": {}, "byKind": {}},
+  "tasks": {"total": 0, "byStatus": {}, "byKind": {}, "top": []},
   "corpora": [],
-  "verification": {"levels": ["L0 structural", "..."], "statuses": {}, "note": "..."},
+  "verification": {"level": "L0", "summary": {}, "checks": []},
   "activity": [],
   "limitations": []
 }
 ```
 
-- `programs` come from `programSummary`: ID, title, language, status, quality
-  status, graph coverage, competencies, objectives, assessments, gaps and
+- `programs` come from `programReadiness` and the registry: status, quality
+  status, role, nine-area coverage with recorded statuses, L0–L4 verification,
+  readiness blockers, task counts, next assignments, source count and
   limitations.
-- `gaps` are structural model gaps, not claims that a language is deficient.
-- `tasks` are counts only. `publicTaskSummary` strips leases, contributor IDs and
-  private context.
-- `corpora` include corpus ID/version, language, kind, licence, rights status,
-  sample size/unit, statistic count, publishability and limitations.
-- `verification` lists levels and program statuses. It never upgrades a
-  structural pass to L4.
-- `activity` is an explicit list. No recorded activity is shown as an empty
-  list, not as a fabricated count or an inferred trend.
+- `gaps` are **unreviewed expansion candidates** plus corpus/blocked-task
+  findings. They are not claims that a language is deficient.
+- `tasks.top` shows priority band, score, dependencies and blockers. Scores are
+  heuristics, not measured value. There is no ranking of people.
+- `corpora` include synthetic counts and the rights-cleared UD Spanish-GSD
+  derivation with licence, commit, sample size and claim boundary.
+- `verification` exposes every check with its level and evidence kind
+  (`deterministic`, `linguistic-judgment`, `human-evidence`) and the honest
+  blockers.
+- `activity` is always an explicit list in this snapshot. Empty is shown as
+  empty, never as a fabricated count or trend.
+- `entryPoints` gives humans useful documentation links and gives agents the
+  existing MCP endpoint, start command, tool list and minimal onboarding prompt.
 
-## Static demonstration
+## Static preview
 
 [`apps/lab-explorer/index.html`](../apps/lab-explorer/index.html) reads
-[`apps/lab-explorer/snapshot.json`](../apps/lab-explorer/snapshot.json), which is
-generated from the Spanish program and synthetic corpora. The page displays:
+[`apps/lab-explorer/snapshot.json`](../apps/lab-explorer/snapshot.json). It shows:
 
-- a read-only/synthetic boundary notice;
-- program cards;
-- gaps sorted by severity;
-- task counts by status;
-- corpus provenance and sample sizes;
-- verification levels/statuses;
+- a read-only/synthetic/no-learner-data boundary notice;
+- human and agent entry points, including the MCP onboarding prompt;
+- six program cards with coverage and readiness;
+- operational task counts and the highest-priority tasks;
+- candidate gaps sorted by severity;
+- corpus/evidence provenance and licences;
+- the full verification check table with statuses;
 - an explicit empty activity state;
 - limitations.
 
 It is static and unauthenticated for local inspection. Serve the directory over
-HTTP (for example `npx serve apps/lab-explorer` or any static server); opening
-`index.html` from `file://` may block the snapshot fetch. Do not deploy it
-without authorization.
+HTTP; opening `index.html` from `file://` may block the snapshot fetch. Do not
+deploy it without authorization.
 
-Generate the snapshot with:
+Generate and verify:
 
 ```sh
-npm run lab:snapshot
-cp languages/lab-snapshot.json apps/lab-explorer/snapshot.json
+npm run lab:export
+npm run lab:check
+```
+
+or through the Factory CLI:
+
+```sh
+node scripts/factory-cli.mjs lab --check
 ```
 
 The committed snapshot is repository data. There is no live database, real-time
-update, user account, accepted/rejected submission feed or onboarding workflow
-in this branch.
+update, account, registration, submission feed or contributor leaderboard in
+this branch.
 
 ## Machine-readable MCP access
 
-The existing contributor MCP server can expose the same snapshot through
-`get_lab_snapshot` when the host supplies `LANGUAGE_CATALOG`. If it is absent,
-the tool returns `available: false`; it does not synthesize a snapshot.
+The existing contributor MCP server exposes the same snapshot through
+`get_lab_snapshot` when the host supplies `LANGUAGE_CATALOG`. It also exposes
+`get_program`, `get_task_dependencies`, `get_evidence` and the dry-run
+`validate_submission` tool. If no catalog is supplied, tools return
+`available: false`; they never synthesize a snapshot.
+
+## Human and agent navigation
+
+The preview is useful without an account:
+
+- **Human:** read the factory contract, program registry, corpus rights and
+  verification limits, then inspect tasks and gaps.
+- **Agent:** start the MCP server locally with `OL_LANGUAGE_TASKS=1`, use the
+  onboarding prompt, and follow dependency/evidence/validation steps. The
+  browser preview never calls the MCP endpoint from the client.
 
 ## What the Lab must not do
 
 - expose private learner data, contributor tokens or lease/submission internals;
 - present synthetic activity as real;
-- rank programs by an opaque composite score;
+- rank programs by an opaque composite score or rank contributors at all;
 - turn coverage into mastery or frequency into difficulty;
 - allow writes, claims or reviews from the public read-only view;
 - claim deployment, independent verification or efficacy without records.
+
+## Related documents
+
+- [MCP-ONBOARDING.md](MCP-ONBOARDING.md) — agent entry point.
+- [LANGUAGE-PROGRAMS.md](LANGUAGE-PROGRAMS.md) — program data shown in the Lab.
+- [VERIFICATION.md](VERIFICATION.md) — verification data shown in the Lab.
+- [CORPUS-INTELLIGENCE.md](CORPUS-INTELLIGENCE.md) — corpus data shown in the Lab.

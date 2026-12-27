@@ -124,3 +124,64 @@ inspection. Hosted contributions remain invitation-only.
 - Reviewer identity is operational, not proof of distinct humans/models.
 - There is no automated merge into a curriculum.
 - Hosted catalog injection is not deployed in this branch.
+
+---
+
+## Phase 3: operational task plan
+
+`languages/tasks.json` is generated from the program registry, committed graph
+expansion batches and the rights-cleared corpus derivation. It is not a
+dashboard backlog: every task must have evidence, output, capabilities,
+dependencies and blockers.
+
+Regenerate/check:
+
+```sh
+npm run tasks:plan    # write languages/tasks.json
+npm run tasks:check   # verify it is current
+node scripts/factory-cli.mjs tasks
+```
+
+Task IDs are stable:
+
+| Prefix | Source |
+| --- | --- |
+| `TASK-RES-<LANG>-<NN>` | research requirement |
+| `TASK-ASSIGN-<LANG>-<NN>` | program next assignment |
+| `TASK-CORPUS-<LANG>-RECONCILE` | graph/corpus mismatch |
+| `TASK-EXP-<LANG>-<KIND>` | graph-expansion candidate group |
+
+Each task carries:
+
+- `status`: `ready`, `blocked` or `complete`;
+- `dependencies` and `blockedBy` (a ready task cannot list a blocker);
+- `evidenceNeeded`, `expectedOutput`, `capabilities`, `provenanceRequirement`;
+- `priority`: score 0–100, band `P0`/`P1`/`P2`, seven 0–5 factors and a
+  one-line rationale. The factors are learner value, scientific importance,
+  dependency centrality, available evidence quality, readiness, verification
+  feasibility and effort (inverted).
+
+Research tasks are ready when the question is open/in-progress. Assignments that
+depend on an unanswered `RES-*` task are blocked. The Spanish corpus
+reconciliation task is ready because its derivation and commit are public.
+No task is assigned to a person by the plan.
+
+## Phase 3 contribution demo
+
+`npm run demo:factory` starts from a **genuine** detected gap: the committed UD
+Spanish-GSD derivation cannot match the graph forms `gracias` and `por favor` to
+its lemma table. It builds a reconciliation artifact, hashes it, runs the MCP
+`validate_submission` dry run (no write), claims `TASK-CORPUS-ES-RECONCILE`,
+submits, obtains two **local synthetic** reviews, stages the report and records
+attribution.
+
+The output is labelled `synthetic: true`, `localOnly: true`,
+`externalContributors: 0`. The artifact is written under gitignored `work/`; the
+committed summary is `languages/demos/contribution-demo.json`. No external
+person, learner or production write is fabricated or implied.
+
+## Onboarding
+
+Use [MCP-ONBOARDING.md](MCP-ONBOARDING.md) for the exact tools, client setup,
+examples and stop conditions. Use [VERIFICATION.md](VERIFICATION.md) for what a
+review can and cannot establish.

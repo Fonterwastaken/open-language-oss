@@ -31,7 +31,12 @@ jobs:
       - run: npm run demo
       - run: npm run science:check
       - run: npm run language:check
+      - run: npm run language:verify
+      - run: npm run tasks:check
+      - run: npm run graph:check
+      - run: npm run lab:check
       - run: npm run language:contribution
+      - run: npm run demo:factory
       - name: Contributor lifecycle (local synthetic MCP server)
         shell: bash
         run: |
