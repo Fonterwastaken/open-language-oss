@@ -58,7 +58,7 @@ jobs:
           if [[ $status -ne 0 ]]; then cat /tmp/contributor.log; fi
           exit $status
       # Transitional drift guard: until open-language-core is archived by the
-      # owner, the 26 formerly-shared files are still compared against Core
+      # owner, the 25 still-shared files are compared against Core (the anti-starvation runtime index is OSS-canonical pending Core sync)
       # main. Remove this checkout + the sync step when archival happens
       # (see docs/MONOREPO-MIGRATION.md).
       - uses: actions/checkout@v4

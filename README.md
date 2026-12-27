@@ -188,9 +188,11 @@ contract is [docs/OPEN-LANGUAGE-LAB.md](docs/OPEN-LANGUAGE-LAB.md).
 | [`open-language-core`](https://github.com/Fonterwastaken/open-language-core) | public (transition) | Former home of the SDK/contributor engine; integrated here at `cd1777b1` (2026-12-27). Archival/redirect pending owner approval |
 | `open-language` | private | Hosted application, full curriculum/audio, deployment |
 
-The former Core↔OSS synchronization surface (26 shared files) now exists once,
-here. A transitional drift guard verifies those files against Core `main` until
-archival. See [docs/PUBLIC-REPOSITORIES.md](docs/PUBLIC-REPOSITORIES.md) and
+The former Core↔OSS synchronization surface now exists once, here. A
+transitional drift guard compares 25 shared files against Core `main` until
+archival; `packages/learning-runtime/src/index.ts` carries the upstream
+anti-starvation change that is not yet in Core and is OSS-canonical, protected
+by its regression tests. See [docs/PUBLIC-REPOSITORIES.md](docs/PUBLIC-REPOSITORIES.md) and
 [docs/MONOREPO-MIGRATION.md](docs/MONOREPO-MIGRATION.md).
 
 ## Implemented, experimental and absent

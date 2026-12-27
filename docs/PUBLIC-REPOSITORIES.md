@@ -97,3 +97,13 @@ version changes are caught by `validatePack` and the export snapshot.
   production-parity/course-simulation items per Core
   `docs/PRIVATE-INTEGRATION-HANDOFF.md`. Nothing in this repo copies or
   clears private assets.
+
+## 2026-12-27 phase-2 divergence note
+
+`packages/learning-runtime/src/index.ts` now carries the upstream anti-starvation
+`rankCandidates` change (commit `eef67dd`) that is not yet in Core `main`. To keep
+the release branch's scheduler behaviour and its regression tests, the file is
+listed as OSS-canonical in `docs/SHARED-SOURCES.json` and is not content-compared
+against Core. The remaining 25 shared files are still compared. This is a
+documented transitional divergence, not permission to edit other shared files;
+it should be removed when Core is archived or receives the same change.

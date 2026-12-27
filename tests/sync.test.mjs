@@ -21,8 +21,8 @@ test('sync check without Core passes: identity, manifest, contract, exports', as
   assert.equal(code, 0, out);
   const s = JSON.parse(out);
   assert.equal(s.package, 'open-language-oss');
-  assert.equal(s.sharedFiles, 26);
-  assert.equal(s.ossOnlyFiles, 81); // learner-experience + scientific and language-intelligence modules + monorepo-integration files
+  assert.equal(s.sharedFiles, 25);
+  assert.equal(s.ossOnlyFiles, 82); // learner-experience + scientific/language-intelligence + OSS-canonical runtime index + integration files
   assert.equal(s.exportsChecked, 26);
 });
 

@@ -8,9 +8,9 @@
 //
 // Without --core: verifies source-manifest.json digests match the OSS files,
 // every contract shared/OSS-only file exists, the root package identity is
-// open-language-oss, and the built runtime export surface of the 26 shared
-// modules matches tests/shared-exports.json (requires `npm run build`).
-// With --core: additionally compares all 26 shared files against Core after
+// open-language-oss, and the built runtime export surface of the 26 formerly
+// shared modules matches tests/shared-exports.json (requires `npm run build`).
+// With --core: additionally compares the 25 shared files against Core after
 // normalizing CRLF and EOF whitespace (harmless trailing-whitespace-only
 // differences never fail), reports missing files and unexpected
 // Core-only/OSS-only files, and compares source-level export names.

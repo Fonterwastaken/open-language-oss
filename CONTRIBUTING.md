@@ -35,7 +35,7 @@ CI runs all of the above (plus the Core comparison against Core `main`).
 - **Tests.** Add regression tests for changed learning behaviour or data
   contracts (`tests/*.test.mjs`, Node's built-in runner). Never weaken a test to
   manufacture a pass; if behaviour intentionally changes, say why in the PR.
-- **Shared files.** The 26 files in `docs/SHARED-SOURCES.json` are canonical in
+- **Shared files.** The 25 content-compared files in `docs/SHARED-SOURCES.json` are canonical in
   Core. Change them in Core first, mirror here, run `npm run manifest`, and
   update `tests/shared-exports.json` only for a deliberate export-surface
   change. Every other `packages/**` source file must be listed deliberately in
