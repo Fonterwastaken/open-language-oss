@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "id": "SPEC-AR-01",
+  "targetLanguage": "ar",
+  "teachingLocale": "en-US",
+  "title": "Arabic (illustrative specification)",
+  "variants": [
+    {
+      "tag": "ar",
+      "label": "Arabic (illustrative specification)",
+      "registerNotes": "Register and variety choice is a curriculum decision, not a universal default.",
+      "dialectNotes": "Not a dialect map."
+    }
+  ],
+  "writingSystems": [
+    {
+      "id": "WS-AR-ARAB",
+      "script": "Arab",
+      "direction": "rtl",
+      "orthography": "Arabic script with optional short vowels; shaping is contextual",
+      "transliteration": "DIN 31635-style transliteration (illustrative)",
+      "normalization": [
+        "Unicode NFC",
+        "do not strip diacritics without a declared policy"
+      ],
+      "inputMethods": [
+        "Arabic keyboard",
+        "transliteration keyboard",
+        "handwriting"
+      ],
+      "notes": [
+        "RTL layout and bidi text must be tested; do not assume Latin word segmentation."
+      ]
+    }
+  ],
+  "tokenization": {
+    "mode": "word-segmenter",
+    "segmentationNotes": "Word segmentation must handle clitics and optional diacritics; root-pattern morphology is not tokenization.",
+    "knownLimitations": [
+      "Clitics may attach to stems.",
+      "Short vowels are often absent.",
+      "Segmenter version must accompany statistics."
+    ]
+  },
+  "phonology": {
+    "segments": [
+      "b",
+      "t",
+      "θ",
+      "d",
+      "ð",
+      "r",
+      "z",
+      "s",
+      "ʃ",
+      "sˤ",
+      "dˤ",
+      "tˤ",
+      "ðˤ",
+      "ʕ",
+      "ɣ",
+      "f",
+      "q",
+      "k",
+      "l",
+      "m",
+      "n",
+      "h",
+      "w",
+      "j",
+      "a",
+      "i",
+      "u",
+      "aː",
+      "iː",
+      "uː"
+    ],
+    "tones": [],
+    "prosody": [
+      "stress",
+      "pharyngealization",
+      "pause and resyllabification"
+    ],
+    "connectedSpeech": [
+      "assimilation",
+      "elision",
+      "regional variation"
+    ],
+    "perceptualContrasts": [
+      "emphatic/non-emphatic consonants",
+      "short/long vowels",
+      "pharyngeal contrasts"
+    ],
+    "notes": [
+      "Illustrative; Arabic is a family of varieties and registers."
+    ]
+  },
+  "morphology": {
+    "typology": "root-and-pattern morphology with clitics",
+    "categories": [
+      "root",
+      "pattern",
+      "case (where applicable)",
+      "definiteness",
+      "person",
+      "number",
+      "gender",
+      "aspect"
+    ],
+    "inflectionNotes": [
+      "Root-pattern analysis is not a substitute for lexical and syntactic evidence."
+    ],
+    "derivationalNotes": [
+      "Patterns are productive but constrained."
+    ]
+  },
+  "syntax": {
+    "basicOrder": "VSO/SVO vary by variety and genre",
+    "categories": [
+      "noun phrase",
+      "verb phrase",
+      "prepositional phrase",
+      "clause"
+    ],
+    "informationStructure": [
+      "topic",
+      "focus",
+      "definiteness"
+    ],
+    "notes": [
+      "Word order is not universal across Arabic varieties."
+    ]
+  },
+  "register": [
+    "standard",
+    "dialectal",
+    "formal",
+    "spoken"
+  ],
+  "dialects": [
+    "Arabic varieties differ substantially; this fixture does not choose a teaching variety beyond the tag"
+  ],
+  "audioRequirements": [
+    "Human-reviewed recordings for assessment",
+    "No synthetic audio counted as pronunciation evidence",
+    "Speaker variety and licence recorded"
+  ],
+  "competencyCategories": [
+    "recognition",
+    "recall",
+    "production",
+    "listening",
+    "reading",
+    "pragmatics",
+    "transfer",
+    "retention"
+  ],
+  "assessmentRequirements": [
+    "Held-out items",
+    "No practice-string leakage",
+    "Delayed and transfer evidence for strong claims",
+    "Human review for pragmatic appropriateness"
+  ],
+  "validationHooks": [
+    "L0 structural validation",
+    "L1 linguistic review",
+    "L2 pedagogical mapping review",
+    "L3 assessment leakage and independent scoring",
+    "L4 human learner evidence"
+  ],
+  "provenance": {
+    "author": "Open Language synthetic fixtures",
+    "license": "CC0-1.0 (synthetic fixture)",
+    "reviewStatus": "synthetic",
+    "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+    "limitations": [
+      "Not independently reviewed",
+      "No learner data"
+    ]
+  },
+  "limitations": [
+    "Illustrative specification for architecture validation only.",
+    "Not a reference grammar or course.",
+    "Regional and register variation under-specified."
+  ]
+}

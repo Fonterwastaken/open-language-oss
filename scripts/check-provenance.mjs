@@ -92,6 +92,10 @@ for (const full of walk(join(root, 'packages')).filter(f => f.endsWith('.ts'))) 
 for (const full of walk(join(root, 'examples')).filter(f => f.endsWith('.json'))) {
   educational.push({file: relative(root, full), kind: 'example-pack'});
 }
+for (const dir of ['languages','corpora','science/fixtures']) {
+  for (const full of walk(join(root, dir)).filter(f => f.endsWith('.json'))) educational.push({file: relative(root, full), kind: 'synthetic-fixture'});
+}
+for (const f of ['languages/lab-snapshot.json','apps/lab-explorer/snapshot.json']) if (existsSync(join(root,f))) educational.push({file: f, kind: 'lab-snapshot'});
 const quarantinedSurfaces = [];
 for (const s of educational) {
   const covering = coveredBy(s.file).filter(r => r.id !== 'prov-code-apache');

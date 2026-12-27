@@ -1,152 +1,240 @@
 # Open Language — canonical monorepo
 
-Local-first, competence-driven language-learning engine. It models what a
-learner can **demonstrate independently** — recall, repair after errors,
-retention over time and transfer to new contexts — instead of rewarding
-exercise completion, and chooses the next activity from that evidence.
+Local-first, competence-driven language learning. The engine models what a
+learner can **demonstrate independently** — recall, repair after an error,
+retention over time and transfer to a new context — instead of rewarding
+exercise completion. It chooses useful next work from that evidence.
 
 This repository (`open-language-oss`) is the canonical public monorepo since
 the 2026-12-27 consolidation (see
 [docs/MONOREPO-MIGRATION.md](docs/MONOREPO-MIGRATION.md)): learning engine,
-learner experience, pack SDK, content factory, contributor MCP app,
-Mandarin demo pack and regression tests in one tree. It is **not** the
-private hosted application and not a complete language course; the
-production curriculum remains in the private repository (see
+learner experience, pack SDK, content factory, contributor MCP app, scientific
+registries, language-intelligence graphs, Mandarin/Spanish fixtures and
+regression tests in one tree. It is **not** the private hosted application and
+not a complete language course; the production curriculum remains in the
+private repository (see
 [docs/PRIVATE-INTEGRATION-HANDOFF.md](docs/PRIVATE-INTEGRATION-HANDOFF.md)).
 
 [Hosted Open Language beta](https://open-language.pages.dev/learn) ·
-[Contributor app](apps/contributor/) · [Contributor quickstart](docs/CONTRIBUTOR-QUICKSTART.md) ·
-[GitHub Hunters MCP onboarding](docs/GITHUB-HUNTERS-ONBOARDING.md) ·
+[Contributor app](apps/contributor/) ·
+[Contributor quickstart](docs/CONTRIBUTOR-QUICKSTART.md) ·
 [Hosted contributor pilot](docs/CONTRIBUTOR-PILOT.md) ·
 [Launch decision (2026-12-27)](docs/LAUNCH-DECISION-2026-12-27.md) ·
-[Curriculum provenance audit](docs/CURRICULUM-PROVENANCE-AUDIT.md) ·
-[Licensing](LICENSE) · [Content licence](CONTENT-LICENSE.md) ·
-[Provenance](docs/PROVENANCE.md) · [Release scope](RELEASE-SCOPE.md)
+[Public Lab](apps/lab-explorer/) · [Release scope](RELEASE-SCOPE.md) ·
+[Licensing](LICENSE)
 
-## How this differs from exercise-based apps
+## What is distinct
 
 - **Competence over completion.** Guided exposure and hinted answers are
   recorded separately from independent recall; `demonstrated` requires at
   least two unassisted correct answers on at least two distinct exercises.
-- **Diagnosis and repair.** Wrong answers can match authored error
-  patterns, update hypotheses about the underlying gap, and route the
-  learner to repair practice before new material.
-- **Transfer checks.** Held-out assessment items use contexts that never
-  appear in practice (`validatePack` rejects context leakage), so progress
-  claims rest on unseen items, not rehearsed ones.
-- **Interpretable scheduling.** Retrieval memory, prerequisites and due
-  reviews drive the next recommendation; every rule is deterministic and
-  replayable from the evidence journal (no model calls at runtime).
-- **Local-first storage.** Evidence lives in in-memory, IndexedDB or
-  SQLite journal abstractions with idempotent, conflict-checked merges.
+- **Diagnosis and repair.** Wrong answers can match authored error patterns,
+  update competing hypotheses about the gap, and route the learner to repair
+  practice before new material.
+- **Held-out assessment.** Assessment contexts never appear in practice;
+  `validatePack` rejects leakage. Held-out items are necessary but not
+  sufficient for a mastery claim.
+- **Scientific governance.** Scientific claims carry an evidence level
+  (`none < theory < simulation < observational < causal-human`). Registries
+  record competing theories, limitations and revision criteria. No causal
+  human evidence is claimed here.
+- **Language-neutral structure.** Packs and language specs do not assume
+  whitespace tokenization, Latin script, left-to-right direction or fixed word
+  order. Mandarin, Spanish, Japanese, Arabic, Korean and Polish fixtures
+  exercise different writing systems and morphology.
+- **One contributor protocol.** Contributor work uses the existing MCP engine
+  and task lifecycle. Accepted reports are **staged**, not published into a
+  curriculum. No fabricated contributors or reviews.
 
-Finite authored answer banks are used deliberately: unmatched contextual
-replies abstain (`confidence: 0`) rather than being marked wrong. This is
-not semantic or speaking assessment.
+## Quick start
 
-## Repository map
-
-| Repository | Visibility | Role |
-| --- | --- | --- |
-| **`open-language-oss` (this repo)** | public | **Canonical monorepo**: engine packages, learner experience, pack SDK, content factory, contributor app, Mandarin demo pack, provenance gates |
-| [`open-language-core`](https://github.com/Fonterwastaken/open-language-core) | public (transition) | Former home of the SDK/contributor engine; integrated here at `cd1777b1` (2026-12-27). Archival/redirect pending owner approval — see migration doc |
-| `open-language` | private | Hosted application, full curriculum/audio, deployment |
-
-The former Core↔OSS synchronization surface (26 shared files) now exists
-once, here. A transitional drift guard still verifies those files against
-Core `main` until archival. See
-[docs/PUBLIC-REPOSITORIES.md](docs/PUBLIC-REPOSITORIES.md) and
-[docs/MONOREPO-MIGRATION.md](docs/MONOREPO-MIGRATION.md).
-
-Monorepo layout: `packages/` — language-ir, learning-runtime,
-learner-experience, speech-core, storage, sdk, content-factory; `apps/` —
-contributor (local synthetic MCP server + runner). Entry points:
-`npm run demo` (Mandarin learner demo), `npm run demo:learn` (SDK scaffold
-walkthrough), `npm run pack` (pack CLI), `npm run contributor` +
-`npm run contributor:demo` (contributor lifecycle).
-
-## Run the demo
-
-Requires Node.js 22+ and npm. No API key, account or network service needed.
+Requires Node.js 22+ and npm. No API key, account or network service is needed.
 
 ```sh
 npm ci
-npm test          # build + all regression, provenance, sync and contract tests
-npm run demo      # validate the Mandarin demo pack and replay a short session
-npm run demo:learn       # SDK scaffold walkthrough (interactive)
-npm run pack -- scaffold packages/sdk/example.json /tmp/pack.json  # pack CLI
-npm run contributor      # local synthetic contributor MCP server (127.0.0.1:8788)
-npm run contributor:demo # contributor lifecycle against the local server
+npm test                   # build + regression, science, provenance and sync tests
+npm run demo               # Mandarin learner demo (synthetic pack)
+npm run science:check      # validate scientific registries, contracts, mechanisms, experiments, docs
+npm run science:demo       # conservative learner-slice report and integrity flags
+npm run science:baseline   # reproduce EXP-SIM-001 and fail on drift
+npm run language:check     # validate all language specs, graphs, packs, corpora and registries
+npm run language:demo      # Spanish vertical slice: graph -> competency -> pack -> assessment -> gap -> tasks
+npm run language:contribution  # in-process gap -> task -> claim -> submit -> two reviews -> staged
+npm run lab:demo           # print the read-only Open Language Lab snapshot
+npm run contributor        # local synthetic contributor MCP server (127.0.0.1:8788)
+npm run contributor:demo   # contributor lifecycle against the local server
 ```
 
-The demo validates a tiny synthetic Mandarin pack (你好 / 谢谢), walks the
-prerequisite chain with the adaptive scheduler, stores answers in an
-in-memory journal and prints the next-day recommendation. Inspect the
-pack at [examples/mandarin-demo.json](examples/mandarin-demo.json); it is
-a demonstration fixture (including held-out assessment items), not a
-course. Validate any pack with `validatePack` from
-`dist/packages/language-ir/src/index.js` (see `npm run build` output and
-the tests for the full invariant list).
+The Mandarin demo validates [examples/mandarin-demo.json](examples/mandarin-demo.json),
+walks the prerequisite chain with the adaptive scheduler, stores answers in an
+in-memory journal and prints the next-day recommendation. It is a
+demonstration fixture, not a course. The scientific demo uses
+[science/fixtures/mandarin-diagnostics-demo.json](science/fixtures/mandarin-diagnostics-demo.json),
+a synthetic 10-exercise diagnostic pack; its simulation is explicitly labelled
+as simulation and records an inconclusive/negative result for learner-facing
+diagnosis.
+
+## Language intelligence and the Language Factory
+
+`packages/language-intelligence` adds four deliberately separate models and a
+program lifecycle:
+
+1. **Language Graph** — concepts, lexical units and senses, multiword
+   expressions, constructions with slots and constraints, morphology, syntax,
+   phonology/tones/prosody, orthography, collocations, pragmatics, register and
+   dialect metadata. Concepts may be shared or language-specific; mappings are
+   many-to-many and can be partial, contested or hypothesis-only.
+2. **Competency Graph** — observable capabilities (recognition, recall,
+   production, listening, pragmatics, transfer, retention), prerequisites and
+   evidence requirements. It is not the same object as the Language Graph.
+3. **Acquisition Model** — the phase-1 scientific contracts and conservative
+   belief/evidence rules, reused rather than rebuilt.
+4. **Personal Knowledge Graph** — one learner's recorded evidence, uncertainty,
+   contexts, misconceptions and delayed successes. Goal changes preserve it.
+
+The Spanish fixture connects a semantic/construction slice to competency
+mappings, learning objectives, a small rights-cleared synthetic pack, held-out
+assessment items, corpus statistics and generated contributor tasks. It is
+**not** a Spanish course and has no human learner evidence.
+
+```sh
+npm run language:check
+npm run language:demo
+npm run language:tasks -- --write languages/task-contracts.json
+npm run lab:snapshot
+```
+
+Machine-readable inputs live under [`languages/`](languages/), corpus fixtures
+under [`corpora/`](corpora/), and the program registry at
+[languages/programs.json](languages/programs.json). See
+[docs/LANGUAGE-FACTORY.md](docs/LANGUAGE-FACTORY.md) and
+[docs/PHASE2-ARCHITECTURE.md](docs/PHASE2-ARCHITECTURE.md).
+
+## The scientific layer
+
+The scientific layer is accepted as a completed phase-1 deliverable, not as
+evidence of learning efficacy. It adds stable problem/contract/mechanism
+registries, conservative learner-belief and misconception models, a
+deterministic simulation baseline and a planned human study with no results.
+
+- [VISION.md](VISION.md) — objective, scientific stance, success criteria and open questions.
+- [PRINCIPLES.md](PRINCIPLES.md) — normative commitments for learners, evidence and governance.
+- [AGENTS.md](AGENTS.md) — bounded agent research programs and verification requirements.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — package map, data flow and architectural contracts.
+- [docs/SCIENCE-GOVERNANCE.md](docs/SCIENCE-GOVERNANCE.md) — mechanism template and review process.
+- [docs/ROADMAP.md](docs/ROADMAP.md) — scientific milestones M0–M5.
+- [science/README.md](science/README.md) — data dictionary, evidence levels and reproduction commands.
+
+The machine-readable record lives in
+[science/registry.json](science/registry.json),
+[science/contracts.json](science/contracts.json),
+[science/mechanisms.json](science/mechanisms.json),
+[science/experiments.json](science/experiments.json) and
+[science/results](science/results): 35 scientific problems, 20 established
+contracts, 16 documented mechanisms, one completed simulation with an
+inconclusive/negative finding and one planned randomized human study with no
+results.
+
+## Contributor network and MCP
+
+The existing contributor app (`apps/contributor/`) remains the only
+contributor protocol. Phase 2 adds read-only language catalog tools and
+gap-driven task contracts; it does not add a second server or protocol.
+
+The local synthetic lifecycle is:
+
+```sh
+npm run contributor        # prints ephemeral demo tokens
+# in another terminal, using the printed tokens:
+OL_DEMO_AUTHOR_TOKEN=... OL_DEMO_REVIEWER_A_TOKEN=... OL_DEMO_REVIEWER_B_TOKEN=... npm run contributor:demo
+```
+
+The hosted pilot is invitation-only:
+`https://open-language-contributor-pilot.konradspyrka.workers.dev/mcp`.
+Accepted reports are staged only; two distinct reviewer identities are
+required; self-review is impossible; leases, rate limits, evidence-URL rules
+and quarantine are enforced by the worker. See
+[docs/CONTRIBUTOR-QUICKSTART.md](docs/CONTRIBUTOR-QUICKSTART.md),
+[docs/CONTRIBUTOR-PILOT.md](docs/CONTRIBUTOR-PILOT.md),
+[docs/CONTRIBUTOR-LANGUAGE-TASKS.md](docs/CONTRIBUTOR-LANGUAGE-TASKS.md) and
+[SECURITY.md](SECURITY.md).
+
+## Open Language Lab
+
+The Lab is a read-only public research interface separate from the learner app.
+It shows programs, structural gaps, task counts, corpus provenance and
+verification status. Empty activity is displayed as empty. The static demo is
+[`apps/lab-explorer/index.html`](apps/lab-explorer/index.html), reading
+[`apps/lab-explorer/snapshot.json`](apps/lab-explorer/snapshot.json); the
+contract is [docs/OPEN-LANGUAGE-LAB.md](docs/OPEN-LANGUAGE-LAB.md).
 
 ## Packages
 
 | Package | Responsibility |
 | --- | --- |
-| `language-ir` | Typed language-pack schema and validation: unique ids, acyclic prerequisites, assessment-context separation, curriculum coverage |
-| `learning-runtime` | Evidence replay, retrieval memory, diagnostic hypotheses, candidate ranking, transfer, session state |
-| `learner-experience` | Session/Journey flow, guided course planning, repair loops, dialogue/reading practice, audio metadata gates |
-| `speech-core` | Mandarin tone/sandhi helpers, pitch analysis utilities, speech-lab evidence rules (not calibrated pronunciation grading) |
+| `language-ir` | Typed language-pack schema and validation: unique IDs, acyclic prerequisites, assessment-context separation, curriculum coverage |
+| `learning-runtime` | Evidence replay, retrieval memory, diagnostic hypotheses, candidate ranking, transfer and session state |
+| `learner-experience` | Session/journey flow, guided planning, repair loops, dialogue/reading practice, audio metadata gates, extended input |
+| `learning-science` | Scientific contracts: acquisition, belief, misconceptions, transfer, fluency, phonology, input, composition, pragmatics, motivation, teaching, experiments, governance |
+| `language-intelligence` | Language/competency graphs, language specs, corpus analytics, learner models, Language Factory, contributor task contracts, Lab contracts |
+| `speech-core` | Bounded speech practice utilities, Mandarin tone/sandhi helpers, pitch analysis, assessment-evidence rules (not calibrated pronunciation grading) |
 | `storage` | In-memory, IndexedDB and SQLite journal abstractions with conflict checks |
 
-## What is implemented vs experimental
+## Repository map
 
-Implemented and tested here: pack validation, prerequisite gating,
-independent-vs-assisted evidence accounting, diagnosis/repair ranking,
-review scheduling, transfer/assessment separation, local persistence,
-session restore, graceful audio degradation (no audio ships; practice
-falls back to a device voice, assessment never uses previews), and
-ar/es/ja/ko/pl **contract fixtures** proving the schema/runtime are
-language-generic. See [docs/LANGUAGES.md](docs/LANGUAGES.md).
+| Repository | Visibility | Role |
+| --- | --- | --- |
+| **`open-language-oss` (this repo)** | public | Canonical monorepo: engine packages, learner experience, pack SDK, content factory, contributor app, language fixtures, provenance gates |
+| [`open-language-core`](https://github.com/Fonterwastaken/open-language-core) | public (transition) | Former home of the SDK/contributor engine; integrated here at `cd1777b1` (2026-12-27). Archival/redirect pending owner approval |
+| `open-language` | private | Hosted application, full curriculum/audio, deployment |
 
-Experimental or absent: any complete course (the demo pack has two
-units); learner-ready Arabic/Spanish/Japanese/Korean/Polish content
-(catalogue entries are previews only); calibrated pronunciation scoring;
-fitted memory parameters (priors, not learner-data fits); and the large
-embedded practice-text modules, whose original per-record provenance
-could not be established and which were therefore replaced with newly
-authored synthetic text (2026-12-27) and recorded as
-documented-synthetic — see [docs/PROVENANCE-REPLACEMENTS.md](docs/PROVENANCE-REPLACEMENTS.md)
-and [docs/PROVENANCE.md](docs/PROVENANCE.md). The original text remains
-in git history; see that document for the residual exposure. No
-learning-effectiveness claims are made; effectiveness is a hypothesis
-under test ([docs/SCIENCE-AGENDA.md](docs/SCIENCE-AGENDA.md)).
+The former Core↔OSS synchronization surface now exists once, here. A
+transitional drift guard compares 25 shared files against Core `main` until
+archival; `packages/learning-runtime/src/index.ts` carries the upstream
+anti-starvation change that is not yet in Core and is OSS-canonical, protected
+by its regression tests. See [docs/PUBLIC-REPOSITORIES.md](docs/PUBLIC-REPOSITORIES.md) and
+[docs/MONOREPO-MIGRATION.md](docs/MONOREPO-MIGRATION.md).
 
-## Contributing
+## Implemented, experimental and absent
 
-Start with [CONTRIBUTING.md](CONTRIBUTING.md). For AI-agent contributions,
-use the contributor app in this repo (`apps/contributor/`):
-[contributor quickstart](docs/CONTRIBUTOR-QUICKSTART.md)
-runs the full local lifecycle (claim → submit → two reviews → staged
-receipt) on synthetic data. A local demo passing proves protocol
-correctness only; hosted contributions are invitation-only, are staged
-after two distinct reviewer identities, and **staged ≠ published** to any
-curriculum. Never fabricate contributors, reviews or source evidence.
+Implemented and tested here: pack validation; prerequisite gating;
+independent-vs-assisted evidence accounting; diagnosis/repair ranking; review
+scheduling; transfer/assessment separation; local persistence; session restore;
+graceful audio degradation; scientific registries and integrity checks;
+language-graph/competency-graph validation; language specs that do not assume
+whitespace or Latin script; synthetic corpus provenance; gap-driven task
+generation; read-only Lab snapshot; and contributor MCP tools for language
+programs and gaps.
 
-## Licensing
+Experimental, partial or absent: any complete course; learner-ready
+Arabic/Spanish/Japanese/Korean/Polish content (fixtures are not courses);
+calibrated pronunciation scoring; fitted memory parameters; an adaptive
+conversation engine; a learner-facing Learning Experience 2.0; a production
+learning orchestrator; real corpus statistics; human learner evidence;
+independent linguistic review; public registration; and deployment. Only the
+Mandarin demo is learner-facing here. The Spanish pack is a synthetic
+vertical-slice fixture. See [STATUS.md](STATUS.md).
 
-Original software: Apache-2.0 ([LICENSE](LICENSE)). The synthetic demo
-pack: CC BY 4.0 ([CONTENT-LICENSE.md](CONTENT-LICENSE.md)). Embedded
+## Evidence and limits
+
+This is a code-first public snapshot, not the complete hosted application. The
+scientific layer contains no causal human evidence. Its registries record
+competing theories, limitations and revision criteria rather than settled
+findings. The only completed experiment is a deterministic simulation whose
+own result is inconclusive. The planned human study has no results. This
+release does not claim learning efficacy, calibrated pronunciation grading,
+independent linguistic review or production readiness.
+
+## Contributing and licensing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). For AI-agent work, use the existing
+contributor app and read [docs/CONTRIBUTOR-LANGUAGE-TASKS.md](docs/CONTRIBUTOR-LANGUAGE-TASKS.md).
+
+Original software: Apache-2.0 ([LICENSE](LICENSE)). The synthetic demo pack and
+fixtures: CC BY 4.0 ([CONTENT-LICENSE.md](CONTENT-LICENSE.md)). Embedded
 practice text in HEAD is documented-synthetic CC BY 4.0 in
 [`provenance-registry.json`](provenance-registry.json) (replacements of
 2026-12-27; see [docs/PROVENANCE-REPLACEMENTS.md](docs/PROVENANCE-REPLACEMENTS.md)).
-Unresolved material, if reintroduced, is quarantined and blocked by the
-release gate. Third-party assets require their own records.
-Report security issues per [SECURITY.md](SECURITY.md).
-
-## Known limitations
-
-Demo coverage is not production coverage. The hosted application, full
-curriculum and audio live in the private repository and are out of scope
-for this snapshot; see [RELEASE-SCOPE.md](RELEASE-SCOPE.md) for exactly
-what is included and excluded. Launch status per requirement is tracked
-in [docs/LAUNCH-READINESS.md](docs/LAUNCH-READINESS.md).
+Unresolved material, if reintroduced, is quarantined and blocked by the release
+gate. Third-party assets require their own records. Report security issues per
+[SECURITY.md](SECURITY.md).

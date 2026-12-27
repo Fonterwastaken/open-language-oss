@@ -1,0 +1,182 @@
+{
+  "schemaVersion": 1,
+  "id": "SPEC-ES-01",
+  "targetLanguage": "es-ES",
+  "teachingLocale": "en-US",
+  "title": "Spanish (Peninsular illustrative specification)",
+  "variants": [
+    {
+      "tag": "es-ES",
+      "label": "Peninsular Spanish (illustrative)",
+      "registerNotes": [
+        "tú/usted and regional norms vary"
+      ],
+      "dialectNotes": [
+        "Not a complete dialect map; seseo, voseo and regional lexicon are outside this fixture."
+      ]
+    }
+  ],
+  "writingSystems": [
+    {
+      "id": "WS-ES-LATN",
+      "script": "Latn",
+      "direction": "ltr",
+      "orthography": "Spanish orthography with accent marks and ñ",
+      "transliteration": "Latin-script transliteration is the same as the written form for this fixture",
+      "normalization": [
+        "Unicode NFC",
+        "case-fold for matching only, not for display"
+      ],
+      "inputMethods": [
+        "physical keyboard",
+        "mobile keyboard with accent support"
+      ],
+      "notes": [
+        "Do not strip accents for assessment answers unless explicitly configured."
+      ]
+    }
+  ],
+  "tokenization": {
+    "mode": "word-segmenter",
+    "segmentationNotes": "Intl.Segmenter word granularity for Spanish; clitics and contractions require review.",
+    "knownLimitations": [
+      "Contractions and clitics may be segmented differently across implementations.",
+      "Tokenization version must accompany corpus statistics."
+    ]
+  },
+  "phonology": {
+    "segments": [
+      "p",
+      "b",
+      "t",
+      "d",
+      "k",
+      "ɡ",
+      "f",
+      "θ",
+      "s",
+      "x",
+      "m",
+      "n",
+      "ɲ",
+      "l",
+      "ɾ",
+      "r",
+      "j",
+      "w",
+      "a",
+      "e",
+      "i",
+      "o",
+      "u"
+    ],
+    "tones": [],
+    "prosody": [
+      "stress",
+      "phrase-level intonation",
+      "question intonation"
+    ],
+    "connectedSpeech": [
+      "sinalefa",
+      "resyllabification",
+      "regional weakening"
+    ],
+    "perceptualContrasts": [
+      "r/ɾ",
+      "θ/s in some varieties",
+      "stressed/unstressed vowels"
+    ],
+    "notes": [
+      "Illustrative inventory; not a complete phonological analysis."
+    ]
+  },
+  "morphology": {
+    "typology": "fusional with verbal inflection",
+    "categories": [
+      "person",
+      "number",
+      "tense",
+      "mood",
+      "aspect",
+      "gender",
+      "number agreement"
+    ],
+    "inflectionNotes": [
+      "Verb paradigms are extensive; this fixture does not model them."
+    ],
+    "derivationalNotes": [
+      "Diminutives and augmentatives are register-sensitive."
+    ]
+  },
+  "syntax": {
+    "basicOrder": "SVO",
+    "categories": [
+      "noun phrase",
+      "verb phrase",
+      "prepositional phrase",
+      "clause"
+    ],
+    "informationStructure": [
+      "topic",
+      "focus",
+      "clitic placement"
+    ],
+    "notes": [
+      "SVO is a descriptive tendency, not a universal learning sequence or a claim that other orders are invalid."
+    ]
+  },
+  "register": [
+    "neutral",
+    "informal",
+    "polite",
+    "formal",
+    "written",
+    "spoken"
+  ],
+  "dialects": [
+    "Peninsular Spanish illustrative; not a full dialect specification"
+  ],
+  "audioRequirements": [
+    "Human-reviewed recordings for assessment",
+    "No synthetic audio counted as pronunciation evidence",
+    "Speaker variety and licence recorded"
+  ],
+  "competencyCategories": [
+    "recognition",
+    "recall",
+    "production",
+    "listening",
+    "reading",
+    "pragmatics",
+    "transfer",
+    "retention"
+  ],
+  "assessmentRequirements": [
+    "Held-out items",
+    "No practice-string leakage",
+    "Delayed and transfer evidence for strong claims",
+    "Human review for pragmatic appropriateness"
+  ],
+  "validationHooks": [
+    "L0: spec and pack validate",
+    "L1: linguistic review of forms and translations",
+    "L2: pedagogical mapping review",
+    "L3: assessment leakage and independent scoring",
+    "L4: human learner evidence before mastery claims"
+  ],
+  "provenance": {
+    "author": "Open Language synthetic fixtures",
+    "license": "CC0-1.0 (synthetic fixture)",
+    "reviewStatus": "synthetic",
+    "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+    "limitations": [
+      "Not independently reviewed",
+      "No learner data"
+    ]
+  },
+  "limitations": [
+    "Illustrative specification for architecture validation.",
+    "Not a complete reference grammar and not a course.",
+    "Regional variation is deliberately under-specified."
+  ]
+}

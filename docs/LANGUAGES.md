@@ -42,3 +42,21 @@ tokenizer/script module, a transliteration/response-channel module, and
 session contracts already carry over unchanged, as the fixtures prove.
 Building five incomplete courses to inflate a language count is
 explicitly out of scope.
+
+## Phase 2 language-intelligence fixtures
+
+The language-intelligence phase adds machine-readable specifications and
+graphs without claiming learner-ready content:
+
+| Language | Spec | Graph | Competencies/objectives | Pack |
+| --- | --- | --- | --- | --- |
+| Spanish (es-ES) | `languages/es/spec.json` | `languages/es/graph.json` | yes | `languages/es/pack.json` (synthetic vertical slice) |
+| Mandarin (zh-CN) | `languages/zh/spec.json` | `languages/zh/graph.json` | no | no (contract fixture only) |
+| Japanese (ja-JP) | `languages/ja/spec.json` | no | no | no |
+| Arabic (ar) | `languages/ar/spec.json` | no | no | no |
+| Korean (ko-KR) | `languages/ko/spec.json` | no | no | no |
+| Polish (pl-PL) | `languages/pl/spec.json` | no | no | no |
+
+Only the Mandarin demo pack is learner-facing in this snapshot. The Spanish pack
+is a synthetic demonstration fixture, not a course. Validate everything with
+`npm run language:check`.

@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-27",
+  "programs": [
+    {
+      "id": "PROG-LANG-ES-01",
+      "title": "Spanish language intelligence vertical slice",
+      "kind": "language",
+      "language": "es-ES",
+      "status": "in-progress",
+      "qualityStatus": "structural-only",
+      "artifacts": {
+        "program": "languages/es/program.json",
+        "spec": "languages/es/spec.json",
+        "graph": "languages/es/graph.json",
+        "competencyGraph": "languages/es/competencies.json",
+        "objectives": "languages/es/objectives.json",
+        "pack": "languages/es/pack.json",
+        "corpora": [
+          "corpora/es-synthetic.json"
+        ]
+      },
+      "dependencies": [],
+      "contributorProgramId": "PROG-LANG-ES-01",
+      "evidence": {
+        "structural": true,
+        "linguistic": "unreviewed",
+        "pedagogical": "unreviewed",
+        "independentAssessment": "held-out items only",
+        "humanLearner": "none"
+      },
+      "limitations": [
+        "Synthetic demo pack is not a course.",
+        "Production, listening and transfer competencies remain gaps."
+      ]
+    },
+    {
+      "id": "PROG-LANG-ZH-01",
+      "title": "Mandarin language graph fixture",
+      "kind": "language",
+      "language": "zh-CN",
+      "status": "proposed",
+      "qualityStatus": "unverified",
+      "artifacts": {
+        "spec": "languages/zh/spec.json",
+        "graph": "languages/zh/graph.json",
+        "corpora": [
+          "corpora/zh-synthetic.json"
+        ]
+      },
+      "dependencies": [],
+      "contributorProgramId": "PROG-LANG-ZH-01",
+      "evidence": {
+        "structural": true,
+        "linguistic": "unreviewed",
+        "pedagogical": "none",
+        "independentAssessment": "none",
+        "humanLearner": "none"
+      },
+      "limitations": [
+        "Fixture only; no competency graph, pack or assessment."
+      ]
+    },
+    {
+      "id": "PROG-LANG-JA-01",
+      "title": "Japanese language specification fixture",
+      "kind": "language",
+      "language": "ja-JP",
+      "status": "proposed",
+      "qualityStatus": "unverified",
+      "artifacts": {
+        "spec": "languages/ja/spec.json"
+      },
+      "dependencies": [],
+      "evidence": {
+        "structural": true,
+        "linguistic": "unreviewed",
+        "pedagogical": "none",
+        "independentAssessment": "none",
+        "humanLearner": "none"
+      },
+      "limitations": [
+        "Specification fixture only."
+      ]
+    },
+    {
+      "id": "PROG-LANG-AR-01",
+      "title": "Arabic language specification fixture",
+      "kind": "language",
+      "language": "ar",
+      "status": "proposed",
+      "qualityStatus": "unverified",
+      "artifacts": {
+        "spec": "languages/ar/spec.json"
+      },
+      "dependencies": [],
+      "evidence": {
+        "structural": true,
+        "linguistic": "unreviewed",
+        "pedagogical": "none",
+        "independentAssessment": "none",
+        "humanLearner": "none"
+      },
+      "limitations": [
+        "Specification fixture only; RTL and root-pattern behavior need browser and linguistic tests."
+      ]
+    },
+    {
+      "id": "PROG-LANG-KO-01",
+      "title": "Korean language specification fixture",
+      "kind": "language",
+      "language": "ko-KR",
+      "status": "proposed",
+      "qualityStatus": "unverified",
+      "artifacts": {
+        "spec": "languages/ko/spec.json"
+      },
+      "dependencies": [],
+      "evidence": {
+        "structural": true,
+        "linguistic": "unreviewed",
+        "pedagogical": "none",
+        "independentAssessment": "none",
+        "humanLearner": "none"
+      },
+      "limitations": [
+        "Specification fixture only."
+      ]
+    },
+    {
+      "id": "PROG-LANG-PL-01",
+      "title": "Polish language specification fixture",
+      "kind": "language",
+      "language": "pl-PL",
+      "status": "proposed",
+      "qualityStatus": "unverified",
+      "artifacts": {
+        "spec": "languages/pl/spec.json"
+      },
+      "dependencies": [],
+      "evidence": {
+        "structural": true,
+        "linguistic": "unreviewed",
+        "pedagogical": "none",
+        "independentAssessment": "none",
+        "humanLearner": "none"
+      },
+      "limitations": [
+        "Specification fixture only."
+      ]
+    }
+  ],
+  "limitations": [
+    "Statuses distinguish proposed, in-progress and structural-only from independently verified.",
+    "No program has human learner evidence."
+  ],
+  "provenance": {
+    "author": "Open Language synthetic fixtures",
+    "license": "CC0-1.0 (synthetic fixture)",
+    "reviewStatus": "synthetic",
+    "notes": "Machine-readable program registry; statuses are explicit and not inferred from docs.",
+    "limitations": [
+      "Fixtures are not courses.",
+      "No human learner evidence."
+    ]
+  }
+}

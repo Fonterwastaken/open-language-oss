@@ -304,6 +304,42 @@
       ],
       "quarantine": false,
       "notes": "Single-lexeme SDK scaffold input fixture (id/targetLanguage/script/form/gloss/author). Not a course pack and not a substitute for the private curriculum."
+    },
+    {
+      "id": "prov-language-fixtures-synthetic",
+      "sourceId": "src-language-intelligence-fixtures-2026-12-27",
+      "sourceUrl": "languages/programs.json",
+      "authorOrRightsHolder": "Open Language contributors",
+      "license": "CC0-1.0 (synthetic fixtures)",
+      "attributionRequirements": "No attribution is required by CC0; retain the repository NOTICE and this registry for transparency.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Synthetic fixtures authored 2026-12-27 for the language-intelligence phase: languages/**, corpora/**, languages/lab-snapshot.json, apps/lab-explorer/snapshot.json. Each file carries synthetic provenance and limitations; see STATUS.md and RELEASE-SCOPE.md.",
+      "verificationStatus": "documented-synthetic",
+      "appliesTo": [
+        "languages/**",
+        "corpora/**",
+        "apps/lab-explorer/snapshot.json"
+      ],
+      "quarantine": false,
+      "notes": "Synthetic language graphs, specs, competencies, objectives, demo pack, task registry and corpus counts. Not courses, not real corpus data and not learner evidence. The generated Lab snapshot is read-only and contains no learner data."
+    },
+    {
+      "id": "prov-science-fixtures-synthetic",
+      "sourceId": "src-science-fixtures-synthetic",
+      "sourceUrl": "science/fixtures/mandarin-diagnostics-demo.json",
+      "authorOrRightsHolder": "Open Language contributors",
+      "license": "CC BY 4.0",
+      "attributionRequirements": "Attribute Open Language contributors, link https://creativecommons.org/licenses/by/4.0/ and indicate modifications.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Phase-1 synthetic scientific fixtures; individual provenance and limitations are recorded in science/fixtures/*.json and science/README.md.",
+      "verificationStatus": "documented-synthetic",
+      "appliesTo": [
+        "science/fixtures/**"
+      ],
+      "quarantine": false,
+      "notes": "Synthetic diagnostic and transfer fixtures. Draft, not independently validated instruction or human evidence."
     }
   ]
 }

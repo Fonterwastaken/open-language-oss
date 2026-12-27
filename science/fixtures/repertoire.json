@@ -1,0 +1,33 @@
+{
+  "id": "REP-EN-ES-01",
+  "label": "Synthetic multilingual repertoire fixture",
+  "languages": [
+    {
+      "tag": "en-US",
+      "label": "English",
+      "proficiency": {
+        "listening": "advanced",
+        "speaking": "advanced",
+        "reading": "advanced",
+        "writing": "advanced"
+      },
+      "acquisitionContext": "instructed",
+      "script": "Latn",
+      "notes": "Synthetic fixture, not a real learner."
+    },
+    {
+      "tag": "es-ES",
+      "label": "Spanish",
+      "proficiency": {
+        "listening": "intermediate",
+        "speaking": "intermediate",
+        "reading": "intermediate",
+        "writing": "beginner"
+      },
+      "acquisitionContext": "mixed",
+      "script": "Latn",
+      "notes": "Synthetic fixture, not a real learner."
+    }
+  ],
+  "notes": "Used only to test transfer-hypothesis generation. No demographic fields are permitted."
+}

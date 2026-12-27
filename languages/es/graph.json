@@ -1,0 +1,695 @@
+{
+  "schemaVersion": 1,
+  "id": "GRAPH-ES-01",
+  "targetLanguage": "es-ES",
+  "teachingLocale": "en-US",
+  "title": "Spanish travel greetings and polite requests (synthetic fixture)",
+  "concepts": [
+    {
+      "id": "CONCEPT-GREETING",
+      "label": "greeting",
+      "definition": "An act of acknowledging another person when meeting or starting an interaction.",
+      "scope": "shared",
+      "externalIds": [],
+      "limitations": [
+        "Shared label is a research convenience, not a claim that greetings are identical across cultures."
+      ]
+    },
+    {
+      "id": "CONCEPT-THANKS",
+      "label": "thanks",
+      "definition": "An expression of gratitude for a benefit or service.",
+      "scope": "shared",
+      "externalIds": [],
+      "limitations": [
+        "Politeness norms and expected responses vary by community and register."
+      ]
+    },
+    {
+      "id": "CONCEPT-POLITE-REQUEST",
+      "label": "polite request",
+      "definition": "A request framed to attend to the addressee's autonomy or convenience.",
+      "scope": "shared",
+      "externalIds": [],
+      "limitations": [
+        "Politeness is context- and relationship-dependent; this concept is a broad analytic label."
+      ]
+    },
+    {
+      "id": "CONCEPT-COFFEE",
+      "label": "coffee",
+      "definition": "A beverage made from roasted coffee beans.",
+      "scope": "shared",
+      "externalIds": [],
+      "limitations": [
+        "Lexical coverage of food and drink is not a learning sequence."
+      ]
+    },
+    {
+      "id": "CONCEPT-PLEASE",
+      "label": "please",
+      "definition": "A politeness marker used with a request.",
+      "scope": "shared",
+      "externalIds": [],
+      "limitations": [
+        "Spanish 'por favor' is not translationally identical to English 'please' in every context."
+      ]
+    },
+    {
+      "id": "CONCEPT-ATTENTION",
+      "label": "attention-getting",
+      "definition": "An utterance used to initiate contact or draw attention.",
+      "scope": "language-specific",
+      "language": "es-ES",
+      "externalIds": [],
+      "limitations": [
+        "This language-specific sense is inferred from usage examples; it needs independent review."
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "ES-LEX-HOLA",
+      "language": "es-ES",
+      "form": "hola",
+      "transliteration": "hola",
+      "script": "Latn",
+      "kind": "word",
+      "senseIds": [
+        "ES-SENSE-HOLA-GREET",
+        "ES-SENSE-HOLA-ATTENTION"
+      ],
+      "constructionIds": [
+        "ES-CXN-GREET-NAME"
+      ],
+      "pronunciation": {
+        "transcription": "ˈo.la",
+        "segments": [
+          "o",
+          "l",
+          "a"
+        ],
+        "prosody": [
+          "stress on first syllable"
+        ],
+        "notes": [
+          "Illustrative phonemic transcription; regional realization varies."
+        ]
+      },
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "synthetic",
+        "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+        "limitations": [
+          "Not independently reviewed",
+          "No learner data"
+        ]
+      },
+      "limitations": [
+        "One form has multiple interactional functions; this fixture does not fully model them."
+      ]
+    },
+    {
+      "id": "ES-LEX-GRACIAS",
+      "language": "es-ES",
+      "form": "gracias",
+      "transliteration": "gracias",
+      "script": "Latn",
+      "kind": "word",
+      "senseIds": [
+        "ES-SENSE-GRACIAS-THANKS"
+      ],
+      "pronunciation": {
+        "transcription": "ˈɡɾa.θjas",
+        "segments": [
+          "ɡ",
+          "ɾ",
+          "a",
+          "θ",
+          "j",
+          "a",
+          "s"
+        ],
+        "prosody": [
+          "stress on first syllable"
+        ],
+        "notes": [
+          "Peninsular illustrative transcription; seseo and other varieties differ."
+        ]
+      },
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "synthetic",
+        "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+        "limitations": [
+          "Not independently reviewed",
+          "No learner data"
+        ]
+      },
+      "limitations": [
+        "Regional pronunciation is not represented by one transcription."
+      ]
+    },
+    {
+      "id": "ES-LEX-PORFAVOR",
+      "language": "es-ES",
+      "form": "por favor",
+      "transliteration": "por favor",
+      "script": "Latn",
+      "kind": "multiword",
+      "senseIds": [
+        "ES-SENSE-PORFAVOR-REQUEST"
+      ],
+      "constructionIds": [
+        "ES-CXN-POLITE-REQUEST"
+      ],
+      "pronunciation": {
+        "transcription": "poɾ faˈβoɾ",
+        "segments": [
+          "p",
+          "o",
+          "ɾ",
+          "f",
+          "a",
+          "β",
+          "o",
+          "ɾ"
+        ],
+        "prosody": [
+          "two words; phrasal politeness formula"
+        ],
+        "notes": [
+          "Illustrative; connected-speech realization varies."
+        ]
+      },
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "synthetic",
+        "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+        "limitations": [
+          "Not independently reviewed",
+          "No learner data"
+        ]
+      },
+      "limitations": [
+        "Formulaic politeness cannot be reduced to a single lexical gloss."
+      ]
+    },
+    {
+      "id": "ES-LEX-CAFE",
+      "language": "es-ES",
+      "form": "café",
+      "transliteration": "cafe",
+      "script": "Latn",
+      "kind": "word",
+      "senseIds": [
+        "ES-SENSE-CAFE-BEVERAGE"
+      ],
+      "pronunciation": {
+        "transcription": "kaˈfe",
+        "segments": [
+          "k",
+          "a",
+          "f",
+          "e"
+        ],
+        "prosody": [
+          "stress on final syllable"
+        ],
+        "notes": [
+          "Accent marks are part of the written form in this fixture."
+        ]
+      },
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "synthetic",
+        "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+        "limitations": [
+          "Not independently reviewed",
+          "No learner data"
+        ]
+      },
+      "limitations": [
+        "Menu vocabulary and order conventions vary by setting."
+      ]
+    }
+  ],
+  "senses": [
+    {
+      "id": "ES-SENSE-HOLA-GREET",
+      "unitId": "ES-LEX-HOLA",
+      "conceptIds": [
+        "CONCEPT-GREETING"
+      ],
+      "definition": "A general greeting used on meeting someone.",
+      "register": [
+        "neutral",
+        "informal"
+      ],
+      "contexts": [
+        "arrival",
+        "social encounter"
+      ],
+      "polysemyIndex": 0,
+      "evidenceLevel": "theory",
+      "limitations": [
+        "Register and appropriateness depend on relationship and region."
+      ]
+    },
+    {
+      "id": "ES-SENSE-HOLA-ATTENTION",
+      "unitId": "ES-LEX-HOLA",
+      "conceptIds": [
+        "CONCEPT-ATTENTION"
+      ],
+      "definition": "An attention-getting opening in some interactional contexts.",
+      "register": [
+        "informal"
+      ],
+      "contexts": [
+        "service encounter",
+        "phone opening"
+      ],
+      "polysemyIndex": 1,
+      "evidenceLevel": "none",
+      "limitations": [
+        "Hypothesis awaiting independent pragmatic review."
+      ]
+    },
+    {
+      "id": "ES-SENSE-GRACIAS-THANKS",
+      "unitId": "ES-LEX-GRACIAS",
+      "conceptIds": [
+        "CONCEPT-THANKS"
+      ],
+      "definition": "An expression of thanks.",
+      "register": [
+        "neutral"
+      ],
+      "contexts": [
+        "service",
+        "gift",
+        "help"
+      ],
+      "polysemyIndex": 0,
+      "evidenceLevel": "theory",
+      "limitations": [
+        "Appropriate responses vary by community."
+      ]
+    },
+    {
+      "id": "ES-SENSE-PORFAVOR-REQUEST",
+      "unitId": "ES-LEX-PORFAVOR",
+      "conceptIds": [
+        "CONCEPT-PLEASE",
+        "CONCEPT-POLITE-REQUEST"
+      ],
+      "definition": "A politeness formula attached to a request.",
+      "register": [
+        "neutral",
+        "polite"
+      ],
+      "contexts": [
+        "service encounter",
+        "request"
+      ],
+      "polysemyIndex": 0,
+      "evidenceLevel": "theory",
+      "limitations": [
+        "Politeness is not guaranteed by the formula alone."
+      ]
+    },
+    {
+      "id": "ES-SENSE-CAFE-BEVERAGE",
+      "unitId": "ES-LEX-CAFE",
+      "conceptIds": [
+        "CONCEPT-COFFEE"
+      ],
+      "definition": "Coffee as a beverage.",
+      "register": [
+        "neutral"
+      ],
+      "contexts": [
+        "café",
+        "breakfast"
+      ],
+      "polysemyIndex": 0,
+      "evidenceLevel": "theory",
+      "limitations": [
+        "Fixture does not model regional beverage conventions."
+      ]
+    }
+  ],
+  "constructions": [
+    {
+      "id": "ES-CXN-GREET-NAME",
+      "label": "Greeting + name",
+      "formTemplate": "hola, {name}",
+      "meaning": "Greet a specific person by name",
+      "communicativeFunction": "open an interaction with a known person",
+      "slots": [
+        {
+          "id": "name",
+          "label": "person name",
+          "constraint": "A name or title appropriate to the relationship",
+          "required": true,
+          "examples": [
+            "Ana",
+            "Sr. García"
+          ]
+        }
+      ],
+      "examples": [
+        "hola, Ana",
+        "hola, Sr. García"
+      ],
+      "counterexamples": [
+        "hola, gracias",
+        "hola, por favor"
+      ],
+      "register": [
+        "neutral",
+        "informal"
+      ],
+      "contexts": [
+        "arrival",
+        "introduction"
+      ],
+      "frequency": "unknown",
+      "productivity": "semi-productive",
+      "confusableIds": [
+        "ES-CXN-THANKS-RESPONSE"
+      ],
+      "pronunciationRequirements": [
+        "greeting intonation; name stress follows the name"
+      ],
+      "competencyIds": [
+        "ES-COMP-GREET-RECALL"
+      ],
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "synthetic",
+        "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+        "limitations": [
+          "Not independently reviewed",
+          "No learner data"
+        ]
+      },
+      "limitations": [
+        "Title/name appropriateness depends on setting; the slot constraint is not machine-verified.",
+        "The counterexamples are pragmatic mismatches, not necessarily ungrammatical strings."
+      ]
+    },
+    {
+      "id": "ES-CXN-POLITE-REQUEST",
+      "label": "Item + por favor",
+      "formTemplate": "{item}, por favor",
+      "meaning": "Request an item politely",
+      "communicativeFunction": "make a service request while attending to politeness",
+      "slots": [
+        {
+          "id": "item",
+          "label": "requested item",
+          "constraint": "A noun phrase naming a requestable item",
+          "required": true,
+          "examples": [
+            "un café",
+            "la cuenta",
+            "un té"
+          ]
+        }
+      ],
+      "examples": [
+        "un café, por favor",
+        "la cuenta, por favor"
+      ],
+      "counterexamples": [
+        "un café, gracias",
+        "por favor, gracias"
+      ],
+      "register": [
+        "neutral",
+        "polite"
+      ],
+      "contexts": [
+        "café",
+        "restaurant",
+        "shop"
+      ],
+      "frequency": "unknown",
+      "productivity": "productive",
+      "confusableIds": [
+        "ES-CXN-THANKS-RESPONSE"
+      ],
+      "pronunciationRequirements": [
+        "phrase-level intonation; a request is not a demand"
+      ],
+      "competencyIds": [
+        "ES-COMP-REQUEST-PRODUCE"
+      ],
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "synthetic",
+        "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+        "limitations": [
+          "Not independently reviewed",
+          "No learner data"
+        ]
+      },
+      "limitations": [
+        "Politeness also depends on intonation, relationship and setting; the template is not a complete politeness model.",
+        "The item slot is constrained in prose only."
+      ]
+    },
+    {
+      "id": "ES-CXN-THANKS-RESPONSE",
+      "label": "Response to thanks",
+      "formTemplate": "de nada",
+      "meaning": "A conventional response to thanks",
+      "communicativeFunction": "acknowledge gratitude",
+      "slots": [],
+      "examples": [
+        "—Gracias. —De nada."
+      ],
+      "counterexamples": [
+        "—Gracias. —Hola."
+      ],
+      "register": [
+        "neutral"
+      ],
+      "contexts": [
+        "service",
+        "help"
+      ],
+      "frequency": "unknown",
+      "productivity": "fixed",
+      "confusableIds": [
+        "ES-CXN-GREET-NAME"
+      ],
+      "pronunciationRequirements": [
+        "connected-speech pronunciation; regional variants exist"
+      ],
+      "competencyIds": [
+        "ES-COMP-THANKS-RECALL"
+      ],
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "synthetic",
+        "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+        "limitations": [
+          "Not independently reviewed",
+          "No learner data"
+        ]
+      },
+      "limitations": [
+        "Fixed formula; other responses are possible and not modelled."
+      ]
+    }
+  ],
+  "mappings": [
+    {
+      "id": "MAP-ES-HOLA-GREET",
+      "from": {
+        "kind": "sense",
+        "id": "ES-SENSE-HOLA-GREET"
+      },
+      "to": {
+        "kind": "concept",
+        "id": "CONCEPT-GREETING"
+      },
+      "relation": "expresses",
+      "confidence": "hypothesis",
+      "evidenceLevel": "theory",
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "synthetic",
+        "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+        "limitations": [
+          "Not independently reviewed",
+          "No learner data"
+        ]
+      },
+      "limitations": [
+        "Analytic mapping; not a claim of exact equivalence."
+      ]
+    },
+    {
+      "id": "MAP-ES-HOLA-ATTENTION",
+      "from": {
+        "kind": "sense",
+        "id": "ES-SENSE-HOLA-ATTENTION"
+      },
+      "to": {
+        "kind": "concept",
+        "id": "CONCEPT-ATTENTION"
+      },
+      "relation": "expresses",
+      "confidence": "hypothesis",
+      "evidenceLevel": "none",
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "synthetic",
+        "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+        "limitations": [
+          "Not independently reviewed",
+          "No learner data"
+        ]
+      },
+      "limitations": [
+        "Unreviewed pragmatic hypothesis."
+      ]
+    },
+    {
+      "id": "MAP-ES-GRACIAS-THANKS",
+      "from": {
+        "kind": "sense",
+        "id": "ES-SENSE-GRACIAS-THANKS"
+      },
+      "to": {
+        "kind": "concept",
+        "id": "CONCEPT-THANKS"
+      },
+      "relation": "expresses",
+      "confidence": "hypothesis",
+      "evidenceLevel": "theory",
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "synthetic",
+        "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+        "limitations": [
+          "Not independently reviewed",
+          "No learner data"
+        ]
+      },
+      "limitations": [
+        "Not a claim that gratitude practices are identical across communities."
+      ]
+    },
+    {
+      "id": "MAP-ES-PORFAVOR-REQUEST",
+      "from": {
+        "kind": "sense",
+        "id": "ES-SENSE-PORFAVOR-REQUEST"
+      },
+      "to": {
+        "kind": "concept",
+        "id": "CONCEPT-POLITE-REQUEST"
+      },
+      "relation": "partially-equivalent",
+      "confidence": "hypothesis",
+      "evidenceLevel": "theory",
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "synthetic",
+        "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+        "limitations": [
+          "Not independently reviewed",
+          "No learner data"
+        ]
+      },
+      "limitations": [
+        "Partial equivalence only; 'please' and 'por favor' have different distributional and interactional profiles."
+      ]
+    },
+    {
+      "id": "MAP-ES-CAFE-COFFEE",
+      "from": {
+        "kind": "sense",
+        "id": "ES-SENSE-CAFE-BEVERAGE"
+      },
+      "to": {
+        "kind": "concept",
+        "id": "CONCEPT-COFFEE"
+      },
+      "relation": "expresses",
+      "confidence": "hypothesis",
+      "evidenceLevel": "theory",
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "synthetic",
+        "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+        "limitations": [
+          "Not independently reviewed",
+          "No learner data"
+        ]
+      },
+      "limitations": [
+        "Beverage conventions differ; the concept is broad."
+      ]
+    },
+    {
+      "id": "MAP-ES-POLITE-CXN",
+      "from": {
+        "kind": "construction",
+        "id": "ES-CXN-POLITE-REQUEST"
+      },
+      "to": {
+        "kind": "concept",
+        "id": "CONCEPT-POLITE-REQUEST"
+      },
+      "relation": "realizes",
+      "confidence": "hypothesis",
+      "evidenceLevel": "theory",
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "synthetic",
+        "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+        "limitations": [
+          "Not independently reviewed",
+          "No learner data"
+        ]
+      },
+      "limitations": [
+        "Construction-level mapping does not imply learner generalisation."
+      ]
+    }
+  ],
+  "provenance": {
+    "author": "Open Language synthetic fixtures",
+    "license": "CC0-1.0 (synthetic fixture)",
+    "reviewStatus": "synthetic",
+    "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+    "limitations": [
+      "Not independently reviewed",
+      "No learner data"
+    ]
+  },
+  "limitations": [
+    "Synthetic fixture for architecture validation only.",
+    "Not a Spanish course, not a frequency claim and not learner evidence.",
+    "Politeness, regional variation and pragmatic appropriateness require independent review."
+  ]
+}

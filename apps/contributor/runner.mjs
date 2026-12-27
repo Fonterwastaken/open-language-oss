@@ -3,7 +3,7 @@ import {parseArgs} from 'node:util';
 import {Client,StreamableHTTPClientTransport} from '@modelcontextprotocol/client';
 
 const endpoint='https://open-language-contributor-pilot.konradspyrka.workers.dev/mcp';
-const actions=new Set(['get_mission','get_progress','list_tasks','claim_task','get_context','heartbeat',
+const actions=new Set(['get_mission','get_project_context','list_programs','list_gaps','get_task','get_program_progress','propose_task','get_lab_snapshot','get_progress','list_tasks','claim_task','get_context','heartbeat',
  'submit_result','release_task','claim_review','submit_review','get_receipt']);
 const usage='Usage: npm run runner -- TOOL [--input args.json] [--timeout 15]';
 class InputError extends Error {}

@@ -12,6 +12,9 @@
     "build": "tsc",
     "test": "npm run build && node --test tests/*.test.mjs",
     "demo": "npm run build && node examples/demo.mjs",
+    "science:demo": "npm run build && node examples/science-demo.mjs",
+    "science:baseline": "npm run build && node examples/science-baseline.mjs",
+    "science:check": "npm run build && node examples/science-check.mjs",
     "provenance": "node scripts/check-provenance.mjs",
     "provenance:release": "node scripts/check-provenance.mjs --release",
     "sync:check": "node scripts/check-sync.mjs",
@@ -20,7 +23,13 @@
     "pack": "node packages/sdk/pack.mjs",
     "contributor": "node apps/contributor/local.mjs",
     "contributor:tool": "node apps/contributor/runner.mjs",
-    "contributor:demo": "node examples/contributor-lifecycle.mjs"
+    "contributor:demo": "node examples/contributor-lifecycle.mjs",
+    "language:check": "npm run build && node scripts/language-factory.mjs all",
+    "language:demo": "npm run build && node scripts/language-factory.mjs demo",
+    "language:tasks": "npm run build && node scripts/language-factory.mjs tasks",
+    "language:contribution": "npm run build && node examples/language-contribution.mjs",
+    "lab:demo": "npm run build && node scripts/language-factory.mjs lab",
+    "lab:snapshot": "npm run build && node scripts/language-factory.mjs lab --write languages/lab-snapshot.json"
   },
   "devDependencies": {
     "typescript": "5.8.3",

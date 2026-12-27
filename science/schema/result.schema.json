@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-language.local/schema/result.schema.json",
+  "title": "Open Language simulation result file",
+  "description": "Committed result for a simulation experiment. Must declare that it is simulation only and not evidence about humans. Reproduced by examples/science-baseline.mjs and checked by npm run science:check.",
+  "type": "object",
+  "required": [
+    "schemaVersion", "experimentId", "evidenceLevel", "simulationOnly",
+    "notEvidenceAboutHumans", "generatedBy", "seed", "learners", "runs",
+    "primaryOutcome", "summary", "limitations", "twelveProbeSensitivity"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "experimentId": { "type": "string", "pattern": "^EXP-SIM-\\d{3}$" },
+    "evidenceLevel": { "const": "simulation" },
+    "simulationOnly": { "const": true },
+    "notEvidenceAboutHumans": { "const": true },
+    "generatedBy": { "type": "string", "minLength": 1 },
+    "seed": { "type": "integer" },
+    "learners": { "type": "integer", "minimum": 1 },
+    "runs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["probes", "policies"],
+        "properties": {
+          "probes": { "type": "integer", "minimum": 1 },
+          "policies": {
+            "type": "object",
+            "minProperties": 2,
+            "additionalProperties": { "$ref": "#/$defs/policyMetrics" }
+          }
+        }
+      }
+    },
+    "primaryOutcome": {
+      "type": "object",
+      "required": ["id", "description", "value", "randomBaseline", "absoluteChance", "interpretation"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^M-[A-Z0-9-]+$" },
+        "description": { "type": "string", "minLength": 1 },
+        "value": { "type": "number" },
+        "randomBaseline": { "type": "number" },
+        "absoluteChance": { "type": "number" },
+        "interpretation": { "type": "string", "minLength": 1 }
+      }
+    },
+    "summary": { "type": "string", "minLength": 1 },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "twelveProbeSensitivity": {
+      "type": "object",
+      "required": ["informationGainAccuracy", "randomAccuracy", "note"],
+      "properties": {
+        "informationGainAccuracy": { "type": "number" },
+        "randomAccuracy": { "type": "number" },
+        "note": { "type": "string", "minLength": 1 }
+      }
+    }
+  },
+  "$defs": {
+    "policyMetrics": {
+      "type": "object",
+      "required": [
+        "accuracyAtOneProbe", "accuracyAtMaxProbes", "resolvedRate",
+        "accuracyAmongResolved", "meanPosteriorEntropy", "meanInformationGained",
+        "meanTopPosterior", "deltaVsRandom"
+      ],
+      "properties": {
+        "accuracyAtOneProbe": { "type": "number" },
+        "accuracyAtMaxProbes": { "type": "number" },
+        "resolvedRate": { "type": "number" },
+        "accuracyAmongResolved": { "type": "number" },
+        "meanPosteriorEntropy": { "type": "number" },
+        "meanInformationGained": { "type": "number" },
+        "meanTopPosterior": { "type": "number" },
+        "deltaVsRandom": { "type": "number" }
+      }
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "programs": [
+    {
+      "id": "LPP-EN-ZH-01",
+      "sourceLanguage": "en-US",
+      "targetLanguage": "zh-CN",
+      "featureIds": ["EN-ZH-TONE", "EN-ZH-SVO"],
+      "researchQuestions": [
+        "At matched exposure, are Mandarin tone contrasts confused more often in perception than segmental contrasts by English-using learners?",
+        "Does basic SVO similarity support earlier accurate transitive production than topic-comment constructions?",
+        "Do either of these pair-level predictions survive individual variation in multilingual repertoires?"
+      ],
+      "contributorRoles": [
+        "linguistic structure analyst",
+        "fixture builder",
+        "adversarial verifier",
+        "human adjudicator for language-pair claims"
+      ],
+      "requiredEvidence": [
+        "sourced and independently reviewed language-pair features",
+        "preregistered perception and production tasks with delayed independent assessment",
+        "repertoire data collected with consent and data minimisation",
+        "a negative-result record if the predicted direction is not observed"
+      ],
+      "verification": [
+        "a second analyst reproduces the feature catalogue from the cited sources",
+        "an independent verifier checks that no demographic proxy is used",
+        "the fixture and hypothesis generation run in npm run science:check"
+      ],
+      "status": "proposed"
+    },
+    {
+      "id": "LPP-ES-ZH-01",
+      "sourceLanguage": "es-ES",
+      "targetLanguage": "zh-CN",
+      "featureIds": ["ES-ZH-CLASSIFIER"],
+      "researchQuestions": [
+        "Do Spanish-using learners initially omit Mandarin numeral classifiers or substitute a gender-like agreement strategy?",
+        "Is any observed pattern better explained by incomplete knowledge, retrieval failure or task demands than by conceptual transfer?"
+      ],
+      "contributorRoles": [
+        "linguistic structure analyst",
+        "misconception analyst",
+        "adversarial verifier"
+      ],
+      "requiredEvidence": [
+        "a sourced conceptual contrast, not a group stereotype",
+        "a preregistered production task with competing explanation scoring",
+        "participant interpretation and independent verification"
+      ],
+      "verification": [
+        "the conceptual claim is reviewed by a second analyst",
+        "competing explanations are scored rather than assuming transfer",
+        "an independent verifier reproduces the analysis from the fixture"
+      ],
+      "status": "proposed"
+    }
+  ]
+}
