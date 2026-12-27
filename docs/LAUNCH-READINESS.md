@@ -1,5 +1,11 @@
 # Launch readiness matrix — open-language-oss
 
+> **Superseded historical matrix.** Its test counts and some hosted/private
+> claims predate the current integration. See
+> [PRODUCTION-INTEGRATION-2026-12-27.md](PRODUCTION-INTEGRATION-2026-12-27.md)
+> for the current 148-test local result, Core comparison, benchmark evidence,
+> and launch decisions.
+
 Scope: this public repository only. The private application and hosted
 services are external dependencies (see the handoff section). Statuses
 are PASS / FAIL / PARTIAL / BLOCKED / NOT APPLICABLE with reproducible

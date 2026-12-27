@@ -4,6 +4,10 @@ Updated 2026-12-27. This is a **status report, not a release certificate**.
 Structural validity is not linguistic truth; staged contribution is not
 published curriculum; coverage is not mastery.
 
+The current production integration evidence and five launch decisions are in
+[docs/PRODUCTION-INTEGRATION-2026-12-27.md](docs/PRODUCTION-INTEGRATION-2026-12-27.md).
+That report supersedes historical hosted/private readiness claims.
+
 ## Deliverable status
 
 | # | Deliverable | Status | Evidence / boundary |

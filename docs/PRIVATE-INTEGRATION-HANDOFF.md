@@ -1,5 +1,13 @@
 # Integration handoff for the private application repository
 
+> **Current integration addendum (2026-12-27):** some counts and status
+> statements below predate the canonical monorepo integration. The current
+> evidence and launch decisions are in
+> [PRODUCTION-INTEGRATION-2026-12-27.md](PRODUCTION-INTEGRATION-2026-12-27.md).
+> In particular, the public provenance gate tracks seven binary/media assets,
+> the root package is already `open-language-oss`, and the public Mandarin
+> fixture is 2 competencies / 6 exercises—not a complete course.
+
 Audience: whoever owns `Fonterwastaken/open-language` (private) and the
 `open-language-oss` snapshot. This workspace cannot access the private repo;
 this document is the complete list of what the public side now guarantees and
@@ -8,10 +16,10 @@ copying private assets into the public repos.
 
 ## What the public side now guarantees
 
-1. **Shared-source identity.** The 26 source files shared between
-   `open-language-core` and `open-language-oss` are content-identical
-   (modulo one EOF blank line in OSS copies). Guard:
-   `node scripts/compare-public-repos.mjs <other-repo-path>` must exit `0`.
+1. **Shared-source identity.** The 25 content-compared shared files are
+   checked against Core; `packages/learning-runtime/src/index.ts` is
+   OSS-canonical pending the recorded Core synchronization decision. Guard:
+   `npm run sync:check -- --core <other-repo-path>` must exit `0`.
    See [PUBLIC-REPOSITORIES.md](PUBLIC-REPOSITORIES.md) for the per-package
    canonical-copy decision.
 2. **API contract.** Export surfaces of all public modules are snapshotted in
@@ -23,8 +31,9 @@ copying private assets into the public repos.
    a complete local three-identity demo (`npm run contributor`,
    `npm run contributor:demo`, [CONTRIBUTOR-QUICKSTART.md](CONTRIBUTOR-QUICKSTART.md)).
 4. **Licensing posture.** Apache-2.0 code / rights-scoped CC BY 4.0 content,
-   zero tracked binary assets, metadata-only third-party audio gate; gaps
-   listed in [LICENSING-AUDIT.md](LICENSING-AUDIT.md).
+   seven tracked binary/media assets covered by the provenance registry,
+   metadata-only third-party audio gate; gaps listed in
+   [LICENSING-AUDIT.md](LICENSING-AUDIT.md).
 
 ## Required actions on the private / OSS side
 
@@ -57,8 +66,9 @@ copying private assets into the public repos.
    redistribution/modification rights, attribution. Exclude or replace
    anything uncleared; quarantine dependent assignments. (Neither public
    repo contains these files or any binary assets.)
-3. **Course-completion regression**: the public fixtures here (2–3 exercise
-   packs) cannot reproduce the 2,287-competency simulation. The private
+3. **Course-completion regression**: the public fixtures here (the
+   2-competency/6-exercise Mandarin demo and 3-competency/9-exercise Spanish
+   demo) cannot reproduce the claimed 2,287-competency simulation. The private
    harness remains source of truth; publish its per-profile results
    (perfect/typical/slow/inconsistent/misconception/returning) and separate
    "all competencies reachable" (correctness) from "sessions to complete"
@@ -72,15 +82,14 @@ copying private assets into the public repos.
 
 ### P1 — synchronization hygiene
 
-5. **OSS repo**: rename root package `open-language-core` → `open-language-oss`
-   (name collision with this repo; both currently `open-language-core@0.1.0`,
-   `private: true` so no registry impact yet), trim the extra EOF blank line
-   in shared files, regenerate `source-manifest.json`, and consider
-   re-titling its README to distinguish the entry points.
-6. **OSS-only modules** (38 `learner-experience` files incl.
-   `domain-dialogues.ts`, `domain-reading.ts`): add a per-record provenance
-   registry before any of them power contributor tasks or further
-   redistribution. Promotion into `open-language-core` additionally requires
+5. **OSS repo**: the root package rename to `open-language-oss` and README
+   distinction are already integrated. Keep `source-manifest.json` regenerated
+   after intentional source changes; do not rewrite shared-file EOF whitespace
+   merely to make a comparison pass.
+6. **OSS-only modules** (the current sync reports 82 OSS-only files, including
+   the `learner-experience` extensions such as `domain-dialogues.ts` and
+   `domain-reading.ts`): add a per-record provenance registry before any of
+   them power contributor tasks or further redistribution. Promotion into `open-language-core` additionally requires
    regression tests per [PUBLIC-REPOSITORIES.md](PUBLIC-REPOSITORIES.md).
 7. **Snapshot flow going forward**: shared-file changes land in both public
    repos same cycle → regenerate `AUDIT.md` here and `source-manifest.json`

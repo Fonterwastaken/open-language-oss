@@ -1,5 +1,10 @@
 # Launch Readiness Decision — 2026-12-27 (Final Engineering Iteration)
 
+> **Historical snapshot; not current approval.** Private-repository, hosted,
+> audio, and browser statements below were not re-verified in the current
+> integration workspace. Use [PRODUCTION-INTEGRATION-2026-12-27.md](PRODUCTION-INTEGRATION-2026-12-27.md)
+> for the current evidence boundary and launch decisions.
+
 Evaluated across all three repositories using local GitHub authentication:
 
 - **`open-language-oss`** (canonical public monorepo, branch `arena/76cac9e8-open-language-oss`, HEAD `b0f473c`)

@@ -231,13 +231,20 @@ counts for *all* policies (a threshold artifact of the 0.8 criterion —
 mean-recall retention metrics remain informative and are reported
 alongside).
 
-**Adapter finding (pronunciation evidence):** production
-`applyEvidence` skips `listening`/`pronunciation` competencies entirely
-(no attempt recorded). With pronunciation-only exercises, the scheduler
-would re-select them indefinitely. Severity in production depends on
-pack composition (whether pronunciation competencies share exercises
-with tracked modalities); flagged here for the production track, not
-fixed (out of benchmark scope).
+**Adapter finding (audio evidence; production integration status
+2026-12-27):** the original production `applyEvidence` skipped
+`listening`/`pronunciation` competencies entirely (no attempt recorded),
+which could re-select pronunciation-only exercises indefinitely. The OSS
+integration now records audio attempts, keeps mismatched/unverified audio
+out of mastery and confirmed-failure state, and advances listening only
+from matching authored practice choices. Pronunciation remains
+exposure-only in the generic projection; a client-supplied review label
+is not trusted, and trusted review remains in the separate lab workflow.
+The lab-to-scheduler adapter and reviewed pronunciation path are still
+not integrated, so this is a safety fix, not audio launch acceptance.
+The benchmark continues to map fixture pronunciation to production
+modality deliberately to isolate scheduling dynamics from modality
+routing; that mapping is not evidence of pronunciation validity.
 
 **Residual starvation (P0.1, post-fix):** the demonstrated-item fix holds
 for perfect/fast learners, but slow profiles still starve at tight

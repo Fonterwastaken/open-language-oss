@@ -141,13 +141,15 @@ run with the normal suite: `npm test`.
    near-perfect practice accuracy while true acquisitions collapse
    (adversarial tests in `tests/benchmark-adversarial.test.mjs`).
 
-7. **Adapter finding (reported, not fixed here):** the production
-   `EvidenceProjection` deliberately skips `listening`/`pronunciation`
-   competencies when applying evidence. If a production pack contains
-   pronunciation-only exercises, the current scheduler can select them
-   indefinitely without any state advancing. The benchmark fixture maps
-   pronunciation to production modality so evaluation measures scheduling
-   dynamics; the underlying behavior is flagged for the production track.
+7. **Audio evidence safety (production integration, not launch
+   acceptance):** the original `EvidenceProjection` skipped
+   `listening`/`pronunciation` competencies. The OSS projection now
+   records attempts without treating unverified/mismatched audio as
+   mastery or confirmed failure; matching authored listening choices can
+   advance listening, while pronunciation remains exposure-only until a
+   separately validated trusted-review path exists. The benchmark fixture
+   still maps pronunciation to production modality to isolate scheduling
+   dynamics. See `tests/audio-evidence.test.mjs` and `METHODOLOGY.md`.
 
 ## Documents
 

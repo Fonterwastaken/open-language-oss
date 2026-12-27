@@ -59,14 +59,11 @@ export function buildBenchmarkPack(curriculum) {
     gloss: `gloss-${c.id}`,
   }));
   // Adapter mapping note: the benchmark fixture uses a 'pronunciation'
-  // modality, but the production EvidenceProjection deliberately skips
-  // 'listening'/'pronunciation' competencies when applying evidence
-  // (applyEvidence in learning-runtime). Mapping fixture pronunciation
-  // to production 'production' keeps the evaluation about scheduling
-  // dynamics rather than modality routing. The skipped-modality behavior
-  // is itself a benchmark FINDING (documented in METHODOLOGY.md): if a
-  // production pack contains pronunciation-only exercises, the current
-  // scheduler can select them forever without state ever advancing.
+  // modality, but maps it to production 'production' in the pack so this
+  // comparison isolates scheduling dynamics from modality routing. The
+  // production audio projection is tested separately in
+  // tests/audio-evidence.test.mjs. This mapping is not evidence of
+  // pronunciation validity or of a reviewed audio pathway.
   const competencies = curriculum.competencies.map(c => ({
     id: c.id,
     unitId: `u-${c.id}`,

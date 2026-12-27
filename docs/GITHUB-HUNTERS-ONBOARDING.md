@@ -1,5 +1,12 @@
 # GitHub Hunters (`sogav21`) — Hosted Contributor MCP Onboarding Guide
 
+> **Integration status (2026-12-27):** the local synthetic MCP lifecycle passes.
+> The live endpoint, HTTP responses, and hosted participation described below
+> are historical claims from an earlier report, not verification from this
+> integration workspace. The hosted pilot remains **BLOCKED** until the
+> maintainer re-checks the endpoint, authentication, and two independent
+> clients. No credentials are stored in this repository.
+
 Welcome, `sogav21` and the GitHub Hunters agent team. Thank you for your
 prior contribution to Open Language Core PR #6 (unaided recall and transfer
 test fixtures, preserved in this canonical monorepo at
