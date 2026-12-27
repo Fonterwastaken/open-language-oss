@@ -1,0 +1,183 @@
+{
+  "schemaVersion": 1,
+  "id": "SPEC-PL-01",
+  "targetLanguage": "pl-PL",
+  "teachingLocale": "en-US",
+  "title": "Polish (illustrative specification)",
+  "variants": [
+    {
+      "tag": "pl-PL",
+      "label": "Polish (illustrative specification)",
+      "registerNotes": "Formality and address forms require contextual review.",
+      "dialectNotes": "Under-specified."
+    }
+  ],
+  "writingSystems": [
+    {
+      "id": "WS-PL-LATN",
+      "script": "Latn",
+      "direction": "ltr",
+      "orthography": "Latin script with diacritics (ą, ć, ę, ł, ń, ó, ś, ź, ż)",
+      "transliteration": "Latin-script transliteration is the written form for this fixture",
+      "normalization": [
+        "Unicode NFC",
+        "case-fold for matching only"
+      ],
+      "inputMethods": [
+        "Polish keyboard",
+        "mobile keyboard with diacritics"
+      ],
+      "notes": [
+        "Do not strip diacritics for assessment answers unless explicitly configured."
+      ]
+    }
+  ],
+  "tokenization": {
+    "mode": "word-segmenter",
+    "segmentationNotes": "Whitespace words are reasonably clear, but clitics and multiword units require review.",
+    "knownLimitations": [
+      "Multiword units may be split.",
+      "Inflected forms need lemmatization.",
+      "Segmenter version must accompany statistics."
+    ]
+  },
+  "phonology": {
+    "segments": [
+      "p",
+      "b",
+      "t",
+      "d",
+      "k",
+      "ɡ",
+      "f",
+      "v",
+      "s",
+      "z",
+      "ʂ",
+      "ʐ",
+      "ɕ",
+      "ʑ",
+      "x",
+      "m",
+      "n",
+      "ɲ",
+      "l",
+      "r",
+      "j",
+      "w",
+      "a",
+      "ɛ",
+      "i",
+      "ɔ",
+      "u",
+      "ɨ"
+    ],
+    "tones": [],
+    "prosody": [
+      "stress",
+      "penultimate stress tendency",
+      "phrase intonation"
+    ],
+    "connectedSpeech": [
+      "final devoicing",
+      "assimilation",
+      "vowel nasalization"
+    ],
+    "perceptualContrasts": [
+      "sibilant contrasts",
+      "nasal vowels",
+      "voicing"
+    ],
+    "notes": [
+      "Illustrative."
+    ]
+  },
+  "morphology": {
+    "typology": "fusional with rich case and aspect",
+    "categories": [
+      "case",
+      "number",
+      "gender",
+      "person",
+      "tense",
+      "aspect",
+      "mood"
+    ],
+    "inflectionNotes": [
+      "Case and aspect paradigms are extensive; this fixture is not a paradigm model."
+    ],
+    "derivationalNotes": [
+      "Aspectual pairs and derivation require lexical evidence."
+    ]
+  },
+  "syntax": {
+    "basicOrder": "SVO (descriptive tendency)",
+    "categories": [
+      "noun phrase",
+      "verb phrase",
+      "prepositional phrase",
+      "clause"
+    ],
+    "informationStructure": [
+      "topic",
+      "focus",
+      "case marking"
+    ],
+    "notes": [
+      "Case marking permits flexible order; do not assume a fixed word order."
+    ]
+  },
+  "register": [
+    "neutral",
+    "formal",
+    "informal",
+    "written",
+    "spoken"
+  ],
+  "dialects": [
+    "Polish regional variation is not fully represented"
+  ],
+  "audioRequirements": [
+    "Human-reviewed recordings for assessment",
+    "No synthetic audio counted as pronunciation evidence",
+    "Speaker variety and licence recorded"
+  ],
+  "competencyCategories": [
+    "recognition",
+    "recall",
+    "production",
+    "listening",
+    "reading",
+    "pragmatics",
+    "transfer",
+    "retention"
+  ],
+  "assessmentRequirements": [
+    "Held-out items",
+    "No practice-string leakage",
+    "Delayed and transfer evidence for strong claims",
+    "Human review for pragmatic appropriateness"
+  ],
+  "validationHooks": [
+    "L0 structural validation",
+    "L1 linguistic review",
+    "L2 pedagogical mapping review",
+    "L3 assessment leakage and independent scoring",
+    "L4 human learner evidence"
+  ],
+  "provenance": {
+    "author": "Open Language synthetic fixtures",
+    "license": "CC0-1.0 (synthetic fixture)",
+    "reviewStatus": "synthetic",
+    "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+    "limitations": [
+      "Not independently reviewed",
+      "No learner data"
+    ]
+  },
+  "limitations": [
+    "Illustrative specification for architecture validation only.",
+    "Not a reference grammar or course.",
+    "Regional and register variation under-specified."
+  ]
+}

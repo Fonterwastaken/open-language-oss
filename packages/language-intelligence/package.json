@@ -1,0 +1,8 @@
+{
+  "name": "@open-language/language-intelligence",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "../../dist/packages/language-intelligence/src/index.js",
+  "types": "../../dist/packages/language-intelligence/src/index.d.ts"
+}

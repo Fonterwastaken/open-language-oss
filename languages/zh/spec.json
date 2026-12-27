@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "id": "SPEC-ZH-01",
+  "targetLanguage": "zh-CN",
+  "teachingLocale": "en-US",
+  "title": "Mandarin Chinese (illustrative specification)",
+  "variants": [
+    {
+      "tag": "zh-CN",
+      "label": "Mandarin Chinese (illustrative specification)",
+      "registerNotes": "Register and honorific choices require contextual review.",
+      "dialectNotes": "Regional variation is under-specified."
+    }
+  ],
+  "writingSystems": [
+    {
+      "id": "WS-ZH-HANS",
+      "script": "Hans",
+      "direction": "ltr",
+      "orthography": "Simplified Chinese characters",
+      "transliteration": "Hanyu Pinyin with tone marks",
+      "normalization": [
+        "Unicode NFC",
+        "do not convert traditional/simplified without review"
+      ],
+      "inputMethods": [
+        "Pinyin IME",
+        "handwriting",
+        "voice input"
+      ],
+      "notes": [
+        "Characters are not words; do not assume whitespace tokenization."
+      ]
+    }
+  ],
+  "tokenization": {
+    "mode": "word-segmenter",
+    "segmentationNotes": "Intl.Segmenter may approximate words; character-level and lexicon-based segmentation must be compared on held-out text.",
+    "knownLimitations": [
+      "Word boundaries are contested and task-dependent.",
+      "Pinyin is not a substitute for characters.",
+      "Segmenter version must accompany statistics."
+    ]
+  },
+  "phonology": {
+    "segments": [
+      "p",
+      "pʰ",
+      "m",
+      "f",
+      "t",
+      "tʰ",
+      "n",
+      "l",
+      "k",
+      "kʰ",
+      "x",
+      "tɕ",
+      "tɕʰ",
+      "ɕ",
+      "ts",
+      "tsʰ",
+      "s",
+      "ʈʂ",
+      "ʈʂʰ",
+      "ʂ",
+      "ʐ",
+      "j",
+      "w",
+      "a",
+      "o",
+      "ə",
+      "e",
+      "i",
+      "u",
+      "y"
+    ],
+    "tones": [
+      "1 high level",
+      "2 rising",
+      "3 dipping",
+      "4 falling",
+      "neutral"
+    ],
+    "prosody": [
+      "tone sandhi",
+      "neutral tone",
+      "phrase-level rhythm"
+    ],
+    "connectedSpeech": [
+      "third-tone sandhi",
+      "erhua",
+      "reduplication"
+    ],
+    "perceptualContrasts": [
+      "tone contrasts",
+      "aspirated/unaspirated stops",
+      "retroflex/alveolar contrasts"
+    ],
+    "notes": [
+      "Illustrative; not a complete phonological analysis."
+    ]
+  },
+  "morphology": {
+    "typology": "isolating with compounding",
+    "categories": [
+      "aspect",
+      "particle",
+      "classifier",
+      "compounding"
+    ],
+    "inflectionNotes": [
+      "Little inflection; aspect and particles carry grammatical meaning."
+    ],
+    "derivationalNotes": [
+      "Compounding is productive; boundaries require lexical evidence."
+    ]
+  },
+  "syntax": {
+    "basicOrder": "SVO (descriptive tendency)",
+    "categories": [
+      "noun phrase",
+      "verb phrase",
+      "classifier phrase",
+      "clause"
+    ],
+    "informationStructure": [
+      "topic-comment",
+      "focus",
+      "ellipsis"
+    ],
+    "notes": [
+      "Do not treat SVO as the only order or as a universal learning sequence."
+    ]
+  },
+  "register": [
+    "neutral",
+    "formal",
+    "informal",
+    "written",
+    "spoken"
+  ],
+  "dialects": [
+    "Mandarin is a family of varieties; this fixture is not a dialect map"
+  ],
+  "audioRequirements": [
+    "Human-reviewed recordings for assessment",
+    "No synthetic audio counted as pronunciation evidence",
+    "Speaker variety and licence recorded"
+  ],
+  "competencyCategories": [
+    "recognition",
+    "recall",
+    "production",
+    "listening",
+    "reading",
+    "pragmatics",
+    "transfer",
+    "retention"
+  ],
+  "assessmentRequirements": [
+    "Held-out items",
+    "No practice-string leakage",
+    "Delayed and transfer evidence for strong claims",
+    "Human review for pragmatic appropriateness"
+  ],
+  "validationHooks": [
+    "L0 structural validation",
+    "L1 linguistic review",
+    "L2 pedagogical mapping review",
+    "L3 assessment leakage and independent scoring",
+    "L4 human learner evidence"
+  ],
+  "provenance": {
+    "author": "Open Language synthetic fixtures",
+    "license": "CC0-1.0 (synthetic fixture)",
+    "reviewStatus": "synthetic",
+    "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+    "limitations": [
+      "Not independently reviewed",
+      "No learner data"
+    ]
+  },
+  "limitations": [
+    "Illustrative specification for architecture validation only.",
+    "Not a reference grammar or course.",
+    "Regional and register variation under-specified."
+  ]
+}

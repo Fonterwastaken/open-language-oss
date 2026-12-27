@@ -151,7 +151,7 @@ for (const program of programFile.programs) {
 }
 
 // Vertical-slice fixture.
-const pack = validatePack(await readJson('../examples/mandarin-diagnostics-demo.json'));
+const pack = validatePack(await readJson('../science/fixtures/mandarin-diagnostics-demo.json'));
 check(pack.exercises.some(e => e.probeFor?.length), 'Diagnostic fixture has no probe activities');
 const base = 1_800_000_000_000;
 const slice = analyzeLearnerSlice(

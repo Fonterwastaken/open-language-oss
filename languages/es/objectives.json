@@ -1,0 +1,197 @@
+[
+  {
+    "id": "OBJ-ES-TRAVEL-GREET",
+    "label": "Greet someone in a travel setting",
+    "goalDomains": [
+      "travel",
+      "social"
+    ],
+    "conceptIds": [
+      "CONCEPT-GREETING"
+    ],
+    "constructionIds": [
+      "ES-CXN-GREET-NAME"
+    ],
+    "competencyIds": [
+      "ES-COMP-GREET-RECALL"
+    ],
+    "assessmentIds": [
+      "ASSESS-ES-GREET-01"
+    ],
+    "priority": "core",
+    "provenance": {
+      "author": "Open Language synthetic fixtures",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "reviewStatus": "synthetic",
+      "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+      "limitations": [
+        "Not independently reviewed",
+        "No learner data"
+      ]
+    },
+    "limitations": [
+      "Synthetic objective; route planning is a hypothesis."
+    ]
+  },
+  {
+    "id": "OBJ-ES-TRAVEL-THANKS",
+    "label": "Thank someone and recognise a response",
+    "goalDomains": [
+      "travel",
+      "social"
+    ],
+    "conceptIds": [
+      "CONCEPT-THANKS"
+    ],
+    "constructionIds": [
+      "ES-CXN-THANKS-RESPONSE"
+    ],
+    "competencyIds": [
+      "ES-COMP-THANKS-RECALL"
+    ],
+    "assessmentIds": [
+      "ASSESS-ES-THANKS-01"
+    ],
+    "priority": "core",
+    "provenance": {
+      "author": "Open Language synthetic fixtures",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "reviewStatus": "synthetic",
+      "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+      "limitations": [
+        "Not independently reviewed",
+        "No learner data"
+      ]
+    },
+    "limitations": [
+      "Assessment is held out but not empirically validated."
+    ]
+  },
+  {
+    "id": "OBJ-ES-TRAVEL-REQUEST-RECALL",
+    "label": "Recall a polite request formula",
+    "goalDomains": [
+      "travel"
+    ],
+    "conceptIds": [
+      "CONCEPT-POLITE-REQUEST",
+      "CONCEPT-COFFEE"
+    ],
+    "constructionIds": [
+      "ES-CXN-POLITE-REQUEST"
+    ],
+    "competencyIds": [
+      "ES-COMP-REQUEST-RECALL"
+    ],
+    "assessmentIds": [
+      "ASSESS-ES-REQUEST-01"
+    ],
+    "priority": "core",
+    "provenance": {
+      "author": "Open Language synthetic fixtures",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "reviewStatus": "synthetic",
+      "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+      "limitations": [
+        "Not independently reviewed",
+        "No learner data"
+      ]
+    },
+    "limitations": [
+      "Written recall only; production and politeness remain unassessed."
+    ]
+  },
+  {
+    "id": "OBJ-ES-LISTEN-GREET",
+    "label": "Understand a spoken greeting",
+    "goalDomains": [
+      "travel",
+      "social"
+    ],
+    "conceptIds": [
+      "CONCEPT-GREETING"
+    ],
+    "constructionIds": [],
+    "competencyIds": [
+      "ES-COMP-LISTEN-GREETING"
+    ],
+    "assessmentIds": [],
+    "priority": "supporting",
+    "provenance": {
+      "author": "Open Language synthetic fixtures",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "reviewStatus": "synthetic",
+      "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+      "limitations": [
+        "Not independently reviewed",
+        "No learner data"
+      ]
+    },
+    "limitations": [
+      "No audio evidence or assessment exists yet."
+    ]
+  },
+  {
+    "id": "OBJ-ES-TRANSFER-REQUEST",
+    "label": "Transfer requests to a new setting",
+    "goalDomains": [
+      "travel"
+    ],
+    "conceptIds": [
+      "CONCEPT-POLITE-REQUEST"
+    ],
+    "constructionIds": [
+      "ES-CXN-POLITE-REQUEST"
+    ],
+    "competencyIds": [
+      "ES-COMP-TRANSFER-REQUEST"
+    ],
+    "assessmentIds": [],
+    "priority": "extension",
+    "provenance": {
+      "author": "Open Language synthetic fixtures",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "reviewStatus": "synthetic",
+      "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+      "limitations": [
+        "Not independently reviewed",
+        "No learner data"
+      ]
+    },
+    "limitations": [
+      "Planned only; no transfer assessment."
+    ]
+  },
+  {
+    "id": "OBJ-ES-TRAVEL-REQUEST-PRODUCE",
+    "label": "Produce a polite request in speech",
+    "goalDomains": [
+      "travel"
+    ],
+    "conceptIds": [
+      "CONCEPT-POLITE-REQUEST",
+      "CONCEPT-COFFEE"
+    ],
+    "constructionIds": [
+      "ES-CXN-POLITE-REQUEST"
+    ],
+    "competencyIds": [
+      "ES-COMP-REQUEST-PRODUCE"
+    ],
+    "assessmentIds": [],
+    "priority": "extension",
+    "provenance": {
+      "author": "Open Language synthetic fixtures",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "reviewStatus": "synthetic",
+      "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+      "limitations": [
+        "Not independently reviewed",
+        "No learner data"
+      ]
+    },
+    "limitations": [
+      "Planned only; no audio or spoken assessment, so this objective is not deliverable."
+    ]
+  }
+]

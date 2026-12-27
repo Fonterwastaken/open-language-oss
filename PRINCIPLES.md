@@ -164,3 +164,12 @@ When a proposal conflicts with a principle:
 4. Do not silently weaken a principle in code.
 
 These principles are enforced in the repository by [science/contracts.json](science/contracts.json), [science/registry.json](science/registry.json), [science/mechanisms.json](science/mechanisms.json), [science/experiments.json](science/experiments.json) and `npm run science:check`.
+
+
+## 15. Language and competence are separate
+
+A Language Graph describes linguistic objects; a Competency Graph describes observable capabilities; a Personal Knowledge Graph records one learner's evidence. Do not collapse them. A concept is not a lesson, a construction is not a mastery claim, a corpus count is not difficulty and coverage is not competence. Semantic mappings may be partial or contested, and no English pivot is mandatory.
+
+## 16. The Lab is read-only and honest
+
+A public research view shows recorded programs, gaps, verification status and empty activity as empty. It never exposes private learner data, leases, credentials or fabricated contributors. Staged contribution is not published curriculum.

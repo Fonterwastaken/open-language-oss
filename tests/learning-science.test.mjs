@@ -283,7 +283,7 @@ test('acquisition is evidence-based and never a universal ladder', () => {
 });
 
 test('misconceptions stay competing hypotheses and recommendations stay scoped', async () => {
-  const pack = validatePack(await readJson('../examples/mandarin-diagnostics-demo.json'));
+  const pack = validatePack(await readJson('../science/fixtures/mandarin-diagnostics-demo.json'));
   const graph = science.buildMisconceptionGraph(pack);
   assert.ok(graph.activities.length >= 1);
   assert.ok(graph.nodes.length >= 1);
@@ -631,7 +631,7 @@ test('teaching optimises under constraints and gates complex adaptation', () => 
 });
 
 test('vertical slice stays observational, per-competency and conservative', async () => {
-  const pack = validatePack(await readJson('../examples/mandarin-diagnostics-demo.json'));
+  const pack = validatePack(await readJson('../science/fixtures/mandarin-diagnostics-demo.json'));
   const observations = [
     { id: 'c1', exerciseId: 'hello-1', at: base, correct: true, hintsUsed: 0, durationMs: 3000 },
     { id: 'c2', exerciseId: 'thanks-1', at: base + 60_000, correct: false, hintsUsed: 0, durationMs: 6000, errorIds: ['mis-thanks-hello'] },

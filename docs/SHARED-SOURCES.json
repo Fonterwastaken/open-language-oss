@@ -1,0 +1,269 @@
+{
+  "schemaVersion": 1,
+  "canonicalSource": "this repo since the 2026-12-27 monorepo migration (docs/MONOREPO-MIGRATION.md); Fonterwastaken/open-language-core@cd1777b1 is the transition reference for the 26 shared files until archival",
+  "comparisonNormalization": "CRLF -> LF and trailing EOF whitespace ignored; all other bytes must match",
+  "sharedFiles": [
+    "packages/language-ir/src/index.ts",
+    "packages/learner-experience/src/adaptive-policy.ts",
+    "packages/learner-experience/src/adaptive-session.ts",
+    "packages/learner-experience/src/audio.ts",
+    "packages/learner-experience/src/course.ts",
+    "packages/learner-experience/src/curriculum.ts",
+    "packages/learner-experience/src/diagnostic-feedback.ts",
+    "packages/learner-experience/src/guided-flow.ts",
+    "packages/learner-experience/src/independent-cue.ts",
+    "packages/learner-experience/src/learning-needs.ts",
+    "packages/learner-experience/src/lexical-acquisition.ts",
+    "packages/learner-experience/src/outcomes.ts",
+    "packages/learner-experience/src/study-control.ts",
+    "packages/learning-runtime/src/diagnostics.ts",
+    "packages/learning-runtime/src/index.ts",
+    "packages/learning-runtime/src/knowledge.ts",
+    "packages/learning-runtime/src/memory.ts",
+    "packages/learning-runtime/src/pinyin.ts",
+    "packages/learning-runtime/src/session.ts",
+    "packages/learning-runtime/src/transfer.ts",
+    "packages/speech-core/src/acoustics.ts",
+    "packages/speech-core/src/lab.ts",
+    "packages/speech-core/src/sandhi.ts",
+    "packages/storage/src/history.ts",
+    "packages/storage/src/index.ts",
+    "packages/storage/src/sqlite.ts"
+  ],
+  "coreOnlyExpected": {
+    "packages/content-factory/index.mjs": "Integrated into this repo at packages/content-factory/index.mjs during the monorepo migration; canonical here now, Core copy pending archival. Listed here so the transitional --core comparison does not flag the Core copy as unexpected."
+  },
+  "ossOnlyPackages": [
+    "language-intelligence",
+    "learner-experience",
+    "learning-science"
+  ],
+  "ossOnlyFiles": [
+    "packages/content-factory/audio.mjs",
+    "packages/content-factory/index.mjs",
+    "packages/content-factory/package.json",
+    "packages/language-intelligence/package.json",
+    "packages/language-intelligence/src/competency.ts",
+    "packages/language-intelligence/src/construction.ts",
+    "packages/language-intelligence/src/corpus.ts",
+    "packages/language-intelligence/src/factory.ts",
+    "packages/language-intelligence/src/graph.ts",
+    "packages/language-intelligence/src/index.ts",
+    "packages/language-intelligence/src/lab.ts",
+    "packages/language-intelligence/src/language-spec.ts",
+    "packages/language-intelligence/src/personalization.ts",
+    "packages/language-intelligence/src/tasks.ts",
+    "packages/language-ir/package.json",
+    "packages/learner-experience/package.json",
+    "packages/learner-experience/src/activity-sync.ts",
+    "packages/learner-experience/src/backup.ts",
+    "packages/learner-experience/src/catalog.ts",
+    "packages/learner-experience/src/character-families.ts",
+    "packages/learner-experience/src/conversation-repair.ts",
+    "packages/learner-experience/src/course-listening.ts",
+    "packages/learner-experience/src/dialogue.ts",
+    "packages/learner-experience/src/domain-dialogues.ts",
+    "packages/learner-experience/src/domain-reading.ts",
+    "packages/learner-experience/src/environment.ts",
+    "packages/learner-experience/src/experience-view.ts",
+    "packages/learner-experience/src/extended-dialogues.ts",
+    "packages/learner-experience/src/extensive-input.ts",
+    "packages/learner-experience/src/handwriting.ts",
+    "packages/learner-experience/src/immersion.ts",
+    "packages/learner-experience/src/immersive-reading.ts",
+    "packages/learner-experience/src/index.ts",
+    "packages/learner-experience/src/integration.ts",
+    "packages/learner-experience/src/learner-portrait.ts",
+    "packages/learner-experience/src/learning-profile.ts",
+    "packages/learner-experience/src/meaning-contrasts.ts",
+    "packages/learner-experience/src/missions.ts",
+    "packages/learner-experience/src/personal-reading.ts",
+    "packages/learner-experience/src/pilot.ts",
+    "packages/learner-experience/src/planner.ts",
+    "packages/learner-experience/src/practice-records.ts",
+    "packages/learner-experience/src/presentation.ts",
+    "packages/learner-experience/src/r47-dialogues.ts",
+    "packages/learner-experience/src/r47-foundations.ts",
+    "packages/learner-experience/src/reading-practice.ts",
+    "packages/learner-experience/src/repair-followups.ts",
+    "packages/learner-experience/src/repair-knowledge-map.ts",
+    "packages/learner-experience/src/repair-loop.ts",
+    "packages/learner-experience/src/session-mission.ts",
+    "packages/learner-experience/src/speaking.ts",
+    "packages/learner-experience/src/study-time.ts",
+    "packages/learner-experience/src/typing.ts",
+    "packages/learner-experience/src/unified-learning.ts",
+    "packages/learner-experience/src/workspace.ts",
+    "packages/learning-runtime/package.json",
+    "packages/learning-science/src/acquisition.ts",
+    "packages/learning-science/src/belief.ts",
+    "packages/learning-science/src/claims.ts",
+    "packages/learning-science/src/compositional.ts",
+    "packages/learning-science/src/contracts.ts",
+    "packages/learning-science/src/experiments.ts",
+    "packages/learning-science/src/fluency.ts",
+    "packages/learning-science/src/index.ts",
+    "packages/learning-science/src/input.ts",
+    "packages/learning-science/src/mechanisms.ts",
+    "packages/learning-science/src/misconceptions.ts",
+    "packages/learning-science/src/motivation.ts",
+    "packages/learning-science/src/phonology.ts",
+    "packages/learning-science/src/pragmatics.ts",
+    "packages/learning-science/src/registry.ts",
+    "packages/learning-science/src/simulation.ts",
+    "packages/learning-science/src/teaching.ts",
+    "packages/learning-science/src/transfer.ts",
+    "packages/learning-science/src/vertical-slice.ts",
+    "packages/platform/core.mjs",
+    "packages/sdk/example.json",
+    "packages/sdk/pack.mjs",
+    "packages/sdk/package.json",
+    "packages/speech-core/package.json",
+    "packages/storage/package.json"
+  ],
+  "canonicalByPackage": {
+    "language-ir": "open-language-core",
+    "learning-runtime": "open-language-core",
+    "speech-core": "open-language-core",
+    "storage": "open-language-core",
+    "learner-experience (shared files)": "open-language-core",
+    "learner-experience (OSS-only files)": "open-language-oss",
+    "content-factory": "open-language-oss (integrated from Core cd1777b1)",
+    "sdk": "open-language-oss (integrated from Core cd1777b1)",
+    "contributor-app": "open-language-oss (integrated from Core cd1777b1 at apps/contributor/)"
+  },
+  "downstreamConsumers": [
+    "open-language-oss (this repo)",
+    "open-language-core",
+    "private application Fonterwastaken/open-language (external; not synchronised from this repo)"
+  ],
+  "propagationProcedure": "Transitional (until Core archival is approved): the 26 shared files are still compared against a Core checkout via npm run sync:check -- --core <path>; files listed in integratedFromCore are canonical HERE and must not be changed in Core. After archival, remove the --core comparison and the sharedFiles distinction entirely.",
+  "integratedFromCore": [
+    {
+      "path": "packages/content-factory/index.mjs",
+      "corePath": "packages/content-factory/index.mjs",
+      "coreRevision": "cd1777b1ea2e",
+      "note": "Integrated into the canonical monorepo 2026-12-27; import/path references adjusted to the unified layout. Canonical here now."
+    },
+    {
+      "path": "packages/sdk/pack.mjs",
+      "corePath": "sdk/pack.mjs",
+      "coreRevision": "cd1777b1ea2e",
+      "note": "Integrated into the canonical monorepo 2026-12-27; import/path references adjusted to the unified layout. Canonical here now."
+    },
+    {
+      "path": "packages/sdk/example.json",
+      "corePath": "sdk/example.json",
+      "coreRevision": "cd1777b1ea2e",
+      "note": "Integrated into the canonical monorepo 2026-12-27; import/path references adjusted to the unified layout. Canonical here now."
+    },
+    {
+      "path": "apps/contributor/local.mjs",
+      "corePath": "contributor/local.mjs",
+      "coreRevision": "cd1777b1ea2e",
+      "note": "Integrated into the canonical monorepo 2026-12-27; import/path references adjusted to the unified layout. Canonical here now."
+    },
+    {
+      "path": "apps/contributor/modern-mcp.mjs",
+      "corePath": "contributor/modern-mcp.mjs",
+      "coreRevision": "cd1777b1ea2e",
+      "note": "Integrated into the canonical monorepo 2026-12-27; import/path references adjusted to the unified layout. Canonical here now."
+    },
+    {
+      "path": "apps/contributor/runner.mjs",
+      "corePath": "contributor/runner.mjs",
+      "coreRevision": "cd1777b1ea2e",
+      "note": "Integrated into the canonical monorepo 2026-12-27; import/path references adjusted to the unified layout. Canonical here now."
+    },
+    {
+      "path": "apps/contributor/worker.mjs",
+      "corePath": "contributor/worker.mjs",
+      "coreRevision": "cd1777b1ea2e",
+      "note": "Integrated into the canonical monorepo 2026-12-27; import/path references adjusted to the unified layout. Canonical here now."
+    },
+    {
+      "path": "apps/contributor/schema.sql",
+      "corePath": "contributor/schema.sql",
+      "coreRevision": "cd1777b1ea2e",
+      "note": "Integrated into the canonical monorepo 2026-12-27; import/path references adjusted to the unified layout. Canonical here now."
+    },
+    {
+      "path": "examples/learn.mjs",
+      "corePath": "examples/learn.mjs",
+      "coreRevision": "cd1777b1ea2e",
+      "note": "Integrated into the canonical monorepo 2026-12-27; import/path references adjusted to the unified layout. Canonical here now."
+    },
+    {
+      "path": "examples/contributor-lifecycle.mjs",
+      "corePath": "examples/contributor-lifecycle.mjs",
+      "coreRevision": "cd1777b1ea2e",
+      "note": "Integrated into the canonical monorepo 2026-12-27; import/path references adjusted to the unified layout. Canonical here now."
+    },
+    {
+      "path": "tests/contracts.test.mjs",
+      "corePath": "tests/contracts.test.mjs",
+      "coreRevision": "cd1777b1ea2e",
+      "note": "Integrated into the canonical monorepo 2026-12-27; import/path references adjusted to the unified layout. Canonical here now."
+    },
+    {
+      "path": "tests/contributor.test.mjs",
+      "corePath": "tests/contributor.test.mjs",
+      "coreRevision": "cd1777b1ea2e",
+      "note": "Integrated into the canonical monorepo 2026-12-27; import/path references adjusted to the unified layout. Canonical here now."
+    },
+    {
+      "path": "tests/contributor-http.test.mjs",
+      "corePath": "tests/contributor-http.test.mjs",
+      "coreRevision": "cd1777b1ea2e",
+      "note": "Integrated into the canonical monorepo 2026-12-27; import/path references adjusted to the unified layout. Canonical here now."
+    },
+    {
+      "path": "tests/contributor-security.test.mjs",
+      "corePath": "tests/contributor-security.test.mjs",
+      "coreRevision": "cd1777b1ea2e",
+      "note": "Integrated into the canonical monorepo 2026-12-27; import/path references adjusted to the unified layout. Canonical here now."
+    },
+    {
+      "path": "tests/sdk-core.test.mjs",
+      "corePath": "tests/core.test.mjs",
+      "coreRevision": "cd1777b1ea2e",
+      "note": "Integrated into the canonical monorepo 2026-12-27; import/path references adjusted to the unified layout. Canonical here now."
+    },
+    {
+      "path": "docs/COMPATIBILITY.md",
+      "corePath": "docs/COMPATIBILITY.md",
+      "coreRevision": "cd1777b1ea2e",
+      "note": "Integrated into the canonical monorepo 2026-12-27; import/path references adjusted to the unified layout. Canonical here now."
+    },
+    {
+      "path": "docs/CONTRIBUTOR-QUICKSTART.md",
+      "corePath": "docs/CONTRIBUTOR-QUICKSTART.md",
+      "coreRevision": "cd1777b1ea2e",
+      "note": "Integrated into the canonical monorepo 2026-12-27; import/path references adjusted to the unified layout. Canonical here now."
+    },
+    {
+      "path": "docs/LICENSING-AUDIT.md",
+      "corePath": "docs/LICENSING-AUDIT.md",
+      "coreRevision": "cd1777b1ea2e",
+      "note": "Integrated into the canonical monorepo 2026-12-27; import/path references adjusted to the unified layout. Canonical here now."
+    },
+    {
+      "path": "docs/PRIVATE-INTEGRATION-HANDOFF.md",
+      "corePath": "docs/PRIVATE-INTEGRATION-HANDOFF.md",
+      "coreRevision": "cd1777b1ea2e",
+      "note": "Integrated into the canonical monorepo 2026-12-27; import/path references adjusted to the unified layout. Canonical here now."
+    },
+    {
+      "path": "docs/SCIENCE-AGENDA.md",
+      "corePath": "docs/SCIENCE-AGENDA.md",
+      "coreRevision": "cd1777b1ea2e",
+      "note": "Integrated into the canonical monorepo 2026-12-27; import/path references adjusted to the unified layout. Canonical here now."
+    },
+    {
+      "path": "docs/CORE-AUDIT-SNAPSHOT.md",
+      "corePath": "AUDIT.md",
+      "coreRevision": "cd1777b1ea2e",
+      "note": "Integrated into the canonical monorepo 2026-12-27; import/path references adjusted to the unified layout. Canonical here now."
+    }
+  ]
+}

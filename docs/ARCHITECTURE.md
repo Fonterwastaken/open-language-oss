@@ -141,7 +141,7 @@ The JSON files are the machine-readable source of truth for scientific governanc
 ## 6. Vertical-slice data flow
 
 ```text
-examples/mandarin-diagnostics-demo.json
+science/fixtures/mandarin-diagnostics-demo.json
         │ validatePack (schema v1, unchanged)
         ▼
 Pack ──► EvidenceProjection (learning-runtime) ──► Evidence
@@ -286,3 +286,37 @@ The following are scientific claims or learner-facing behaviours. They require a
 - When should a deferred contract be promoted, and what evidence is required?
 
 These questions are tracked in the registry and roadmap. The architecture is expected to change in response to evidence.
+
+## Phase 2: language-intelligence package
+
+`packages/language-intelligence` is independent of the production scheduler and
+does not import `learner-experience` or `learning-runtime`. It imports evidence
+types from `learning-science` and pack types/validation from `language-ir`:
+
+```
+language-ir ─┐
+learning-science ─┼─> language-intelligence ─> language-factory CLI
+                  │        │                    └─> Lab snapshot
+                  │        ├─> graph / construction / spec
+                  │        ├─> competency / objectives / corpus
+                  │        ├─> four learner models / route reference
+                  │        └─> task contracts ─> existing contributor app
+                  └─> existing learner experience / scheduler (unchanged)
+```
+
+| Responsibility | Module | Evidence status |
+| --- | --- | --- |
+| Language Graph and gaps | `graph.ts` | structural validation, synthetic fixtures |
+| Constructions and realization | `construction.ts` | linguistic form only; no learner generalisation |
+| Language specs/tokenization | `language-spec.ts` | structural; no full analyzer |
+| Competency Graph/objectives | `competency.ts` | design hypotheses |
+| Corpus metadata/coverage | `corpus.ts` | synthetic counts only |
+| Four learner models/route | `personalization.ts` | reference planner, experimental |
+| Language Factory/readiness | `factory.ts` | L0–L3 partial, L4 blocked |
+| Gap-driven task contracts | `tasks.ts` | proposals, no external completion |
+| Public Lab snapshot | `lab.ts` | read-only, synthetic marker |
+
+The existing `learning-runtime` scheduler remains the production scheduler. A
+future integration must add an adapter with regression and rollback tests, not
+replace it from this package. See [PHASE2-ARCHITECTURE.md](PHASE2-ARCHITECTURE.md)
+and [LEARNING-ORCHESTRATOR.md](LEARNING-ORCHESTRATOR.md).

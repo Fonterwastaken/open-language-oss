@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Language Lab — read-only research snapshot</title>
+<style>
+:root{color-scheme:light;--ink:#17221c;--muted:#5b665f;--paper:#f7f5ef;--line:#d9d3c5;--green:#1f6b4a;--clay:#a95032}
+*{box-sizing:border-box}body{margin:0;font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;background:var(--paper);color:var(--ink)}
+main{max-width:1120px;margin:0 auto;padding:2rem 1.25rem 4rem}h1{font-size:clamp(1.8rem,4vw,2.8rem);line-height:1.1;margin:.2rem 0 .6rem}
+h2{margin-top:2.2rem;border-bottom:1px solid var(--line);padding-bottom:.35rem}p{max-width:75ch}.muted{color:var(--muted)}
+.badge{display:inline-block;border:1px solid var(--green);color:var(--green);border-radius:999px;padding:.15rem .6rem;font-size:.8rem;font-weight:600}
+.notice{border-left:3px solid var(--clay);background:#fff;padding:.8rem 1rem;margin:1rem 0}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:1rem}.card h3{margin:.1rem 0 .35rem}.card p{margin:.25rem 0;font-size:.92rem}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:.9rem}th,td{text-align:left;border-bottom:1px solid var(--line);padding:.5rem;vertical-align:top}th{background:#efede5}
+.severity-blocker{color:#8b1e1e;font-weight:700}.severity-high{color:var(--clay);font-weight:600}.severity-medium,.severity-low{color:var(--muted)}
+.empty{border:1px dashed var(--line);padding:1rem;background:#fff;color:var(--muted)}
+code{background:#eee9dc;padding:.1rem .3rem;border-radius:4px}
+footer{margin-top:3rem;border-top:1px solid var(--line);padding-top:1rem;font-size:.85rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<span class="badge">READ-ONLY · SYNTHETIC FIXTURES</span>
+<h1>Open Language Lab</h1>
+<p class="muted">A public research view of programs, language structure, coverage gaps, contributor tasks and verification status. This interface is separate from the learner app and does not display learner records.</p>
+<div class="notice" id="boundary">Loading the snapshot. Empty activity will be shown as empty, never invented.</div>
+<section><h2>Programs</h2><div id="programs" class="grid"></div></section>
+<section><h2>Structural gaps</h2><p class="muted">A gap is a missing piece of the current model — not a claim that the language is deficient.</p><div id="gaps"></div></section>
+<section><h2>Contributor tasks</h2><p class="muted">Proposals and queue records only. Accepted means a staged report, not a released curriculum change.</p><div id="tasks"></div></section>
+<section><h2>Corpus evidence</h2><p class="muted">Every statistic carries corpus, version, sample size, method, normalization, licence and limitations. Frequency is not difficulty.</p><div id="corpora"></div></section>
+<section><h2>Verification</h2><div id="verification"></div></section>
+<section><h2>Recorded activity</h2><div id="activity"></div></section>
+<section><h2>Limitations</h2><ul id="limitations"></ul></section>
+<footer>Generated from repository fixtures. No private learner data, no fabricated contributors or activity. <a href="../../docs/OPEN-LANGUAGE-LAB.md">Lab contract</a> · <a href="../../languages/lab-snapshot.json">snapshot JSON</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const table=(headers,rows)=>rows.length?`<table><thead><tr>${headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`:'<div class="empty">No records in this snapshot.</div>';
+(async()=>{
+ const s=await fetch('./snapshot.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('snapshot unavailable');return r.json()});
+ el('boundary').innerHTML=`<strong>${esc(s.synthetic?'Synthetic fixture snapshot':'Repository snapshot')}</strong> · data version <code>${esc(s.dataVersion)}</code> · read-only <code>${esc(s.readOnly)}</code> · no learner data <code>${esc(s.noLearnerData)}</code>. Empty activity means no recorded activity, not hidden activity.`;
+ el('programs').innerHTML=s.programs.length?s.programs.map(p=>`<article class="card"><h3>${esc(p.title||p.id)}</h3><p><strong>${esc(p.language)}</strong> · ${esc(p.status)} · ${esc(p.qualityStatus)}</p><p>${esc(p.competencies)} competencies · ${esc(p.objectives)} objectives · ${esc(p.assessments)} assessments · ${esc(p.gaps)} gaps</p><p class="muted">${esc((p.limitations||[])[0]||'')}</p></article>`).join(''):'<div class="empty">No programs.</div>';
+ el('gaps').innerHTML=table(['Gap','Kind','Severity','Description'],[...(s.gaps||[])].sort((a,b)=>['blocker','high','medium','low'].indexOf(a.severity)-['blocker','high','medium','low'].indexOf(b.severity)).map(g=>[`<code>${esc(g.id)}</code>`,esc(g.kind),`<span class="severity-${esc(g.severity)}">${esc(g.severity)}</span>`,esc(g.description)]));
+ const t=s.tasks||{}; el('tasks').innerHTML=`<div class="grid">${Object.entries(t.byStatus||{}).map(([k,v])=>`<div class="card"><h3>${esc(v)}</h3><p>${esc(k)}</p></div>`).join('')}</div>`;
+ el('corpora').innerHTML=table(['Corpus','Language','n','Licence','Rights','Statistics'],[...(s.corpora||[])].map(c=>[`${esc(c.corpusId)}@${esc(c.version)}`,esc(c.language),`${esc(c.sampleSize)} ${esc(c.sampleUnit)}`,esc(c.license),esc(c.rightsStatus),esc(c.statistics)]));
+ el('verification').innerHTML=`<p class="muted">${esc(s.verification.note)}</p>`+table(['Level','Programs by quality status'],[...(s.verification.levels||[]).map(l=>[esc(l),''])]);
+ el('activity').innerHTML=(s.activity||[]).length?table(['At','Kind','Task','Summary'],s.activity.map(a=>[esc(a.at),esc(a.kind),`<code>${esc(a.taskId)}</code>`,esc(a.summary)])):'<div class="empty">No recorded activity. This is an honest zero, not a hidden metric.</div>';
+ el('limitations').innerHTML=(s.limitations||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+})().catch(e=>{el('boundary').textContent='Lab snapshot could not be loaded: '+e.message+'. Serve this directory over HTTP.'});
+</script>
+</body>
+</html>

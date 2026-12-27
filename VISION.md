@@ -134,3 +134,10 @@ These questions are the research program. The system is designed to change its m
 Read [PRINCIPLES.md](PRINCIPLES.md), [AGENTS.md](AGENTS.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/SCIENCE-GOVERNANCE.md](docs/SCIENCE-GOVERNANCE.md) and [docs/ROADMAP.md](docs/ROADMAP.md). Pick a problem ID from the registry, work inside a bounded contributor program, attach traceable evidence and verification, and publish negative results.
 
 The goal is not to encode a fixed theory of language learning. The goal is to create an open system capable of discovering, testing and continuously improving effective methods of language acquisition.
+
+
+## Phase 2 language intelligence
+
+Phase 2 adds Language, Competency and Personal Knowledge graphs, a Language Factory for machine-readable specs and a read-only Lab. These are integration infrastructure, not a claim that language acquisition has been solved. Semantic mappings can be partial, contested or language-specific; construction productivity is not learner generalisation; corpus frequency is not difficulty. The long-term objective remains durable communicative competence per unit learner time, established with independent assessment and delayed transfer evidence.
+
+See [docs/PHASE2-ARCHITECTURE.md](docs/PHASE2-ARCHITECTURE.md).

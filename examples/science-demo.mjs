@@ -6,7 +6,7 @@ import { analyzeLearnerSlice, DAY_MS } from '../dist/packages/learning-science/s
 import { planStoryInput } from '../dist/packages/learner-experience/src/extensive-input.js';
 
 const pack = validatePack(
-  JSON.parse(await readFile(new URL('mandarin-diagnostics-demo.json', import.meta.url), 'utf8'))
+  JSON.parse(await readFile(new URL('../science/fixtures/mandarin-diagnostics-demo.json', import.meta.url), 'utf8'))
 );
 
 const base = 1_800_000_000_000;

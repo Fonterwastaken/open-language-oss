@@ -1,0 +1,121 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "corpusId": "zh-CN-SYNTH-01",
+    "version": "1.0.0",
+    "title": "Mandarin synthetic greeting corpus (illustrative)",
+    "kind": "synthetic",
+    "language": "zh-CN",
+    "modality": "mixed",
+    "license": "CC0-1.0 (synthetic fixture)",
+    "rightsStatus": "synthetic",
+    "sampleSize": 10000,
+    "sampleUnit": "tokens",
+    "samplingMethod": "Hand-authored illustrative token counts; no population sampling was performed.",
+    "normalization": "Whitespace and punctuation removed for counting; characters kept; Latin case folded only for unit matching.",
+    "collectedAt": "2026-12-27",
+    "limitations": [
+      "Synthetic counts are not estimates of any real corpus.",
+      "One sample size and one normalization; no confidence intervals.",
+      "Coverage is not difficulty, communicative importance or mastery."
+    ],
+    "biases": [
+      "Designed around the fixture's constructions; frequency ranking is therefore circular.",
+      "No demographic, regional or genre sampling.",
+      "Written examples dominate; spoken distribution is not modelled."
+    ],
+    "provenance": "Open Language synthetic corpus fixture"
+  },
+  "statistics": [
+    {
+      "id": "STAT-ZH-001",
+      "purpose": "lexical",
+      "nodeKind": "unit",
+      "nodeId": "ZH-LEX-NIHAO",
+      "count": 140,
+      "perMillion": 14000.0,
+      "domain": [
+        "social"
+      ],
+      "notes": [
+        "Synthetic illustrative count; not a population estimate.",
+        "Frequency is not difficulty."
+      ]
+    },
+    {
+      "id": "STAT-ZH-002",
+      "purpose": "lexical",
+      "nodeKind": "unit",
+      "nodeId": "ZH-LEX-XIEXIE",
+      "count": 70,
+      "perMillion": 7000.0,
+      "domain": [
+        "service"
+      ],
+      "notes": [
+        "Synthetic illustrative count; not a population estimate.",
+        "Frequency is not difficulty."
+      ]
+    },
+    {
+      "id": "STAT-ZH-003",
+      "purpose": "lexical",
+      "nodeKind": "unit",
+      "nodeId": "ZH-MOR-MA",
+      "count": 50,
+      "perMillion": 5000.0,
+      "domain": [
+        "conversation"
+      ],
+      "notes": [
+        "Synthetic illustrative count; not a population estimate.",
+        "Frequency is not difficulty."
+      ]
+    },
+    {
+      "id": "STAT-ZH-004",
+      "purpose": "construction",
+      "nodeKind": "construction",
+      "nodeId": "ZH-CXN-GREET-NAME",
+      "count": 40,
+      "perMillion": 4000.0,
+      "domain": [
+        "social"
+      ],
+      "notes": [
+        "Synthetic illustrative count; not a population estimate.",
+        "Frequency is not difficulty."
+      ]
+    },
+    {
+      "id": "STAT-ZH-005",
+      "purpose": "construction",
+      "nodeKind": "construction",
+      "nodeId": "ZH-CXN-A-NOT-A",
+      "count": 25,
+      "perMillion": 2500.0,
+      "domain": [
+        "conversation"
+      ],
+      "notes": [
+        "Synthetic illustrative count; not a population estimate.",
+        "Frequency is not difficulty."
+      ]
+    },
+    {
+      "id": "STAT-ZH-006",
+      "purpose": "construction",
+      "nodeKind": "construction",
+      "nodeId": "ZH-CXN-THANKS",
+      "count": 15,
+      "perMillion": 1500.0,
+      "domain": [
+        "service"
+      ],
+      "notes": [
+        "Synthetic illustrative count; not a population estimate.",
+        "Frequency is not difficulty."
+      ]
+    }
+  ]
+}

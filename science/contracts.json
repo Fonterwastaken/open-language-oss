@@ -108,7 +108,7 @@
         "Unrelated explanations are never excluded"
       ],
       "consumers": [
-        "examples/mandarin-diagnostics-demo.json",
+        "science/fixtures/mandarin-diagnostics-demo.json",
         "packages/learner-experience/src/curriculum.ts"
       ],
       "evidenceRelevance": "theory",
@@ -181,7 +181,7 @@
       ],
       "consumers": [
         "packages/learner-experience/src/extensive-input.ts",
-        "examples/mandarin-diagnostics-demo.json"
+        "science/fixtures/mandarin-diagnostics-demo.json"
       ],
       "evidenceRelevance": "theory",
       "failureIfDeferred": "Input is reduced to micro-exercises or presented at an unmodelled difficulty."
@@ -342,7 +342,7 @@
         "Coverage and limitations are exposed"
       ],
       "consumers": [
-        "examples/mandarin-diagnostics-demo.json",
+        "science/fixtures/mandarin-diagnostics-demo.json",
         "docs/ROADMAP.md"
       ],
       "evidenceRelevance": "theory",

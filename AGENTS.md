@@ -225,3 +225,35 @@ Use the validator in `packages/learning-science/src/experiments.ts`. A record mu
 - [docs/SCIENCE-GOVERNANCE.md](docs/SCIENCE-GOVERNANCE.md) — mechanism template and review.
 - [docs/ROADMAP.md](docs/ROADMAP.md) — dependency-aware milestones.
 - [science/README.md](science/README.md) — registry, fixtures and commands.
+
+## Phase 2: language-intelligence agent programs
+
+Phase 2 adds bounded programs for language models, corpus analysis, competency
+mapping, assessment design and contributor verification. They inherit every
+rule above and add:
+
+- **Gap before task.** A contributor task must cite a recorded structural gap
+  (`languages/task-contracts.json`, `programGaps`). Do not create activity for
+  its own sake.
+- **No second protocol.** Use the existing contributor MCP server and its
+  lifecycle. `propose_task` is a proposal, not a task; maintainer approval is
+  required before queueing.
+- **No production scheduler changes.** The active scheduler belongs to the
+  production-readiness owner. Reference planners must not be enabled by this
+  branch.
+- **No fabricated corpus facts.** Every statistic needs corpus, version, n,
+  sampling method, normalization, licence, limitations and biases. Synthetic
+  counts are labelled synthetic and internal-only.
+- **Language neutrality.** Do not assume whitespace, Latin script, LTR, fixed
+  word order or universal categories. Declare the assumption in a spec hook.
+- **Construction productivity is linguistic.** A realized template is not
+  evidence that a learner generalizes.
+- **Staged is not published.** Two independent agreeing reviews produce a staged
+  report, never an automatic curriculum change.
+- **Lab data is read-only.** No learner data, leases, credentials or invented
+  activity in a Lab snapshot.
+
+See [docs/PHASE2-ARCHITECTURE.md](docs/PHASE2-ARCHITECTURE.md),
+[docs/LANGUAGE-FACTORY.md](docs/LANGUAGE-FACTORY.md),
+[docs/CONTRIBUTOR-LANGUAGE-TASKS.md](docs/CONTRIBUTOR-LANGUAGE-TASKS.md) and
+[docs/OPEN-LANGUAGE-LAB.md](docs/OPEN-LANGUAGE-LAB.md).
