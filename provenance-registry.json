@@ -28,6 +28,29 @@
       "notes": "Project code only. Embedded educational text literals inside some learner-experience modules are NOT cleared by this record; they are covered by the unresolved embedded-text records below."
     },
     {
+      "id": "prov-web-ui-assets",
+      "sourceId": "src-open-language-web-ui-assets",
+      "sourceUrl": "apps/web/icon.svg",
+      "authorOrRightsHolder": "Konrad Spyrka and Open Language contributors",
+      "license": "Apache-2.0",
+      "attributionRequirements": "Retain NOTICE/copyright attribution when redistributing (Apache-2.0 section 4).",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Integrated from private production repo Fonterwastaken/open-language@2f559315 (commits 5ba0e9c, 718cc88, 08bc853); LICENSE (Apache-2.0)",
+      "verificationStatus": "verified-project-authored",
+      "appliesTo": [
+        "apps/web/icon.svg",
+        "apps/web/icon-192.png",
+        "apps/web/icon-512.png",
+        "apps/web/icon-maskable.png",
+        "apps/web/bamboo.svg",
+        "apps/web/landscape.svg",
+        "apps/landing/share.png"
+      ],
+      "quarantine": false,
+      "notes": "Production web app icons and decorative SVG illustrations integrated from Fonterwastaken/open-language."
+    },
+    {
       "id": "prov-mandarin-demo-synthetic",
       "sourceId": "src-mandarin-demo-synthetic",
       "sourceUrl": "examples/mandarin-demo.json",

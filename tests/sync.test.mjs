@@ -22,7 +22,7 @@ test('sync check without Core passes: identity, manifest, contract, exports', as
   const s = JSON.parse(out);
   assert.equal(s.package, 'open-language-oss');
   assert.equal(s.sharedFiles, 26);
-  assert.equal(s.ossOnlyFiles, 48); // 38 learner-experience files + 10 monorepo-integration package files (2026-12-27)
+  assert.equal(s.ossOnlyFiles, 50); // 38 learner-experience + 10 monorepo-integration + 2 production platform/audio package files (2026-12-27)
   assert.equal(s.exportsChecked, 26);
 });
 
