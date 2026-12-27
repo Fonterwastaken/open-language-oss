@@ -1,0 +1,8 @@
+import {validatePack} from '../../dist/packages/language-ir/src/index.js';
+import {readFile,writeFile} from 'node:fs/promises';
+export function scaffold({id,targetLanguage,teachingLocale='en',direction='ltr',script,form,gloss,author}){
+ const provenance={author,license:'PENDING',reviewStatus:'draft'};
+ return validatePack({schemaVersion:1,id,version:'0.1.0',targetLanguage,teachingLocale,direction,title:id,script,normalization:{caseFold:false,ignorePunctuation:false},provenance,units:[{id:'word.1',kind:'lexeme',form,gloss,provenance}],competencies:[{id:'word.1.recall',unitId:'word.1',modality:'recall',prerequisites:[],label:gloss,weight:1}],exercises:[{id:'word.1.practice',competencyIds:['word.1.recall'],type:'recall',prompt:`Write the target-language word for: ${gloss}`,answers:[form],hint:form,explanation:gloss,durationSec:20,partition:'practice',provenance}]});
+}
+export function inspect(input){const p=validatePack(input);return {id:p.id,version:p.version,units:p.units.length,competencies:p.competencies.length,exercises:p.exercises.length,reviewStatus:p.provenance.reviewStatus,publicationReady:false};}
+if(process.argv[1]&&import.meta.url===new URL(process.argv[1],'file://'+process.cwd()+'/').href){const [cmd,input,output]=process.argv.slice(2);if(!input)throw Error('Usage: validate FILE or scaffold CONFIG OUTPUT');const data=JSON.parse(await readFile(input,'utf8'));if(cmd==='validate')console.log(JSON.stringify(inspect(data),null,2));else if(cmd==='scaffold'&&output)await writeFile(output,JSON.stringify(scaffold(data),null,2)+'\n',{flag:'wx'});else throw Error('Invalid command');}

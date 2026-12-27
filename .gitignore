@@ -6,3 +6,6 @@ dist/
 private-study/
 .core-sibling/
 
+*.sqlite*
+.env*
+work/

@@ -1,0 +1,11 @@
+{
+  "name": "@open-language/sdk",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "pack.mjs",
+  "exports": {
+    ".": "./pack.mjs",
+    "./example.json": "./example.json"
+  }
+}

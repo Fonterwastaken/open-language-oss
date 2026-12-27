@@ -15,10 +15,23 @@
     "provenance": "node scripts/check-provenance.mjs",
     "provenance:release": "node scripts/check-provenance.mjs --release",
     "sync:check": "node scripts/check-sync.mjs",
-    "manifest": "node scripts/update-manifest.mjs"
+    "manifest": "node scripts/update-manifest.mjs",
+    "demo:learn": "node examples/learn.mjs",
+    "pack": "node packages/sdk/pack.mjs",
+    "contributor": "node apps/contributor/local.mjs",
+    "contributor:tool": "node apps/contributor/runner.mjs",
+    "contributor:demo": "node examples/contributor-lifecycle.mjs"
   },
   "devDependencies": {
-    "typescript": "5.8.3"
+    "typescript": "5.8.3",
+    "@modelcontextprotocol/sdk": "1.32.3"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "dependencies": {
+    "@modelcontextprotocol/client": "2.6.0",
+    "@modelcontextprotocol/server": "2.6.0"
   }
 }
-
