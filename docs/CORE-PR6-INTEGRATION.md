@@ -67,3 +67,16 @@ demonstrate, or crediting aided transfer) without any OSS test noticing —
 policy version is `acquisition-5` and must not change silently
 (`docs/COMPATIBILITY.md` in Core). With (2) in place, that regression is
 caught in OSS CI independently of Core.
+
+## Re-review against Core main `cd1777b1` (2026-12-27, monorepo migration)
+
+PR #6 is still OPEN and MERGEABLE against current Core `main` (`cd1777b1`,
+which includes merged PR #7 CI and PR #8 hardening). PR #8 changed tests,
+docs and contributor infrastructure; it did not change the
+`knowledge.ts`/`transfer.ts` semantics PR #6 pins, and this repo's port
+(`tests/retrieval-transfer.test.mjs`) passes against the same runtime.
+Disposition is now an owner/Core-maintainer choice: either merge PR #6 into
+Core before archival, or close it as superseded by the canonical-repo port.
+Attribution to sogav21 is preserved in both cases. No change was made to
+Core or PR #6 by the migration.
+

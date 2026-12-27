@@ -1,17 +1,21 @@
-# Open Language Engine — OSS snapshot
+# Open Language — canonical monorepo
 
 Local-first, competence-driven language-learning engine. It models what a
 learner can **demonstrate independently** — recall, repair after errors,
 retention over time and transfer to new contexts — instead of rewarding
 exercise completion, and chooses the next activity from that evidence.
 
-This repository (`open-language-oss`) is the public learner-implementation
-snapshot: the full engine packages, a small synthetic Mandarin demo pack
-and regression tests. It is **not** the hosted application and not a
-complete language course.
+This repository (`open-language-oss`) is the canonical public monorepo since
+the 2026-12-27 consolidation (see
+[docs/MONOREPO-MIGRATION.md](docs/MONOREPO-MIGRATION.md)): learning engine,
+learner experience, pack SDK, content factory, contributor MCP app,
+Mandarin demo pack and regression tests in one tree. It is **not** the
+private hosted application and not a complete language course; the
+production curriculum remains in the private repository (see
+[docs/PRIVATE-INTEGRATION-HANDOFF.md](docs/PRIVATE-INTEGRATION-HANDOFF.md)).
 
 [Hosted Open Language beta](https://open-language.pages.dev/learn) ·
-[Contributor engine (Core)](https://github.com/Fonterwastaken/open-language-core) ·
+[Contributor app](apps/contributor/) · [Contributor quickstart](docs/CONTRIBUTOR-QUICKSTART.md) ·
 [Licensing](LICENSE) · [Content licence](CONTENT-LICENSE.md) ·
 [Provenance](docs/PROVENANCE.md) · [Release scope](RELEASE-SCOPE.md)
 
@@ -40,15 +44,22 @@ not semantic or speaking assessment.
 
 | Repository | Visibility | Role |
 | --- | --- | --- |
-| [`open-language-core`](https://github.com/Fonterwastaken/open-language-core) | public | Pack contract, runtime subset, content factory, pack SDK, contributor MCP engine |
-| **`open-language-oss` (this repo)** | public | Full learner-experience snapshot, Mandarin demo pack, provenance + sync guards |
+| **`open-language-oss` (this repo)** | public | **Canonical monorepo**: engine packages, learner experience, pack SDK, content factory, contributor app, Mandarin demo pack, provenance gates |
+| [`open-language-core`](https://github.com/Fonterwastaken/open-language-core) | public (transition) | Former home of the SDK/contributor engine; integrated here at `cd1777b1` (2026-12-27). Archival/redirect pending owner approval — see migration doc |
 | `open-language` | private | Hosted application, full curriculum/audio, deployment |
 
-26 source files are shared with Core and kept semantically identical by
-an automated drift guard; Core is the canonical copy for shared files.
-See [docs/PUBLIC-REPOSITORIES.md](docs/PUBLIC-REPOSITORIES.md) for the
-ownership/synchronization contract. The two public repos are
-complementary entry points, not competing implementations.
+The former Core↔OSS synchronization surface (26 shared files) now exists
+once, here. A transitional drift guard still verifies those files against
+Core `main` until archival. See
+[docs/PUBLIC-REPOSITORIES.md](docs/PUBLIC-REPOSITORIES.md) and
+[docs/MONOREPO-MIGRATION.md](docs/MONOREPO-MIGRATION.md).
+
+Monorepo layout: `packages/` — language-ir, learning-runtime,
+learner-experience, speech-core, storage, sdk, content-factory; `apps/` —
+contributor (local synthetic MCP server + runner). Entry points:
+`npm run demo` (Mandarin learner demo), `npm run demo:learn` (SDK scaffold
+walkthrough), `npm run pack` (pack CLI), `npm run contributor` +
+`npm run contributor:demo` (contributor lifecycle).
 
 ## Run the demo
 
@@ -58,6 +69,10 @@ Requires Node.js 22+ and npm. No API key, account or network service needed.
 npm ci
 npm test          # build + all regression, provenance, sync and contract tests
 npm run demo      # validate the Mandarin demo pack and replay a short session
+npm run demo:learn       # SDK scaffold walkthrough (interactive)
+npm run pack -- scaffold packages/sdk/example.json /tmp/pack.json  # pack CLI
+npm run contributor      # local synthetic contributor MCP server (127.0.0.1:8788)
+npm run contributor:demo # contributor lifecycle against the local server
 ```
 
 The demo validates a tiny synthetic Mandarin pack (你好 / 谢谢), walks the
@@ -100,13 +115,13 @@ documented-synthetic — see [docs/PROVENANCE-REPLACEMENTS.md](docs/PROVENANCE-R
 and [docs/PROVENANCE.md](docs/PROVENANCE.md). The original text remains
 in git history; see that document for the residual exposure. No
 learning-effectiveness claims are made; effectiveness is a hypothesis
-under test (Core `docs/SCIENCE-AGENDA.md`).
+under test ([docs/SCIENCE-AGENDA.md](docs/SCIENCE-AGENDA.md)).
 
 ## Contributing
 
 Start with [CONTRIBUTING.md](CONTRIBUTING.md). For AI-agent contributions,
-use the contributor engine in **Core** — do not duplicate it here:
-[Core contributor quickstart](https://github.com/Fonterwastaken/open-language-core/blob/main/docs/CONTRIBUTOR-QUICKSTART.md)
+use the contributor app in this repo (`apps/contributor/`):
+[contributor quickstart](docs/CONTRIBUTOR-QUICKSTART.md)
 runs the full local lifecycle (claim → submit → two reviews → staged
 receipt) on synthetic data. A local demo passing proves protocol
 correctness only; hosted contributions are invitation-only, are staged

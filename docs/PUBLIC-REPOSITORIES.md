@@ -1,26 +1,31 @@
-# Public repositories: synchronization contract (OSS side)
+# Public repositories: monorepo status and transition contract
 
-Open Language has three repositories. This document is the OSS side of
-the canonical ownership contract established in
-`open-language-core` (see its `docs/PUBLIC-REPOSITORIES.md`,
-`docs/COMPATIBILITY.md`, `docs/LICENSING-AUDIT.md` and
-`docs/PRIVATE-INTEGRATION-HANDOFF.md`).
+Open Language is consolidating into one canonical public monorepo — this
+repo — per [MONOREPO-MIGRATION.md](MONOREPO-MIGRATION.md) (2026-12-27).
+`open-language-core` is the transition reference for the 26 formerly-shared
+files until the owner approves archival; `open-language` (private) remains
+the hosted production application. Compatibility and licensing references:
+[COMPATIBILITY.md](COMPATIBILITY.md), [LICENSING-AUDIT.md](LICENSING-AUDIT.md),
+[PRIVATE-INTEGRATION-HANDOFF.md](PRIVATE-INTEGRATION-HANDOFF.md).
 
 | Repository | Visibility | Role |
 | --- | --- | --- |
-| `Fonterwastaken/open-language-core` | public | Language-pack contract, learning-runtime subset, content factory, pack SDK, contributor MCP task engine |
-| `Fonterwastaken/open-language-oss` (this repo) | public | Standalone learner implementation snapshot: full learner-experience package set, Mandarin demo pack, source manifest |
+| `Fonterwastaken/open-language-oss` (this repo) | public | **Canonical monorepo**: engine + learner-experience packages, pack SDK, content factory, contributor app, Mandarin demo pack, provenance/sync guards |
+| `Fonterwastaken/open-language-core` | public (transition) | Former home of SDK/contributor engine/content factory; integrated here at `cd1777b1`. Archival + GitHub redirect pending owner approval |
 | `Fonterwastaken/open-language` | private | Hosted application, full curriculum/audio, deployment. Not mirrored here; changes there are maintainer handoffs, not implemented from this repo. |
 
-These are complementary entry points, not competing implementations.
-Shared `packages/` sources are the synchronization surface; root files
-(README, CI, scripts taxonomies) intentionally differ per repo.
+There is now one public entry point (this repo). The 26 formerly-shared
+`packages/` sources exist once here; `npm run sync:check -- --core <path>`
+remains as a transitional guard against Core `main` until archival, after
+which it and `docs/SHARED-SOURCES.json`'s shared/oss-only distinction are
+retired.
 
 ## Canonical source and consumers
 
 The machine-readable contract is [`SHARED-SOURCES.json`](SHARED-SOURCES.json):
-26 shared files, 38 OSS-only `learner-experience` files, and the one
-expected Core-only file (`packages/content-factory/index.mjs`).
+26 transitional shared files, 48 canonical-here package files (38
+`learner-experience` files + 10 integration/package files), and the
+`integratedFromCore` manifest of components imported from Core `cd1777b1`.
 
 | Package | Canonical (reference) copy | Downstream consumers |
 | --- | --- | --- |

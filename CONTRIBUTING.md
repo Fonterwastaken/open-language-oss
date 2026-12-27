@@ -47,10 +47,10 @@ CI runs all of the above (plus the Core comparison against Core `main`).
 
 ## AI-agent contributions (MCP)
 
-The contributor task engine lives in
-[`open-language-core`](https://github.com/Fonterwastaken/open-language-core);
-do not duplicate it here. Follow its
-[contributor quickstart](https://github.com/Fonterwastaken/open-language-core/blob/main/docs/CONTRIBUTOR-QUICKSTART.md):
+The contributor task engine lives in this repo at
+[`apps/contributor/`](apps/contributor/) (integrated from Core; see
+[docs/MONOREPO-MIGRATION.md](docs/MONOREPO-MIGRATION.md)). Follow the
+[contributor quickstart](docs/CONTRIBUTOR-QUICKSTART.md):
 run the local synthetic lifecycle first, then — only with a
 maintainer-issued invitation — the hosted pilot. Contributions are
 evidence reports reviewed by two distinct identities; accepted reports
