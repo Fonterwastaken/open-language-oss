@@ -16,7 +16,8 @@ import {dirname, join, resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {generateCurriculum, FIXTURE_ID, FIXTURE_VERSION} from './curriculum.mjs';
 import {LEARNER_PROFILES, resolveProfile} from './learner.mjs';
-import {REFERENCE_POLICY_FACTORIES, COUNTERFACTUAL_POLICY_FACTORIES} from './policies.mjs';
+import {REFERENCE_POLICY_FACTORIES, COUNTERFACTUAL_POLICY_FACTORIES, EXPERIMENTAL_POLICY_FACTORIES} from './policies.mjs';
+import {ASSUMPTION_SETS} from './interventions.mjs';
 import {createExistingSchedulerPolicy, EXISTING_POLICY_ID} from './existing-scheduler.mjs';
 import {createFaithfulSchedulerPolicy, FAITHFUL_POLICY_ID} from './existing-scheduler-faithful.mjs';
 import {runSimulation} from './simulate.mjs';
@@ -81,12 +82,14 @@ function makePolicy(policyId, curriculum) {
     // explicitly labeled condition; not part of the default compare grid.
     return createExistingSchedulerPolicy(curriculum);
   }
-  const factory = REFERENCE_POLICY_FACTORIES[policyId] ?? COUNTERFACTUAL_POLICY_FACTORIES[policyId];
+  const factory = REFERENCE_POLICY_FACTORIES[policyId]
+    ?? COUNTERFACTUAL_POLICY_FACTORIES[policyId]
+    ?? EXPERIMENTAL_POLICY_FACTORIES[policyId];
   if (!factory) throw new RangeError(`unknown policy: ${policyId}`);
   return factory();
 }
 
-function executeRuns({curriculum, policies, profiles, seeds, horizonDays, maxAttempts, learnerParams, includePerCompetency}) {
+function executeRuns({curriculum, policies, profiles, seeds, horizonDays, maxAttempts, learnerParams, interventionAssumptions = {}, includePerCompetency}) {
   const runs = [];
   for (const policyId of policies) {
     for (const profileId of profiles) {
@@ -97,6 +100,7 @@ function executeRuns({curriculum, policies, profiles, seeds, horizonDays, maxAtt
           curriculum,
           profileId,
           learnerParams,
+          interventionAssumptions,
           policy,
           seed,
           horizonDays,
@@ -127,8 +131,8 @@ const SENSITIVITY_PERTURBATIONS = {
 function main() {
   const mode = process.argv[2] ?? 'compare';
   const args = parseArgs(process.argv.slice(3));
-  if (!['learning', 'compare', 'report'].includes(mode)) {
-    console.error(`unknown mode: ${mode} (expected learning|compare|report)`);
+  if (!['learning', 'compare', 'report', 'robust', 'interventions'].includes(mode)) {
+    console.error(`unknown mode: ${mode} (expected learning|compare|report|robust|interventions)`);
     process.exit(2);
   }
   mkdirSync(REPORTS_DIR, {recursive: true});
@@ -156,18 +160,35 @@ function main() {
   }
 
   const isLearning = mode === 'learning';
+  // Phase-3 grids (P0.4). Robust mode: main runs = policy subset x ALL
+  // profiles on the layered structure; robustStructures = policy subset
+  // x 4 graph structures x stress profiles. Interventions mode: the
+  // intervention-policy set x stress profiles x assumption sets.
+  // 'bounded-quota' is the factory key; the policy's own id is
+  // 'counterfactual-bounded-quota'.
+  const ROBUST_POLICIES = ['evidence-baseline', FAITHFUL_POLICY_ID, 'exp-budgeted-repair', 'exp-uncertainty-aware', 'exp-greedy-immediate', 'bounded-quota'];
+  const ROBUST_MAIN_POLICIES = [...ROBUST_POLICIES, 'exp-goal-conversation', 'exp-goal-reading'];
+  const ROBUST_PROFILES = ['typical', 'struggling', 'misconceptionProne', 'returning'];
+  const INTERVENTION_POLICIES = ['evidence-baseline', 'exp-interv-fixed-input', 'exp-interv-fixed-retrieval', 'exp-interv-switch-on-fail', 'exp-interv-repeat-same', 'exp-interv-adaptive'];
+  const INTERVENTION_PROFILES = ['typical', 'struggling', 'misconceptionProne', 'recognitionStrong', 'slowAcquisition'];
   const profiles = isLearning
     ? parseList(args.profile, ['perfect'])
-    : (args.profile === 'all' || args.profile === undefined ? Object.keys(LEARNER_PROFILES) : parseList(args.profile));
+    : (mode === 'interventions' && args.profile === undefined
+      ? INTERVENTION_PROFILES
+      : (args.profile === 'all' || args.profile === undefined ? Object.keys(LEARNER_PROFILES) : parseList(args.profile)));
   // Default compare grid: reference policies + the production-faithful
   // adapter. The simplified adapter ('existing') is an opt-in
   // experimental condition via --policy existing.
   const policies = isLearning
     ? parseList(args.policy, [FAITHFUL_POLICY_ID])
-    : (args.policy === 'all' || args.policy === undefined
+    : (args.policy === 'all'
       ? [...Object.keys(REFERENCE_POLICY_FACTORIES), FAITHFUL_POLICY_ID]
-      : parseList(args.policy));
-  const seeds = isLearning ? parseSeeds(args.seeds ?? args.seed, [1]) : parseSeeds(args.seeds, [1, 2, 3]);
+      : (args.policy !== undefined
+        ? parseList(args.policy)
+        : (mode === 'robust' ? ROBUST_MAIN_POLICIES
+          : mode === 'interventions' ? INTERVENTION_POLICIES
+          : [...Object.keys(REFERENCE_POLICY_FACTORIES), FAITHFUL_POLICY_ID])));
+  const seeds = isLearning ? parseSeeds(args.seeds ?? args.seed, [1]) : parseSeeds(args.seeds, mode === 'robust' ? [1, 2] : [1, 2, 3]);
   const size = Number(args.size ?? (isLearning ? 2287 : 240));
   const maxAttempts = isLearning
     ? Number(args.maxAttempts ?? args.attempts ?? 5000)
@@ -245,6 +266,52 @@ function main() {
     });
   }
 
+  // Robust-experiments structure grid (P0.4): same policies across graph
+  // structures, on the stress profiles where structure bites.
+  let robustStructures = null;
+  if (mode === 'robust') {
+    robustStructures = [];
+    for (const structureName of ['layered', 'chain', 'wide', 'clustered']) {
+      const c = structureName === structure
+        ? curriculum
+        : generateCurriculum({seed: curriculumSeed, size, structure: structureName});
+      console.log(`Robust structures: ${structureName} (hash=${c.hash.slice(0, 12)}…)`);
+      robustStructures.push(...executeRuns({
+        curriculum: c,
+        policies: ROBUST_POLICIES,
+        profiles: ROBUST_PROFILES,
+        seeds,
+        horizonDays,
+        maxAttempts,
+        learnerParams: {},
+        includePerCompetency: false,
+      }));
+    }
+  }
+
+  // Intervention assumption sets (P0.3): main runs above are the `base`
+  // assumptions; these are the bracket sets. Conclusions about switching
+  // interventions must state which assumptions they survive.
+  let assumptionSets = null;
+  if (mode === 'interventions') {
+    assumptionSets = {};
+    for (const [setName, assumptions] of Object.entries(ASSUMPTION_SETS)) {
+      if (setName === 'base') continue; // main runs = base assumptions
+      console.log(`Intervention assumption set: ${setName}`);
+      assumptionSets[setName] = executeRuns({
+        curriculum,
+        policies,
+        profiles,
+        seeds,
+        horizonDays,
+        maxAttempts,
+        learnerParams: {},
+        interventionAssumptions: assumptions,
+        includePerCompetency: false,
+      });
+    }
+  }
+
   const cfg = {
     curriculumId: FIXTURE_ID,
     curriculumVersion: FIXTURE_VERSION,
@@ -257,6 +324,12 @@ function main() {
     seeds,
     horizonDays,
     maxAttempts: Number.isFinite(maxAttempts) ? maxAttempts : null,
+    ...(mode === 'robust' ? {
+      robustStructures: ['layered', 'chain', 'wide', 'clustered'],
+      robustStructurePolicies: ROBUST_POLICIES,
+      robustStructureProfiles: ROBUST_PROFILES,
+    } : {}),
+    ...(mode === 'interventions' ? {interventionAssumptionSets: Object.keys(ASSUMPTION_SETS)} : {}),
   };
   const doc = {
     kind: `benchmark-${mode}`,
@@ -265,6 +338,8 @@ function main() {
     runs,
     ...(sensitivity ? {sensitivity} : {}),
     ...(counterfactual ? {counterfactual} : {}),
+    ...(robustStructures ? {robustStructures} : {}),
+    ...(assumptionSets ? {assumptionSets} : {}),
   };
   const outName = `${mode}-${configHash(cfg)}.json`;
   const outPath = join(REPORTS_DIR, outName);

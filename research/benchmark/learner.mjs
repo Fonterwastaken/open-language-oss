@@ -318,7 +318,17 @@ export class SimulatedLearner {
   // establishes the initial trace. Only once a trace exists do attempts
   // become retrieval practice governed by recall probability. This matches
   // the production distinction between guided introduction and practice.
-  attempt(compId, {day, variant = 'v0', mode, hint = false}) {
+  //
+  // Assistance (Phase 3 intervention framework): callers may pass
+  // assistance a in [0,1] instead of the boolean hint (a defaults to
+  // hint?1:0, so all pre-existing callers behave exactly as before).
+  // Intermediate a interpolates the success boost, the durability growth
+  // factor (1 -> hintGrowthFactor) and misconception weakening
+  // (x0.5 unaided -> x0.85 assisted). misconceptionDecay, when supplied
+  // by an intervention assumption, overrides the weakening factor on
+  // success. RNG draw counts are unchanged at a=0 and a=1, preserving
+  // historical run reproducibility.
+  attempt(compId, {day, variant = 'v0', mode, hint = false, assistance, misconceptionDecay = null}) {
     this._masteredCache.clear();
     const comp = this.curriculum.byId.get(compId);
     if (!comp) throw new RangeError(`learner.attempt: unknown competency ${compId}`);
@@ -326,19 +336,21 @@ export class SimulatedLearner {
     const effMode = mode ?? comp.modality;
     const p = this.p;
     const rng = this.rng;
+    const a = assistance ?? (hint ? 1 : 0);
+    const miscFactor = misconceptionDecay ?? (Math.pow(0.5, 1 - a) * Math.pow(0.85, a));
 
     if (!p.perfect && st.lastSuccessDay === null) {
-      const correct = hint ? true : rng.next() < p.encodeProb;
-      const unaided = correct && !hint;
+      const correct = a >= 1 ? true : rng.next() < p.encodeProb + a * (1 - p.encodeProb);
+      const unaided = correct && a === 0;
       if (correct) {
-        const traced = hint ? 0.7 : 1;
+        const traced = 1 - 0.3 * a;
         st.stability = Math.max(
           st.stability,
           p.baseStabilityDays * p.stabilityMult * p.learningRate * traced
             * (1 + this._transferBoost(comp, day)) * this._prereqFactor(comp, day),
         );
         st.lastSuccessDay = day;
-        st.misconception *= unaided ? 0.5 : 0.85;
+        st.misconception *= miscFactor;
         if (unaided) {
           st.unaidedSuccesses += 1;
           this.clusterLastSuccess.set(comp.cluster, {day, compId});
@@ -353,11 +365,11 @@ export class SimulatedLearner {
         fam0.day = day;
       }
       st.peakR = Math.max(st.peakR, this.probeProb(compId, day, comp.modality, true));
-      return {correct, guessed: false, hinted: Boolean(hint), unaided, probUsed: hint ? 1 : p.encodeProb};
+      return {correct, guessed: false, hinted: a > 0, unaided, probUsed: a >= 1 ? 1 : p.encodeProb + a * (1 - p.encodeProb)};
     }
 
     let prob = this._attemptProb(compId, day, effMode, variant);
-    if (hint) prob = prob + p.hintBoost * (1 - prob);
+    prob = prob + a * p.hintBoost * (1 - prob);
     const rPre = prob;
 
     let correct;
@@ -373,7 +385,7 @@ export class SimulatedLearner {
       if (correct && p.lapseProb > 0 && rng.next() < p.lapseProb) correct = false;
     }
 
-    const unaided = correct && !hint && !guessed;
+    const unaided = correct && a === 0 && !guessed;
     const dtSinceSuccess = st.lastSuccessDay === null ? null : Math.max(0, day - st.lastSuccessDay);
     const spacing = dtSinceSuccess === null ? 0
       : Math.min(1, dtSinceSuccess / Math.max(0.01, st.stability * this.modeFactor(effMode)));
@@ -388,17 +400,18 @@ export class SimulatedLearner {
         st.stability = Math.min(3650, st.stability * Math.max(1, growth));
       }
       st.lastSuccessDay = day;
-      st.misconception *= 0.5;
+      st.misconception *= miscFactor;
       st.unaidedSuccesses += 1;
       this.clusterLastSuccess.set(comp.cluster, {day, compId});
-    } else if (correct && hint) {
-      st.misconception *= 0.85;
+    } else if (correct && a > 0) {
+      st.misconception *= miscFactor;
       if (st.lastSuccessDay !== null) {
         const factor = 1 + spacing * (0.55 + 0.7 * (1 - Math.min(1, rPre)));
-        const growth = 1 + (factor - 1) * p.hintGrowthFactor * p.learningRate * p.spacingSensitivity;
+        const growthFactor = 1 - a + a * p.hintGrowthFactor;
+        const growth = 1 + (factor - 1) * growthFactor * p.learningRate * p.spacingSensitivity;
         st.stability = Math.min(3650, st.stability * Math.max(1, growth));
       } else {
-        st.stability = Math.max(st.stability, p.baseStabilityDays * p.stabilityMult * 0.7);
+        st.stability = Math.max(st.stability, p.baseStabilityDays * p.stabilityMult * (1 - 0.3 * a));
       }
     } else if (correct && guessed) {
       st.stability = st.unaidedSuccesses === 0
@@ -419,7 +432,7 @@ export class SimulatedLearner {
       fam.day = day;
     }
     st.peakR = Math.max(st.peakR, this.probeProb(compId, day, comp.modality, true));
-    return {correct, guessed, hinted: Boolean(hint), unaided, probUsed: rPre};
+    return {correct, guessed, hinted: a > 0, unaided, probUsed: rPre};
   }
 
   attemptedEver(compId) {

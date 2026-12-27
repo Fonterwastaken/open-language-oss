@@ -15,6 +15,7 @@ import {SimulatedLearner} from './learner.mjs';
 import {buildView, createEstimator} from './policies.mjs';
 import {computeMetrics} from './metrics.mjs';
 import {subRng, hashSeed} from './rng.mjs';
+import {resolveIntervention} from './interventions.mjs';
 
 export const START_MS = 1_800_000_000_000; // fixed epoch anchor (2027-01-15) — reproducibility, not wall clock
 export const DAY_MS = 86_400_000;
@@ -24,6 +25,7 @@ export function runSimulation({
   curriculum,
   profileId = 'typical',
   learnerParams = {},
+  interventionAssumptions = {},
   policy,
   seed = 1,
   horizonDays = 60,
@@ -54,10 +56,15 @@ export function runSimulation({
     hintedAttempts: 0,
     guessedSuccesses: 0,
     studyMinutes: 0,
+    // Phase 3 intervention accounting (keyed by resolved intervention id).
+    interventions: {},
+    interventionSwitches: 0,
+    interventionSwitchAfterFailure: 0,
   };
   const calibrationPairs = [];
   const crossings = new Map();
   const dailyMap = new Map();
+  const lastPickByComp = new Map(); // compId -> {intervention, correct} for switch accounting
   let loopAttempts = 0;
   let stoppedReason = 'horizon';
 
@@ -115,9 +122,23 @@ export function runSimulation({
     }
     const variant = raw.variant
       ?? curriculum.trainedVariants[obsBefore.attempts % curriculum.trainedVariants.length];
-    const mode = raw.mode ?? comp.modality;
-    const hint = Boolean(raw.hint);
-    const durationSec = raw.durationSec ?? DEFAULT_ATTEMPT_SEC;
+    // Intervention resolution (Phase 3): a pick may name a teaching
+    // intervention; cost/assistance/mode/effects come from the registry
+    // merged with this run's assumption overrides. Explicit raw fields
+    // (mode, hint/assistance, durationSec) win over the bundle.
+    // Assessment-only interventions are rejected: assigning one for
+    // training is assessment leakage by construction.
+    let resolvedIntervention = null;
+    if (raw.intervention !== undefined && raw.intervention !== null) {
+      resolvedIntervention = resolveIntervention(raw.intervention, interventionAssumptions[raw.intervention]);
+      if (!resolvedIntervention.trainable) {
+        throw new RangeError(`runSimulation: policy '${policy.id}' assigned assessment-only intervention '${raw.intervention}' for training (assessment leakage)`);
+      }
+    }
+    const mode = raw.mode ?? resolvedIntervention?.mode ?? comp.modality;
+    const assistance = raw.assistance ?? resolvedIntervention?.assistance ?? (raw.hint ? 1 : 0);
+    const hint = assistance > 0;
+    const durationSec = raw.durationSec ?? resolvedIntervention?.durationSec ?? DEFAULT_ATTEMPT_SEC;
     const durationMin = durationSec / 60;
 
     const itemView = view.items.get(raw.competencyId);
@@ -131,13 +152,19 @@ export function runSimulation({
       variant,
       mode,
       hint,
+      assistance,
+      intervention: raw.intervention ?? null,
       durationSec,
       day: tDays,
       atMs: nowMs(),
       attemptIndex: attempts,
     };
     const wasAttemptedTrue = learner.state.get(raw.competencyId).attempts > 0;
-    const outcome = learner.attempt(raw.competencyId, {day: tDays, variant, mode, hint});
+    const outcome = learner.attempt(raw.competencyId, {
+      day: tDays, variant, mode, hint,
+      assistance,
+      misconceptionDecay: resolvedIntervention?.misconceptionDecay ?? null,
+    });
     if (!hint) {
       calibrationPairs.push({pred: predicted, outcome: outcome.correct ? 1 : 0});
       totals.unhintedAttempts += 1;
@@ -164,6 +191,26 @@ export function runSimulation({
     agg.attempts += 1;
     if (!wasAttemptedTrue && learner.state.get(raw.competencyId).attempts > 0) agg.newAttempted += 1;
     if (!hint && outcome.correct) agg.correctUnhinted += 1;
+
+    if (resolvedIntervention) {
+      const aggI = totals.interventions[resolvedIntervention.id]
+        ?? (totals.interventions[resolvedIntervention.id] = {attempts: 0, minutes: 0, correct: 0, unaided: 0});
+      aggI.attempts += 1;
+      aggI.minutes += durationMin;
+      if (outcome.correct) aggI.correct += 1;
+      if (outcome.unaided) aggI.unaided += 1;
+      // A "switch" = this pick's intervention differs from the previous
+      // pick's intervention on the same competency (both non-null).
+      const prev = lastPickByComp.get(raw.competencyId);
+      if (prev && prev.intervention && prev.intervention !== resolvedIntervention.id) {
+        totals.interventionSwitches += 1;
+        if (!prev.correct) totals.interventionSwitchAfterFailure += 1;
+      }
+    }
+    lastPickByComp.set(raw.competencyId, {
+      intervention: resolvedIntervention?.id ?? null,
+      correct: outcome.correct,
+    });
 
     totals.attempts += 1;
     totals.studyMinutes += durationMin;
@@ -205,12 +252,14 @@ export function runSimulation({
       seed,
       curriculumHash: curriculum.hash,
       curriculumSize: curriculum.size,
+      curriculumStructure: curriculum.structure ?? null,
       horizonDays,
       maxAttempts: Number.isFinite(maxAttempts) ? maxAttempts : null,
       stoppedReason,
       inactivityGapApplied: gapApplied,
       policyStats: policy.stats ?? null,
       learnerParamsDigest: hashSeed(JSON.stringify(learnerParams)),
+      interventionAssumptionsDigest: hashSeed(JSON.stringify(interventionAssumptions)),
     },
     totals,
     metrics,

@@ -23,7 +23,9 @@
     "contributor:demo": "node examples/contributor-lifecycle.mjs",
     "benchmark:learning": "npm run build && node research/benchmark/cli.mjs learning",
     "benchmark:compare": "npm run build && node research/benchmark/cli.mjs compare",
-    "benchmark:report": "npm run build && node research/benchmark/cli.mjs report"
+    "benchmark:report": "npm run build && node research/benchmark/cli.mjs report",
+    "benchmark:robust": "npm run build && node research/benchmark/cli.mjs robust",
+    "benchmark:interventions": "npm run build && node research/benchmark/cli.mjs interventions"
   },
   "devDependencies": {
     "typescript": "5.8.3",
