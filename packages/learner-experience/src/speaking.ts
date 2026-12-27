@@ -12,35 +12,35 @@ export type SpeakingAttempt={id:string;packVersion:string;at:number;taskId:strin
 const sets=[
  ['introductions','Introduce yourself',[
  ['Greet an elderly neighbour politely.','您好','nín hǎo',['您好']],
- ['Say that your surname is Li.','我姓李','wǒ xìng lǐ',['我','姓','李']],
- ['Introduce your friend Anna to a teacher.','这是我的朋友安娜','zhè shì wǒ de péng you ān nà',['这是','我的','朋友']]]],
+ ['Say that your surname is Li.','我姓李','wǒ xìng lǐ',['我','姓','李','叫','什么','名字','是']],
+ ['Introduce your friend Anna to a teacher.','这是我的朋友安娜','zhè shì wǒ de péng you ān nà',['这是','我的','朋友','安娜','介绍','认识']]]],
  ['food','Order food and drinks',[
  ['Ask for a bowl of rice, please.','请给我一碗米饭','qǐng gěi wǒ yì wǎn mǐ fàn',['请','给我','一碗','米饭']],
  ['Say you would like some hot water.','我想喝热水','wǒ xiǎng hē rè shuǐ',['我','想','喝','热水']],
- ['Tell the waiter the noodles are too spicy for you.','面条太辣了，我吃不了','miàn tiáo tài là le, wǒ chī bù liǎo',['面条','太','辣']]]],
+ ['Tell the waiter the noodles are too spicy for you.','面条太辣了，我吃不了','miàn tiáo tài là le, wǒ chī bù liǎo',['面条','太','辣','吃不了','我','不能吃','一点儿']]]],
  ['directions','Find your way',[
- ['Ask where the bus stop is.','请问，公交车站在哪里','qǐng wèn, gōng jiāo chē zhàn zài nǎ lǐ',['请问','公交车站','在哪里']],
- ['Say you want to go to the train station.','我要去火车站','wǒ yào qù huǒ chē zhàn',['我','要去','火车站']],
+ ['Ask where the bus stop is.','请问，公交车站在哪里','qǐng wèn, gōng jiāo chē zhàn zài nǎ lǐ',['请问','公交车站','在哪里','怎么','走']],
+ ['Say you want to go to the train station.','我要去火车站','wǒ yào qù huǒ chē zhàn',['我','要去','火车站','请问','怎么走']],
  ['Ask whether the museum is far from here.','博物馆离这里远吗','bó wù guǎn lí zhè lǐ yuǎn ma',['博物馆','离','这里','远']]]],
  ['shopping','Buy something',[
  ['Ask how much this wallet costs.','这个钱包多少钱','zhè ge qián bāo duō shao qián',['这个','钱包','多少钱']],
- ['Say you want to buy a blue notebook.','我想买一个蓝色的笔记本','wǒ xiǎng mǎi yí gè lán sè de bǐ jì běn',['我想买','一个','笔记本']],
- ['Tell the shop assistant it is a bit expensive.','有点儿贵，可以便宜一点儿吗','yǒu diǎnr guì, kě yǐ pián yi yì diǎnr ma',['有点儿','贵','便宜']]]],
+ ['Say you want to buy a blue notebook.','我想买一个蓝色的笔记本','wǒ xiǎng mǎi yí gè lán sè de bǐ jì běn',['我想买','一个','笔记本','蓝色','的','要']],
+ ['Tell the shop assistant it is a bit expensive.','有点儿贵，可以便宜一点儿吗','yǒu diǎnr guì, kě yǐ pián yi yì diǎnr ma',['有点儿','贵','便宜','可以吗','一点儿']]]],
  ['time','Make plans',[
- ['Ask if your classmate is free this Sunday.','你这个星期天有空吗','nǐ zhè ge xīng qī tiān yǒu kòng ma',['你','这个星期天','有空']],
- ['Suggest meeting at three in the afternoon.','我们下午三点见面吧','wǒ men xià wǔ sān diǎn jiàn miàn ba',['我们','下午','见面']],
- ['Say you will arrive ten minutes early.','我会提前十分钟到','wǒ huì tí qián shí fēn zhōng dào',['我会','提前','到']]]],
+ ['Ask if your classmate is free this Sunday.','你这个星期天有空吗','nǐ zhè ge xīng qī tiān yǒu kòng ma',['你','这个星期天','有空','吗','星期天']],
+ ['Suggest meeting at three in the afternoon.','我们下午三点见面吧','wǒ men xià wǔ sān diǎn jiàn miàn ba',['我们','下午','见面','三点','吧']],
+ ['Say you will arrive ten minutes early.','我会提前十分钟到','wǒ huì tí qián shí fēn zhōng dào',['我会','提前','到','十分钟','提前到']]]],
  ['daily','Talk about your day',[
  ['Say you get up at seven every morning.','我每天早上七点起床','wǒ měi tiān zǎo shang qī diǎn qǐ chuáng',['我','每天','早上','起床']],
- ['Say you usually take the bus to work.','我平时坐公交车去上班','wǒ píng shí zuò gōng jiāo chē qù shàng bān',['我','平时','坐公交车','上班']],
- ['Say you read a little before going to bed.','睡觉前我看一会儿书','shuì jiào qián wǒ kàn yí huìr shū',['睡觉前','我看','书']]]],
+ ['Say you usually take the bus to work.','我平时坐公交车去上班','wǒ píng shí zuò gōng jiāo chē qù shàng bān',['我','平时','坐公交车','上班','去']],
+ ['Say you read a little before going to bed.','睡觉前我看一会儿书','shuì jiào qián wǒ kàn yí huìr shū',['睡觉前','我看','书','一会儿','看','晚上']]]],
  ['help','Ask for help',[
  ['Ask someone to please say that again slowly.','请您慢一点儿再说一次','qǐng nín màn yì diǎnr zài shuō yí cì',['请','慢一点儿','再说一次']],
  ['Ask whether anyone can help you move this box.','有人能帮我搬这个箱子吗','yǒu rén néng bāng wǒ bān zhè ge xiāng zi ma',['有人','能帮我','搬']],
  ['Tell a stranger your phone battery is dead.','我的手机没电了','wǒ de shǒu jī méi diàn le',['我的','手机','没电了']]]],
  ['preferences','Express preferences',[
  ['Say you prefer tea to coffee.','我更喜欢茶，不喜欢咖啡','wǒ gèng xǐ huan chá, bù xǐ huan kā fēi',['我','更喜欢','茶','咖啡']],
- ['Say summer is your favourite season.','我最喜欢夏天','wǒ zuì xǐ huan xià tiān',['我','最喜欢','夏天']],
+ ['Say summer is your favourite season.','我最喜欢夏天','wǒ zuì xǐ huan xià tiān',['我','最喜欢','夏天','季节','喜欢']],
  ['Say you do not like watching television.','我不喜欢看电视','wǒ bù xǐ huan kàn diàn shì',['我','不喜欢','看电视']]]],
 ] as const;
 const stages:SpeakingStage[]=['model','recall','transfer'];

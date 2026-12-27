@@ -15,10 +15,10 @@ const scenarios:readonly Scenario[]=[
     "description": "Describe a symptom and ask for help with medicine.",
     "first": ["您好，您哪里不舒服？","Hello, where do you feel unwell?","Describe your symptoms.","我…"],
     "branches": [
-      {"id":"head","goal":"Say your head hurts and ask to see a doctor.","reply":["My head hurts; I would like to see a doctor.","我头疼，想看医生","头疼得厉害"],"partner":["您发烧了吗？","Do you have a fever?","Answer whether you have a fever.","没有发烧 / 发烧了"],"second":["No fever, just a bad headache.","我没有发烧，就是头疼","没发烧，头很疼"],"follow":["您需要去医院看看吗？","Do you need to see a doctor?","Say you want to see a doctor.","我想去…"],"third":["Yes, I want to see a doctor.","我想去看医生","好的，我去医院"]},
-      {"id":"cough","goal":"Say you have a cough and ask what medicine to take.","reply":["I have a cough. What medicine should I take?","我咳嗽，该吃什么药","咳嗽好几天了"],"partner":["您咳嗽几天了？","How many days have you been coughing?","Say three days.","三天了"],"second":["Three days now.","咳嗽三天了","已经三天了"],"follow":["您想先试试止咳糖浆吗？","Would you like to try cough syrup first?","Ask how to take the medicine.","这个药怎么吃"],"third":["How should I take this medicine?","这个药怎么吃","一次吃多少"]}
+      {"id":"head","goal":"Say your head hurts and ask to see a doctor.","reply":["My head hurts; I would like to see a doctor.","我头疼，想看医生","头疼得厉害"],"partner":["您发烧了吗？","Do you have a fever?","Answer whether you have a fever.","没有发烧 / 发烧了"],"second":["No fever, just a bad headache.","我没有发烧，就是头疼","没发烧，头很疼","没有发烧，头疼得厉害"],"follow":["您需要去医院看看吗？","Do you need to see a doctor?","Say you want to see a doctor.","我想去…"],"third":["Yes, I want to see a doctor.","我想去看医生","好的，我去医院","我想去医院看医生"]},
+      {"id":"cough","goal":"Say you have a cough and ask what medicine to take.","reply":["I have a cough. What medicine should I take?","我咳嗽，该吃什么药","咳嗽好几天了","我咳嗽了，该吃什么药"],"partner":["您咳嗽几天了？","How many days have you been coughing?","Say three days.","三天了"],"second":["Three days now.","咳嗽三天了","已经三天了","已经咳嗽三天了"],"follow":["您想先试试止咳糖浆吗？","Would you like to try cough syrup first?","Ask how to take the medicine.","这个药怎么吃"],"third":["How should I take this medicine?","这个药怎么吃","一次吃多少","这个药该怎么吃"]}
     ],
-    "end": ["好的，您慢走，注意休息。","Okay, take care and rest well.","Say thank you and goodbye.","谢谢，再见",["Thank you, goodbye.","谢谢，再见","好的，再见"]]
+    "end": ["好的，您慢走，注意休息。","Okay, take care and rest well.","Say thank you and goodbye.","谢谢，再见",["Thank you, goodbye.","谢谢，再见","好的，再见","谢谢，再见了"]]
   },
   {
     "id": "lost-property",
@@ -26,10 +26,10 @@ const scenarios:readonly Scenario[]=[
     "description": "Report a lost item and ask how to get it back.",
     "first": ["您好，请问有什么可以帮您的？","Hello, how can I help you?","Say you lost something.","我丢了…"],
     "branches": [
-      {"id":"key","goal":"Say you lost your house key and ask if it was handed in.","reply":["I lost my house key. Was it handed in?","我把家里的钥匙丢了","钥匙不见了"],"partner":["钥匙是什么样子的？","What does the key look like?","Describe the key charm.","挂着一个小熊"],"second":["It has a little bear charm on it.","上面挂着一个小熊","是一个小熊挂件"],"follow":["我们这里没有这把钥匙。您再想想丢在哪儿了？","We do not have that key. Think where you lost it.","Say you may have left it in a taxi.","可能落在出租车上了"],"third":["I may have left it in a taxi.","可能落在出租车上了","坐车的时候丢的"]},
-      {"id":"bag","goal":"Say you lost a black bag and ask how to check.","reply":["I lost a black bag. How can I check?","我丢了一个黑包，怎么查","黑色的包不见了"],"partner":["包里有什么贵重的东西吗？","Was there anything valuable in the bag?","Say your wallet is in it.","钱包在包里"],"second":["My wallet is in the bag.","包里有我的钱包","钱包也在包里"],"follow":["我们记一下您的电话，有消息告诉您。","We will note your number and let you know.","Give your number in words.","我的电话是…"],"third":["My phone number is one-three-eight…","我的电话是一三八……","可以记下我的号码"]}
+      {"id":"key","goal":"Say you lost your house key and ask if it was handed in.","reply":["I lost my house key. Was it handed in?","我把家里的钥匙丢了","钥匙不见了","我家的钥匙丢了"],"partner":["钥匙是什么样子的？","What does the key look like?","Describe the key charm.","挂着一个小熊"],"second":["It has a little bear charm on it.","上面挂着一个小熊","是一个小熊挂件","钥匙上挂着小熊"],"follow":["我们这里没有这把钥匙。您再想想丢在哪儿了？","We do not have that key. Think where you lost it.","Say you may have left it in a taxi.","可能落在出租车上了"],"third":["I may have left it in a taxi.","可能落在出租车上了","坐车的时候丢的","可能落在车上了"]},
+      {"id":"bag","goal":"Say you lost a black bag and ask how to check.","reply":["I lost a black bag. How can I check?","我丢了一个黑包，怎么查","黑色的包不见了","黑包丢了，怎么找"],"partner":["包里有什么贵重的东西吗？","Was there anything valuable in the bag?","Say your wallet is in it.","钱包在包里"],"second":["My wallet is in the bag.","包里有我的钱包","钱包也在包里","钱包在黑包里"],"follow":["我们记一下您的电话，有消息告诉您。","We will note your number and let you know.","Give your number in words.","我的电话是…"],"third":["My phone number is one-three-eight…","我的电话是一三八……","可以记下我的号码","我的号码是一三八……"]}
     ],
-    "end": ["好的，我们会尽快联系您。","Okay, we will contact you as soon as possible.","Thank the staff.","谢谢",["Thank you.","谢谢","好的，谢谢"]]
+    "end": ["好的，我们会尽快联系您。","Okay, we will contact you as soon as possible.","Thank the staff.","谢谢",["Thank you.","谢谢","好的，谢谢","谢谢您"]]
   },
   {
     "id": "ticket-office",
@@ -37,10 +37,10 @@ const scenarios:readonly Scenario[]=[
     "description": "Buy a train ticket and ask about times and seats.",
     "first": ["您好，去哪里？什么时候走？","Hello, where to? When will you travel?","Say destination and date.","去…，明天走"],
     "branches": [
-      {"id":"beijing","goal":"Ask for a Beijing ticket tomorrow and choose a seat.","reply":["To Beijing tomorrow, please. A window seat if possible.","去北京，明天走","明天去北京的票"],"partner":["上午九点有一趟，您要几张？","There is a 9 a.m. train. How many tickets?","Say one ticket.","一张票"],"second":["One ticket, please.","一张票","就要一张"],"follow":["靠窗还是靠过道的座位？","Window or aisle seat?","Say window seat.","靠窗的座位"],"third":["A window seat, please.","靠窗的","要窗边的位置"]},
-      {"id":"shanghai","goal":"Ask when the Shanghai train leaves and if student tickets exist.","reply":["When does the Shanghai train leave? Are there student tickets?","去上海的车几点开","上海的票，有学生票吗"],"partner":["早上七点半开，有学生票。","It leaves at 7:30. Student tickets are available.","Say you will take the student ticket.","买学生票"],"second":["I will buy the student ticket.","买张学生票","就要学生票"],"follow":["请出示学生证。","Please show your student card.","Say here it is.","给你，学生证"],"third":["Here is my student card.","学生证在这儿","拿着，这是我的证件"]}
+      {"id":"beijing","goal":"Ask for a Beijing ticket tomorrow and choose a seat.","reply":["To Beijing tomorrow, please. A window seat if possible.","去北京，明天走","明天去北京的票","我要明天去北京的票"],"partner":["上午九点有一趟，您要几张？","There is a 9 a.m. train. How many tickets?","Say one ticket.","一张票"],"second":["One ticket, please.","一张票","就要一张","我要一张票"],"follow":["靠窗还是靠过道的座位？","Window or aisle seat?","Say window seat.","靠窗的座位"],"third":["A window seat, please.","靠窗的","要窗边的位置","要靠窗的座位"]},
+      {"id":"shanghai","goal":"Ask when the Shanghai train leaves and if student tickets exist.","reply":["When does the Shanghai train leave? Are there student tickets?","去上海的车几点开","上海的票，有学生票吗","上海的车几点开？有学生票吗"],"partner":["早上七点半开，有学生票。","It leaves at 7:30. Student tickets are available.","Say you will take the student ticket.","买学生票"],"second":["I will buy the student ticket.","买张学生票","就要学生票","买学生票"],"follow":["请出示学生证。","Please show your student card.","Say here it is.","给你，学生证"],"third":["Here is my student card.","学生证在这儿","拿着，这是我的证件","这是我的学生证"]}
     ],
-    "end": ["票给您，祝您一路平安。","Here is your ticket. Have a safe trip.","Thank the clerk.","谢谢",["Thank you.","谢谢","好的，谢谢"]]
+    "end": ["票给您，祝您一路平安。","Here is your ticket. Have a safe trip.","Thank the clerk.","谢谢",["Thank you.","谢谢","好的，谢谢","谢谢您"]]
   },
   {
     "id": "checkout-bill",
@@ -48,10 +48,10 @@ const scenarios:readonly Scenario[]=[
     "description": "Settle the bill and ask about late checkout.",
     "first": ["早上好，您要退房吗？","Good morning. Are you checking out?","Say you are checking out.","对，我退房"],
     "branches": [
-      {"id":"checkout","goal":"Ask to see the bill and check the minibar charge.","reply":["Please show me the bill. Is the minibar included?","请让我看一下账单","账单包括小冰箱的饮料吗"],"partner":["账单里有一瓶水和一包饼干。","The bill has water and biscuits from the minibar.","Say you did not use them.","我没用那些东西"],"second":["I did not use those items.","那些东西我都没用","小冰箱我没动"],"follow":["好的，我马上帮您核对。","Okay, I will check that right away.","Thank the clerk.","麻烦您了"],"third":["Thank you for checking.","麻烦您了","谢谢您的帮助"]},
-      {"id":"later","goal":"Ask if you can stay until noon.","reply":["Can I stay until twelve?","可以住到中午吗","能晚一点退房吗"],"partner":["可以，中午退房不用加钱。","Yes, noon checkout is free.","Say thank you.","太好了，谢谢"],"second":["Wonderful, thank you.","太好了","真好，谢谢"],"follow":["您把行李放在大堂也可以。","You can also leave luggage in the lobby.","Say that is kind of them.","您想得真周到"],"third":["That is thoughtful of you.","您想得真周到","谢谢您的提醒"]}
+      {"id":"checkout","goal":"Ask to see the bill and check the minibar charge.","reply":["Please show me the bill. Is the minibar included?","请让我看一下账单","账单包括小冰箱的饮料吗","我看看账单，小冰箱的东西算了吗"],"partner":["账单里有一瓶水和一包饼干。","The bill has water and biscuits from the minibar.","Say you did not use them.","我没用那些东西"],"second":["I did not use those items.","那些东西我都没用","小冰箱我没动","小冰箱里的东西我没用"],"follow":["好的，我马上帮您核对。","Okay, I will check that right away.","Thank the clerk.","麻烦您了"],"third":["Thank you for checking.","麻烦您了","谢谢您的帮助","谢谢您帮我核对"]},
+      {"id":"later","goal":"Ask if you can stay until noon.","reply":["Can I stay until twelve?","可以住到中午吗","能晚一点退房吗","能住到中午再退房吗"],"partner":["可以，中午退房不用加钱。","Yes, noon checkout is free.","Say thank you.","太好了，谢谢"],"second":["Wonderful, thank you.","太好了","真好，谢谢","太好了，谢谢您"],"follow":["您把行李放在大堂也可以。","You can also leave luggage in the lobby.","Say that is kind of them.","您想得真周到"],"third":["That is thoughtful of you.","您想得真周到","谢谢您的提醒","您想得很周到"]}
     ],
-    "end": ["这是您的押金，欢迎再来。","Here is your deposit. Welcome back anytime.","Say goodbye politely.","谢谢，再见",["Thank you, goodbye.","谢谢，再见","再见，慢走"]]
+    "end": ["这是您的押金，欢迎再来。","Here is your deposit. Welcome back anytime.","Say goodbye politely.","谢谢，再见",["Thank you, goodbye.","谢谢，再见","再见，慢走","谢谢您的帮助，再见"]]
   },
   {
     "id": "return-shop",
@@ -59,10 +59,10 @@ const scenarios:readonly Scenario[]=[
     "description": "Explain a defect and ask about exchange or refund.",
     "first": ["您好，有什么问题吗？","Hello, is there a problem?","Describe the problem with the item.","这个…坏了"],
     "branches": [
-      {"id":"size","goal":"Say the shoes are too small and ask to exchange.","reply":["These shoes are too small. Can I exchange them?","这双鞋太小了，能换吗","鞋子小了一号"],"partner":["您想换大一号的吗？","Would you like the next size up?","Say yes, one size bigger.","换大一号的"],"second":["Yes, one size bigger.","换大一号","对，大一号的"],"follow":["可以，我去仓库拿。","Certainly, I will fetch them from the stockroom.","Thank the assistant.","谢谢"],"third":["Thank you.","谢谢","好的，谢谢"]},
-      {"id":"broken","goal":"Say the kettle stopped working and ask for a refund.","reply":["This kettle stopped working. Can I get a refund?","这个水壶坏了，能退款吗","水壶不工作了"],"partner":["您有发票吗？","Do you have the receipt?","Say the receipt is here.","有，发票在这儿"],"second":["Yes, here is the receipt.","发票在这儿","带着发票呢"],"follow":["好的，我给您退款。","Okay, I will process the refund.","Thank the assistant.","谢谢您的帮助"],"third":["Thank you for your help.","谢谢您的帮助","好的，谢谢"]}
+      {"id":"size","goal":"Say the shoes are too small and ask to exchange.","reply":["These shoes are too small. Can I exchange them?","这双鞋太小了，能换吗","鞋子小了一号","这双鞋小了，可以换大一号吗"],"partner":["您想换大一号的吗？","Would you like the next size up?","Say yes, one size bigger.","换大一号的"],"second":["Yes, one size bigger.","换大一号","对，大一号的","换大一号的吧"],"follow":["可以，我去仓库拿。","Certainly, I will fetch them from the stockroom.","Thank the assistant.","谢谢"],"third":["Thank you.","谢谢","好的，谢谢","谢谢您"]},
+      {"id":"broken","goal":"Say the kettle stopped working and ask for a refund.","reply":["This kettle stopped working. Can I get a refund?","这个水壶坏了，能退款吗","水壶不工作了","水壶坏了，可以退款吗"],"partner":["您有发票吗？","Do you have the receipt?","Say the receipt is here.","有，发票在这儿"],"second":["Yes, here is the receipt.","发票在这儿","带着发票呢","发票带来了"],"follow":["好的，我给您退款。","Okay, I will process the refund.","Thank the assistant.","谢谢您的帮助"],"third":["Thank you for your help.","谢谢您的帮助","好的，谢谢","麻烦您退款了"]}
     ],
-    "end": ["给您办好了，欢迎下次光临。","All done. Welcome back next time.","Say thank you.","谢谢",["Thank you.","谢谢","好的，谢谢"]]
+    "end": ["给您办好了，欢迎下次光临。","All done. Welcome back next time.","Say thank you.","谢谢",["Thank you.","谢谢","好的，谢谢","谢谢您"]]
   },
   {
     "id": "meal-problem",
@@ -70,10 +70,10 @@ const scenarios:readonly Scenario[]=[
     "description": "Point out a mistake in the dish and ask for a change.",
     "first": ["您好，菜怎么样？","Hello, how is the food?","Point out the problem politely.","这个菜…"],
     "branches": [
-      {"id":"salty","goal":"Say the dish is too salty and ask for a milder one.","reply":["This dish is a little too salty.","这个菜有点儿太咸了","太咸了，吃不下去"],"partner":["对不起，我给您换一份淡一点的。","Sorry, I will bring a milder one.","Accept the change.","换一份淡的吧"],"second":["Please bring a milder one.","换一份淡的","好的，换淡一点的"],"follow":["让您久等了。","Sorry to keep you waiting.","Say it is fine.","没关系"],"third":["No problem.","没关系，不等","好的，没事"]},
-      {"id":"wrong","goal":"Say this is not what you ordered and ask for the right dish.","reply":["Sorry, this is not the dish I ordered.","对不起，这不是我点的菜","点错了，这不是我的"],"partner":["是吗？我马上看看您的单子。","Really? Let me check your order right away.","Say you ordered fish.","我点的是鱼"],"second":["I ordered fish.","我点的是鱼香肉丝","要的是鱼，不是这个"],"follow":["对不起，我马上给您换。","Sorry, I will change it right away.","Thank the waiter.","谢谢，更换吧"],"third":["Thank you, please change it.","谢谢，请换一下","麻烦您换了"]}
+      {"id":"salty","goal":"Say the dish is too salty and ask for a milder one.","reply":["This dish is a little too salty.","这个菜有点儿太咸了","太咸了，吃不下去","这个菜太咸了"],"partner":["对不起，我给您换一份淡一点的。","Sorry, I will bring a milder one.","Accept the change.","换一份淡的吧"],"second":["Please bring a milder one.","换一份淡的","好的，换淡一点的","请换淡一点儿的"],"follow":["让您久等了。","Sorry to keep you waiting.","Say it is fine.","没关系"],"third":["No problem.","没关系，不等","好的，没事","没关系，不用等"]},
+      {"id":"wrong","goal":"Say this is not what you ordered and ask for the right dish.","reply":["Sorry, this is not the dish I ordered.","对不起，这不是我点的菜","点错了，这不是我的","这不是我点的鱼"],"partner":["是吗？我马上看看您的单子。","Really? Let me check your order right away.","Say you ordered fish.","我点的是鱼"],"second":["I ordered fish.","我点的是鱼香肉丝","要的是鱼，不是这个","我要的是鱼香肉丝"],"follow":["对不起，我马上给您换。","Sorry, I will change it right away.","Thank the waiter.","谢谢，更换吧"],"third":["Thank you, please change it.","谢谢，请换一下","麻烦您换了","请您换一下，谢谢"]}
     ],
-    "end": ["真的对不起，请慢用。","I am very sorry. Please enjoy your meal.","Say thank you.","谢谢",["Thank you.","谢谢","好的，谢谢"]]
+    "end": ["真的对不起，请慢用。","I am very sorry. Please enjoy your meal.","Say thank you.","谢谢",["Thank you.","谢谢","好的，谢谢","谢谢您"]]
   },
   {
     "id": "meeting-change",
@@ -81,10 +81,10 @@ const scenarios:readonly Scenario[]=[
     "description": "Propose a new meeting time and confirm the place.",
     "first": ["我们下午的会还照常吗？","Does our afternoon meeting still stand?","Say you need to move it.","下午的会…"],
     "branches": [
-      {"id":"morning","goal":"Move the meeting to tomorrow morning.","reply":["Can we move it to tomorrow morning?","能改到明早吗","明天上午开会行吗"],"partner":["明早几点？","What time tomorrow morning?","Suggest nine o'clock.","九点吧"],"second":["Nine o'clock, shall we?","九点吧","明早九点"],"follow":["好，我通知大家。","Okay, I will tell everyone.","Thank your colleague.","谢谢你的配合"],"third":["Thanks for your cooperation.","谢谢配合","辛苦你了"]},
-      {"id":"afternoon","goal":"Move the meeting to tomorrow afternoon.","reply":["Tomorrow afternoon would suit me better.","明天下午更合适","改到明天下午吧"],"partner":["明天下午两点可以吗？","Two tomorrow afternoon?","Agree to two o'clock.","两点可以"],"second":["Two o'clock works.","两点可以","下午两点行"],"follow":["好，我去订会议室。","Okay, I will book the room.","Thank your colleague.","谢谢你订会议室"],"third":["Thank you for booking the room.","谢谢你订会议室","好的，麻烦你了"]}
+      {"id":"morning","goal":"Move the meeting to tomorrow morning.","reply":["Can we move it to tomorrow morning?","能改到明早吗","明天上午开会行吗","会议能改到明天上午吗"],"partner":["明早几点？","What time tomorrow morning?","Suggest nine o'clock.","九点吧"],"second":["Nine o'clock, shall we?","九点吧","明早九点","明天九点吧"],"follow":["好，我通知大家。","Okay, I will tell everyone.","Thank your colleague.","谢谢你的配合"],"third":["Thanks for your cooperation.","谢谢配合","辛苦你了","谢谢你的配合"]},
+      {"id":"afternoon","goal":"Move the meeting to tomorrow afternoon.","reply":["Tomorrow afternoon would suit me better.","明天下午更合适","改到明天下午吧","明天下午开会比较合适"],"partner":["明天下午两点可以吗？","Two tomorrow afternoon?","Agree to two o'clock.","两点可以"],"second":["Two o'clock works.","两点可以","下午两点行","下午两点可以"],"follow":["好，我去订会议室。","Okay, I will book the room.","Thank your colleague.","谢谢你订会议室"],"third":["Thank you for booking the room.","谢谢你订会议室","好的，麻烦你了","谢谢你帮忙订会议室"]}
     ],
-    "end": ["那就这么定了，我去通知大家。","Settled then; I will notify everyone.","Agree to the new arrangement.","好的，就这样",["Agreed.","好的，就这样","行，就这么定了"]]
+    "end": ["那就这么定了，我去通知大家。","Settled then; I will notify everyone.","Agree to the new arrangement.","好的，就这样",["Agreed.","好的，就这样","行，就这么定了","就按这个时间吧"]]
   },
   {
     "id": "interview-job",
@@ -92,10 +92,10 @@ const scenarios:readonly Scenario[]=[
     "description": "Introduce yourself and answer questions about experience.",
     "first": ["请先介绍一下你自己。","Please introduce yourself first.","Introduce yourself briefly.","我叫…，是…"],
     "branches": [
-      {"id":"student","goal":"Say you are a graduating student and describe your major.","reply":["I am a graduating student majoring in accounting.","我是一名应届毕业生，学会计的","快毕业了，专业是会计"],"partner":["你有实习经验吗？","Do you have internship experience?","Say you interned at a bank.","在银行实习过"],"second":["I interned at a bank last summer.","去年夏天在银行实习过","在银行实习了两个月"],"follow":["你周末可以上班吗？","Can you work at weekends?","Say yes, weekends are fine.","周末可以"],"third":["Yes, weekends are fine.","周末可以上班","可以，周末没问题"]},
-      {"id":"engineer","goal":"Say you are a software engineer and ask about hours.","reply":["I am a software engineer with three years' experience.","我做了三年软件工程师","是一名工程师"],"partner":["你能适应加班吗？","Can you cope with overtime?","Say occasional overtime is fine.","偶尔加班可以"],"second":["Occasional overtime is fine.","偶尔加班可以接受","能加班，没问题"],"follow":["这个岗位需要出差吗？","Does this post involve travel?","Ask about business trips.","需要出差吗"],"third":["Does the job require travel?","这个工作要出差吗","需要经常出差吗"]}
+      {"id":"student","goal":"Say you are a graduating student and describe your major.","reply":["I am a graduating student majoring in accounting.","我是一名应届毕业生，学会计的","快毕业了，专业是会计","我是应届毕业生，学的会计"],"partner":["你有实习经验吗？","Do you have internship experience?","Say you interned at a bank.","在银行实习过"],"second":["I interned at a bank last summer.","去年夏天在银行实习过","在银行实习了两个月","去年夏天我在银行实习"],"follow":["你周末可以上班吗？","Can you work at weekends?","Say yes, weekends are fine.","周末可以"],"third":["Yes, weekends are fine.","周末可以上班","可以，周末没问题","周末上班可以"]},
+      {"id":"engineer","goal":"Say you are a software engineer and ask about hours.","reply":["I am a software engineer with three years' experience.","我做了三年软件工程师","是一名工程师","我是软件工程师，有三年经验"],"partner":["你能适应加班吗？","Can you cope with overtime?","Say occasional overtime is fine.","偶尔加班可以"],"second":["Occasional overtime is fine.","偶尔加班可以接受","能加班，没问题","偶尔加班没问题"],"follow":["这个岗位需要出差吗？","Does this post involve travel?","Ask about business trips.","需要出差吗"],"third":["Does the job require travel?","这个工作要出差吗","需要经常出差吗","工作需要出差吗"]}
     ],
-    "end": ["谢谢你来面试，结果很快通知你。","Thanks for coming; we will notify you soon.","Thank the interviewer politely.","谢谢您的面试机会",["Thank you for the interview opportunity.","谢谢面试机会","感谢您的邀请"]]
+    "end": ["谢谢你来面试，结果很快通知你。","Thanks for coming; we will notify you soon.","Thank the interviewer politely.","谢谢您的面试机会",["Thank you for the interview opportunity.","谢谢面试机会","感谢您的邀请","谢谢您的面试机会"]]
   },
   {
     "id": "apartment-viewing",
@@ -103,10 +103,10 @@ const scenarios:readonly Scenario[]=[
     "description": "Ask about rent, noise and transport near a flat.",
     "first": ["您来看房？这套房今天上午刚收拾好。","Viewing the flat? It was cleaned this morning.","Ask about the monthly rent.","租金一个月多少"],
     "branches": [
-      {"id":"quiet","goal":"Ask if the flat is quiet and about neighbours.","reply":["Is it quiet here at night? What are the neighbours like?","晚上安静吗？邻居怎么样","这儿吵不吵"],"partner":["晚上很安静。邻居是上班族。","It is quiet at night. The neighbours are working people.","Ask if there is a lift.","有电梯吗"],"second":["Is there a lift?","有电梯吗","是几楼，有电梯吗"],"follow":["有电梯，六楼也不累。","There is a lift; the sixth floor is easy.","Say that sounds good.","听起来不错"],"third":["That sounds good.","听起来不错","挺好的"]},
-      {"id":"transport","goal":"Ask how far the station is and where buses stop.","reply":["How far is the subway station? Where is the bus stop?","地铁站有多远？公交站在哪儿","离车站近吗"],"partner":["走路十分钟到地铁站，公交站在小区门口。","Ten minutes on foot to the subway; the bus stop is at the gate.","Ask about water and heating fees.","水电费怎么算"],"second":["How are water and heating charged?","水电费怎么收","暖气费包括在租金里吗"],"follow":["租金里包括取暖费，不包括水电。","Heating is included; water and electricity are not.","Say you understand.","明白了"],"third":["Understood, thank you.","明白了，谢谢","好的，知道了"]}
+      {"id":"quiet","goal":"Ask if the flat is quiet and about neighbours.","reply":["Is it quiet here at night? What are the neighbours like?","晚上安静吗？邻居怎么样","这儿吵不吵","晚上吵吗？邻居怎么样"],"partner":["晚上很安静。邻居是上班族。","It is quiet at night. The neighbours are working people.","Ask if there is a lift.","有电梯吗"],"second":["Is there a lift?","有电梯吗","是几楼，有电梯吗","这栋楼有电梯吗"],"follow":["有电梯，六楼也不累。","There is a lift; the sixth floor is easy.","Say that sounds good.","听起来不错"],"third":["That sounds good.","听起来不错","挺好的","听起来很好"]},
+      {"id":"transport","goal":"Ask how far the station is and where buses stop.","reply":["How far is the subway station? Where is the bus stop?","地铁站有多远？公交站在哪儿","离车站近吗","到地铁站要走多久？公交站在哪儿"],"partner":["走路十分钟到地铁站，公交站在小区门口。","Ten minutes on foot to the subway; the bus stop is at the gate.","Ask about water and heating fees.","水电费怎么算"],"second":["How are water and heating charged?","水电费怎么收","暖气费包括在租金里吗","暖气费怎么算"],"follow":["租金里包括取暖费，不包括水电。","Heating is included; water and electricity are not.","Say you understand.","明白了"],"third":["Understood, thank you.","明白了，谢谢","好的，知道了","明白了，谢谢您"]}
     ],
-    "end": ["您考虑一下，有问题随时打电话。","Think it over and call any time with questions.","Thank the agent.","谢谢，再联系",["Thank you, in touch again.","谢谢，再联系","好的，再见"]]
+    "end": ["您考虑一下，有问题随时打电话。","Think it over and call any time with questions.","Thank the agent.","谢谢，再联系",["Thank you, in touch again.","谢谢，再联系","好的，再见","谢谢您，再联系"]]
   },
   {
     "id": "technical-help",
@@ -114,10 +114,10 @@ const scenarios:readonly Scenario[]=[
     "description": "Describe a computer problem and ask for support.",
     "first": ["您好，技术支持。您的电脑出什么问题了？","Hello, technical support. What is wrong with your computer?","Describe the problem.","电脑…"],
     "branches": [
-      {"id":"network","goal":"Say the internet keeps dropping and ask for a fix.","reply":["The internet keeps cutting out.","网络总断线","网一会儿就断了"],"partner":["您重启过路由器吗？","Have you restarted the router?","Say you restarted it this morning.","早上重启过了"],"second":["I restarted it this morning.","今天早上重启过","重启了，还是断"],"follow":["好的，我派人明天上午过去看看。","Okay, someone will come tomorrow morning.","Ask what time they will come.","明天几点来"],"third":["What time will they come tomorrow?","明天几点过来","上午还是下午"]},
-      {"id":"battery","goal":"Say the battery drains fast and ask about replacement.","reply":["The battery runs out very fast.","电池特别不耐用","电一下就没了"],"partner":["电脑用了几年了？","How old is the computer?","Say it is four years old.","用了四年了"],"second":["It has been used for four years.","用了四年","买了四年了"],"follow":["可能是电池老化了，可以更换。","It may be an ageing battery; it can be replaced.","Ask how much replacement costs.","换电池多少钱"],"third":["How much is a replacement battery?","换一块电池多少钱","更换要多少钱"]}
+      {"id":"network","goal":"Say the internet keeps dropping and ask for a fix.","reply":["The internet keeps cutting out.","网络总断线","网一会儿就断了","网络老是断"],"partner":["您重启过路由器吗？","Have you restarted the router?","Say you restarted it this morning.","早上重启过了"],"second":["I restarted it this morning.","今天早上重启过","重启了，还是断","今天早上已经重启过了"],"follow":["好的，我派人明天上午过去看看。","Okay, someone will come tomorrow morning.","Ask what time they will come.","明天几点来"],"third":["What time will they come tomorrow?","明天几点过来","上午还是下午","明天什么时间来"]},
+      {"id":"battery","goal":"Say the battery drains fast and ask about replacement.","reply":["The battery runs out very fast.","电池特别不耐用","电一下就没了","电池用不了多久"],"partner":["电脑用了几年了？","How old is the computer?","Say it is four years old.","用了四年了"],"second":["It has been used for four years.","用了四年","买了四年了","电脑用了四年了"],"follow":["可能是电池老化了，可以更换。","It may be an ageing battery; it can be replaced.","Ask how much replacement costs.","换电池多少钱"],"third":["How much is a replacement battery?","换一块电池多少钱","更换要多少钱","换电池要多少钱"]}
     ],
-    "end": ["我们会尽快处理，请您放心。","We will handle it promptly; do not worry.","Thank the support officer.","谢谢你的帮助",["Thank you for your help.","谢谢帮助","好的，谢谢"]]
+    "end": ["我们会尽快处理，请您放心。","We will handle it promptly; do not worry.","Thank the support officer.","谢谢你的帮助",["Thank you for your help.","谢谢帮助","好的，谢谢","谢谢你的帮助"]]
   },
   {
     "id": "airport-checkin",
@@ -279,7 +279,7 @@ const scenarios:readonly Scenario[]=[
     "description": "Talk about finishing work on time and asking for more time if needed.",
     "first": ["这个项目什么时候能完成？","When can this project be finished?","Say when you can finish.","我…能完成"],
     "branches": [
-      {"id":"today","goal":"Say you can finish today and ask about review.","reply":["I can finish it today.","今天能做完","下午就交"],"partner":["做完以后谁检查？","Who will check it afterwards?","Say the manager will check.","经理检查"],"second":["The manager will check it.","经理来检查","交经理看"],"follow":["好，交之前告诉我一声。","Good; tell me before you hand it in.","Say you will let them know.","交之前告诉你"],"third":["I will tell you before handing it in.","交之前告诉您","好的，会先说一声"]},
+      {"id":"today","goal":"Say you can finish today and ask about review.","reply":["I can finish it today.","今天能做完","下午就交"],"partner":["做完以后谁检查？","Who will check it afterwards?","Say the manager will check.","经理检查"],"second":["The manager will check it.","经理来检查","交经理看"],"follow":["好，你先做完，然后交之前告诉我一声。","Good; finish it first, then let me know before you hand it in.","Say you will let them know.","交之前告诉你"],"third":["I will tell you before handing it in.","交之前告诉您","好的，会先说一声"]},
       {"id":"tomorrow","goal":"Say you need until tomorrow and explain why.","reply":["I need until tomorrow; the data is not ready yet.","需要明天，数据还没齐","明天才能交完"],"partner":["数据什么时候能齐？","When will the data be complete?","Say it arrives this evening.","今晚能到齐"],"second":["It will arrive this evening.","今晚就齐了","数据今晚到"],"follow":["那明天上午交可以吗？","Then tomorrow morning is okay?","Agree to tomorrow morning.","明天上午交"],"third":["Tomorrow morning is fine.","明天上午交","行，明天交"]}
     ],
     "end": ["就按这个时间来，有变化告诉我。","Go with that timing; tell me of any change.","Agree to report changes.","好的，有变化告诉你",["Okay, I will report any change.","好的，有变化就说","行，会及时告诉"]]
@@ -356,7 +356,7 @@ const scenarios:readonly Scenario[]=[
     "description": "Change an outdoor plan because of rain or heat.",
     "first": ["明天天气预报有大雨，我们的计划要改吗？","Tomorrow’s forecast is heavy rain. Should we change our plan?","Suggest changing the plan.","改计划吧"],
     "branches": [
-      {"id":"indoors","goal":"Suggest moving indoors and ask about a place.","reply":["Let us move it indoors. Any good place?","改到室内吧，有什么地方合适","室内活动怎么样"],"partner":["图书馆有活动室，可以借。","The library has an activity room we can borrow.","Ask if Friday afternoon works.","周五下午行吗"],"second":["Is Friday afternoon okay?","周五下午可以吗","星期五下午呢"],"follow":["可以，我去借活动室。","Yes, I will borrow the room.","Thank your friend.","谢谢你借活动室"],"third":["Thanks for borrowing the room.","谢谢借活动室","好的，麻烦你了"]},
+      {"id":"indoors","goal":"Suggest moving indoors and ask about a place.","reply":["Let us move it indoors. Any good place?","改到室内吧，有什么地方合适","室内活动怎么样"],"partner":["如果下雨，我们就在室内活动。图书馆有活动室，可以借。","If it rains, we will do it indoors. The library has an activity room we can borrow.","Ask if Friday afternoon works.","周五下午行吗"],"second":["Is Friday afternoon okay?","周五下午可以吗","星期五下午呢"],"follow":["可以，我去借活动室。","Yes, I will borrow the room.","Thank your friend.","谢谢你借活动室"],"third":["Thanks for borrowing the room.","谢谢借活动室","好的，麻烦你了"]},
       {"id":"park","goal":"Say the park is closed in rain and propose a museum instead.","reply":["The park will be too wet. How about the museum?","公园太湿了，去博物馆怎么样","下雨公园去不了"],"partner":["博物馆明天也开门，挺好的。","The museum is open tomorrow too; good idea.","Ask what time to meet.","几点在那儿见"],"second":["What time shall we meet there?","几点见面比较好","在博物馆几点碰头"],"follow":["下午一点半吧。","Half past one in the afternoon.","Agree to meet then.","一点半见"],"third":["See you at half past one.","一点半见","好的，一点半见"]}
     ],
     "end": ["就这么定，记得带伞。","Settled then. Remember an umbrella.","Agree to bring an umbrella.","好的，带把伞",["Okay, I will bring an umbrella.","好，带伞去","记得带伞"]]

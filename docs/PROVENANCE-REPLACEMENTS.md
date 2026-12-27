@@ -62,7 +62,7 @@ suite.
 | `reading-practice.ts` | 6 source + 6 graded passages re-authored, ids preserved; `materialize`/`extraReading` tail preserved | 12 passages |
 | `immersive-reading.ts` | 8 stories, same ids, 4 lines each with pinyin/translations, 2 questions each | 8 stories |
 | `domain-dialogues.ts` | 39 scenarios, all scenario/branch ids and `domainMissions` `expected` maps preserved via the same builder pattern (`s.id+'-detail'`/`'-confirm'`); wording new | 39 scenarios × 2 branches |
-| `domain-reading.ts` | **Reduced set**: 16 passages (2 per topic × 8 topics) with ids `domain-<topic>-01/02`; questions new | Was 64 passages; reduction documented, not padded |
+| `domain-reading.ts` | 64 passages (8 per topic × 8 topics), ids `domain-<topic>-01..08`; questions new | Originally reduced to 16 in `f1deb77`, then restored to the full 64-passage set in the 2026-12-27 content-parity check — see [CONTENT-PARITY.md](CONTENT-PARITY.md) |
 
 Additionally, the demo pack (`examples/mandarin-demo.json`, already
 documented-synthetic) received polite-alternative answers (您好 / 谢谢您）
@@ -75,7 +75,7 @@ Verification performed before marking any record cleared:
    all 62 dialogues validate; **every** domain/extended/r47/foundation
    mission path completes through `DialogueRun` with the first authored
    form; preserved-ID assertions for scenarios/passages/dialogues/
-   objectives; reading set = 36 passages with well-formed questions.
+   objectives; reading set = 84 passages with well-formed questions (after the parity restoration to 64 domain passages).
 3. `readFile`-level residue scan: no TODO/placeholder text in new modules.
 4. Linguistic review checklist (`docs/LINGUISTIC-QA.md`; AI-assisted
    review, **not** independent human validation).

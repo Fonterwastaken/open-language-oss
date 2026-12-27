@@ -73,7 +73,7 @@
         "packages/learner-experience/src/domain-reading.ts"
       ],
       "quarantine": false,
-      "notes": "Domain reading passages (Hanzi/Pinyin/English lines) with comprehension questions. In-file comment calls them original draft microstories. Replaced with newly authored synthetic text (IDs/interfaces preserved where applicable); see docs/PROVENANCE-REPLACEMENTS.md."
+      "notes": "Domain reading passages (Hanzi/Pinyin/English lines) with comprehension questions. In-file comment calls them original draft microstories. Replaced with newly authored synthetic text (IDs/interfaces preserved where applicable); see docs/PROVENANCE-REPLACEMENTS.md. Coverage restored to the original 64 passages (8 per topic, IDs domain-<topic>-01..08) in the 2026-12-27 parity check; see docs/CONTENT-PARITY.md."
     },
     {
       "id": "prov-embedded-immersive-reading",
