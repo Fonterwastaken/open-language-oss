@@ -66,8 +66,13 @@ function inputsAvailable(task) {
 
 function dependencies(task) {
   const incomplete = (task.dependencies ?? []).filter(dep => byId.get(dep)?.status !== 'complete');
-  const expected = task.status === 'ready' ? incomplete.length === 0 && !(task.blockedBy ?? []).length : task.status === 'blocked' ? incomplete.length > 0 || (task.blockedBy ?? []).length > 0 : true;
-  return {ok: expected, incomplete, expected};
+  const satisfied = incomplete.length === 0 && (task.blockedBy ?? []).length === 0;
+  const honest = task.status === 'ready'
+    ? satisfied
+    : task.status === 'blocked'
+      ? incomplete.length > 0 || (task.blockedBy ?? []).length > 0
+      : true;
+  return {ok: satisfied, honest, incomplete, satisfied};
 }
 
 function verification(task) {
@@ -86,7 +91,7 @@ function inspectTask(task) {
   const criteria = {
     realProblem: problem.ok,
     inputsAvailable: inputs.ok,
-    dependenciesCorrect: deps.ok,
+    dependenciesSatisfied: deps.satisfied,
     boundedDeliverable: Boolean(task.expectedOutput) && acceptance.length >= 2 && acceptance.every(x => typeof x === 'string' && x.length >= 20),
     inspectableCriteria: acceptance.length >= 2 && acceptance.every(x => !/^improve|^better$|^todo/i.test(x.trim())),
     licensingExplicit: Boolean(task.license) && Boolean(task.provenanceRequirement),
@@ -106,11 +111,12 @@ function inspectTask(task) {
     problemEvidence: problem.evidence,
     inputsMissing: inputs.missing,
     incompleteDependencies: deps.incomplete,
+    statusHonest: deps.honest,
     verificationCommands: verify.commands,
     criteria,
     failures,
     qualityPass: failures.length === 0,
-    readyForExternal: task.status === 'ready' && failures.length === 0 && deps.ok
+    readyForExternal: task.status === 'ready' && failures.length === 0 && deps.satisfied
   };
 }
 
@@ -150,7 +156,7 @@ const result = {
   tasks: inventory,
   limitations: [
     'The audit is deterministic against task metadata and repository files; it cannot judge whether a linguistic claim is true.',
-    'A blocked task is correctly blocked, not a failure to be fixed by changing its status.',
+    'A blocked task fails the dependencies-satisfied criterion by design; it is not a failure to be fixed by changing its status.',
     'Recommended means suitable for a first external contributor, not guaranteed to be completed successfully.',
     'No task was promoted to ready in order to increase counts.'
   ]

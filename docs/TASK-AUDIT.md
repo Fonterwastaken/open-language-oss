@@ -7,18 +7,20 @@ Audit: `TASK-AUDIT-001` · task plan `TASKPLAN-001` · date 2026-12-27 · determ
 | Measure | Count |
 | --- | ---: |
 | Tasks audited | 45 |
-| Ready | 27 |
-| Blocked (left blocked) | 18 |
-| Quality pass | 45 |
+| Ready and passing all eight criteria | 27 |
 | Ready for external contributor | 27 |
+| Blocked (left blocked; fails dependency criterion by design) | 18 |
 | Recommended initial assignments | 10 |
 | Software engineer / linguistic / scientific / reviewer | 5 / 10 / 14 / 16 |
 
-No task was promoted from blocked to ready in order to increase the count.
-`27` ready tasks pass all eight checks; `18` remain blocked
-because their dependency or evidence requirement is genuinely unsatisfied.
+The 27 ready tasks pass all eight checks. The 18
+blocked tasks are **not** quality-pass: their dependency/blocker criterion is
+false because the dependency is genuinely unanswered. They remain blocked and
+are not launch assignments. No blocked task was promoted to inflate a count.
+
 The audit is a metadata and repository-file check, not a judgement that a
-linguistic claim is true.
+linguistic claim is true. A ready task can still end in a documented
+"not answered" or rejection result.
 
 ## Criteria applied
 
@@ -28,8 +30,8 @@ Every task was checked for:
    recorded corpus mismatch or expansion candidate batch exists.
 2. **Inputs available** — every local input path exists; external URLs are
    HTTPS and are not silently substituted.
-3. **Dependencies correct** — a ready task has no incomplete dependency; a
-   blocked task has one and stays blocked.
+3. **Dependencies satisfied** — all dependencies are complete and `blockedBy`
+   is empty. A blocked task deliberately fails this criterion.
 4. **Bounded deliverable** — an expected output and at least two substantive
    acceptance criteria.
 5. **Inspectable criteria** — criteria begin with an observable object, not
@@ -40,8 +42,9 @@ Every task was checked for:
 8. **Meaningful value** — a concrete program or repository decision is
    unblocked; no dashboard/leaderboard filler.
 
-Legend for the check column: problem, inputs, dependencies, bounded,
-inspectable, licence, verification, value.
+Legend for the check column: problem, inputs, dependencies satisfied, bounded,
+inspectable, licence, verification, value. A `✗` in the dependency column on a
+blocked row is the expected honest result, not a hidden failure.
 
 ## Full inventory
 
@@ -58,7 +61,7 @@ inspectable, licence, verification, value.
 | `TASK-RES-KO-02` | Scientific | P1 | ready | ✓✓✓✓✓✓✓✓ | research requirement RES-KO-02 |
 | `TASK-RES-PL-02` | Software | P1 | ready | ✓✓✓✓✓✓✓✓ | research requirement RES-PL-02 |
 | `TASK-CORPUS-ES-RECONCILE` | Scientific | P1 | ready | ✓✓✓✓✓✓✓✓ | 2 recorded graph/lemma mismatches |
-| `TASK-ASSIGN-ZH-01` | Scientific | P1 | blocked | ✓✓✓✓✓✓✓✓ | program assignment ASSIGN-ZH-01 |
+| `TASK-ASSIGN-ZH-01` | Scientific | P1 | blocked | ✓✓✗✓✓✓✓✓ | program assignment ASSIGN-ZH-01 |
 | `TASK-EXP-ES-COLLOCATION` | Reviewer | P1 | ready | ✓✓✓✓✓✓✓✓ | 3 collocation candidate(s) in EXPBATCH-ES-001 |
 | `TASK-EXP-ES-CONCEPT` | Reviewer | P1 | ready | ✓✓✓✓✓✓✓✓ | 5 concept candidate(s) in EXPBATCH-ES-001 |
 | `TASK-EXP-ES-LANGUAGE-SPECIFIC-CONCEPT` | Reviewer | P1 | ready | ✓✓✓✓✓✓✓✓ | 1 language-specific-concept candidate(s) in EXPBATCH-ES-001 |
@@ -75,23 +78,23 @@ inspectable, licence, verification, value.
 | `TASK-EXP-ZH-PROVENANCE` | Reviewer | P1 | ready | ✓✓✓✓✓✓✓✓ | 5 provenance candidate(s) in EXPBATCH-ZH-001 |
 | `TASK-EXP-ZH-REGISTER` | Reviewer | P1 | ready | ✓✓✓✓✓✓✓✓ | 2 register candidate(s) in EXPBATCH-ZH-001 |
 | `TASK-EXP-ZH-SLOT-CONSTRAINT` | Reviewer | P1 | ready | ✓✓✓✓✓✓✓✓ | 2 slot-constraint candidate(s) in EXPBATCH-ZH-001 |
-| `TASK-ASSIGN-ES-01` | Linguistic | P1 | blocked | ✓✓✓✓✓✓✓✓ | program assignment ASSIGN-ES-01 |
-| `TASK-ASSIGN-ZH-02` | Scientific | P2 | blocked | ✓✓✓✓✓✓✓✓ | program assignment ASSIGN-ZH-02 |
-| `TASK-ASSIGN-AR-01` | Scientific | P2 | blocked | ✓✓✓✓✓✓✓✓ | program assignment ASSIGN-AR-01 |
-| `TASK-ASSIGN-JA-01` | Linguistic | P2 | blocked | ✓✓✓✓✓✓✓✓ | program assignment ASSIGN-JA-01 |
-| `TASK-ASSIGN-KO-01` | Linguistic | P2 | blocked | ✓✓✓✓✓✓✓✓ | program assignment ASSIGN-KO-01 |
-| `TASK-ASSIGN-PL-01` | Linguistic | P2 | blocked | ✓✓✓✓✓✓✓✓ | program assignment ASSIGN-PL-01 |
-| `TASK-ASSIGN-ZH-03` | Linguistic | P2 | blocked | ✓✓✓✓✓✓✓✓ | program assignment ASSIGN-ZH-03 |
-| `TASK-ASSIGN-AR-02` | Software | P2 | blocked | ✓✓✓✓✓✓✓✓ | program assignment ASSIGN-AR-02 |
-| `TASK-ASSIGN-ES-02` | Scientific | P2 | blocked | ✓✓✓✓✓✓✓✓ | program assignment ASSIGN-ES-02 |
-| `TASK-ASSIGN-PL-02` | Software | P2 | blocked | ✓✓✓✓✓✓✓✓ | program assignment ASSIGN-PL-02 |
-| `TASK-ASSIGN-ES-03` | Scientific | P2 | blocked | ✓✓✓✓✓✓✓✓ | program assignment ASSIGN-ES-03 |
-| `TASK-RES-AR-01` | Scientific | P2 | blocked | ✓✓✓✓✓✓✓✓ | research requirement RES-AR-01 |
-| `TASK-RES-ES-02` | Scientific | P2 | blocked | ✓✓✓✓✓✓✓✓ | research requirement RES-ES-02 |
-| `TASK-RES-ZH-03` | Scientific | P2 | blocked | ✓✓✓✓✓✓✓✓ | research requirement RES-ZH-03 |
-| `TASK-ASSIGN-KO-02` | Scientific | P2 | blocked | ✓✓✓✓✓✓✓✓ | program assignment ASSIGN-KO-02 |
-| `TASK-ASSIGN-JA-02` | Linguistic | P2 | blocked | ✓✓✓✓✓✓✓✓ | program assignment ASSIGN-JA-02 |
-| `TASK-RES-ES-03` | Scientific | P2 | blocked | ✓✓✓✓✓✓✓✓ | research requirement RES-ES-03 |
+| `TASK-ASSIGN-ES-01` | Linguistic | P1 | blocked | ✓✓✗✓✓✓✓✓ | program assignment ASSIGN-ES-01 |
+| `TASK-ASSIGN-ZH-02` | Scientific | P2 | blocked | ✓✓✗✓✓✓✓✓ | program assignment ASSIGN-ZH-02 |
+| `TASK-ASSIGN-AR-01` | Scientific | P2 | blocked | ✓✓✗✓✓✓✓✓ | program assignment ASSIGN-AR-01 |
+| `TASK-ASSIGN-JA-01` | Linguistic | P2 | blocked | ✓✓✗✓✓✓✓✓ | program assignment ASSIGN-JA-01 |
+| `TASK-ASSIGN-KO-01` | Linguistic | P2 | blocked | ✓✓✗✓✓✓✓✓ | program assignment ASSIGN-KO-01 |
+| `TASK-ASSIGN-PL-01` | Linguistic | P2 | blocked | ✓✓✗✓✓✓✓✓ | program assignment ASSIGN-PL-01 |
+| `TASK-ASSIGN-ZH-03` | Linguistic | P2 | blocked | ✓✓✗✓✓✓✓✓ | program assignment ASSIGN-ZH-03 |
+| `TASK-ASSIGN-AR-02` | Software | P2 | blocked | ✓✓✗✓✓✓✓✓ | program assignment ASSIGN-AR-02 |
+| `TASK-ASSIGN-ES-02` | Scientific | P2 | blocked | ✓✓✗✓✓✓✓✓ | program assignment ASSIGN-ES-02 |
+| `TASK-ASSIGN-PL-02` | Software | P2 | blocked | ✓✓✗✓✓✓✓✓ | program assignment ASSIGN-PL-02 |
+| `TASK-ASSIGN-ES-03` | Scientific | P2 | blocked | ✓✓✗✓✓✓✓✓ | program assignment ASSIGN-ES-03 |
+| `TASK-RES-AR-01` | Scientific | P2 | blocked | ✓✓✗✓✓✓✓✓ | research requirement RES-AR-01 |
+| `TASK-RES-ES-02` | Scientific | P2 | blocked | ✓✓✗✓✓✓✓✓ | research requirement RES-ES-02 |
+| `TASK-RES-ZH-03` | Scientific | P2 | blocked | ✓✓✗✓✓✓✓✓ | research requirement RES-ZH-03 |
+| `TASK-ASSIGN-KO-02` | Scientific | P2 | blocked | ✓✓✗✓✓✓✓✓ | program assignment ASSIGN-KO-02 |
+| `TASK-ASSIGN-JA-02` | Linguistic | P2 | blocked | ✓✓✗✓✓✓✓✓ | program assignment ASSIGN-JA-02 |
+| `TASK-RES-ES-03` | Scientific | P2 | blocked | ✓✓✗✓✓✓✓✓ | research requirement RES-ES-03 |
 
 ## Ten recommended launch assignments
 
@@ -114,7 +117,7 @@ Full briefs, inputs, acceptance criteria and verification commands:
 ## Limitations
 
 - The audit is deterministic against task metadata and repository files; it cannot judge whether a linguistic claim is true.
-- A blocked task is correctly blocked, not a failure to be fixed by changing its status.
+- A blocked task fails the dependencies-satisfied criterion by design; it is not a failure to be fixed by changing its status.
 - Recommended means suitable for a first external contributor, not guaranteed to be completed successfully.
 - No task was promoted to ready in order to increase counts.
 

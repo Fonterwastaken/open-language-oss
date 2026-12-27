@@ -7,7 +7,7 @@
     "total": 45,
     "ready": 27,
     "blocked": 18,
-    "qualityPass": 45,
+    "qualityPass": 27,
     "readyForExternal": 27,
     "recommended": 10,
     "byRole": {
@@ -129,13 +129,14 @@
       "problemEvidence": "research requirement RES-ES-01",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -158,13 +159,14 @@
       "problemEvidence": "research requirement RES-ZH-01",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -187,13 +189,14 @@
       "problemEvidence": "research requirement RES-ZH-02",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -216,13 +219,14 @@
       "problemEvidence": "research requirement RES-AR-02",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -245,13 +249,14 @@
       "problemEvidence": "research requirement RES-JA-01",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -274,13 +279,14 @@
       "problemEvidence": "research requirement RES-KO-01",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -303,13 +309,14 @@
       "problemEvidence": "research requirement RES-PL-01",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -332,13 +339,14 @@
       "problemEvidence": "research requirement RES-JA-02",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -361,13 +369,14 @@
       "problemEvidence": "research requirement RES-KO-02",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -390,13 +399,14 @@
       "problemEvidence": "research requirement RES-PL-02",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -419,6 +429,7 @@
       "problemEvidence": "2 recorded graph/lemma mismatches",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/corpus-derive.mjs",
         "scripts/factory-cli.mjs"
@@ -426,7 +437,7 @@
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -451,21 +462,24 @@
       "incompleteDependencies": [
         "TASK-RES-ZH-01"
       ],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": false,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
         "verificationExecutable": true,
         "meaningfulValue": true
       },
-      "failures": [],
-      "qualityPass": true,
+      "failures": [
+        "dependenciesSatisfied"
+      ],
+      "qualityPass": false,
       "readyForExternal": false
     },
     {
@@ -480,13 +494,14 @@
       "problemEvidence": "3 collocation candidate(s) in EXPBATCH-ES-001",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/graph-expansion.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -509,13 +524,14 @@
       "problemEvidence": "5 concept candidate(s) in EXPBATCH-ES-001",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/graph-expansion.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -538,13 +554,14 @@
       "problemEvidence": "1 language-specific-concept candidate(s) in EXPBATCH-ES-001",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/graph-expansion.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -567,13 +584,14 @@
       "problemEvidence": "1 partial-equivalence candidate(s) in EXPBATCH-ES-001",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/graph-expansion.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -596,13 +614,14 @@
       "problemEvidence": "5 provenance candidate(s) in EXPBATCH-ES-001",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/graph-expansion.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -625,13 +644,14 @@
       "problemEvidence": "1 register candidate(s) in EXPBATCH-ES-001",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/graph-expansion.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -654,13 +674,14 @@
       "problemEvidence": "1 sense candidate(s) in EXPBATCH-ES-001",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/graph-expansion.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -683,13 +704,14 @@
       "problemEvidence": "2 slot-constraint candidate(s) in EXPBATCH-ES-001",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/graph-expansion.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -712,13 +734,14 @@
       "problemEvidence": "3 collocation candidate(s) in EXPBATCH-ZH-001",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/graph-expansion.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -741,13 +764,14 @@
       "problemEvidence": "3 concept candidate(s) in EXPBATCH-ZH-001",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/graph-expansion.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -770,13 +794,14 @@
       "problemEvidence": "1 language-specific-concept candidate(s) in EXPBATCH-ZH-001",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/graph-expansion.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -799,13 +824,14 @@
       "problemEvidence": "2 morphology candidate(s) in EXPBATCH-ZH-001",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/graph-expansion.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -828,13 +854,14 @@
       "problemEvidence": "1 polysemy candidate(s) in EXPBATCH-ZH-001",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/graph-expansion.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -857,13 +884,14 @@
       "problemEvidence": "5 provenance candidate(s) in EXPBATCH-ZH-001",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/graph-expansion.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -886,13 +914,14 @@
       "problemEvidence": "2 register candidate(s) in EXPBATCH-ZH-001",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/graph-expansion.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -915,13 +944,14 @@
       "problemEvidence": "2 slot-constraint candidate(s) in EXPBATCH-ZH-001",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/graph-expansion.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": true,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
@@ -946,21 +976,24 @@
       "incompleteDependencies": [
         "TASK-RES-ES-01"
       ],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": false,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
         "verificationExecutable": true,
         "meaningfulValue": true
       },
-      "failures": [],
-      "qualityPass": true,
+      "failures": [
+        "dependenciesSatisfied"
+      ],
+      "qualityPass": false,
       "readyForExternal": false
     },
     {
@@ -977,21 +1010,24 @@
       "incompleteDependencies": [
         "TASK-RES-ZH-02"
       ],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": false,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
         "verificationExecutable": true,
         "meaningfulValue": true
       },
-      "failures": [],
-      "qualityPass": true,
+      "failures": [
+        "dependenciesSatisfied"
+      ],
+      "qualityPass": false,
       "readyForExternal": false
     },
     {
@@ -1008,21 +1044,24 @@
       "incompleteDependencies": [
         "TASK-RES-AR-01"
       ],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": false,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
         "verificationExecutable": true,
         "meaningfulValue": true
       },
-      "failures": [],
-      "qualityPass": true,
+      "failures": [
+        "dependenciesSatisfied"
+      ],
+      "qualityPass": false,
       "readyForExternal": false
     },
     {
@@ -1039,21 +1078,24 @@
       "incompleteDependencies": [
         "TASK-RES-JA-01"
       ],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": false,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
         "verificationExecutable": true,
         "meaningfulValue": true
       },
-      "failures": [],
-      "qualityPass": true,
+      "failures": [
+        "dependenciesSatisfied"
+      ],
+      "qualityPass": false,
       "readyForExternal": false
     },
     {
@@ -1070,21 +1112,24 @@
       "incompleteDependencies": [
         "TASK-RES-KO-01"
       ],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": false,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
         "verificationExecutable": true,
         "meaningfulValue": true
       },
-      "failures": [],
-      "qualityPass": true,
+      "failures": [
+        "dependenciesSatisfied"
+      ],
+      "qualityPass": false,
       "readyForExternal": false
     },
     {
@@ -1101,21 +1146,24 @@
       "incompleteDependencies": [
         "TASK-RES-PL-01"
       ],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": false,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
         "verificationExecutable": true,
         "meaningfulValue": true
       },
-      "failures": [],
-      "qualityPass": true,
+      "failures": [
+        "dependenciesSatisfied"
+      ],
+      "qualityPass": false,
       "readyForExternal": false
     },
     {
@@ -1132,21 +1180,24 @@
       "incompleteDependencies": [
         "TASK-RES-ZH-03"
       ],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": false,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
         "verificationExecutable": true,
         "meaningfulValue": true
       },
-      "failures": [],
-      "qualityPass": true,
+      "failures": [
+        "dependenciesSatisfied"
+      ],
+      "qualityPass": false,
       "readyForExternal": false
     },
     {
@@ -1163,19 +1214,22 @@
       "incompleteDependencies": [
         "TASK-RES-AR-02"
       ],
+      "statusHonest": true,
       "verificationCommands": [],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": false,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
         "verificationExecutable": true,
         "meaningfulValue": true
       },
-      "failures": [],
-      "qualityPass": true,
+      "failures": [
+        "dependenciesSatisfied"
+      ],
+      "qualityPass": false,
       "readyForExternal": false
     },
     {
@@ -1192,21 +1246,24 @@
       "incompleteDependencies": [
         "TASK-RES-ES-01"
       ],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": false,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
         "verificationExecutable": true,
         "meaningfulValue": true
       },
-      "failures": [],
-      "qualityPass": true,
+      "failures": [
+        "dependenciesSatisfied"
+      ],
+      "qualityPass": false,
       "readyForExternal": false
     },
     {
@@ -1223,19 +1280,22 @@
       "incompleteDependencies": [
         "TASK-RES-PL-02"
       ],
+      "statusHonest": true,
       "verificationCommands": [],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": false,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
         "verificationExecutable": true,
         "meaningfulValue": true
       },
-      "failures": [],
-      "qualityPass": true,
+      "failures": [
+        "dependenciesSatisfied"
+      ],
+      "qualityPass": false,
       "readyForExternal": false
     },
     {
@@ -1252,21 +1312,24 @@
       "incompleteDependencies": [
         "TASK-RES-ES-02"
       ],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": false,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
         "verificationExecutable": true,
         "meaningfulValue": true
       },
-      "failures": [],
-      "qualityPass": true,
+      "failures": [
+        "dependenciesSatisfied"
+      ],
+      "qualityPass": false,
       "readyForExternal": false
     },
     {
@@ -1281,21 +1344,24 @@
       "problemEvidence": "research requirement RES-AR-01",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": false,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
         "verificationExecutable": true,
         "meaningfulValue": true
       },
-      "failures": [],
-      "qualityPass": true,
+      "failures": [
+        "dependenciesSatisfied"
+      ],
+      "qualityPass": false,
       "readyForExternal": false
     },
     {
@@ -1310,21 +1376,24 @@
       "problemEvidence": "research requirement RES-ES-02",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": false,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
         "verificationExecutable": true,
         "meaningfulValue": true
       },
-      "failures": [],
-      "qualityPass": true,
+      "failures": [
+        "dependenciesSatisfied"
+      ],
+      "qualityPass": false,
       "readyForExternal": false
     },
     {
@@ -1339,21 +1408,24 @@
       "problemEvidence": "research requirement RES-ZH-03",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": false,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
         "verificationExecutable": true,
         "meaningfulValue": true
       },
-      "failures": [],
-      "qualityPass": true,
+      "failures": [
+        "dependenciesSatisfied"
+      ],
+      "qualityPass": false,
       "readyForExternal": false
     },
     {
@@ -1370,21 +1442,24 @@
       "incompleteDependencies": [
         "TASK-RES-KO-02"
       ],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": false,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
         "verificationExecutable": true,
         "meaningfulValue": true
       },
-      "failures": [],
-      "qualityPass": true,
+      "failures": [
+        "dependenciesSatisfied"
+      ],
+      "qualityPass": false,
       "readyForExternal": false
     },
     {
@@ -1401,21 +1476,24 @@
       "incompleteDependencies": [
         "TASK-RES-JA-02"
       ],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": false,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
         "verificationExecutable": true,
         "meaningfulValue": true
       },
-      "failures": [],
-      "qualityPass": true,
+      "failures": [
+        "dependenciesSatisfied"
+      ],
+      "qualityPass": false,
       "readyForExternal": false
     },
     {
@@ -1430,27 +1508,30 @@
       "problemEvidence": "research requirement RES-ES-03",
       "inputsMissing": [],
       "incompleteDependencies": [],
+      "statusHonest": true,
       "verificationCommands": [
         "scripts/factory-cli.mjs"
       ],
       "criteria": {
         "realProblem": true,
         "inputsAvailable": true,
-        "dependenciesCorrect": true,
+        "dependenciesSatisfied": false,
         "boundedDeliverable": true,
         "inspectableCriteria": true,
         "licensingExplicit": true,
         "verificationExecutable": true,
         "meaningfulValue": true
       },
-      "failures": [],
-      "qualityPass": true,
+      "failures": [
+        "dependenciesSatisfied"
+      ],
+      "qualityPass": false,
       "readyForExternal": false
     }
   ],
   "limitations": [
     "The audit is deterministic against task metadata and repository files; it cannot judge whether a linguistic claim is true.",
-    "A blocked task is correctly blocked, not a failure to be fixed by changing its status.",
+    "A blocked task fails the dependencies-satisfied criterion by design; it is not a failure to be fixed by changing its status.",
     "Recommended means suitable for a first external contributor, not guaranteed to be completed successfully.",
     "No task was promoted to ready in order to increase counts."
   ]

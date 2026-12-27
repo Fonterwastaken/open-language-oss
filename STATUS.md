@@ -15,7 +15,7 @@ or public registration.
 | # | Deliverable | Status | Evidence / boundary |
 | --- | --- | --- | --- |
 | 1 | Fresh-contributor acceptance | **PASS (local)** | `scripts/accept-clean-checkout.mjs`; 11/11 steps from `git archive HEAD`, `npm ci`, 9s; [report](docs/PHASE4-ACCEPTANCE-REPORT.md); simulated local identities, not external people |
-| 2 | 45-task quality audit | **PASS** | `languages/task-audit.json`; 45 audited, 27 ready, 18 blocked, 45 quality-pass, 27 ready-for-external; [docs/TASK-AUDIT.md](docs/TASK-AUDIT.md); no task promoted |
+| 2 | 45-task quality audit | **PASS** | `languages/task-audit.json`; 45 audited, 27 ready, 18 blocked, 27 quality-pass, 27 ready-for-external; [docs/TASK-AUDIT.md](docs/TASK-AUDIT.md); no task promoted |
 | 3 | Ten launch assignments | **PASS** | [docs/PHASE4-TEN-ASSIGNMENTS.md](docs/PHASE4-TEN-ASSIGNMENTS.md); 2 software, 4 linguistic, 2 scientific, 2 reviewer; all ready and audited |
 | 4 | Adversarial contribution tests | **PASS (local)** | `tests/contributor-phase4.test.mjs`; 34/34 contributor tests; [report](docs/PHASE4-ADVERSARIAL-REPORT.md); 14 required scenarios mapped |
 | 5 | MCP launch package | **PASS (local/hosted separated)** | [docs/MCP-LAUNCH-PACKAGE.md](docs/MCP-LAUNCH-PACKAGE.md); exact configs, walkthrough, evidence, review, troubleshooting, credentials/rate limits/revocation, deployment handoff |
