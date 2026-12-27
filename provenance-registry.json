@@ -1,0 +1,363 @@
+{
+  "schemaVersion": 1,
+  "policy": {
+    "codeLicense": "Apache-2.0",
+    "contentLicense": "CC BY 4.0",
+    "description": "Machine-readable provenance registry for public educational materials and code. See docs/PROVENANCE.md. A record with redistributionStatus != allowed must not enter legally cleared release exports or public contributor assignments."
+  },
+  "records": [
+    {
+      "id": "prov-code-apache",
+      "sourceId": "src-open-language-code",
+      "sourceUrl": "LICENSE",
+      "authorOrRightsHolder": "Konrad Spyrka and Open Language contributors",
+      "license": "Apache-2.0",
+      "attributionRequirements": "Retain NOTICE/copyright attribution when redistributing code derivatives (Apache-2.0 section 4).",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "LICENSE (Apache-2.0 text); NOTICE; CONTENT-LICENSE.md scoping original software to Apache-2.0",
+      "verificationStatus": "verified-project-authored",
+      "appliesTo": [
+        "packages/**/*.ts",
+        "examples/demo.mjs",
+        "packages/sdk/**",
+        "packages/content-factory/**",
+        "apps/**"
+      ],
+      "quarantine": false,
+      "notes": "Project code only. Embedded educational text literals inside some learner-experience modules are NOT cleared by this record; they are covered by the unresolved embedded-text records below."
+    },
+    {
+      "id": "prov-web-ui-assets",
+      "sourceId": "src-open-language-web-ui-assets",
+      "sourceUrl": "apps/web/icon.svg",
+      "authorOrRightsHolder": "Konrad Spyrka and Open Language contributors",
+      "license": "Apache-2.0",
+      "attributionRequirements": "Retain NOTICE/copyright attribution when redistributing (Apache-2.0 section 4).",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Integrated from private production repo Fonterwastaken/open-language@2f559315 (commits 5ba0e9c, 718cc88, 08bc853); LICENSE (Apache-2.0)",
+      "verificationStatus": "verified-project-authored",
+      "appliesTo": [
+        "apps/web/icon.svg",
+        "apps/web/icon-192.png",
+        "apps/web/icon-512.png",
+        "apps/web/icon-maskable.png",
+        "apps/web/bamboo.svg",
+        "apps/web/landscape.svg",
+        "apps/landing/share.png"
+      ],
+      "quarantine": false,
+      "notes": "Production web app icons and decorative SVG illustrations integrated from Fonterwastaken/open-language."
+    },
+    {
+      "id": "prov-mandarin-demo-synthetic",
+      "sourceId": "src-mandarin-demo-synthetic",
+      "sourceUrl": "examples/mandarin-demo.json",
+      "authorOrRightsHolder": "Open Language contributors",
+      "license": "CC BY 4.0",
+      "attributionRequirements": "Attribute Open Language contributors, link https://creativecommons.org/licenses/by/4.0/ and indicate modifications.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "examples/mandarin-demo.json provenance {author: Open Language contributors, license: CC BY 4.0, reviewStatus: draft}; RELEASE-SCOPE.md describes a new synthetic demo pack; CONTENT-LICENSE.md",
+      "verificationStatus": "documented-synthetic",
+      "appliesTo": [
+        "examples/mandarin-demo.json"
+      ],
+      "quarantine": false,
+      "notes": "Synthetic demonstration pack created for this public snapshot. reviewStatus is draft: cleared for redistribution as documented CC BY 4.0 material, not independently/linguistically validated instruction."
+    },
+    {
+      "id": "prov-embedded-domain-dialogues",
+      "sourceId": "src-embedded-domain-dialogues-synthetic-replacement",
+      "sourceUrl": "packages/learner-experience/src/domain-dialogues.ts",
+      "authorOrRightsHolder": "Konrad Spyrka and Open Language contributors (asserted in NOTICE; unverified per-record)",
+      "license": "CC BY 4.0",
+      "attributionRequirements": "Attribute Open Language contributors, link https://creativecommons.org/licenses/by/4.0/ and indicate modifications.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Synthetic replacement authored 2026-12-27 for OSS release closure; creation process, per-module trace and residual-history exposure documented in docs/PROVENANCE-REPLACEMENTS.md; supersedes asserted (unverified) repo-level claim from snapshot 171eeef. Draft teaching material: not independently/linguistically validated.",
+      "verificationStatus": "documented-synthetic",
+      "appliesTo": [
+        "packages/learner-experience/src/domain-dialogues.ts"
+      ],
+      "quarantine": false,
+      "notes": "Domain dialogue scenarios/branches with Mandarin partner lines, English glosses and authored reply banks. In-file comment asserts independent authorship. Replaced with newly authored synthetic text (IDs/interfaces preserved where applicable); see docs/PROVENANCE-REPLACEMENTS.md."
+    },
+    {
+      "id": "prov-embedded-domain-reading",
+      "sourceId": "src-embedded-domain-reading-synthetic-replacement",
+      "sourceUrl": "packages/learner-experience/src/domain-reading.ts",
+      "authorOrRightsHolder": "Konrad Spyrka and Open Language contributors (asserted in NOTICE; unverified per-record)",
+      "license": "CC BY 4.0",
+      "attributionRequirements": "Attribute Open Language contributors, link https://creativecommons.org/licenses/by/4.0/ and indicate modifications.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Synthetic replacement authored 2026-12-27 for OSS release closure; creation process, per-module trace and residual-history exposure documented in docs/PROVENANCE-REPLACEMENTS.md; supersedes asserted (unverified) repo-level claim from snapshot 171eeef. Draft teaching material: not independently/linguistically validated.",
+      "verificationStatus": "documented-synthetic",
+      "appliesTo": [
+        "packages/learner-experience/src/domain-reading.ts"
+      ],
+      "quarantine": false,
+      "notes": "Domain reading passages (Hanzi/Pinyin/English lines) with comprehension questions. In-file comment calls them original draft microstories. Replaced with newly authored synthetic text (IDs/interfaces preserved where applicable); see docs/PROVENANCE-REPLACEMENTS.md. Coverage restored to the original 64 passages (8 per topic, IDs domain-<topic>-01..08) in the 2026-12-27 parity check; see docs/CONTENT-PARITY.md."
+    },
+    {
+      "id": "prov-embedded-immersive-reading",
+      "sourceId": "src-embedded-immersive-reading-synthetic-replacement",
+      "sourceUrl": "packages/learner-experience/src/immersive-reading.ts",
+      "authorOrRightsHolder": "Konrad Spyrka and Open Language contributors (asserted in NOTICE; unverified per-record)",
+      "license": "CC BY 4.0",
+      "attributionRequirements": "Attribute Open Language contributors, link https://creativecommons.org/licenses/by/4.0/ and indicate modifications.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Synthetic replacement authored 2026-12-27 for OSS release closure; creation process, per-module trace and residual-history exposure documented in docs/PROVENANCE-REPLACEMENTS.md; supersedes asserted (unverified) repo-level claim from snapshot 171eeef. Draft teaching material: not independently/linguistically validated.",
+      "verificationStatus": "documented-synthetic",
+      "appliesTo": [
+        "packages/learner-experience/src/immersive-reading.ts"
+      ],
+      "quarantine": false,
+      "notes": "Immersive reading passages (Hanzi/Pinyin/English lines) with comprehension questions. Replaced with newly authored synthetic text (IDs/interfaces preserved where applicable); see docs/PROVENANCE-REPLACEMENTS.md."
+    },
+    {
+      "id": "prov-embedded-dialogue",
+      "sourceId": "src-embedded-dialogue-synthetic-replacement",
+      "sourceUrl": "packages/learner-experience/src/dialogue.ts",
+      "authorOrRightsHolder": "Konrad Spyrka and Open Language contributors (asserted in NOTICE; unverified per-record)",
+      "license": "CC BY 4.0",
+      "attributionRequirements": "Attribute Open Language contributors, link https://creativecommons.org/licenses/by/4.0/ and indicate modifications.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Synthetic replacement authored 2026-12-27 for OSS release closure; creation process, per-module trace and residual-history exposure documented in docs/PROVENANCE-REPLACEMENTS.md; supersedes asserted (unverified) repo-level claim from snapshot 171eeef. Draft teaching material: not independently/linguistically validated.",
+      "verificationStatus": "documented-synthetic",
+      "appliesTo": [
+        "packages/learner-experience/src/dialogue.ts"
+      ],
+      "quarantine": false,
+      "notes": "Base dialogue graph literals (cafe/meet etc.: partner lines, hints and reply forms) plus imports of the other dialogue modules. Replaced with newly authored synthetic text (IDs/interfaces preserved where applicable); see docs/PROVENANCE-REPLACEMENTS.md."
+    },
+    {
+      "id": "prov-embedded-reading-practice",
+      "sourceId": "src-embedded-reading-practice-synthetic-replacement",
+      "sourceUrl": "packages/learner-experience/src/reading-practice.ts",
+      "authorOrRightsHolder": "Konrad Spyrka and Open Language contributors (asserted in NOTICE; unverified per-record)",
+      "license": "CC BY 4.0",
+      "attributionRequirements": "Attribute Open Language contributors, link https://creativecommons.org/licenses/by/4.0/ and indicate modifications.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Synthetic replacement authored 2026-12-27 for OSS release closure; creation process, per-module trace and residual-history exposure documented in docs/PROVENANCE-REPLACEMENTS.md; supersedes asserted (unverified) repo-level claim from snapshot 171eeef. Draft teaching material: not independently/linguistically validated.",
+      "verificationStatus": "documented-synthetic",
+      "appliesTo": [
+        "packages/learner-experience/src/reading-practice.ts"
+      ],
+      "quarantine": false,
+      "notes": "Embedded reading-passage literals assembled from taught sentences; in-file comment states glosses are draft teaching content. Replaced with newly authored synthetic text (IDs/interfaces preserved where applicable); see docs/PROVENANCE-REPLACEMENTS.md."
+    },
+    {
+      "id": "prov-embedded-extended-dialogues",
+      "sourceId": "src-embedded-extended-dialogues-synthetic-replacement",
+      "sourceUrl": "packages/learner-experience/src/extended-dialogues.ts",
+      "authorOrRightsHolder": "Konrad Spyrka and Open Language contributors (asserted in NOTICE; unverified per-record)",
+      "license": "CC BY 4.0",
+      "attributionRequirements": "Attribute Open Language contributors, link https://creativecommons.org/licenses/by/4.0/ and indicate modifications.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Synthetic replacement authored 2026-12-27 for OSS release closure; creation process, per-module trace and residual-history exposure documented in docs/PROVENANCE-REPLACEMENTS.md; supersedes asserted (unverified) repo-level claim from snapshot 171eeef. Draft teaching material: not independently/linguistically validated.",
+      "verificationStatus": "documented-synthetic",
+      "appliesTo": [
+        "packages/learner-experience/src/extended-dialogues.ts"
+      ],
+      "quarantine": false,
+      "notes": "Extended dialogue literals (hotel/station/meal/weekend etc.). Replaced with newly authored synthetic text (IDs/interfaces preserved where applicable); see docs/PROVENANCE-REPLACEMENTS.md."
+    },
+    {
+      "id": "prov-embedded-r47-dialogues",
+      "sourceId": "src-embedded-r47-dialogues-synthetic-replacement",
+      "sourceUrl": "packages/learner-experience/src/r47-dialogues.ts",
+      "authorOrRightsHolder": "Konrad Spyrka and Open Language contributors (asserted in NOTICE; unverified per-record)",
+      "license": "CC BY 4.0",
+      "attributionRequirements": "Attribute Open Language contributors, link https://creativecommons.org/licenses/by/4.0/ and indicate modifications.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Synthetic replacement authored 2026-12-27 for OSS release closure; creation process, per-module trace and residual-history exposure documented in docs/PROVENANCE-REPLACEMENTS.md; supersedes asserted (unverified) repo-level claim from snapshot 171eeef. Draft teaching material: not independently/linguistically validated.",
+      "verificationStatus": "documented-synthetic",
+      "appliesTo": [
+        "packages/learner-experience/src/r47-dialogues.ts"
+      ],
+      "quarantine": false,
+      "notes": "R47 dialogue literals; in-file comment notes new IDs with historical paths unchanged. Replaced with newly authored synthetic text (IDs/interfaces preserved where applicable); see docs/PROVENANCE-REPLACEMENTS.md."
+    },
+    {
+      "id": "prov-embedded-r47-foundations",
+      "sourceId": "src-embedded-r47-foundations-synthetic-replacement",
+      "sourceUrl": "packages/learner-experience/src/r47-foundations.ts",
+      "authorOrRightsHolder": "Konrad Spyrka and Open Language contributors (asserted in NOTICE; unverified per-record)",
+      "license": "CC BY 4.0",
+      "attributionRequirements": "Attribute Open Language contributors, link https://creativecommons.org/licenses/by/4.0/ and indicate modifications.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Synthetic replacement authored 2026-12-27 for OSS release closure; creation process, per-module trace and residual-history exposure documented in docs/PROVENANCE-REPLACEMENTS.md; supersedes asserted (unverified) repo-level claim from snapshot 171eeef. Draft teaching material: not independently/linguistically validated.",
+      "verificationStatus": "documented-synthetic",
+      "appliesTo": [
+        "packages/learner-experience/src/r47-foundations.ts"
+      ],
+      "quarantine": false,
+      "notes": "R47 foundation dialogue literals; in-file comment states practice drafts, not reviewed native-speaker material. Replaced with newly authored synthetic text (IDs/interfaces preserved where applicable); see docs/PROVENANCE-REPLACEMENTS.md."
+    },
+    {
+      "id": "prov-embedded-character-families",
+      "sourceId": "src-embedded-character-families-synthetic-replacement",
+      "sourceUrl": "packages/learner-experience/src/character-families.ts",
+      "authorOrRightsHolder": "Konrad Spyrka and Open Language contributors (asserted in NOTICE; unverified per-record)",
+      "license": "CC BY 4.0",
+      "attributionRequirements": "Attribute Open Language contributors, link https://creativecommons.org/licenses/by/4.0/ and indicate modifications.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Synthetic replacement authored 2026-12-27 for OSS release closure; creation process, per-module trace and residual-history exposure documented in docs/PROVENANCE-REPLACEMENTS.md; supersedes asserted (unverified) repo-level claim from snapshot 171eeef. Draft teaching material: not independently/linguistically validated.",
+      "verificationStatus": "documented-synthetic",
+      "appliesTo": [
+        "packages/learner-experience/src/character-families.ts"
+      ],
+      "quarantine": false,
+      "notes": "Character-family teaching notes (sound/shape families, example forms and glosses); in-file comment states draft teaching notes. Replaced with newly authored synthetic text (IDs/interfaces preserved where applicable); see docs/PROVENANCE-REPLACEMENTS.md."
+    },
+    {
+      "id": "prov-embedded-speaking",
+      "sourceId": "src-embedded-speaking-synthetic-replacement",
+      "sourceUrl": "packages/learner-experience/src/speaking.ts",
+      "authorOrRightsHolder": "Konrad Spyrka and Open Language contributors (asserted in NOTICE; unverified per-record)",
+      "license": "CC BY 4.0",
+      "attributionRequirements": "Attribute Open Language contributors, link https://creativecommons.org/licenses/by/4.0/ and indicate modifications.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Synthetic replacement authored 2026-12-27 for OSS release closure; creation process, per-module trace and residual-history exposure documented in docs/PROVENANCE-REPLACEMENTS.md; supersedes asserted (unverified) repo-level claim from snapshot 171eeef. Draft teaching material: not independently/linguistically validated.",
+      "verificationStatus": "documented-synthetic",
+      "appliesTo": [
+        "packages/learner-experience/src/speaking.ts"
+      ],
+      "quarantine": false,
+      "notes": "Speaking-practice task sets (cues, Hanzi references, Pinyin and keyword lists); in-file comment states practice drafts, not an independent exam or pronunciation corpus. Replaced with newly authored synthetic text (IDs/interfaces preserved where applicable); see docs/PROVENANCE-REPLACEMENTS.md."
+    },
+    {
+      "id": "prov-embedded-meaning-contrasts",
+      "sourceId": "src-embedded-meaning-contrasts-synthetic-replacement",
+      "sourceUrl": "packages/learner-experience/src/meaning-contrasts.ts",
+      "authorOrRightsHolder": "Konrad Spyrka and Open Language contributors (asserted in NOTICE; unverified per-record)",
+      "license": "CC BY 4.0",
+      "attributionRequirements": "Attribute Open Language contributors, link https://creativecommons.org/licenses/by/4.0/ and indicate modifications.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Synthetic replacement authored 2026-12-27 for OSS release closure; creation process, per-module trace and residual-history exposure documented in docs/PROVENANCE-REPLACEMENTS.md; supersedes asserted (unverified) repo-level claim from snapshot 171eeef. Draft teaching material: not independently/linguistically validated.",
+      "verificationStatus": "documented-synthetic",
+      "appliesTo": [
+        "packages/learner-experience/src/meaning-contrasts.ts"
+      ],
+      "quarantine": false,
+      "notes": "Meaning-contrast grammar notes and example sentences; in-file comment states draft contextual explanations. Replaced with newly authored synthetic text (IDs/interfaces preserved where applicable); see docs/PROVENANCE-REPLACEMENTS.md."
+    },
+    {
+      "id": "prov-embedded-conversation-repair",
+      "sourceId": "src-embedded-conversation-repair-synthetic-replacement",
+      "sourceUrl": "packages/learner-experience/src/conversation-repair.ts",
+      "authorOrRightsHolder": "Konrad Spyrka and Open Language contributors (asserted in NOTICE; unverified per-record)",
+      "license": "CC BY 4.0",
+      "attributionRequirements": "Attribute Open Language contributors, link https://creativecommons.org/licenses/by/4.0/ and indicate modifications.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Synthetic replacement authored 2026-12-27 for OSS release closure; creation process, per-module trace and residual-history exposure documented in docs/PROVENANCE-REPLACEMENTS.md; supersedes asserted (unverified) repo-level claim from snapshot 171eeef. Draft teaching material: not independently/linguistically validated.",
+      "verificationStatus": "documented-synthetic",
+      "appliesTo": [
+        "packages/learner-experience/src/conversation-repair.ts"
+      ],
+      "quarantine": false,
+      "notes": "Conversation-repair phrase banks (Hanzi repair requests and responses). Replaced with newly authored synthetic text (IDs/interfaces preserved where applicable); see docs/PROVENANCE-REPLACEMENTS.md."
+    },
+    {
+      "id": "prov-audio-reference-patterns",
+      "sourceId": "src-audio-reference-patterns",
+      "sourceUrl": "packages/learner-experience/src/audio.ts",
+      "authorOrRightsHolder": "Open Language contributors (code); referenced recordings retain their own creators' rights",
+      "license": "Apache-2.0 (code patterns); referenced recordings: source-specific CC BY / CC BY-SA variants or Apache-2.0 per audio.ts allowlist",
+      "attributionRequirements": "Per-asset attribution (creator, canonical licence URL, source URL, SHA-256) is mandatory for any future audio asset; these patterns validate metadata only and ship no recordings.",
+      "redistributionStatus": "prohibited",
+      "modificationStatus": "unresolved",
+      "evidenceReference": "packages/learner-experience/src/audio.ts usableOpenAudio/usablePracticeAudio gates (canonical licence URLs, pinned source URLs, SHA-256, CC BY/CC BY-SA/Apache-2.0 allowlist); no audio files are tracked in this repository",
+      "verificationStatus": "verified-third-party",
+      "appliesTo": [
+        "packages/learner-experience/src/audio.ts"
+      ],
+      "quarantine": true,
+      "notes": "Reference patterns for third-party sources (Wikimedia Commons, Audio-CMN, LinguaLibre, AISHELL-3 via pinned mirror, Tatoeba). No audio assets are included or cleared by this record; any asset needs its own per-asset provenance record before redistribution."
+    },
+    {
+      "id": "prov-sdk-example-fixture",
+      "sourceId": "core-sdk-example-cd1777b1ea2e",
+      "sourceUrl": "https://github.com/Fonterwastaken/open-language-core/blob/cd1777b1ea2e81a7db6680ebcbcf90803c850248/sdk/example.json",
+      "authorOrRightsHolder": "Open Language contributors (Core; the fixture's author field is preserved in the file)",
+      "license": "CC BY 4.0",
+      "attributionRequirements": "Attribute Open Language contributors, link https://creativecommons.org/licenses/by/4.0/ and indicate modifications.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Integrated 2026-12-27 from open-language-core@cd1777b1ea2e (sdk/example.json) during the monorepo migration (docs/MONOREPO-MIGRATION.md); Core docs/LICENSING-AUDIT.md describes it as an original trivial Spanish fixture. Packs scaffolded from it remain license 'PENDING', reviewStatus 'draft', publicationReady=false (packages/content-factory gate). Draft teaching material: not independently/linguistically validated.",
+      "verificationStatus": "documented-synthetic",
+      "appliesTo": [
+        "packages/sdk/example.json"
+      ],
+      "quarantine": false,
+      "notes": "Single-lexeme SDK scaffold input fixture (id/targetLanguage/script/form/gloss/author). Not a course pack and not a substitute for the private curriculum."
+    },
+    {
+      "id": "prov-language-fixtures-synthetic",
+      "sourceId": "src-language-intelligence-fixtures-2026-12-27",
+      "sourceUrl": "languages/programs.json",
+      "authorOrRightsHolder": "Open Language contributors",
+      "license": "CC0-1.0 (synthetic fixtures)",
+      "attributionRequirements": "No attribution is required by CC0; retain the repository NOTICE and this registry for transparency.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Synthetic fixtures authored 2026-12-27 for the language-intelligence phase: languages/**, corpora/**, languages/lab-snapshot.json, apps/lab-explorer/snapshot.json. Each file carries synthetic provenance and limitations; see STATUS.md and RELEASE-SCOPE.md.",
+      "verificationStatus": "documented-synthetic",
+      "appliesTo": [
+        "languages/**",
+        "apps/lab-explorer/snapshot.json",
+        "corpora/es-synthetic.json",
+        "corpora/zh-synthetic.json"
+      ],
+      "quarantine": false,
+      "notes": "Synthetic language graphs, specs, competencies, objectives, demo pack, task registry and corpus counts. Not courses, not real corpus data and not learner evidence. The generated Lab snapshot is read-only and contains no learner data. Excludes corpora/derived/**, which has its own CC BY-SA 4.0 record."
+    },
+    {
+      "id": "prov-science-fixtures-synthetic",
+      "sourceId": "src-science-fixtures-synthetic",
+      "sourceUrl": "science/fixtures/mandarin-diagnostics-demo.json",
+      "authorOrRightsHolder": "Open Language contributors",
+      "license": "CC BY 4.0",
+      "attributionRequirements": "Attribute Open Language contributors, link https://creativecommons.org/licenses/by/4.0/ and indicate modifications.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Phase-1 synthetic scientific fixtures; individual provenance and limitations are recorded in science/fixtures/*.json and science/README.md.",
+      "verificationStatus": "documented-synthetic",
+      "appliesTo": [
+        "science/fixtures/**"
+      ],
+      "quarantine": false,
+      "notes": "Synthetic diagnostic and transfer fixtures. Draft, not independently validated instruction or human evidence."
+    },
+    {
+      "id": "prov-ud-es-gsd-derived",
+      "sourceId": "src-ud-es-gsd-derived",
+      "sourceUrl": "https://github.com/UniversalDependencies/UD_Spanish-GSD",
+      "authorOrRightsHolder": "Universal Dependencies Spanish-GSD contributors (AnCora-derived); aggregate derivation by Open Language contributors",
+      "license": "CC BY-SA 4.0",
+      "attributionRequirements": "Attribute Universal Dependencies Spanish-GSD and Open Language contributors, link to https://creativecommons.org/licenses/by-sa/4.0/, indicate modifications, and distribute adaptations under CC BY-SA 4.0.",
+      "redistributionStatus": "allowed",
+      "modificationStatus": "allowed",
+      "evidenceReference": "Source LICENSE.txt contains Attribution-ShareAlike 4.0 International; corpora/derived/ud-es-gsd.json records commit 1b694f5c6bbeed3b130c6eeae75d70836a360832, v2.18, input SHA-256 hashes and derivation command; scripts/corpus-derive.mjs verifies the licence before deriving.",
+      "verificationStatus": "verified-third-party",
+      "appliesTo": [
+        "corpora/derived/ud-es-gsd.json"
+      ],
+      "quarantine": false,
+      "notes": "Aggregate statistics only; no raw sentences or token sequences. Raw .conllu files are not committed and are fetched/cloned outside Git. Share-alike applies to this derivation."
+    }
+  ]
+}

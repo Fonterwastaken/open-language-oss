@@ -1,0 +1,62 @@
+{
+  "version": "R44-v1",
+  "status": "draft-not-preregistered; zero recruited participants; documentary gate verification required",
+  "population": "Adults 18+, English-literate Mandarin beginners; baseline before randomization",
+  "arms": [
+    "open-language",
+    "hellochinese",
+    "duolingo",
+    "srs-context"
+  ],
+  "pilotN": 48,
+  "blockSize": 16,
+  "forms": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "trainingDays": 14,
+  "dailyMinutes": 15,
+  "visits": [
+    {
+      "day": 0,
+      "kind": "baseline"
+    },
+    {
+      "day": 14,
+      "kind": "immediate"
+    },
+    {
+      "day": 21,
+      "kind": "primary"
+    },
+    {
+      "day": 44,
+      "kind": "followup"
+    }
+  ],
+  "primary": "Day-21 independent written recall and novel productive transfer, equally weighted 0–100; baseline and delayed form adjusted",
+  "secondary": [
+    "day-14 and day-44 independent scores",
+    "reviewed novel listening",
+    "task completion",
+    "actual training minutes",
+    "descriptive gain/hour",
+    "attrition",
+    "first-task time and accessibility"
+  ],
+  "time": "Same supervised timing for every arm: count instructions, failures, feedback, all study modalities, not test time or breaks. Record actual intervals, no double count. Log outside study exposure and deviations; do not silently exclude nonadherent participants.",
+  "srsControl": "Fixed shared beginner objectives; spaced retrieval + authored context tasks; freeze implementation and version before recruitment",
+  "assessment": "Private independently authored four matched forms; two blind ratings per item, third adjudicator if disagreement; no public reserve drafts; no repeated contexts, no leaked prompts; native reviewers and licensed speaker-disjoint audio required Minimum each form: 12 written, 12 transfer, 8 listening; 128 items total. Capture and score all baseline visits before revealing treatment; private randomized opaque response packets, no arm/visit/identity; response-linked two-rater scoring. Exact authoring blueprint: four objective domains (social-identity, everyday-needs, navigation-services, time-routines), each with 3 written, 3 transfer, 2 listening tasks per form. Coordinator must verify exposure and objective alignment for all four arms before freezing.",
+  "analysis": "Complete-case ANCOVA with baseline and delayed-form fixed effects, HC3 approximate Bonferroni familywise intervals; all-assigned missing outcome bounds. Feasibility only; powered confirmatory analysis and preregistration before superiority claim. R44 derives outcomes from sealed ratings, keeps all assigned baselines, reports modality-specific secondary scores and pooled inter-rater agreement; deviations reported without post-hoc exclusion.",
+  "gates": [
+    "external review and form equivalence pilot",
+    "consent and data retention policy",
+    "freeze app versions, SRS control and assessment commitment",
+    "recruit adults only and pre-register study",
+    "independent scoring, attrition and time documentation",
+    "confirmatory sample size based on variance and prespecified effect"
+  ],
+  "notes": "48 is feasibility not powered proof. All comparisons use 210 planned minutes, equal objectives and device constraints. No 2x claim without appropriate independently scored confirmatory data."
+}

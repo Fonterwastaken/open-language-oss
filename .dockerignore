@@ -1,0 +1,9 @@
+node_modules
+.git
+var
+*.pem
+work
+
+public-beta
+private-study
+**/__pycache__

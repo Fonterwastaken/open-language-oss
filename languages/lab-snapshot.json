@@ -1,0 +1,137 @@
+{
+  "schemaVersion": 1,
+  "dataVersion": "2026-12-27.lab.1",
+  "readOnly": true,
+  "synthetic": true,
+  "noLearnerData": true,
+  "generatedFrom": [
+    "corpora/es-synthetic.json",
+    "languages/es/competencies.json",
+    "languages/es/graph.json",
+    "languages/es/objectives.json",
+    "languages/es/pack.json",
+    "languages/es/program.json",
+    "languages/es/spec.json"
+  ],
+  "programs": [
+    {
+      "id": "PROG-LANG-ES-01",
+      "language": "es-ES",
+      "status": "in-progress",
+      "qualityStatus": "structural-only",
+      "graphCoverage": {
+        "concepts": 6,
+        "realizedConcepts": 6,
+        "units": 4,
+        "unitsWithSenses": 4,
+        "constructions": 3,
+        "constructionsWithCompetency": 3,
+        "constructionsWithCounterexamples": 3,
+        "mappings": 6,
+        "transliteratedUnits": 4,
+        "pronunciationRecords": 4
+      },
+      "competencies": 6,
+      "objectives": 6,
+      "assessments": 3,
+      "gaps": 3,
+      "limitations": [
+        "Synthetic demonstration, not a Spanish course.",
+        "No human learner evidence.",
+        "Assessment items are held out from practice but not empirically validated.",
+        "Listening and transfer competencies are not deliverable yet."
+      ]
+    }
+  ],
+  "gaps": [
+    {
+      "id": "CGAP-ASSESS-ES-COMP-LISTEN-GREETING",
+      "kind": "competency-without-assessment",
+      "severity": "high",
+      "description": "Competency ES-COMP-LISTEN-GREETING has no objective with an independent assessment",
+      "nodeIds": [
+        "ES-COMP-LISTEN-GREETING"
+      ],
+      "suggestedCapability": "assessment design"
+    },
+    {
+      "id": "CGAP-ASSESS-ES-COMP-REQUEST-PRODUCE",
+      "kind": "competency-without-assessment",
+      "severity": "high",
+      "description": "Competency ES-COMP-REQUEST-PRODUCE has no objective with an independent assessment",
+      "nodeIds": [
+        "ES-COMP-REQUEST-PRODUCE"
+      ],
+      "suggestedCapability": "assessment design"
+    },
+    {
+      "id": "CGAP-ASSESS-ES-COMP-TRANSFER-REQUEST",
+      "kind": "competency-without-assessment",
+      "severity": "high",
+      "description": "Competency ES-COMP-TRANSFER-REQUEST has no objective with an independent assessment",
+      "nodeIds": [
+        "ES-COMP-TRANSFER-REQUEST"
+      ],
+      "suggestedCapability": "assessment design"
+    }
+  ],
+  "tasks": {
+    "total": 12,
+    "byStatus": {
+      "total": 12,
+      "proposed": 12,
+      "approved": 0,
+      "available": 0,
+      "leased": 0,
+      "review": 0,
+      "accepted": 0,
+      "rejected": 0,
+      "blocked": 0
+    },
+    "byKind": {
+      "linguistic-verification": 3,
+      "competency-mapping": 3,
+      "assessment-authoring": 3,
+      "independent-review": 3
+    }
+  },
+  "corpora": [
+    {
+      "corpusId": "es-ES-SYNTH-01",
+      "version": "1.0.0",
+      "language": "es-ES",
+      "kind": "synthetic",
+      "license": "CC0-1.0 (synthetic fixture)",
+      "rightsStatus": "synthetic",
+      "sampleSize": 10000,
+      "sampleUnit": "tokens",
+      "statistics": 7,
+      "publishable": true,
+      "limitations": [
+        "Synthetic counts are not estimates of any real corpus.",
+        "One sample size and one normalization; no confidence intervals.",
+        "Coverage is not difficulty, communicative importance or mastery."
+      ]
+    }
+  ],
+  "verification": {
+    "levels": [
+      "L0 structural",
+      "L1 linguistic",
+      "L2 pedagogical",
+      "L3 independent assessment",
+      "L4 human learner evidence"
+    ],
+    "statuses": {
+      "structural-only": 1
+    },
+    "note": "Counts describe recorded program status, not independent verification. L4 evidence is absent unless a program says otherwise."
+  },
+  "activity": [],
+  "limitations": [
+    "Read-only research snapshot; no learner data or private contributor records.",
+    "Programs, gaps and corpus statistics come from synthetic repository fixtures.",
+    "Empty activity means no recorded activity, not hidden activity.",
+    "Synthetic repository fixture; no learner or contributor activity."
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "PROG-LANG-ES-01",
+  "title": "Spanish language intelligence vertical slice",
+  "language": "es-ES",
+  "version": "0.1.0",
+  "status": "in-progress",
+  "specPath": "languages/es/spec.json",
+  "graphPath": "languages/es/graph.json",
+  "competencyGraphPath": "languages/es/competencies.json",
+  "objectivesPath": "languages/es/objectives.json",
+  "packPath": "languages/es/pack.json",
+  "corpusPaths": [
+    "corpora/es-synthetic.json"
+  ],
+  "assessmentIds": [
+    "ASSESS-ES-GREET-01",
+    "ASSESS-ES-THANKS-01",
+    "ASSESS-ES-REQUEST-01"
+  ],
+  "conversationIds": [],
+  "audioRefs": [],
+  "contributorProgramId": "PROG-LANG-ES-01",
+  "qualityStatus": "structural-only",
+  "provenance": {
+    "author": "Open Language synthetic fixtures",
+    "license": "CC0-1.0 (synthetic fixture)",
+    "reviewStatus": "synthetic",
+    "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+    "limitations": [
+      "Not independently reviewed",
+      "No learner data"
+    ]
+  },
+  "limitations": [
+    "Synthetic demonstration, not a Spanish course.",
+    "No human learner evidence.",
+    "Assessment items are held out from practice but not empirically validated.",
+    "Listening and transfer competencies are not deliverable yet."
+  ]
+}

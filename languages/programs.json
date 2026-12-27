@@ -1,0 +1,1389 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-27",
+  "programs": [
+    {
+      "schemaVersion": 1,
+      "id": "PROG-LANG-ES-01",
+      "title": "Spanish language intelligence vertical slice",
+      "language": "es-ES",
+      "kind": "language",
+      "status": "in-progress",
+      "qualityStatus": "structural-only",
+      "primaryLearnerFacing": false,
+      "artifacts": {
+        "program": "languages/es/program.json",
+        "spec": "languages/es/spec.json",
+        "graph": "languages/es/graph.json",
+        "competencyGraph": "languages/es/competencies.json",
+        "objectives": "languages/es/objectives.json",
+        "pack": "languages/es/pack.json",
+        "corpora": [
+          "corpora/es-synthetic.json",
+          "corpora/derived/ud-es-gsd.json"
+        ],
+        "derivations": [
+          "corpora/derived/ud-es-gsd.json"
+        ]
+      },
+      "researchRequirements": [
+        {
+          "id": "RES-ES-01",
+          "question": "Which Spanish senses and constructions should be represented first for a travel/service communicative goal?",
+          "purpose": "Orient semantic and construction coverage without assuming an English pivot.",
+          "evidenceNeeded": [
+            "Independent linguistic review",
+            "Corpus/lexicographic source with licence",
+            "Counterexamples and register notes"
+          ],
+          "status": "in-progress",
+          "priority": "P0"
+        },
+        {
+          "id": "RES-ES-02",
+          "question": "How well do held-out assessment items measure transfer rather than practice-string recall?",
+          "purpose": "Test the assessment boundary before any mastery claim.",
+          "evidenceNeeded": [
+            "Pilot with human learners",
+            "Delayed post-test",
+            "Independent scoring rubric"
+          ],
+          "status": "blocked",
+          "priority": "P0"
+        },
+        {
+          "id": "RES-ES-03",
+          "question": "What pronunciation and listening evidence can be supported without treating ASR as a grade?",
+          "purpose": "Define audio and human-review requirements.",
+          "evidenceNeeded": [
+            "Reviewed recordings",
+            "Speaker metadata and consent",
+            "Acoustic or human rating protocol"
+          ],
+          "status": "blocked",
+          "priority": "P1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "src-fixture-es",
+          "title": "Open Language synthetic fixture",
+          "url": "languages/es/",
+          "kind": "fixture",
+          "version": "2026-12-27",
+          "license": "CC0-1.0 (synthetic fixture)",
+          "rightsStatus": "synthetic",
+          "redistribution": "allowed",
+          "derivedStatistics": "allowed",
+          "quality": [
+            "Hand-authored; not independently reviewed"
+          ],
+          "coverage": [
+            "es"
+          ],
+          "biases": [
+            "Fixture bias: designed around the selected examples"
+          ],
+          "notes": [
+            "Synthetic; not a corpus and not a course"
+          ]
+        },
+        {
+          "id": "src-ud-es-gsd",
+          "title": "Universal Dependencies Spanish-GSD",
+          "url": "https://github.com/UniversalDependencies/UD_Spanish-GSD",
+          "kind": "treebank",
+          "version": "commit 1b694f5c6bbeed3b130c6eeae75d70836a360832",
+          "license": "CC BY-SA 4.0",
+          "rightsStatus": "cleared",
+          "redistribution": "allowed",
+          "derivedStatistics": "allowed",
+          "quality": [
+            "Reviewed UD annotation; automatic morphology components noted in README"
+          ],
+          "coverage": [
+            "es",
+            "written",
+            "newspaper/encyclopedic genres"
+          ],
+          "biases": [
+            "Genre and annotation biases; not spoken; not a learner corpus"
+          ],
+          "notes": [
+            "Derived aggregate statistics only; source treebank kept outside Git; attribution and share-alike required"
+          ]
+        }
+      ],
+      "coverage": {
+        "semantic": {
+          "status": "partial",
+          "evidence": [
+            "languages/es/graph.json"
+          ],
+          "notes": [
+            "Six synthetic concepts; no independent review"
+          ]
+        },
+        "construction": {
+          "status": "partial",
+          "evidence": [
+            "languages/es/graph.json"
+          ],
+          "notes": [
+            "Three synthetic constructions; no productivity study"
+          ]
+        },
+        "phonological": {
+          "status": "partial",
+          "evidence": [
+            "languages/es/spec.json"
+          ],
+          "notes": [
+            "Illustrative inventory; regional variation under-specified"
+          ]
+        },
+        "morphological": {
+          "status": "partial",
+          "evidence": [
+            "languages/es/spec.json"
+          ],
+          "notes": [
+            "Fusional categories named; no paradigm model"
+          ]
+        },
+        "syntactic": {
+          "status": "partial",
+          "evidence": [
+            "languages/es/spec.json"
+          ],
+          "notes": [
+            "SVO described as tendency; no treebank-derived syntax yet"
+          ]
+        },
+        "competency": {
+          "status": "partial",
+          "evidence": [
+            "languages/es/competencies.json",
+            "languages/es/objectives.json"
+          ],
+          "notes": [
+            "Design hypotheses; six competencies"
+          ]
+        },
+        "assessment": {
+          "status": "partial",
+          "evidence": [
+            "languages/es/pack.json"
+          ],
+          "notes": [
+            "Three held-out items; no predictive validity"
+          ]
+        },
+        "audio": {
+          "status": "blocked",
+          "evidence": [
+            "languages/es/spec.json"
+          ],
+          "notes": [
+            "No reviewed audio assets"
+          ]
+        },
+        "corpus": {
+          "status": "partial",
+          "evidence": [
+            "corpora/es-synthetic.json",
+            "corpora/derived/ud-es-gsd.json"
+          ],
+          "notes": [
+            "Synthetic counts plus a rights-cleared derived UD analysis; no spoken corpus"
+          ]
+        }
+      },
+      "audioRequirements": [
+        "Reviewed human recordings",
+        "Speaker variety and consent recorded",
+        "No synthetic audio counted as pronunciation evidence"
+      ],
+      "verification": {
+        "l0": "synthetic",
+        "l1": "none",
+        "l2": "candidate",
+        "l3": "synthetic",
+        "l4": "none",
+        "notes": [
+          "Structural validation passes",
+          "No independent linguistic review or human learner evidence"
+        ]
+      },
+      "dependencies": [],
+      "nextAssignments": [
+        {
+          "id": "ASSIGN-ES-01",
+          "title": "Independently review the Spanish graph and construction counterexamples",
+          "kind": "linguistic-review",
+          "rationale": "L1 review is the next blocker for the cross-language program.",
+          "priority": "P0",
+          "dependsOn": [
+            "RES-ES-01"
+          ],
+          "capabilities": [
+            "Spanish linguistics"
+          ],
+          "expectedOutput": "Reviewed graph with source-backed corrections and limitations",
+          "evidenceNeeded": [
+            "Linguistic source",
+            "Counterexamples"
+          ],
+          "status": "ready"
+        },
+        {
+          "id": "ASSIGN-ES-02",
+          "title": "Validate derived UD Spanish statistics and map observed lemmas to graph units",
+          "kind": "corpus-analysis",
+          "rationale": "The rights-cleared analysis exists but has not been linguistically reviewed.",
+          "priority": "P1",
+          "dependsOn": [
+            "RES-ES-01"
+          ],
+          "capabilities": [
+            "Corpus analysis",
+            "UD"
+          ],
+          "expectedOutput": "Reviewed derivation note and updated coverage",
+          "evidenceNeeded": [
+            "Commit and licence record",
+            "Mapping rationale"
+          ],
+          "status": "ready"
+        },
+        {
+          "id": "ASSIGN-ES-03",
+          "title": "Design a delayed transfer assessment for polite requests",
+          "kind": "assessment-design",
+          "rationale": "Held-out items exist but do not test delayed transfer.",
+          "priority": "P1",
+          "dependsOn": [
+            "RES-ES-02"
+          ],
+          "capabilities": [
+            "Assessment design",
+            "Spanish"
+          ],
+          "expectedOutput": "Bounded assessment proposal with rubric",
+          "evidenceNeeded": [
+            "Leakage audit",
+            "Delayed/transfer rationale"
+          ],
+          "status": "ready"
+        }
+      ],
+      "limitations": [
+        "Synthetic demo pack is not a course.",
+        "No human learner evidence.",
+        "Listening, production and transfer competencies are incomplete."
+      ],
+      "provenance": {
+        "author": "Open Language contributors",
+        "license": "CC0-1.0 (synthetic fixtures)",
+        "reviewStatus": "synthetic",
+        "limitations": [
+          "Registry is a planning artifact, not learner evidence."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "PROG-LANG-ZH-01",
+      "title": "Mandarin primary learner-facing program (demo scope)",
+      "language": "zh-CN",
+      "kind": "language",
+      "status": "in-progress",
+      "qualityStatus": "structural-only",
+      "primaryLearnerFacing": true,
+      "artifacts": {
+        "spec": "languages/zh/spec.json",
+        "graph": "languages/zh/graph.json",
+        "pack": "examples/mandarin-demo.json",
+        "corpora": [
+          "corpora/zh-synthetic.json"
+        ]
+      },
+      "researchRequirements": [
+        {
+          "id": "RES-ZH-01",
+          "question": "Which characters, tones and constructions are required for the first communicative goals?",
+          "purpose": "Keep the primary learner-facing program bounded and evidence-led.",
+          "evidenceNeeded": [
+            "Reviewed character/tone data",
+            "Construction examples",
+            "Learner task analysis"
+          ],
+          "status": "open",
+          "priority": "P0"
+        },
+        {
+          "id": "RES-ZH-02",
+          "question": "How should Mandarin word segmentation and tone sandhi be represented for coverage statistics?",
+          "purpose": "Prevent whitespace and Latin assumptions from corrupting counts.",
+          "evidenceNeeded": [
+            "Reviewed segmenter comparison",
+            "Tone sandhi source",
+            "Held-out segmentation test"
+          ],
+          "status": "open",
+          "priority": "P0"
+        },
+        {
+          "id": "RES-ZH-03",
+          "question": "What listening and pronunciation evidence is feasible without ASR grading?",
+          "purpose": "Define the audio path before expanding the learner experience.",
+          "evidenceNeeded": [
+            "Reviewed recordings",
+            "Human rating protocol",
+            "Consent"
+          ],
+          "status": "blocked",
+          "priority": "P1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "src-fixture-zh",
+          "title": "Open Language synthetic fixture",
+          "url": "languages/zh/",
+          "kind": "fixture",
+          "version": "2026-12-27",
+          "license": "CC0-1.0 (synthetic fixture)",
+          "rightsStatus": "synthetic",
+          "redistribution": "allowed",
+          "derivedStatistics": "allowed",
+          "quality": [
+            "Hand-authored; not independently reviewed"
+          ],
+          "coverage": [
+            "zh"
+          ],
+          "biases": [
+            "Fixture bias: designed around the selected examples"
+          ],
+          "notes": [
+            "Synthetic; not a corpus and not a course"
+          ]
+        },
+        {
+          "id": "src-zh-demo",
+          "title": "Open Language Mandarin synthetic demo pack",
+          "url": "examples/mandarin-demo.json",
+          "kind": "fixture",
+          "version": "0.1.0",
+          "license": "CC BY 4.0",
+          "rightsStatus": "synthetic",
+          "redistribution": "allowed",
+          "derivedStatistics": "allowed",
+          "quality": [
+            "Synthetic; draft"
+          ],
+          "coverage": [
+            "zh",
+            "two units"
+          ],
+          "biases": [
+            "Tiny selected vocabulary"
+          ],
+          "notes": [
+            "Learner-facing demo only; not a course"
+          ]
+        }
+      ],
+      "coverage": {
+        "semantic": {
+          "status": "partial",
+          "evidence": [
+            "languages/zh/graph.json"
+          ],
+          "notes": [
+            "Four synthetic concepts; no review"
+          ]
+        },
+        "construction": {
+          "status": "partial",
+          "evidence": [
+            "languages/zh/graph.json"
+          ],
+          "notes": [
+            "Three constructions; no productivity study"
+          ]
+        },
+        "phonological": {
+          "status": "partial",
+          "evidence": [
+            "languages/zh/spec.json"
+          ],
+          "notes": [
+            "Tone inventory illustrative; sandhi not fully modelled"
+          ]
+        },
+        "morphological": {
+          "status": "not-covered",
+          "evidence": [],
+          "notes": [
+            "No morphology model beyond particle notes"
+          ]
+        },
+        "syntactic": {
+          "status": "partial",
+          "evidence": [
+            "languages/zh/spec.json"
+          ],
+          "notes": [
+            "Topic-comment noted; no treebank evidence"
+          ]
+        },
+        "competency": {
+          "status": "not-covered",
+          "evidence": [],
+          "notes": [
+            "No competency graph for the primary program"
+          ]
+        },
+        "assessment": {
+          "status": "not-covered",
+          "evidence": [],
+          "notes": [
+            "No held-out assessment outside the small demo"
+          ]
+        },
+        "audio": {
+          "status": "blocked",
+          "evidence": [],
+          "notes": [
+            "No reviewed audio assets"
+          ]
+        },
+        "corpus": {
+          "status": "partial",
+          "evidence": [
+            "corpora/zh-synthetic.json"
+          ],
+          "notes": [
+            "Synthetic counts only"
+          ]
+        }
+      },
+      "audioRequirements": [
+        "Reviewed tone and connected-speech recordings",
+        "No ASR-derived pronunciation grade",
+        "Consent and attribution for speakers"
+      ],
+      "verification": {
+        "l0": "synthetic",
+        "l1": "none",
+        "l2": "none",
+        "l3": "none",
+        "l4": "none",
+        "notes": [
+          "Only structural fixtures; primary learner-facing label is demo scope"
+        ]
+      },
+      "dependencies": [
+        "PROG-LANG-ZH-01/RES-ZH-01"
+      ],
+      "nextAssignments": [
+        {
+          "id": "ASSIGN-ZH-01",
+          "title": "Build a competency graph for the bounded Mandarin demo goals",
+          "kind": "competency-design",
+          "rationale": "A learner-facing program without competencies cannot assess progress.",
+          "priority": "P0",
+          "dependsOn": [
+            "RES-ZH-01"
+          ],
+          "capabilities": [
+            "Mandarin pedagogy",
+            "competency design"
+          ],
+          "expectedOutput": "Competency graph and objectives with held-out assessment requirements",
+          "evidenceNeeded": [
+            "Linguistic review",
+            "Assessment design"
+          ],
+          "status": "ready"
+        },
+        {
+          "id": "ASSIGN-ZH-02",
+          "title": "Compare segmenters and tone-sandhi handling on held-out Mandarin text",
+          "kind": "corpus-analysis",
+          "rationale": "Coverage numbers are unreliable without a declared segmentation strategy.",
+          "priority": "P1",
+          "dependsOn": [
+            "RES-ZH-02"
+          ],
+          "capabilities": [
+            "Mandarin corpus analysis"
+          ],
+          "expectedOutput": "Reproducible comparison with limitations",
+          "evidenceNeeded": [
+            "Held-out text",
+            "Segmenter versions"
+          ],
+          "status": "ready"
+        },
+        {
+          "id": "ASSIGN-ZH-03",
+          "title": "Audit the demo pack for tone/pronunciation claims and audio gaps",
+          "kind": "pronunciation-review",
+          "rationale": "The demo must not imply ASR grades or complete tone coverage.",
+          "priority": "P1",
+          "dependsOn": [
+            "RES-ZH-03"
+          ],
+          "capabilities": [
+            "Phonology",
+            "audio review"
+          ],
+          "expectedOutput": "Reviewed claim boundary and asset requirements",
+          "evidenceNeeded": [
+            "Human review",
+            "Audio licence"
+          ],
+          "status": "blocked"
+        }
+      ],
+      "limitations": [
+        "Mandarin is learner-facing only at demo scope.",
+        "No competency graph, assessment suite or audio coverage.",
+        "Not a course."
+      ],
+      "provenance": {
+        "author": "Open Language contributors",
+        "license": "CC0-1.0 (synthetic fixtures)",
+        "reviewStatus": "synthetic",
+        "limitations": [
+          "Registry is a planning artifact, not learner evidence."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "PROG-LANG-JA-01",
+      "title": "Japanese typological stress-test program",
+      "language": "ja-JP",
+      "kind": "language",
+      "status": "proposed",
+      "qualityStatus": "unverified",
+      "primaryLearnerFacing": false,
+      "artifacts": {
+        "spec": "languages/ja/spec.json"
+      },
+      "researchRequirements": [
+        {
+          "id": "RES-JA-01",
+          "question": "How do mixed scripts, mora timing and pitch accent change tokenization and coverage requirements?",
+          "purpose": "Stress-test non-whitespace, mixed-script assumptions.",
+          "evidenceNeeded": [
+            "Reviewed morphological segmenter",
+            "Pitch-accent source",
+            "Held-out text"
+          ],
+          "status": "open",
+          "priority": "P0"
+        },
+        {
+          "id": "RES-JA-02",
+          "question": "Which politeness/speech-level dimensions belong in the competency model?",
+          "purpose": "Avoid reducing Japanese to form-only instruction.",
+          "evidenceNeeded": [
+            "Pragmatic sources",
+            "Scenario review"
+          ],
+          "status": "open",
+          "priority": "P1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "src-fixture-ja",
+          "title": "Open Language synthetic fixture",
+          "url": "languages/ja/",
+          "kind": "fixture",
+          "version": "2026-12-27",
+          "license": "CC0-1.0 (synthetic fixture)",
+          "rightsStatus": "synthetic",
+          "redistribution": "allowed",
+          "derivedStatistics": "allowed",
+          "quality": [
+            "Hand-authored; not independently reviewed"
+          ],
+          "coverage": [
+            "ja"
+          ],
+          "biases": [
+            "Fixture bias: designed around the selected examples"
+          ],
+          "notes": [
+            "Synthetic; not a corpus and not a course"
+          ]
+        }
+      ],
+      "coverage": {
+        "semantic": {
+          "status": "not-covered",
+          "evidence": [],
+          "notes": [
+            "No graph"
+          ]
+        },
+        "construction": {
+          "status": "not-covered",
+          "evidence": [],
+          "notes": [
+            "No constructions"
+          ]
+        },
+        "phonological": {
+          "status": "partial",
+          "evidence": [
+            "languages/ja/spec.json"
+          ],
+          "notes": [
+            "Pitch accent acknowledged, not modelled"
+          ]
+        },
+        "morphological": {
+          "status": "partial",
+          "evidence": [
+            "languages/ja/spec.json"
+          ],
+          "notes": [
+            "Agglutinative categories listed"
+          ]
+        },
+        "syntactic": {
+          "status": "partial",
+          "evidence": [
+            "languages/ja/spec.json"
+          ],
+          "notes": [
+            "SOV as descriptive tendency"
+          ]
+        },
+        "competency": {
+          "status": "not-covered",
+          "evidence": [],
+          "notes": [
+            "No competency graph"
+          ]
+        },
+        "assessment": {
+          "status": "not-covered",
+          "evidence": [],
+          "notes": [
+            "No assessment"
+          ]
+        },
+        "audio": {
+          "status": "blocked",
+          "evidence": [],
+          "notes": [
+            "No audio"
+          ]
+        },
+        "corpus": {
+          "status": "not-covered",
+          "evidence": [],
+          "notes": [
+            "No corpus"
+          ]
+        }
+      },
+      "audioRequirements": [
+        "Mora timing and pitch-accent recordings",
+        "Speaker metadata",
+        "No ASR grade"
+      ],
+      "verification": {
+        "l0": "synthetic",
+        "l1": "none",
+        "l2": "none",
+        "l3": "none",
+        "l4": "none",
+        "notes": [
+          "Specification only"
+        ]
+      },
+      "dependencies": [],
+      "nextAssignments": [
+        {
+          "id": "ASSIGN-JA-01",
+          "title": "Build a bounded Japanese graph from a reviewed mixed-script evidence set",
+          "kind": "graph-bootstrap",
+          "rationale": "The spec alone cannot support learning tasks.",
+          "priority": "P0",
+          "dependsOn": [
+            "RES-JA-01"
+          ],
+          "capabilities": [
+            "Japanese linguistics",
+            "segmentation"
+          ],
+          "expectedOutput": "Graph slice with provenance and limitations",
+          "evidenceNeeded": [
+            "Reviewed source",
+            "Segmenter evidence"
+          ],
+          "status": "ready"
+        },
+        {
+          "id": "ASSIGN-JA-02",
+          "title": "Document speech-level requirements for future competencies",
+          "kind": "linguistic-analysis",
+          "rationale": "Politeness is structural, not an add-on.",
+          "priority": "P1",
+          "dependsOn": [
+            "RES-JA-02"
+          ],
+          "capabilities": [
+            "Japanese pragmatics"
+          ],
+          "expectedOutput": "Reviewed speech-level mapping",
+          "evidenceNeeded": [
+            "Pragmatic source"
+          ],
+          "status": "blocked"
+        }
+      ],
+      "limitations": [
+        "Specification fixture only.",
+        "No graph, competencies, pack, assessment or audio.",
+        "Not a course."
+      ],
+      "provenance": {
+        "author": "Open Language contributors",
+        "license": "CC0-1.0 (synthetic fixtures)",
+        "reviewStatus": "synthetic",
+        "limitations": [
+          "Registry is a planning artifact, not learner evidence."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "PROG-LANG-AR-01",
+      "title": "Arabic RTL and root-pattern stress-test program",
+      "language": "ar",
+      "kind": "language",
+      "status": "proposed",
+      "qualityStatus": "unverified",
+      "primaryLearnerFacing": false,
+      "artifacts": {
+        "spec": "languages/ar/spec.json"
+      },
+      "researchRequirements": [
+        {
+          "id": "RES-AR-01",
+          "question": "Which Arabic variety and register is the teaching target, and how is that recorded?",
+          "purpose": "Prevent an unmarked Standard Arabic default from hiding variety choices.",
+          "evidenceNeeded": [
+            "Variety decision",
+            "Register sources",
+            "Community review"
+          ],
+          "status": "blocked",
+          "priority": "P0"
+        },
+        {
+          "id": "RES-AR-02",
+          "question": "How do RTL shaping, optional short vowels and clitics affect tokenization and assessment?",
+          "purpose": "Stress-test RTL and root-pattern assumptions.",
+          "evidenceNeeded": [
+            "Bidi rendering tests",
+            "Morphological analyzer",
+            "Held-out text"
+          ],
+          "status": "open",
+          "priority": "P0"
+        }
+      ],
+      "sources": [
+        {
+          "id": "src-fixture-ar",
+          "title": "Open Language synthetic fixture",
+          "url": "languages/ar/",
+          "kind": "fixture",
+          "version": "2026-12-27",
+          "license": "CC0-1.0 (synthetic fixture)",
+          "rightsStatus": "synthetic",
+          "redistribution": "allowed",
+          "derivedStatistics": "allowed",
+          "quality": [
+            "Hand-authored; not independently reviewed"
+          ],
+          "coverage": [
+            "ar"
+          ],
+          "biases": [
+            "Fixture bias: designed around the selected examples"
+          ],
+          "notes": [
+            "Synthetic; not a corpus and not a course"
+          ]
+        }
+      ],
+      "coverage": {
+        "semantic": {
+          "status": "not-covered",
+          "evidence": [],
+          "notes": [
+            "No graph"
+          ]
+        },
+        "construction": {
+          "status": "not-covered",
+          "evidence": [],
+          "notes": [
+            "No constructions"
+          ]
+        },
+        "phonological": {
+          "status": "partial",
+          "evidence": [
+            "languages/ar/spec.json"
+          ],
+          "notes": [
+            "Emphatics and vowel length acknowledged"
+          ]
+        },
+        "morphological": {
+          "status": "partial",
+          "evidence": [
+            "languages/ar/spec.json"
+          ],
+          "notes": [
+            "Root/pattern described; no analyzer"
+          ]
+        },
+        "syntactic": {
+          "status": "partial",
+          "evidence": [
+            "languages/ar/spec.json"
+          ],
+          "notes": [
+            "VSO/SVO variation noted"
+          ]
+        },
+        "competency": {
+          "status": "not-covered",
+          "evidence": [],
+          "notes": [
+            "No competency graph"
+          ]
+        },
+        "assessment": {
+          "status": "not-covered",
+          "evidence": [],
+          "notes": [
+            "No assessment"
+          ]
+        },
+        "audio": {
+          "status": "blocked",
+          "evidence": [],
+          "notes": [
+            "No audio"
+          ]
+        },
+        "corpus": {
+          "status": "not-covered",
+          "evidence": [],
+          "notes": [
+            "No corpus"
+          ]
+        }
+      },
+      "audioRequirements": [
+        "Variety-specific reviewed recordings",
+        "RTL transcript/caption testing",
+        "No ASR grade"
+      ],
+      "verification": {
+        "l0": "synthetic",
+        "l1": "none",
+        "l2": "none",
+        "l3": "none",
+        "l4": "none",
+        "notes": [
+          "Specification only"
+        ]
+      },
+      "dependencies": [],
+      "nextAssignments": [
+        {
+          "id": "ASSIGN-AR-01",
+          "title": "Record the teaching-variety decision with evidence and limitations",
+          "kind": "program-design",
+          "rationale": "No graph or content can be neutral across Arabic varieties.",
+          "priority": "P0",
+          "dependsOn": [
+            "RES-AR-01"
+          ],
+          "capabilities": [
+            "Arabic sociolinguistics"
+          ],
+          "expectedOutput": "Explicit variety/register decision record",
+          "evidenceNeeded": [
+            "Community review",
+            "Source evidence"
+          ],
+          "status": "blocked"
+        },
+        {
+          "id": "ASSIGN-AR-02",
+          "title": "Test RTL/bidi rendering and tokenization on a bounded fixture",
+          "kind": "engineering-validation",
+          "rationale": "RTL defects are easy to miss in Latin-first UI tests.",
+          "priority": "P1",
+          "dependsOn": [
+            "RES-AR-02"
+          ],
+          "capabilities": [
+            "RTL UI testing",
+            "tokenization"
+          ],
+          "expectedOutput": "Bidi/tokenization test report",
+          "evidenceNeeded": [
+            "Screenshots",
+            "Tokenizer output"
+          ],
+          "status": "ready"
+        }
+      ],
+      "limitations": [
+        "Specification fixture only; no teaching variety selected.",
+        "No graph, competencies, pack, assessment or audio.",
+        "Not a course."
+      ],
+      "provenance": {
+        "author": "Open Language contributors",
+        "license": "CC0-1.0 (synthetic fixtures)",
+        "reviewStatus": "synthetic",
+        "limitations": [
+          "Registry is a planning artifact, not learner evidence."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "PROG-LANG-KO-01",
+      "title": "Korean Hangul and speech-level stress-test program",
+      "language": "ko-KR",
+      "kind": "language",
+      "status": "proposed",
+      "qualityStatus": "unverified",
+      "primaryLearnerFacing": false,
+      "artifacts": {
+        "spec": "languages/ko/spec.json"
+      },
+      "researchRequirements": [
+        {
+          "id": "RES-KO-01",
+          "question": "How do Hangul syllable blocks and agglutinative endings affect tokenization and item design?",
+          "purpose": "Stress-test character/word assumptions.",
+          "evidenceNeeded": [
+            "Reviewed analyzer",
+            "Held-out text"
+          ],
+          "status": "open",
+          "priority": "P0"
+        },
+        {
+          "id": "RES-KO-02",
+          "question": "How are speech levels and honorifics represented as competencies?",
+          "purpose": "Avoid form-only instruction.",
+          "evidenceNeeded": [
+            "Pragmatic sources",
+            "Scenario review"
+          ],
+          "status": "open",
+          "priority": "P1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "src-fixture-ko",
+          "title": "Open Language synthetic fixture",
+          "url": "languages/ko/",
+          "kind": "fixture",
+          "version": "2026-12-27",
+          "license": "CC0-1.0 (synthetic fixture)",
+          "rightsStatus": "synthetic",
+          "redistribution": "allowed",
+          "derivedStatistics": "allowed",
+          "quality": [
+            "Hand-authored; not independently reviewed"
+          ],
+          "coverage": [
+            "ko"
+          ],
+          "biases": [
+            "Fixture bias: designed around the selected examples"
+          ],
+          "notes": [
+            "Synthetic; not a corpus and not a course"
+          ]
+        }
+      ],
+      "coverage": {
+        "semantic": {
+          "status": "not-covered",
+          "evidence": [],
+          "notes": [
+            "No graph"
+          ]
+        },
+        "construction": {
+          "status": "not-covered",
+          "evidence": [],
+          "notes": [
+            "No constructions"
+          ]
+        },
+        "phonological": {
+          "status": "partial",
+          "evidence": [
+            "languages/ko/spec.json"
+          ],
+          "notes": [
+            "Phonology listed"
+          ]
+        },
+        "morphological": {
+          "status": "partial",
+          "evidence": [
+            "languages/ko/spec.json"
+          ],
+          "notes": [
+            "Agglutinative categories listed"
+          ]
+        },
+        "syntactic": {
+          "status": "partial",
+          "evidence": [
+            "languages/ko/spec.json"
+          ],
+          "notes": [
+            "SOV tendency"
+          ]
+        },
+        "competency": {
+          "status": "not-covered",
+          "evidence": [],
+          "notes": [
+            "No competency graph"
+          ]
+        },
+        "assessment": {
+          "status": "not-covered",
+          "evidence": [],
+          "notes": [
+            "No assessment"
+          ]
+        },
+        "audio": {
+          "status": "blocked",
+          "evidence": [],
+          "notes": [
+            "No audio"
+          ]
+        },
+        "corpus": {
+          "status": "not-covered",
+          "evidence": [],
+          "notes": [
+            "No corpus"
+          ]
+        }
+      },
+      "audioRequirements": [
+        "Speech-level recordings",
+        "No ASR grade"
+      ],
+      "verification": {
+        "l0": "synthetic",
+        "l1": "none",
+        "l2": "none",
+        "l3": "none",
+        "l4": "none",
+        "notes": [
+          "Specification only"
+        ]
+      },
+      "dependencies": [],
+      "nextAssignments": [
+        {
+          "id": "ASSIGN-KO-01",
+          "title": "Build a bounded Korean graph with reviewed Hangul segmentation evidence",
+          "kind": "graph-bootstrap",
+          "rationale": "Spec alone cannot support tasks.",
+          "priority": "P0",
+          "dependsOn": [
+            "RES-KO-01"
+          ],
+          "capabilities": [
+            "Korean linguistics"
+          ],
+          "expectedOutput": "Graph slice with provenance",
+          "evidenceNeeded": [
+            "Reviewed source",
+            "Analyzer evidence"
+          ],
+          "status": "ready"
+        },
+        {
+          "id": "ASSIGN-KO-02",
+          "title": "Map speech levels to observable competencies",
+          "kind": "competency-design",
+          "rationale": "Honorifics need behavioural criteria.",
+          "priority": "P1",
+          "dependsOn": [
+            "RES-KO-02"
+          ],
+          "capabilities": [
+            "Korean pragmatics"
+          ],
+          "expectedOutput": "Competency mapping proposal",
+          "evidenceNeeded": [
+            "Pragmatic source"
+          ],
+          "status": "blocked"
+        }
+      ],
+      "limitations": [
+        "Specification fixture only.",
+        "No graph, competencies, pack, assessment or audio.",
+        "Not a course."
+      ],
+      "provenance": {
+        "author": "Open Language contributors",
+        "license": "CC0-1.0 (synthetic fixtures)",
+        "reviewStatus": "synthetic",
+        "limitations": [
+          "Registry is a planning artifact, not learner evidence."
+        ]
+      }
+    },
+    {
+      "schemaVersion": 1,
+      "id": "PROG-LANG-PL-01",
+      "title": "Polish case/aspect typological program",
+      "language": "pl-PL",
+      "kind": "language",
+      "status": "proposed",
+      "qualityStatus": "unverified",
+      "primaryLearnerFacing": false,
+      "artifacts": {
+        "spec": "languages/pl/spec.json"
+      },
+      "researchRequirements": [
+        {
+          "id": "RES-PL-01",
+          "question": "How do case and aspect paradigms affect item design and assessment?",
+          "purpose": "Stress-test fusional morphology assumptions.",
+          "evidenceNeeded": [
+            "Reviewed paradigm sources",
+            "Held-out items"
+          ],
+          "status": "open",
+          "priority": "P0"
+        },
+        {
+          "id": "RES-PL-02",
+          "question": "How should diacritics be normalized for assessment without erasing orthographic distinctions?",
+          "purpose": "Prevent over-normalization.",
+          "evidenceNeeded": [
+            "Orthography source",
+            "Answer-matching tests"
+          ],
+          "status": "open",
+          "priority": "P1"
+        }
+      ],
+      "sources": [
+        {
+          "id": "src-fixture-pl",
+          "title": "Open Language synthetic fixture",
+          "url": "languages/pl/",
+          "kind": "fixture",
+          "version": "2026-12-27",
+          "license": "CC0-1.0 (synthetic fixture)",
+          "rightsStatus": "synthetic",
+          "redistribution": "allowed",
+          "derivedStatistics": "allowed",
+          "quality": [
+            "Hand-authored; not independently reviewed"
+          ],
+          "coverage": [
+            "pl"
+          ],
+          "biases": [
+            "Fixture bias: designed around the selected examples"
+          ],
+          "notes": [
+            "Synthetic; not a corpus and not a course"
+          ]
+        }
+      ],
+      "coverage": {
+        "semantic": {
+          "status": "not-covered",
+          "evidence": [],
+          "notes": [
+            "No graph"
+          ]
+        },
+        "construction": {
+          "status": "not-covered",
+          "evidence": [],
+          "notes": [
+            "No constructions"
+          ]
+        },
+        "phonological": {
+          "status": "partial",
+          "evidence": [
+            "languages/pl/spec.json"
+          ],
+          "notes": [
+            "Sibilants/nasals listed"
+          ]
+        },
+        "morphological": {
+          "status": "partial",
+          "evidence": [
+            "languages/pl/spec.json"
+          ],
+          "notes": [
+            "Case/aspect described"
+          ]
+        },
+        "syntactic": {
+          "status": "partial",
+          "evidence": [
+            "languages/pl/spec.json"
+          ],
+          "notes": [
+            "Case permits flexible order"
+          ]
+        },
+        "competency": {
+          "status": "not-covered",
+          "evidence": [],
+          "notes": [
+            "No competency graph"
+          ]
+        },
+        "assessment": {
+          "status": "not-covered",
+          "evidence": [],
+          "notes": [
+            "No assessment"
+          ]
+        },
+        "audio": {
+          "status": "blocked",
+          "evidence": [],
+          "notes": [
+            "No audio"
+          ]
+        },
+        "corpus": {
+          "status": "not-covered",
+          "evidence": [],
+          "notes": [
+            "No corpus"
+          ]
+        }
+      },
+      "audioRequirements": [
+        "Case/aspect examples with reviewed recordings",
+        "No ASR grade"
+      ],
+      "verification": {
+        "l0": "synthetic",
+        "l1": "none",
+        "l2": "none",
+        "l3": "none",
+        "l4": "none",
+        "notes": [
+          "Specification only"
+        ]
+      },
+      "dependencies": [],
+      "nextAssignments": [
+        {
+          "id": "ASSIGN-PL-01",
+          "title": "Build a bounded Polish graph around one communicative goal",
+          "kind": "graph-bootstrap",
+          "rationale": "Case/aspect need concrete examples.",
+          "priority": "P0",
+          "dependsOn": [
+            "RES-PL-01"
+          ],
+          "capabilities": [
+            "Polish linguistics"
+          ],
+          "expectedOutput": "Graph slice with provenance",
+          "evidenceNeeded": [
+            "Reviewed source"
+          ],
+          "status": "ready"
+        },
+        {
+          "id": "ASSIGN-PL-02",
+          "title": "Define diacritic normalization policy and tests",
+          "kind": "engineering-validation",
+          "rationale": "Assessment matching must not erase spelling distinctions.",
+          "priority": "P1",
+          "dependsOn": [
+            "RES-PL-02"
+          ],
+          "capabilities": [
+            "Orthography",
+            "test design"
+          ],
+          "expectedOutput": "Normalization policy with tests",
+          "evidenceNeeded": [
+            "Review",
+            "Test outputs"
+          ],
+          "status": "ready"
+        }
+      ],
+      "limitations": [
+        "Specification fixture only.",
+        "No graph, competencies, pack, assessment or audio.",
+        "Not a course."
+      ],
+      "provenance": {
+        "author": "Open Language contributors",
+        "license": "CC0-1.0 (synthetic fixtures)",
+        "reviewStatus": "synthetic",
+        "limitations": [
+          "Registry is a planning artifact, not learner evidence."
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "Statuses distinguish structural fixtures from reviewed/empirical evidence.",
+    "No program has human learner evidence.",
+    "Specifications and coverage notes are planning artifacts, not courses."
+  ],
+  "provenance": {
+    "author": "Open Language contributors",
+    "license": "CC0-1.0 (synthetic fixtures)",
+    "reviewStatus": "synthetic",
+    "limitations": [
+      "Registry is a planning artifact, not learner evidence."
+    ]
+  }
+}

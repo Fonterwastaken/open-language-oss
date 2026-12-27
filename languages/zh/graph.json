@@ -1,0 +1,588 @@
+{
+  "schemaVersion": 1,
+  "id": "GRAPH-ZH-01",
+  "targetLanguage": "zh-CN",
+  "teachingLocale": "en-US",
+  "title": "Mandarin greetings and question particle (synthetic fixture)",
+  "concepts": [
+    {
+      "id": "CONCEPT-ZH-GREET",
+      "label": "greeting",
+      "definition": "A greeting used when meeting someone.",
+      "scope": "shared",
+      "externalIds": [],
+      "limitations": [
+        "Shared label is analytic; interactional norms differ."
+      ]
+    },
+    {
+      "id": "CONCEPT-ZH-THANKS",
+      "label": "thanks",
+      "definition": "An expression of gratitude.",
+      "scope": "shared",
+      "externalIds": [],
+      "limitations": [
+        "Politeness norms vary."
+      ]
+    },
+    {
+      "id": "CONCEPT-ZH-INQUIRY",
+      "label": "inquiry about state",
+      "definition": "A question asking about someone's current state.",
+      "scope": "shared",
+      "externalIds": [],
+      "limitations": [
+        "Not every question is an inquiry about state."
+      ]
+    },
+    {
+      "id": "CONCEPT-ZH-QUESTION-PARTICLE",
+      "label": "question particle",
+      "definition": "A sentence-final particle marking a polar question.",
+      "scope": "language-specific",
+      "language": "zh-CN",
+      "externalIds": [],
+      "limitations": [
+        "Particle functions are context-dependent; one gloss is insufficient."
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "ZH-LEX-NIHAO",
+      "language": "zh-CN",
+      "form": "你好",
+      "transliteration": "nǐ hǎo",
+      "script": "Hans",
+      "kind": "phrase",
+      "senseIds": [
+        "ZH-SENSE-NIHAO-GREET",
+        "ZH-SENSE-NIHAO-INQUIRY"
+      ],
+      "constructionIds": [
+        "ZH-CXN-GREET-NAME"
+      ],
+      "pronunciation": {
+        "transcription": "ni˨˩˦ xau˨˩˦",
+        "segments": [
+          "n",
+          "i",
+          "x",
+          "a",
+          "u"
+        ],
+        "tones": [
+          "3",
+          "3"
+        ],
+        "prosody": [
+          "tone sandhi and connected-speech realization require review"
+        ],
+        "notes": [
+          "Illustrative tone letters; not a full phonological analysis."
+        ]
+      },
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "synthetic",
+        "notes": "Hand-authored Mandarin fixture for script, tone and construction validation; not a course.",
+        "limitations": [
+          "Not independently reviewed",
+          "No learner data"
+        ]
+      },
+      "limitations": [
+        "Tone sandhi is not fully modelled."
+      ]
+    },
+    {
+      "id": "ZH-LEX-XIEXIE",
+      "language": "zh-CN",
+      "form": "谢谢",
+      "transliteration": "xièxie",
+      "script": "Hans",
+      "kind": "phrase",
+      "senseIds": [
+        "ZH-SENSE-XIEXIE-THANKS"
+      ],
+      "pronunciation": {
+        "transcription": "ɕjɛ˥˩ ɕjɛ",
+        "segments": [
+          "ɕ",
+          "j",
+          "ɛ"
+        ],
+        "tones": [
+          "4",
+          "neutral"
+        ],
+        "prosody": [
+          "second syllable often neutral"
+        ],
+        "notes": [
+          "Illustrative."
+        ]
+      },
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "synthetic",
+        "notes": "Hand-authored Mandarin fixture for script, tone and construction validation; not a course.",
+        "limitations": [
+          "Not independently reviewed",
+          "No learner data"
+        ]
+      },
+      "limitations": [
+        "Register and regional realization vary.",
+        "Structurally linked to ZH-CXN-THANKS by EXPBATCH-ZH-001/EXP-ZH-008 (EXPREVIEW-ZH-001). Deterministic form-occurrence check only; no independent linguistic review."
+      ],
+      "constructionIds": [
+        "ZH-CXN-THANKS"
+      ]
+    },
+    {
+      "id": "ZH-MOR-MA",
+      "language": "zh-CN",
+      "form": "吗",
+      "transliteration": "ma",
+      "script": "Hans",
+      "kind": "morpheme",
+      "senseIds": [
+        "ZH-SENSE-MA-QUESTION"
+      ],
+      "constructionIds": [
+        "ZH-CXN-A-NOT-A"
+      ],
+      "pronunciation": {
+        "transcription": "ma",
+        "segments": [
+          "m",
+          "a"
+        ],
+        "tones": [
+          "neutral"
+        ],
+        "prosody": [
+          "sentence-final particle"
+        ],
+        "notes": [
+          "Neutral tone in this fixture."
+        ]
+      },
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "synthetic",
+        "notes": "Hand-authored Mandarin fixture for script, tone and construction validation; not a course.",
+        "limitations": [
+          "Not independently reviewed",
+          "No learner data"
+        ]
+      },
+      "limitations": [
+        "Particle use is not reducible to a single question rule."
+      ]
+    }
+  ],
+  "senses": [
+    {
+      "id": "ZH-SENSE-NIHAO-GREET",
+      "unitId": "ZH-LEX-NIHAO",
+      "conceptIds": [
+        "CONCEPT-ZH-GREET"
+      ],
+      "definition": "A common greeting.",
+      "register": [
+        "neutral"
+      ],
+      "contexts": [
+        "meeting",
+        "arrival"
+      ],
+      "polysemyIndex": 0,
+      "evidenceLevel": "theory",
+      "limitations": [
+        "Not a universal greeting for every setting."
+      ]
+    },
+    {
+      "id": "ZH-SENSE-NIHAO-INQUIRY",
+      "unitId": "ZH-LEX-NIHAO",
+      "conceptIds": [
+        "CONCEPT-ZH-INQUIRY"
+      ],
+      "definition": "An inquiry about how someone is.",
+      "register": [
+        "neutral"
+      ],
+      "contexts": [
+        "conversation opening"
+      ],
+      "polysemyIndex": 1,
+      "evidenceLevel": "theory",
+      "limitations": [
+        "The boundary between greeting and inquiry is context-dependent."
+      ]
+    },
+    {
+      "id": "ZH-SENSE-XIEXIE-THANKS",
+      "unitId": "ZH-LEX-XIEXIE",
+      "conceptIds": [
+        "CONCEPT-ZH-THANKS"
+      ],
+      "definition": "An expression of thanks.",
+      "register": [
+        "neutral"
+      ],
+      "contexts": [
+        "service",
+        "gift",
+        "help"
+      ],
+      "polysemyIndex": 0,
+      "evidenceLevel": "theory",
+      "limitations": [
+        "Responses and norms vary."
+      ]
+    },
+    {
+      "id": "ZH-SENSE-MA-QUESTION",
+      "unitId": "ZH-MOR-MA",
+      "conceptIds": [
+        "CONCEPT-ZH-QUESTION-PARTICLE"
+      ],
+      "definition": "A sentence-final polar-question particle.",
+      "register": [
+        "neutral"
+      ],
+      "contexts": [
+        "question"
+      ],
+      "polysemyIndex": 0,
+      "evidenceLevel": "theory",
+      "limitations": [
+        "Particle function depends on construction and context."
+      ]
+    }
+  ],
+  "constructions": [
+    {
+      "id": "ZH-CXN-GREET-NAME",
+      "label": "Greeting + name",
+      "formTemplate": "你好，{name}",
+      "meaning": "Greet a named person",
+      "communicativeFunction": "open an interaction with a known person",
+      "slots": [
+        {
+          "id": "name",
+          "label": "person name",
+          "constraint": "A name or title appropriate to the relationship",
+          "required": true,
+          "examples": [
+            "小明",
+            "王老师"
+          ]
+        }
+      ],
+      "examples": [
+        "你好，小明",
+        "你好，王老师"
+      ],
+      "counterexamples": [
+        "你好，谢谢"
+      ],
+      "register": [
+        "neutral",
+        "polite"
+      ],
+      "contexts": [
+        "arrival",
+        "introduction"
+      ],
+      "frequency": "unknown",
+      "productivity": "semi-productive",
+      "confusableIds": [
+        "ZH-CXN-A-NOT-A"
+      ],
+      "pronunciationRequirements": [
+        "tone realization on both syllables; name tones follow the name"
+      ],
+      "competencyIds": [
+        "ZH-COMP-GREET-NAME"
+      ],
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "synthetic",
+        "notes": "Hand-authored Mandarin fixture for script, tone and construction validation; not a course.",
+        "limitations": [
+          "Not independently reviewed",
+          "No learner data"
+        ]
+      },
+      "limitations": [
+        "Title/name appropriateness is not machine-checkable.",
+        "Counterexample is a pragmatic mismatch."
+      ]
+    },
+    {
+      "id": "ZH-CXN-A-NOT-A",
+      "label": "A-not-A polar question",
+      "formTemplate": "{proposition}吗？",
+      "meaning": "Ask a polar question using the sentence-final particle",
+      "communicativeFunction": "request confirmation or information",
+      "slots": [
+        {
+          "id": "proposition",
+          "label": "proposition",
+          "constraint": "A declarative clause whose polarity is being asked about",
+          "required": true,
+          "examples": [
+            "你好",
+            "他是老师"
+          ]
+        }
+      ],
+      "examples": [
+        "你好吗？",
+        "他是老师吗？"
+      ],
+      "counterexamples": [
+        "你好呢？",
+        "谢谢吗？"
+      ],
+      "register": [
+        "neutral"
+      ],
+      "contexts": [
+        "conversation",
+        "service encounter"
+      ],
+      "frequency": "unknown",
+      "productivity": "productive",
+      "confusableIds": [
+        "ZH-CXN-GREET-NAME"
+      ],
+      "pronunciationRequirements": [
+        "neutral tone on 吗; question intonation is not the only cue"
+      ],
+      "competencyIds": [
+        "ZH-COMP-QUESTION-COMPREHEND"
+      ],
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "synthetic",
+        "notes": "Hand-authored Mandarin fixture for script, tone and construction validation; not a course.",
+        "limitations": [
+          "Not independently reviewed",
+          "No learner data"
+        ]
+      },
+      "limitations": [
+        "The label A-not-A is a shorthand; this fixture models only the particle pattern.",
+        "Productivity is linguistic, not learner evidence."
+      ]
+    },
+    {
+      "id": "ZH-CXN-THANKS",
+      "label": "Thanks formula",
+      "formTemplate": "谢谢",
+      "meaning": "Express thanks",
+      "communicativeFunction": "acknowledge a benefit",
+      "slots": [],
+      "examples": [
+        "谢谢。",
+        "谢谢你。"
+      ],
+      "counterexamples": [
+        "谢谢吗？"
+      ],
+      "register": [
+        "neutral"
+      ],
+      "contexts": [
+        "service",
+        "gift"
+      ],
+      "frequency": "unknown",
+      "productivity": "fixed",
+      "confusableIds": [
+        "ZH-CXN-A-NOT-A"
+      ],
+      "pronunciationRequirements": [
+        "tone pattern and neutral second syllable vary by speaker"
+      ],
+      "competencyIds": [
+        "ZH-COMP-THANKS-RECALL"
+      ],
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "synthetic",
+        "notes": "Hand-authored Mandarin fixture for script, tone and construction validation; not a course.",
+        "limitations": [
+          "Not independently reviewed",
+          "No learner data"
+        ]
+      },
+      "limitations": [
+        "Fixed formula; other responses exist."
+      ]
+    }
+  ],
+  "mappings": [
+    {
+      "id": "MAP-ZH-NIHAO-GREET",
+      "from": {
+        "kind": "sense",
+        "id": "ZH-SENSE-NIHAO-GREET"
+      },
+      "to": {
+        "kind": "concept",
+        "id": "CONCEPT-ZH-GREET"
+      },
+      "relation": "expresses",
+      "confidence": "hypothesis",
+      "evidenceLevel": "theory",
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "synthetic",
+        "notes": "Hand-authored Mandarin fixture for script, tone and construction validation; not a course.",
+        "limitations": [
+          "Not independently reviewed",
+          "No learner data"
+        ]
+      },
+      "limitations": [
+        "Analytic mapping, not exact equivalence."
+      ]
+    },
+    {
+      "id": "MAP-ZH-NIHAO-INQUIRY",
+      "from": {
+        "kind": "sense",
+        "id": "ZH-SENSE-NIHAO-INQUIRY"
+      },
+      "to": {
+        "kind": "concept",
+        "id": "CONCEPT-ZH-INQUIRY"
+      },
+      "relation": "expresses",
+      "confidence": "hypothesis",
+      "evidenceLevel": "theory",
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "synthetic",
+        "notes": "Hand-authored Mandarin fixture for script, tone and construction validation; not a course.",
+        "limitations": [
+          "Not independently reviewed",
+          "No learner data"
+        ]
+      },
+      "limitations": [
+        "Context-dependent."
+      ]
+    },
+    {
+      "id": "MAP-ZH-XIEXIE-THANKS",
+      "from": {
+        "kind": "sense",
+        "id": "ZH-SENSE-XIEXIE-THANKS"
+      },
+      "to": {
+        "kind": "concept",
+        "id": "CONCEPT-ZH-THANKS"
+      },
+      "relation": "expresses",
+      "confidence": "hypothesis",
+      "evidenceLevel": "theory",
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "synthetic",
+        "notes": "Hand-authored Mandarin fixture for script, tone and construction validation; not a course.",
+        "limitations": [
+          "Not independently reviewed",
+          "No learner data"
+        ]
+      },
+      "limitations": [
+        "Not identical to English thanks in every context."
+      ]
+    },
+    {
+      "id": "MAP-ZH-MA-QUESTION",
+      "from": {
+        "kind": "sense",
+        "id": "ZH-SENSE-MA-QUESTION"
+      },
+      "to": {
+        "kind": "concept",
+        "id": "CONCEPT-ZH-QUESTION-PARTICLE"
+      },
+      "relation": "expresses",
+      "confidence": "hypothesis",
+      "evidenceLevel": "theory",
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "synthetic",
+        "notes": "Hand-authored Mandarin fixture for script, tone and construction validation; not a course.",
+        "limitations": [
+          "Not independently reviewed",
+          "No learner data"
+        ]
+      },
+      "limitations": [
+        "One particle has multiple discourse functions."
+      ]
+    },
+    {
+      "id": "MAP-ZH-A-NOT-A",
+      "from": {
+        "kind": "construction",
+        "id": "ZH-CXN-A-NOT-A"
+      },
+      "to": {
+        "kind": "sense",
+        "id": "ZH-SENSE-MA-QUESTION"
+      },
+      "relation": "realizes",
+      "confidence": "hypothesis",
+      "evidenceLevel": "theory",
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "synthetic",
+        "notes": "Hand-authored Mandarin fixture for script, tone and construction validation; not a course.",
+        "limitations": [
+          "Not independently reviewed",
+          "No learner data"
+        ]
+      },
+      "limitations": [
+        "Construction mapping is a simplification."
+      ]
+    }
+  ],
+  "provenance": {
+    "author": "Open Language synthetic fixtures",
+    "license": "CC0-1.0 (synthetic fixture)",
+    "reviewStatus": "synthetic",
+    "notes": "Hand-authored Mandarin fixture for script, tone and construction validation; not a course.",
+    "limitations": [
+      "Not independently reviewed",
+      "No learner data"
+    ]
+  },
+  "limitations": [
+    "Synthetic Mandarin fixture for script, tone and construction validation.",
+    "Not a Mandarin course, frequency study or learner evidence.",
+    "Tone sandhi, pragmatics and regional variation need independent review."
+  ]
+}

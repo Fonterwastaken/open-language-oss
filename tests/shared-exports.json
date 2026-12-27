@@ -1,0 +1,189 @@
+{
+  "dist/packages/language-ir/src/index.js": [
+    "validatePack"
+  ],
+  "dist/packages/learner-experience/src/adaptive-policy.js": [
+    "adaptiveWrittenChoice",
+    "applicationGap",
+    "chooseSessionActivity",
+    "interferenceChoice"
+  ],
+  "dist/packages/learner-experience/src/adaptive-session.js": [
+    "familiarSentence",
+    "fluencyChoice",
+    "goalPracticeChoice",
+    "immersionChoice",
+    "practicePressure",
+    "recentPractice",
+    "recoveryChoice"
+  ],
+  "dist/packages/learner-experience/src/audio.js": [
+    "audioFor",
+    "completedPlaybackEvidence",
+    "openAudioChoices",
+    "openAudioFor",
+    "openAudioMatches",
+    "playbackCandidates",
+    "playbackLabel",
+    "previewFor",
+    "usableAudio",
+    "usableOpenAudio",
+    "usablePracticeAudio",
+    "utteranceKey"
+  ],
+  "dist/packages/learner-experience/src/course.js": [
+    "courseCandidates",
+    "courseEligible",
+    "courseTextReady",
+    "courseWords",
+    "mandarinCourse",
+    "sentenceBreakdown",
+    "uncoveredCourseTokens",
+    "unmetCourseWords"
+  ],
+  "dist/packages/learner-experience/src/curriculum.js": [
+    "activeLesson",
+    "courseDemonstrated",
+    "curriculumPath",
+    "lessonById",
+    "lessonPhase",
+    "planGuidedCourse",
+    "reviewCandidates",
+    "targetedIntervention",
+    "validCourseFocus"
+  ],
+  "dist/packages/learner-experience/src/diagnostic-feedback.js": [
+    "feedbackDiagnosis",
+    "uncertainCheck"
+  ],
+  "dist/packages/learner-experience/src/guided-flow.js": [
+    "flowStage",
+    "nextStep"
+  ],
+  "dist/packages/learner-experience/src/independent-cue.js": [
+    "independentCueKey"
+  ],
+  "dist/packages/learner-experience/src/learning-needs.js": [
+    "focusedRepairCandidates",
+    "learningNeeds",
+    "longTermRepair",
+    "repairComplete"
+  ],
+  "dist/packages/learner-experience/src/lexical-acquisition.js": [
+    "lexicalAcquisition",
+    "lexicalContextPriority",
+    "lexicalStage"
+  ],
+  "dist/packages/learner-experience/src/outcomes.js": [
+    "delayedWrittenRecall",
+    "durableProduction",
+    "learningOutcomes",
+    "retentionWindows"
+  ],
+  "dist/packages/learner-experience/src/study-control.js": [
+    "controlDeck",
+    "controlHistory",
+    "controlMatches",
+    "controlNext"
+  ],
+  "dist/packages/learning-runtime/src/diagnostics.js": [
+    "diagnosticValue",
+    "probability",
+    "updateHypotheses"
+  ],
+  "dist/packages/learning-runtime/src/index.js": [
+    "CONTROL_POLICY",
+    "DAY",
+    "EvidenceProjection",
+    "POLICY_VERSION",
+    "activeMilestone",
+    "assessmentCandidates",
+    "chooseNext",
+    "demonstrated",
+    "dueAt",
+    "durable",
+    "evaluate",
+    "evaluateDetailed",
+    "expectedTaskSeconds",
+    "introduced",
+    "invalidatedEvidence",
+    "masteryEstimate",
+    "normalize",
+    "packEvidenceIndex",
+    "rankCandidates",
+    "replay",
+    "retrievability",
+    "summarize",
+    "uncertainty",
+    "validateEvidence"
+  ],
+  "dist/packages/learning-runtime/src/knowledge.js": [
+    "candidateChannels",
+    "channelDue",
+    "classifyResponse",
+    "dimensionRank",
+    "dimensionStatus",
+    "formatLabel",
+    "observedForm",
+    "suppliedLexicalReading",
+    "updateKnowledge"
+  ],
+  "dist/packages/learning-runtime/src/memory.js": [
+    "DAY",
+    "clamp",
+    "dueAt",
+    "emptyMemory",
+    "retrievability",
+    "review"
+  ],
+  "dist/packages/learning-runtime/src/pinyin.js": [
+    "hasAuthoredPinyin",
+    "matchesPinyin",
+    "pinyinKey"
+  ],
+  "dist/packages/learning-runtime/src/session.js": [
+    "restore",
+    "snapshot",
+    "validSequence"
+  ],
+  "dist/packages/learning-runtime/src/transfer.js": [
+    "downstreamWeight",
+    "emptyTransfer",
+    "transferEvidence"
+  ],
+  "dist/packages/speech-core/src/acoustics.js": [
+    "analyzePitch",
+    "compareContour",
+    "decodeWav",
+    "pitchCoaching",
+    "toneAdjustment"
+  ],
+  "dist/packages/speech-core/src/lab.js": [
+    "canFadePinyin",
+    "chooseLab",
+    "dominantConfusion",
+    "eligibleAudio",
+    "labAnswerMatches",
+    "labStats",
+    "makeEvent",
+    "readEvents",
+    "validLabEvent",
+    "validateLab"
+  ],
+  "dist/packages/speech-core/src/sandhi.js": [
+    "surfaceTones"
+  ],
+  "dist/packages/storage/src/history.js": [
+    "HistoryJournal",
+    "IndexedHistoryStore"
+  ],
+  "dist/packages/storage/src/index.js": [
+    "IndexedEventStore",
+    "MemoryStore",
+    "canonicalEvent",
+    "mergeJournal"
+  ],
+  "dist/packages/storage/src/sqlite.js": [
+    "SqliteJournal"
+  ]
+}

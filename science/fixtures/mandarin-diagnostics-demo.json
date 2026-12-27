@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 1,
+  "id": "mandarin-diagnostics-demo",
+  "version": "0.1.0",
+  "targetLanguage": "zh-CN",
+  "teachingLocale": "en-US",
+  "direction": "ltr",
+  "title": "Mandarin greetings diagnostic demo",
+  "script": "Hanzi",
+  "normalization": {
+    "caseFold": true,
+    "ignorePunctuation": true
+  },
+  "provenance": {
+    "author": "Open Language contributors",
+    "license": "CC BY 4.0",
+    "reviewStatus": "draft"
+  },
+  "units": [
+    {
+      "id": "hello",
+      "kind": "lexeme",
+      "form": "你好",
+      "gloss": "hello",
+      "transliteration": "nǐ hǎo"
+    },
+    {
+      "id": "thanks",
+      "kind": "lexeme",
+      "form": "谢谢",
+      "gloss": "thank you",
+      "transliteration": "xiè xie"
+    },
+    {
+      "id": "goodbye",
+      "kind": "lexeme",
+      "form": "再见",
+      "gloss": "goodbye",
+      "transliteration": "zài jiàn"
+    }
+  ],
+  "competencies": [
+    {
+      "id": "hello-recall",
+      "unitId": "hello",
+      "modality": "recall",
+      "prerequisites": [],
+      "label": "Recall hello",
+      "weight": 1
+    },
+    {
+      "id": "thanks-recall",
+      "unitId": "thanks",
+      "modality": "recall",
+      "prerequisites": [
+        "hello-recall"
+      ],
+      "label": "Recall thank you",
+      "weight": 1
+    },
+    {
+      "id": "goodbye-recall",
+      "unitId": "goodbye",
+      "modality": "recall",
+      "prerequisites": [
+        "hello-recall"
+      ],
+      "label": "Recall goodbye",
+      "weight": 1
+    }
+  ],
+  "exercises": [
+    {
+      "id": "hello-1",
+      "competencyIds": [
+        "hello-recall"
+      ],
+      "type": "recall",
+      "prompt": "How do you say hello?",
+      "answers": [
+        "你好"
+      ],
+      "hint": "nǐ hǎo",
+      "explanation": "你好 is a common greeting.",
+      "durationSec": 8,
+      "partition": "practice",
+      "contextId": "hello-practice-1",
+      "errorPatterns": [
+        {
+          "id": "mis-hello-thanks",
+          "answers": [
+            "谢谢"
+          ],
+          "feedback": "That is thank you, not hello."
+        }
+      ]
+    },
+    {
+      "id": "hello-2",
+      "competencyIds": [
+        "hello-recall"
+      ],
+      "type": "recall",
+      "prompt": "Greet a person in Mandarin.",
+      "answers": [
+        "你好"
+      ],
+      "hint": "nǐ hǎo",
+      "explanation": "Use 你好.",
+      "durationSec": 8,
+      "partition": "practice",
+      "contextId": "hello-practice-2"
+    },
+    {
+      "id": "thanks-1",
+      "competencyIds": [
+        "thanks-recall"
+      ],
+      "type": "recall",
+      "prompt": "How do you say thank you?",
+      "answers": [
+        "谢谢"
+      ],
+      "hint": "xiè xie",
+      "explanation": "谢谢 means thank you.",
+      "durationSec": 8,
+      "partition": "practice",
+      "contextId": "thanks-practice-1",
+      "errorPatterns": [
+        {
+          "id": "mis-thanks-hello",
+          "answers": [
+            "你好"
+          ],
+          "feedback": "That is hello; thank you is 谢谢."
+        },
+        {
+          "id": "mis-thanks-pinyin",
+          "answers": [
+            "xièxie"
+          ],
+          "feedback": "You produced the pronunciation; the written form is 谢谢."
+        }
+      ]
+    },
+    {
+      "id": "thanks-2",
+      "competencyIds": [
+        "thanks-recall"
+      ],
+      "type": "recall",
+      "prompt": "Thank a person in Mandarin.",
+      "answers": [
+        "谢谢"
+      ],
+      "hint": "xiè xie",
+      "explanation": "Use 谢谢.",
+      "durationSec": 8,
+      "partition": "practice",
+      "contextId": "thanks-practice-2"
+    },
+    {
+      "id": "goodbye-1",
+      "competencyIds": [
+        "goodbye-recall"
+      ],
+      "type": "recall",
+      "prompt": "How do you say goodbye?",
+      "answers": [
+        "再见"
+      ],
+      "hint": "zài jiàn",
+      "explanation": "再见 means goodbye.",
+      "durationSec": 8,
+      "partition": "practice",
+      "contextId": "goodbye-practice-1",
+      "errorPatterns": [
+        {
+          "id": "mis-goodbye-thanks",
+          "answers": [
+            "谢谢"
+          ],
+          "feedback": "That is thank you; goodbye is 再见."
+        }
+      ]
+    },
+    {
+      "id": "probe-thanks-production",
+      "competencyIds": [
+        "thanks-recall"
+      ],
+      "type": "recall",
+      "prompt": "Write thank you in Hanzi from memory, without a cue.",
+      "answers": [
+        "谢谢"
+      ],
+      "hint": "A short, repeated expression.",
+      "explanation": "谢谢 is the written form.",
+      "durationSec": 4,
+      "partition": "practice",
+      "contextId": "probe-thanks-production",
+      "probeFor": [
+        "mis-thanks-hello",
+        "mis-thanks-pinyin"
+      ],
+      "errorPatterns": [
+        {
+          "id": "mis-thanks-hello",
+          "answers": [
+            "你好"
+          ],
+          "feedback": "That is hello; thank you is 谢谢."
+        }
+      ]
+    },
+    {
+      "id": "probe-thanks-recognition",
+      "competencyIds": [
+        "thanks-recall"
+      ],
+      "type": "recognize",
+      "prompt": "Which meaning matches 谢谢?",
+      "display": "谢谢",
+      "answers": [
+        "thank you"
+      ],
+      "choices": [
+        "thank you",
+        "hello"
+      ],
+      "hint": "Think of gratitude.",
+      "explanation": "谢谢 means thank you.",
+      "durationSec": 5,
+      "partition": "practice",
+      "contextId": "probe-thanks-recognition",
+      "probeFor": [
+        "mis-thanks-hello",
+        "mis-thanks-pinyin"
+      ],
+      "errorPatterns": [
+        {
+          "id": "mis-thanks-meaning",
+          "answers": [
+            "hello"
+          ],
+          "feedback": "谢谢 means thank you, not hello."
+        }
+      ]
+    },
+    {
+      "id": "probe-thanks-context",
+      "competencyIds": [
+        "thanks-recall"
+      ],
+      "type": "construct",
+      "prompt": "A friend gives you a small gift. What do you say?",
+      "answers": [
+        "谢谢"
+      ],
+      "hint": "Express thanks.",
+      "explanation": "谢谢 is appropriate here.",
+      "durationSec": 8,
+      "partition": "practice",
+      "contextId": "probe-thanks-context",
+      "scenario": {
+        "setting": "A friend gives you a small gift.",
+        "partner": "a friend"
+      },
+      "probeFor": [
+        "mis-thanks-hello",
+        "mis-thanks-pinyin"
+      ],
+      "errorPatterns": [
+        {
+          "id": "mis-thanks-hello",
+          "answers": [
+            "你好"
+          ],
+          "feedback": "That is hello; thank you is 谢谢."
+        }
+      ]
+    },
+    {
+      "id": "probe-hello-production",
+      "competencyIds": [
+        "hello-recall"
+      ],
+      "type": "recall",
+      "prompt": "Write hello in Hanzi from memory, without a cue.",
+      "answers": [
+        "你好"
+      ],
+      "hint": "A common greeting.",
+      "explanation": "你好 is the written form.",
+      "durationSec": 4,
+      "partition": "practice",
+      "contextId": "probe-hello-production",
+      "probeFor": [
+        "mis-hello-thanks"
+      ],
+      "errorPatterns": [
+        {
+          "id": "mis-hello-thanks",
+          "answers": [
+            "谢谢"
+          ],
+          "feedback": "That is thank you, not hello."
+        }
+      ]
+    },
+    {
+      "id": "probe-goodbye-recognition",
+      "competencyIds": [
+        "goodbye-recall"
+      ],
+      "type": "recognize",
+      "prompt": "Which meaning matches 再见?",
+      "display": "再见",
+      "answers": [
+        "goodbye"
+      ],
+      "choices": [
+        "goodbye",
+        "thank you"
+      ],
+      "hint": "Think of leaving.",
+      "explanation": "再见 means goodbye.",
+      "durationSec": 5,
+      "partition": "practice",
+      "contextId": "probe-goodbye-recognition",
+      "probeFor": [
+        "mis-goodbye-thanks"
+      ],
+      "errorPatterns": [
+        {
+          "id": "mis-goodbye-thanks",
+          "answers": [
+            "thank you"
+          ],
+          "feedback": "That is thank you; goodbye is 再见."
+        }
+      ]
+    }
+  ],
+  "learningContent": {
+    "curriculum": [
+      {
+        "id": "greetings",
+        "title": "Greetings",
+        "lessons": [
+          {
+            "id": "lesson-hello",
+            "title": "Hello",
+            "objective": "Recognise and recall 你好.",
+            "competencyIds": [
+              "hello-recall"
+            ]
+          },
+          {
+            "id": "lesson-thanks",
+            "title": "Thank you",
+            "objective": "Recognise and recall 谢谢.",
+            "competencyIds": [
+              "thanks-recall"
+            ]
+          },
+          {
+            "id": "lesson-goodbye",
+            "title": "Goodbye",
+            "objective": "Recognise and recall 再见.",
+            "competencyIds": [
+              "goodbye-recall"
+            ]
+          }
+        ]
+      }
+    ],
+    "stories": [
+      {
+        "id": "greeting-story",
+        "title": "A Small Greeting",
+        "translation": "A short story about greeting someone and thanking them.",
+        "lines": [
+          {
+            "text": "你好！",
+            "transliteration": "nǐ hǎo!",
+            "translation": "Hello!"
+          },
+          {
+            "text": "谢谢！",
+            "transliteration": "xiè xie!",
+            "translation": "Thank you!"
+          },
+          {
+            "text": "再见！",
+            "transliteration": "zài jiàn!",
+            "translation": "Goodbye!"
+          }
+        ],
+        "requiredUnits": [
+          "hello",
+          "thanks",
+          "goodbye"
+        ],
+        "provenance": {
+          "author": "Open Language contributors",
+          "license": "CC BY 4.0",
+          "reviewStatus": "draft"
+        }
+      }
+    ]
+  }
+}

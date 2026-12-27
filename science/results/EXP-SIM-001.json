@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "experimentId": "EXP-SIM-001",
+  "evidenceLevel": "simulation",
+  "simulationOnly": true,
+  "notEvidenceAboutHumans": true,
+  "generatedBy": "examples/science-baseline.mjs",
+  "seed": 20261227,
+  "learners": 5000,
+  "runs": [
+    {
+      "probes": 5,
+      "policies": {
+        "information-gain": {
+          "accuracyAtOneProbe": 0,
+          "accuracyAtMaxProbes": 0.5082,
+          "resolvedRate": 1,
+          "accuracyAmongResolved": 0.5082,
+          "meanPosteriorEntropy": 1.6086172861387995,
+          "meanInformationGained": 0.6639505244244644,
+          "meanTopPosterior": 0.5048326916116757,
+          "deltaVsRandom": 0.035599999999999965
+        },
+        "random": {
+          "accuracyAtOneProbe": 0,
+          "accuracyAtMaxProbes": 0.4726,
+          "resolvedRate": 1,
+          "accuracyAmongResolved": 0.4726,
+          "meanPosteriorEntropy": 1.6677888437202328,
+          "meanInformationGained": 0.6046988454487224,
+          "meanTopPosterior": 0.47637832199491387,
+          "deltaVsRandom": 0
+        }
+      }
+    },
+    {
+      "probes": 12,
+      "policies": {
+        "information-gain": {
+          "accuracyAtOneProbe": 0,
+          "accuracyAtMaxProbes": 0.5936,
+          "resolvedRate": 1,
+          "accuracyAmongResolved": 0.5936,
+          "meanPosteriorEntropy": 1.2960407761199488,
+          "meanInformationGained": 0.9764469130490084,
+          "meanTopPosterior": 0.5886253505516241,
+          "deltaVsRandom": 0.005400000000000071
+        },
+        "random": {
+          "accuracyAtOneProbe": 0,
+          "accuracyAtMaxProbes": 0.5882,
+          "resolvedRate": 1,
+          "accuracyAmongResolved": 0.5882,
+          "meanPosteriorEntropy": 1.2848583452107327,
+          "meanInformationGained": 0.9876293439582278,
+          "meanTopPosterior": 0.5930763458382657,
+          "deltaVsRandom": 0
+        }
+      }
+    }
+  ],
+  "primaryOutcome": {
+    "id": "M-DIAG-ACC",
+    "description": "Top-1 explanation accuracy after five probes, information-gain policy, 5,000 synthetic learners",
+    "value": 0.5082,
+    "randomBaseline": 0.4726,
+    "absoluteChance": 0.2,
+    "interpretation": "A small advantage over random probing, with absolute accuracy near chance for five explanations. Inconclusive and insufficient for learner-facing diagnosis."
+  },
+  "summary": "Information-gain selection produced a small simulation advantage over random probing at five probes. The advantage shrank with more probes and absolute accuracy remained far below a defensible diagnostic standard. The simulation is circular because the data-generating process and selector share heuristic priors.",
+  "limitations": [
+    "Simulation only; not evidence about human learning or diagnostic accuracy.",
+    "The selector and the synthetic outcome model share the same heuristic probability matrix.",
+    "Five explanations are assumed exhaustive and mutually exclusive.",
+    "No learning, fatigue, accessibility, affect or motivation is modelled.",
+    "Not preregistered and not independently replicated by a human reviewer."
+  ],
+  "twelveProbeSensitivity": {
+    "informationGainAccuracy": 0.5936,
+    "randomAccuracy": 0.5882,
+    "note": "Sensitivity run; the advantage is smaller than at five probes."
+  }
+}

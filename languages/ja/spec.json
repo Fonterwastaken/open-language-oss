@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "id": "SPEC-JA-01",
+  "targetLanguage": "ja-JP",
+  "teachingLocale": "en-US",
+  "title": "Japanese (illustrative specification)",
+  "variants": [
+    {
+      "tag": "ja-JP",
+      "label": "Japanese (illustrative specification)",
+      "registerNotes": "Speech levels are relational and context-dependent.",
+      "dialectNotes": "Pitch accent and dialect variation under-specified."
+    }
+  ],
+  "writingSystems": [
+    {
+      "id": "WS-JA-JPAN",
+      "script": "Jpan",
+      "direction": "ltr",
+      "orthography": "Mixed kanji, hiragana and katakana; punctuation and vertical layout exist",
+      "transliteration": "Hepburn romanization (illustrative)",
+      "normalization": [
+        "Unicode NFC",
+        "do not normalize kana/kanji variants without review"
+      ],
+      "inputMethods": [
+        "kana/kanji IME",
+        "handwriting",
+        "voice input"
+      ],
+      "notes": [
+        "Do not assume whitespace tokenization; mixed scripts and okurigana matter."
+      ]
+    }
+  ],
+  "tokenization": {
+    "mode": "word-segmenter",
+    "segmentationNotes": "Morphological segmentation is required for reliable word counts; Intl.Segmenter is only an approximation.",
+    "knownLimitations": [
+      "No whitespace word boundaries.",
+      "Particles and auxiliaries may be separate or fused.",
+      "Segmenter version must accompany statistics."
+    ]
+  },
+  "phonology": {
+    "segments": [
+      "k",
+      "ɡ",
+      "s",
+      "z",
+      "t",
+      "d",
+      "n",
+      "h",
+      "b",
+      "p",
+      "m",
+      "j",
+      "ɾ",
+      "w",
+      "a",
+      "i",
+      "ɯ",
+      "e",
+      "o",
+      "ɴ"
+    ],
+    "tones": [],
+    "prosody": [
+      "mora timing",
+      "pitch accent",
+      "devoicing"
+    ],
+    "connectedSpeech": [
+      "rendaku",
+      "gemination",
+      "vowel devoicing"
+    ],
+    "perceptualContrasts": [
+      "long/short vowels",
+      "single/geminate consonants",
+      "pitch accent"
+    ],
+    "notes": [
+      "Illustrative; pitch accent varies by variety."
+    ]
+  },
+  "morphology": {
+    "typology": "agglutinative",
+    "categories": [
+      "tense",
+      "aspect",
+      "politeness",
+      "voice",
+      "particle"
+    ],
+    "inflectionNotes": [
+      "Verb and adjective inflection interact with politeness."
+    ],
+    "derivationalNotes": [
+      "Compounding and affixation are productive."
+    ]
+  },
+  "syntax": {
+    "basicOrder": "SOV (descriptive tendency)",
+    "categories": [
+      "noun phrase",
+      "verb phrase",
+      "particle phrase",
+      "clause"
+    ],
+    "informationStructure": [
+      "topic",
+      "focus",
+      "ellipsis"
+    ],
+    "notes": [
+      "Do not treat SOV as a universal learning sequence."
+    ]
+  },
+  "register": [
+    "plain",
+    "polite",
+    "honorific",
+    "written",
+    "spoken"
+  ],
+  "dialects": [
+    "Japanese varieties and pitch accents are not fully represented"
+  ],
+  "audioRequirements": [
+    "Human-reviewed recordings for assessment",
+    "No synthetic audio counted as pronunciation evidence",
+    "Speaker variety and licence recorded"
+  ],
+  "competencyCategories": [
+    "recognition",
+    "recall",
+    "production",
+    "listening",
+    "reading",
+    "pragmatics",
+    "transfer",
+    "retention"
+  ],
+  "assessmentRequirements": [
+    "Held-out items",
+    "No practice-string leakage",
+    "Delayed and transfer evidence for strong claims",
+    "Human review for pragmatic appropriateness"
+  ],
+  "validationHooks": [
+    "L0 structural validation",
+    "L1 linguistic review",
+    "L2 pedagogical mapping review",
+    "L3 assessment leakage and independent scoring",
+    "L4 human learner evidence"
+  ],
+  "provenance": {
+    "author": "Open Language synthetic fixtures",
+    "license": "CC0-1.0 (synthetic fixture)",
+    "reviewStatus": "synthetic",
+    "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+    "limitations": [
+      "Not independently reviewed",
+      "No learner data"
+    ]
+  },
+  "limitations": [
+    "Illustrative specification for architecture validation only.",
+    "Not a reference grammar or course.",
+    "Regional and register variation under-specified."
+  ]
+}

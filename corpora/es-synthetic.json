@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "corpusId": "es-ES-SYNTH-01",
+    "version": "1.0.0",
+    "title": "Spanish synthetic travel corpus (illustrative)",
+    "kind": "synthetic",
+    "language": "es-ES",
+    "modality": "mixed",
+    "license": "CC0-1.0 (synthetic fixture)",
+    "rightsStatus": "synthetic",
+    "sampleSize": 10000,
+    "sampleUnit": "tokens",
+    "samplingMethod": "Hand-authored illustrative token counts; no population sampling was performed.",
+    "normalization": "Whitespace and punctuation removed for counting; characters kept; Latin case folded only for unit matching.",
+    "collectedAt": "2026-12-27",
+    "limitations": [
+      "Synthetic counts are not estimates of any real corpus.",
+      "One sample size and one normalization; no confidence intervals.",
+      "Coverage is not difficulty, communicative importance or mastery."
+    ],
+    "biases": [
+      "Designed around the fixture's constructions; frequency ranking is therefore circular.",
+      "No demographic, regional or genre sampling.",
+      "Written examples dominate; spoken distribution is not modelled."
+    ],
+    "provenance": "Open Language synthetic corpus fixture"
+  },
+  "statistics": [
+    {
+      "id": "STAT-ES-001",
+      "purpose": "lexical",
+      "nodeKind": "unit",
+      "nodeId": "ES-LEX-HOLA",
+      "count": 120,
+      "perMillion": 12000.0,
+      "domain": [
+        "travel"
+      ],
+      "notes": [
+        "Synthetic illustrative count; not a population estimate.",
+        "Frequency is not difficulty."
+      ]
+    },
+    {
+      "id": "STAT-ES-002",
+      "purpose": "lexical",
+      "nodeKind": "unit",
+      "nodeId": "ES-LEX-GRACIAS",
+      "count": 80,
+      "perMillion": 8000.0,
+      "domain": [
+        "service"
+      ],
+      "notes": [
+        "Synthetic illustrative count; not a population estimate.",
+        "Frequency is not difficulty."
+      ]
+    },
+    {
+      "id": "STAT-ES-003",
+      "purpose": "lexical",
+      "nodeKind": "unit",
+      "nodeId": "ES-LEX-PORFAVOR",
+      "count": 60,
+      "perMillion": 6000.0,
+      "domain": [
+        "service"
+      ],
+      "notes": [
+        "Synthetic illustrative count; not a population estimate.",
+        "Frequency is not difficulty."
+      ]
+    },
+    {
+      "id": "STAT-ES-004",
+      "purpose": "lexical",
+      "nodeKind": "unit",
+      "nodeId": "ES-LEX-CAFE",
+      "count": 40,
+      "perMillion": 4000.0,
+      "domain": [
+        "café"
+      ],
+      "notes": [
+        "Synthetic illustrative count; not a population estimate.",
+        "Frequency is not difficulty."
+      ]
+    },
+    {
+      "id": "STAT-ES-005",
+      "purpose": "construction",
+      "nodeKind": "construction",
+      "nodeId": "ES-CXN-GREET-NAME",
+      "count": 60,
+      "perMillion": 6000.0,
+      "domain": [
+        "social"
+      ],
+      "notes": [
+        "Synthetic illustrative count; not a population estimate.",
+        "Frequency is not difficulty."
+      ]
+    },
+    {
+      "id": "STAT-ES-006",
+      "purpose": "construction",
+      "nodeKind": "construction",
+      "nodeId": "ES-CXN-POLITE-REQUEST",
+      "count": 30,
+      "perMillion": 3000.0,
+      "domain": [
+        "service"
+      ],
+      "notes": [
+        "Synthetic illustrative count; not a population estimate.",
+        "Frequency is not difficulty."
+      ]
+    },
+    {
+      "id": "STAT-ES-007",
+      "purpose": "construction",
+      "nodeKind": "construction",
+      "nodeId": "ES-CXN-THANKS-RESPONSE",
+      "count": 10,
+      "perMillion": 1000.0,
+      "domain": [
+        "service"
+      ],
+      "notes": [
+        "Synthetic illustrative count; not a population estimate.",
+        "Frequency is not difficulty."
+      ]
+    }
+  ]
+}
