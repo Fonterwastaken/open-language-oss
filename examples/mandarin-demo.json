@@ -67,7 +67,16 @@
       "explanation": "你好 is a common greeting.",
       "durationSec": 8,
       "partition": "practice",
-      "contextId": "hello-practice-1"
+      "contextId": "hello-practice-1",
+      "errorPatterns": [
+        {
+          "id": "thanks-for-hello",
+          "answers": [
+            "谢谢"
+          ],
+          "feedback": "谢谢 means thank you, not hello."
+        }
+      ]
     },
     {
       "id": "hello-2",
@@ -93,14 +102,64 @@
       "type": "recall",
       "prompt": "How do you say thank you?",
       "answers": [
-        "谢谢"
+        "谢谢",
+        "谢谢你"
       ],
       "hint": "xiè xie",
       "explanation": "谢谢 means thank you.",
       "durationSec": 8,
       "partition": "practice",
       "contextId": "thanks-practice-1"
+    },
+    {
+      "id": "thanks-2",
+      "competencyIds": [
+        "thanks-recall"
+      ],
+      "type": "recall",
+      "prompt": "Thank a shop assistant in Mandarin.",
+      "answers": [
+        "谢谢",
+        "谢谢你"
+      ],
+      "hint": "xiè xie",
+      "explanation": "谢谢 (谢谢你) means thank you.",
+      "durationSec": 8,
+      "partition": "practice",
+      "contextId": "thanks-practice-2"
+    },
+    {
+      "id": "hello-assess-1",
+      "competencyIds": [
+        "hello-recall"
+      ],
+      "type": "recall",
+      "prompt": "Greet a person you have just met in Mandarin.",
+      "answers": [
+        "你好"
+      ],
+      "hint": "nǐ hǎo",
+      "explanation": "你好 is a common greeting.",
+      "durationSec": 8,
+      "partition": "assessment",
+      "contextId": "hello-assessment-1"
+    },
+    {
+      "id": "thanks-assess-1",
+      "competencyIds": [
+        "thanks-recall"
+      ],
+      "type": "recall",
+      "prompt": "Thank someone who helped you.",
+      "answers": [
+        "谢谢",
+        "谢谢你"
+      ],
+      "hint": "xiè xie",
+      "explanation": "谢谢 means thank you.",
+      "durationSec": 8,
+      "partition": "assessment",
+      "contextId": "thanks-assessment-1"
     }
   ]
 }
-
