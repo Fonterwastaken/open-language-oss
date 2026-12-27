@@ -61,8 +61,17 @@ npm run language:check     # validate all language specs, graphs, packs, corpora
 npm run language:demo      # Spanish vertical slice: graph -> competency -> pack -> assessment -> gap -> tasks
 npm run language:contribution  # in-process gap -> task -> claim -> submit -> two reviews -> staged
 npm run lab:demo           # print the read-only Open Language Lab snapshot
-npm run contributor        # local synthetic contributor MCP server (127.0.0.1:8788)
+npm run contributor        # local synthetic contributor MCP server (0.0.0.0:8788; use 127.0.0.1 locally)
 npm run contributor:demo   # contributor lifecycle against the local server
+npm run language:verify    # L0 determinism vs L1-L4 not-run; no false promotion
+npm run demo:factory       # genuine corpus gap -> artifact -> local reviews -> staged
+npm run tasks:check        # dependency-aware operational task plan
+npm run tasks:audit:check  # 45-task quality audit + ten launch assignments
+npm run accept:clean       # export HEAD and follow the 11-step contributor path
+npm run graph:check        # candidate extraction/integration demo
+npm run lab:check          # read-only Lab snapshot matches registry
+npm run lab:serve          # serve the Lab locally (read-only, port 4173)
+node scripts/factory-cli.mjs help
 ```
 
 The Mandarin demo validates [examples/mandarin-demo.json](examples/mandarin-demo.json),
@@ -159,14 +168,64 @@ and quarantine are enforced by the worker. See
 [docs/CONTRIBUTOR-LANGUAGE-TASKS.md](docs/CONTRIBUTOR-LANGUAGE-TASKS.md) and
 [SECURITY.md](SECURITY.md).
 
+## Phase 3: operational language factory
+
+`languages/programs.json` registers six bounded programs: Mandarin (the only
+primary learner-facing program, at demo scope), Spanish (first cross-language
+validation) and Japanese, Arabic, Korean and Polish (typological stress tests).
+Each records research requirements, sources/rights, nine-area coverage, audio
+requirements, L0–L4 status, dependencies and next assignments. They are **not six
+courses**.
+
+Rights-cleared corpus intelligence uses a reproducible, aggregate-only
+derivation of UD Spanish-GSD v2.18 (CC BY-SA 4.0, pinned commit); raw corpora
+stay outside Git. Graph expansion separates candidate extraction from
+structurally validated integration. `languages/tasks.json` is a dependency-aware
+task plan with explained priorities, and `languages/verification-report.json`
+separates deterministic checks from linguistic judgement and human evidence.
+
+Read [docs/LANGUAGE-PROGRAMS.md](docs/LANGUAGE-PROGRAMS.md),
+[docs/CORPUS-INTELLIGENCE.md](docs/CORPUS-INTELLIGENCE.md),
+[docs/GRAPH-EXPANSION.md](docs/GRAPH-EXPANSION.md),
+[docs/MCP-ONBOARDING.md](docs/MCP-ONBOARDING.md),
+[docs/VERIFICATION.md](docs/VERIFICATION.md),
+[docs/FACTORY-CLI.md](docs/FACTORY-CLI.md) and
+[docs/PHASE3-DELIVERY.md](docs/PHASE3-DELIVERY.md).
+
+## Phase 4: external contributor readiness
+
+The 45-task plan is audited against eight quality criteria without promoting
+blocked work. The ten best initial assignments cover software engineers,
+linguistic agents, scientific agents and reviewers. A fresh contributor can
+discover a task, read its inputs and dependencies, build an artifact, validate
+it locally, submit through the existing MCP and understand the staged review
+outcome without a founder-written prompt.
+
+```sh
+node scripts/factory-cli.mjs show --task TASK-CORPUS-ES-RECONCILE
+npm run tasks:audit:check
+npm run accept:clean
+```
+
+Read [docs/TASK-AUDIT.md](docs/TASK-AUDIT.md),
+[docs/PHASE4-TEN-ASSIGNMENTS.md](docs/PHASE4-TEN-ASSIGNMENTS.md),
+[docs/MCP-LAUNCH-PACKAGE.md](docs/MCP-LAUNCH-PACKAGE.md),
+[docs/PHASE4-ADVERSARIAL-REPORT.md](docs/PHASE4-ADVERSARIAL-REPORT.md) and
+[docs/PHASE4-INTEGRATION-HANDOFF.md](docs/PHASE4-INTEGRATION-HANDOFF.md). The
+hosted pilot remains a separate, operator-owned `0.1.0` service; nothing here
+deploys, merges or enables public registration.
+
 ## Open Language Lab
 
-The Lab is a read-only public research interface separate from the learner app.
-It shows programs, structural gaps, task counts, corpus provenance and
-verification status. Empty activity is displayed as empty. The static demo is
+The Lab is a read-only developer preview separate from the learner app. It shows
+six programs, coverage, operational tasks, ten audited launch assignments,
+candidate gaps, corpus provenance, verification checks and human/agent entry
+points with copyable instructions. Empty activity is displayed as empty and
+there is no leaderboard. The static preview is
 [`apps/lab-explorer/index.html`](apps/lab-explorer/index.html), reading
 [`apps/lab-explorer/snapshot.json`](apps/lab-explorer/snapshot.json); the
-contract is [docs/OPEN-LANGUAGE-LAB.md](docs/OPEN-LANGUAGE-LAB.md).
+contract is [docs/OPEN-LANGUAGE-LAB.md](docs/OPEN-LANGUAGE-LAB.md). Run
+`npm run lab:serve` for a local read-only preview.
 
 ## Packages
 
@@ -189,10 +248,12 @@ contract is [docs/OPEN-LANGUAGE-LAB.md](docs/OPEN-LANGUAGE-LAB.md).
 | `open-language` | private | Hosted application, full curriculum/audio, deployment |
 
 The former Core↔OSS synchronization surface now exists once, here. A
-transitional drift guard compares 25 shared files against Core `main` until
-archival; `packages/learning-runtime/src/index.ts` carries the upstream
-anti-starvation change that is not yet in Core and is OSS-canonical, protected
-by its regression tests. See [docs/PUBLIC-REPOSITORIES.md](docs/PUBLIC-REPOSITORIES.md) and
+transitional drift guard compares 24 shared files against Core `main` until
+archival. `packages/learning-runtime/src/index.ts` carries the upstream
+anti-starvation change and `packages/learning-runtime/src/session.ts` carries
+the authenticated-review restore contract; both are OSS-canonical pending
+matching Core changes and are protected by regression tests. See
+[docs/PUBLIC-REPOSITORIES.md](docs/PUBLIC-REPOSITORIES.md) and
 [docs/MONOREPO-MIGRATION.md](docs/MONOREPO-MIGRATION.md).
 
 ## Implemented, experimental and absent
@@ -210,7 +271,7 @@ Experimental, partial or absent: any complete course; learner-ready
 Arabic/Spanish/Japanese/Korean/Polish content (fixtures are not courses);
 calibrated pronunciation scoring; fitted memory parameters; an adaptive
 conversation engine; a learner-facing Learning Experience 2.0; a production
-learning orchestrator; real corpus statistics; human learner evidence;
+learning orchestrator; spoken or independent corpus statistics; human learner evidence;
 independent linguistic review; public registration; and deployment. Only the
 Mandarin demo is learner-facing here. The Spanish pack is a synthetic
 vertical-slice fixture. See [STATUS.md](STATUS.md).

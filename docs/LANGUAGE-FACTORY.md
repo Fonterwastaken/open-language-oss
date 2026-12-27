@@ -86,6 +86,9 @@ node scripts/language-factory.mjs tasks --write languages/task-contracts.json
 node scripts/language-factory.mjs readiness
 node scripts/language-factory.mjs lab --write languages/lab-snapshot.json
 node scripts/language-factory.mjs init --id SPEC-XX-01 --language xx-XX --out languages/xx
+
+# Phase 3 operational entry point
+node scripts/factory-cli.mjs help
 ```
 
 `init` refuses to overwrite an existing directory and produces an intentionally
@@ -121,3 +124,98 @@ dictionary/corpus import, audio generation, assessment calibration, headless
 course generation, deployment, and real human review. The factory is a
 contract-and-fixture system for building those pieces without hiding their
 assumptions.
+
+---
+
+## Phase 3: operational factory
+
+Phase 3 preserves every contract above and adds an operational layer around it.
+The existing `language-factory.mjs` commands remain available; the new entry
+point is `scripts/factory-cli.mjs`.
+
+### New contracts
+
+| Artifact | Contract / validator | Purpose |
+| --- | --- | --- |
+| Program registry | `ProgramRegistry`, `validateProgramRegistry` | six programs, coverage, sources, dependencies, assignments |
+| Graph expansion batch | `ExpansionBatch`, `validateExpansionBatch` | candidates extracted without editing the graph |
+| Expansion review | `ExpansionReview`, `validateExpansionReview`, `integrateExpansion` | explicit decisions; only structural patches apply |
+| Operational task plan | `TaskPlan`, `validateTaskPlan`, `generateOperationalTasks` | gap-driven tasks with explained priorities |
+| Verification report | `runFactoryVerification`, `validateReviewDecisions` | L0–L4 separation and review integrity |
+| Corpus derivation | `scripts/corpus-derive.mjs` | rights-cleared aggregate statistics |
+
+### Registry-driven workflow
+
+```sh
+node scripts/factory-cli.mjs inspect          # six programs, coverage, blockers
+node scripts/factory-cli.mjs validate          # all artifacts and cross-references
+node scripts/factory-cli.mjs gaps              # real gaps, not a content backlog
+node scripts/factory-cli.mjs tasks --write     # explained, dependency-aware plan
+node scripts/factory-cli.mjs readiness         # L0/structural vs L1–L4
+node scripts/factory-cli.mjs lab --check       # read-only Lab snapshot
+```
+
+`programReadiness` returns `blocked`, `partial`, `structural` or `reviewed`.
+`structural` means the deterministic shape is valid; it is never promoted to
+linguistic review. `unverified` programs are `blocked` even if their spec
+parses.
+
+### Programs and assignments
+
+`languages/programs.json` is the source of truth for:
+
+- the six language programs and their learner-facing role;
+- research requirements (`RES-*`) and next assignments (`ASSIGN-*`);
+- nine-area coverage with evidence;
+- source rights and audio requirements;
+- L0–L4 verification status and limitations.
+
+The Mandarin program is primary learner-facing at **demo scope**. Spanish is the
+first cross-language validation. Japanese, Arabic, Korean and Polish are
+typological stress tests, not courses. See
+[LANGUAGE-PROGRAMS.md](LANGUAGE-PROGRAMS.md).
+
+### Corpus intelligence
+
+`corpora/derived/ud-es-gsd.json` is a reproducible, aggregate-only derivation of
+UD Spanish-GSD v2.18 (CC BY-SA 4.0, commit
+`1b694f5c6bbeed3b130c6eeae75d70836a360832`). Raw `.conllu` files stay outside
+Git. The derivation records licence, attribution, hashes, counts, biases and
+claims it does **not** support. See
+[CORPUS-INTELLIGENCE.md](CORPUS-INTELLIGENCE.md).
+
+### Graph expansion
+
+Candidate extraction and verified integration are separate. The bounded demos
+link one Spanish unit and one Mandarin unit using a deterministic slot-example
+check; both carry a limitation stating that no linguistic review occurred. See
+[GRAPH-EXPANSION.md](GRAPH-EXPANSION.md).
+
+### Operational tasks
+
+`generateOperationalTasks` produces research, assignment, corpus and
+expansion-review tasks. Every task has evidence, output, capabilities,
+dependencies, blockers and a seven-factor priority score with a rationale.
+Scores are deterministic heuristics, not measured learner value. Tasks with no
+evidence or output are rejected as filler. See
+[CONTRIBUTOR-LANGUAGE-TASKS.md](CONTRIBUTOR-LANGUAGE-TASKS.md).
+
+### Verification
+
+`npm run language:verify` checks the committed report for stale content and
+deterministic failures. It reports L1 linguistic review, L3 independent
+assessment and L4 human evidence as not-run until real reviewers and
+participants exist. See [VERIFICATION.md](VERIFICATION.md).
+
+### CLI reference
+
+See [FACTORY-CLI.md](FACTORY-CLI.md) for every command, output and exit code.
+The CLI never deploys, registers contributors, issues credentials or writes a
+production database.
+
+### Still not implemented
+
+Automatic semantic alignment, construction-frequency estimation, full
+morphological analyzers, reviewed audio, assessment calibration, hosted
+Lab/auth, human learner studies and production deployment. The operational
+layer makes gaps and dependencies explicit; it does not close them by assertion.

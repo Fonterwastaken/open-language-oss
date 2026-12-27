@@ -100,6 +100,48 @@ an efficacy claim without blocking a code-first snapshot.
 | R8.4 | Publish negative results | done | scientific negative simulation and limitations are public |
 | R8.5 | Continuous evaluation of routes/content | planned | requires consent, instrumentation and preregistration |
 
+
+## F3 — Autonomous language factory (phase 3)
+
+This track is the current delivery phase. It reuses R2/R6/R7 contracts and does
+not duplicate production readiness (R0), the active scheduler (R4) or the
+scientific evidence track (R1).
+
+| ID | Task | Status | Acceptance / boundary |
+| --- | --- | --- | --- |
+| F3-P0.1 | Agent operating procedure without a founder prompt | done | `AGENTS.md` autonomous start, stable IDs, stop conditions |
+| F3-P0.2 | Six operational program profiles | done | `languages/programs.json`; six programs, nine-area coverage, sources, dependencies, assignments; **not courses** |
+| F3-P0.3 | Rights-cleared corpus intelligence | done | UD Spanish-GSD v2.18 CC BY-SA 4.0; aggregate-only derivation with hashes; raw corpus outside Git |
+| F3-P0.4 | Reproducible graph expansion | done | `extract`/`validate`/`integrate`; bounded Spanish+Mandarin structural links; linguistic review absent |
+| F3-P0.5 | Dependency-aware task generation | done | `languages/tasks.json`; 45 tasks, seven explained factors, no filler |
+| F3-P0.6 | MCP-first onboarding | done | new `get_program`, `get_task_dependencies`, `get_evidence`, `validate_submission`; proposals never create |
+| F3-P0.7 | Stronger L0–L4 verification | done | deterministic vs linguistic vs human checks; rejection/disagreement/attribution rules; no false L1/L4 |
+| F3-P0.8 | Genuine-gap contribution demo | done | corpus mismatch → artifact → dry-run → claim → submit → two local synthetic reviews → staged; external contributors zero |
+| F3-P1.1 | Read-only Lab developer preview | done | six programs, tasks, evidence, verification, human+agent entry points; activity empty |
+| F3-P1.2 | Factory CLI | done | `init`, `inspect`, `validate`, `analyze`, `gaps`, `tasks`, `provenance`, `prepare`, `submit` (dry run), `readiness`, `lab`; integration tests |
+| F3-P1.3 | Permanent operating documentation | done | `AGENTS.md`, `ROADMAP.md`, `STATUS.md`, contributor/MCP/verification docs |
+| F3-P2.0 | Hosted deployment/auth/Lab | blocked | requires owner authorization, privacy review and deployment |
+| F3-P2.1 | Independent linguistic review | blocked | requires named qualified reviewers and source evidence |
+| F3-P2.2 | Human learner evidence | blocked | requires ethics, consent, recruitment, preregistration |
+
+Definition of done for F3: code exists, deterministic tests pass, limitations
+are documented, and no artifact is promoted beyond the evidence it actually has.
+
+## F4 — External contributor readiness (phase 4)
+
+Usability and evidence only; no new architectural layer. F4 reuses F3/R6/R7.
+
+| ID | Task | Status | Acceptance / boundary |
+| --- | --- | --- | --- |
+| F4-P0.1 | Fresh-contributor acceptance from an exported HEAD | done (local) | `scripts/accept-clean-checkout.mjs`; 11 documented steps, isolated local identities; not external participation |
+| F4-P0.2 | 45-task quality audit and ten launch assignments | done | `languages/task-audit.json`, [docs/TASK-AUDIT.md](docs/TASK-AUDIT.md), [docs/PHASE4-TEN-ASSIGNMENTS.md](docs/PHASE4-TEN-ASSIGNMENTS.md); no blocked task promoted |
+| F4-P0.3 | Adversarial contribution stress test | done | 34 contributor tests; unsupported claims, licensing, markup, injection, publication attempts, attribution |
+| F4-P0.4 | MCP launch package | done (local) | [docs/MCP-LAUNCH-PACKAGE.md](docs/MCP-LAUNCH-PACKAGE.md); hosted vs local separated; deployment handoff |
+| F4-P0.5 | Lab usability | done | ten assignments, roles, mobile tables, copyable instructions, no fabricated activity |
+| F4-P0.6 | Integration handoff and CI evidence | partial | [docs/PHASE4-INTEGRATION-HANDOFF.md](docs/PHASE4-INTEGRATION-HANDOFF.md); CI/PR evidence recorded after push |
+| F4-P1.0 | Hosted deployment, public registration, external sessions | blocked | requires owner authorization, production integration verification, real external identities and privacy review |
+| F4-P1.1 | Independent linguistic/L4 evidence | blocked | unchanged from F3; no claim of truth or efficacy |
+
 ## Dependency spine
 
 ```

@@ -135,7 +135,11 @@
         ]
       },
       "limitations": [
-        "Register and regional realization vary."
+        "Register and regional realization vary.",
+        "Structurally linked to ZH-CXN-THANKS by EXPBATCH-ZH-001/EXP-ZH-008 (EXPREVIEW-ZH-001). Deterministic form-occurrence check only; no independent linguistic review."
+      ],
+      "constructionIds": [
+        "ZH-CXN-THANKS"
       ]
     },
     {

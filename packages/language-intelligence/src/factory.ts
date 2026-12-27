@@ -183,7 +183,7 @@ export interface ProgramRegistryEntry {
   limitations: string[];
 }
 
-export function validateProgramRegistry(input: unknown): { valid: boolean; errors: string[]; warnings: string[] } {
+export function validateProgramRegistryLegacy(input: unknown): { valid: boolean; errors: string[]; warnings: string[] } {
   const errors: string[] = [];
   const warnings: string[] = [];
   if (!input || typeof input !== 'object' || Array.isArray(input)) return { valid: false, errors: ['Program registry must be an object'], warnings };

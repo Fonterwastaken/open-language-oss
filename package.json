@@ -35,7 +35,22 @@
     "benchmark:report": "npm run build && node research/benchmark/cli.mjs report",
     "benchmark:robust": "npm run build && node research/benchmark/cli.mjs robust",
     "benchmark:interventions": "npm run build && node research/benchmark/cli.mjs interventions",
-    "benchmark:release-eval": "npm run build && node --test tests/benchmark-regression-contract.test.mjs tests/benchmark-counterexamples.test.mjs tests/benchmark-faithful.test.mjs tests/benchmark-starvation.test.mjs tests/benchmark-adversarial.test.mjs tests/benchmark-assessment-integrity.test.mjs tests/benchmark-phase3.test.mjs"
+    "benchmark:release-eval": "npm run build && node --test tests/benchmark-regression-contract.test.mjs tests/benchmark-counterexamples.test.mjs tests/benchmark-faithful.test.mjs tests/benchmark-starvation.test.mjs tests/benchmark-adversarial.test.mjs tests/benchmark-assessment-integrity.test.mjs tests/benchmark-phase3.test.mjs",
+    "factory": "node scripts/factory-cli.mjs",
+    "factory:verify": "npm run build && node scripts/factory-verify.mjs --check",
+    "language:verify": "npm run build && node scripts/factory-verify.mjs --check",
+    "tasks:plan": "node scripts/operational-tasks.mjs --write languages/tasks.json",
+    "tasks:check": "node scripts/operational-tasks.mjs --check",
+    "tasks:audit": "node scripts/audit-tasks.mjs --write languages/task-audit.json",
+    "tasks:audit:check": "node scripts/audit-tasks.mjs --check",
+    "accept:clean": "node scripts/accept-clean-checkout.mjs",
+    "graph:demo": "node scripts/graph-expansion.mjs demo --write",
+    "graph:check": "node scripts/graph-expansion.mjs demo",
+    "corpus:derive": "node scripts/corpus-derive.mjs",
+    "lab:export": "node scripts/export-lab.mjs --write apps/lab-explorer/snapshot.json",
+    "lab:check": "node scripts/export-lab.mjs --check",
+    "demo:factory": "node examples/factory-contribution.mjs --write",
+    "lab:serve": "node scripts/serve-lab.mjs"
   },
   "devDependencies": {
     "typescript": "5.8.3",

@@ -1,0 +1,440 @@
+{
+  "schemaVersion": 1,
+  "id": "EXPBATCH-ES-001",
+  "graph": "GRAPH-ES-01",
+  "generatedBy": "scripts/graph-expansion.mjs extract",
+  "candidates": [
+    {
+      "graphId": "GRAPH-ES-01",
+      "kind": "collocation",
+      "title": "Record frequency evidence for ES-CXN-GREET-NAME",
+      "nodeIds": [
+        "ES-CXN-GREET-NAME"
+      ],
+      "finding": "ES-CXN-GREET-NAME has frequency \"unknown\"; any frequency claim would currently be unsupported.",
+      "proposal": "Either leave unknown or attach a licence-cleared corpus study with a stated unit of analysis.",
+      "patch": null,
+      "evidenceNeeded": [
+        "Rights-cleared corpus",
+        "Count definition and denominator"
+      ],
+      "confidence": "high",
+      "limitations": [
+        "A corpus count for a template is not a count of the construction."
+      ],
+      "id": "EXP-ES-001"
+    },
+    {
+      "graphId": "GRAPH-ES-01",
+      "kind": "collocation",
+      "title": "Record frequency evidence for ES-CXN-POLITE-REQUEST",
+      "nodeIds": [
+        "ES-CXN-POLITE-REQUEST"
+      ],
+      "finding": "ES-CXN-POLITE-REQUEST has frequency \"unknown\"; any frequency claim would currently be unsupported.",
+      "proposal": "Either leave unknown or attach a licence-cleared corpus study with a stated unit of analysis.",
+      "patch": null,
+      "evidenceNeeded": [
+        "Rights-cleared corpus",
+        "Count definition and denominator"
+      ],
+      "confidence": "high",
+      "limitations": [
+        "A corpus count for a template is not a count of the construction."
+      ],
+      "id": "EXP-ES-002"
+    },
+    {
+      "graphId": "GRAPH-ES-01",
+      "kind": "collocation",
+      "title": "Record frequency evidence for ES-CXN-THANKS-RESPONSE",
+      "nodeIds": [
+        "ES-CXN-THANKS-RESPONSE"
+      ],
+      "finding": "ES-CXN-THANKS-RESPONSE has frequency \"unknown\"; any frequency claim would currently be unsupported.",
+      "proposal": "Either leave unknown or attach a licence-cleared corpus study with a stated unit of analysis.",
+      "patch": null,
+      "evidenceNeeded": [
+        "Rights-cleared corpus",
+        "Count definition and denominator"
+      ],
+      "confidence": "high",
+      "limitations": [
+        "A corpus count for a template is not a count of the construction."
+      ],
+      "id": "EXP-ES-003"
+    },
+    {
+      "graphId": "GRAPH-ES-01",
+      "kind": "concept",
+      "title": "Check external identifiers for CONCEPT-COFFEE",
+      "nodeIds": [
+        "CONCEPT-COFFEE"
+      ],
+      "finding": "CONCEPT-COFFEE has no external identifier.",
+      "proposal": "Add a verified external ID or record that none is claimed; unverified IDs stay marked unverified.",
+      "patch": null,
+      "evidenceNeeded": [
+        "Identifier source"
+      ],
+      "confidence": "low",
+      "limitations": [
+        "External identifiers do not establish equivalence of meaning."
+      ],
+      "id": "EXP-ES-004"
+    },
+    {
+      "graphId": "GRAPH-ES-01",
+      "kind": "concept",
+      "title": "Check external identifiers for CONCEPT-GREETING",
+      "nodeIds": [
+        "CONCEPT-GREETING"
+      ],
+      "finding": "CONCEPT-GREETING has no external identifier.",
+      "proposal": "Add a verified external ID or record that none is claimed; unverified IDs stay marked unverified.",
+      "patch": null,
+      "evidenceNeeded": [
+        "Identifier source"
+      ],
+      "confidence": "low",
+      "limitations": [
+        "External identifiers do not establish equivalence of meaning."
+      ],
+      "id": "EXP-ES-005"
+    },
+    {
+      "graphId": "GRAPH-ES-01",
+      "kind": "concept",
+      "title": "Check external identifiers for CONCEPT-PLEASE",
+      "nodeIds": [
+        "CONCEPT-PLEASE"
+      ],
+      "finding": "CONCEPT-PLEASE has no external identifier.",
+      "proposal": "Add a verified external ID or record that none is claimed; unverified IDs stay marked unverified.",
+      "patch": null,
+      "evidenceNeeded": [
+        "Identifier source"
+      ],
+      "confidence": "low",
+      "limitations": [
+        "External identifiers do not establish equivalence of meaning."
+      ],
+      "id": "EXP-ES-006"
+    },
+    {
+      "graphId": "GRAPH-ES-01",
+      "kind": "concept",
+      "title": "Check external identifiers for CONCEPT-POLITE-REQUEST",
+      "nodeIds": [
+        "CONCEPT-POLITE-REQUEST"
+      ],
+      "finding": "CONCEPT-POLITE-REQUEST has no external identifier.",
+      "proposal": "Add a verified external ID or record that none is claimed; unverified IDs stay marked unverified.",
+      "patch": null,
+      "evidenceNeeded": [
+        "Identifier source"
+      ],
+      "confidence": "low",
+      "limitations": [
+        "External identifiers do not establish equivalence of meaning."
+      ],
+      "id": "EXP-ES-007"
+    },
+    {
+      "graphId": "GRAPH-ES-01",
+      "kind": "concept",
+      "title": "Check external identifiers for CONCEPT-THANKS",
+      "nodeIds": [
+        "CONCEPT-THANKS"
+      ],
+      "finding": "CONCEPT-THANKS has no external identifier.",
+      "proposal": "Add a verified external ID or record that none is claimed; unverified IDs stay marked unverified.",
+      "patch": null,
+      "evidenceNeeded": [
+        "Identifier source"
+      ],
+      "confidence": "low",
+      "limitations": [
+        "External identifiers do not establish equivalence of meaning."
+      ],
+      "id": "EXP-ES-008"
+    },
+    {
+      "graphId": "GRAPH-ES-01",
+      "kind": "language-specific-concept",
+      "title": "Check external identifiers for CONCEPT-ATTENTION",
+      "nodeIds": [
+        "CONCEPT-ATTENTION"
+      ],
+      "finding": "CONCEPT-ATTENTION has no external identifier.",
+      "proposal": "Add a verified external ID or record that none is claimed; unverified IDs stay marked unverified.",
+      "patch": null,
+      "evidenceNeeded": [
+        "Identifier source"
+      ],
+      "confidence": "low",
+      "limitations": [
+        "External identifiers do not establish equivalence of meaning."
+      ],
+      "id": "EXP-ES-009"
+    },
+    {
+      "graphId": "GRAPH-ES-01",
+      "kind": "link",
+      "title": "Link café to ES-CXN-POLITE-REQUEST",
+      "nodeIds": [
+        "ES-LEX-CAFE",
+        "ES-CXN-POLITE-REQUEST"
+      ],
+      "finding": "Unit ES-LEX-CAFE has no construction link, but its form occurs in an authored slot example or template literal of ES-CXN-POLITE-REQUEST.",
+      "proposal": "Set constructionIds for ES-LEX-CAFE to include ES-CXN-POLITE-REQUEST.",
+      "patch": {
+        "op": "set-unit-construction",
+        "unitId": "ES-LEX-CAFE",
+        "constructionId": "ES-CXN-POLITE-REQUEST"
+      },
+      "evidenceNeeded": [
+        "Human confirmation that the occurrence is the same sense",
+        "Register/context review"
+      ],
+      "confidence": "low",
+      "limitations": [
+        "String occurrence is not semantic evidence.",
+        "The slot example may use a different sense or a larger phrase."
+      ],
+      "id": "EXP-ES-010"
+    },
+    {
+      "graphId": "GRAPH-ES-01",
+      "kind": "partial-equivalence",
+      "title": "Verify mapping MAP-ES-PORFAVOR-REQUEST",
+      "nodeIds": [
+        "MAP-ES-PORFAVOR-REQUEST",
+        "ES-SENSE-PORFAVOR-REQUEST",
+        "CONCEPT-POLITE-REQUEST"
+      ],
+      "finding": "MAP-ES-PORFAVOR-REQUEST is marked \"hypothesis\" with evidence level \"theory\".",
+      "proposal": "Attach independent linguistic evidence or keep the hypothesis label.",
+      "patch": null,
+      "evidenceNeeded": [
+        "Annotated examples",
+        "Counterexamples",
+        "Independent review"
+      ],
+      "confidence": "high",
+      "limitations": [
+        "Changing confidence without evidence would be a provenance violation."
+      ],
+      "id": "EXP-ES-011"
+    },
+    {
+      "graphId": "GRAPH-ES-01",
+      "kind": "provenance",
+      "title": "Verify mapping MAP-ES-CAFE-COFFEE",
+      "nodeIds": [
+        "MAP-ES-CAFE-COFFEE",
+        "ES-SENSE-CAFE-BEVERAGE",
+        "CONCEPT-COFFEE"
+      ],
+      "finding": "MAP-ES-CAFE-COFFEE is marked \"hypothesis\" with evidence level \"theory\".",
+      "proposal": "Attach independent linguistic evidence or keep the hypothesis label.",
+      "patch": null,
+      "evidenceNeeded": [
+        "Annotated examples",
+        "Counterexamples",
+        "Independent review"
+      ],
+      "confidence": "high",
+      "limitations": [
+        "Changing confidence without evidence would be a provenance violation."
+      ],
+      "id": "EXP-ES-012"
+    },
+    {
+      "graphId": "GRAPH-ES-01",
+      "kind": "provenance",
+      "title": "Verify mapping MAP-ES-GRACIAS-THANKS",
+      "nodeIds": [
+        "MAP-ES-GRACIAS-THANKS",
+        "ES-SENSE-GRACIAS-THANKS",
+        "CONCEPT-THANKS"
+      ],
+      "finding": "MAP-ES-GRACIAS-THANKS is marked \"hypothesis\" with evidence level \"theory\".",
+      "proposal": "Attach independent linguistic evidence or keep the hypothesis label.",
+      "patch": null,
+      "evidenceNeeded": [
+        "Annotated examples",
+        "Counterexamples",
+        "Independent review"
+      ],
+      "confidence": "high",
+      "limitations": [
+        "Changing confidence without evidence would be a provenance violation."
+      ],
+      "id": "EXP-ES-013"
+    },
+    {
+      "graphId": "GRAPH-ES-01",
+      "kind": "provenance",
+      "title": "Verify mapping MAP-ES-HOLA-ATTENTION",
+      "nodeIds": [
+        "MAP-ES-HOLA-ATTENTION",
+        "ES-SENSE-HOLA-ATTENTION",
+        "CONCEPT-ATTENTION"
+      ],
+      "finding": "MAP-ES-HOLA-ATTENTION is marked \"hypothesis\" with evidence level \"none\".",
+      "proposal": "Attach independent linguistic evidence or keep the hypothesis label.",
+      "patch": null,
+      "evidenceNeeded": [
+        "Annotated examples",
+        "Counterexamples",
+        "Independent review"
+      ],
+      "confidence": "high",
+      "limitations": [
+        "Changing confidence without evidence would be a provenance violation."
+      ],
+      "id": "EXP-ES-014"
+    },
+    {
+      "graphId": "GRAPH-ES-01",
+      "kind": "provenance",
+      "title": "Verify mapping MAP-ES-HOLA-GREET",
+      "nodeIds": [
+        "MAP-ES-HOLA-GREET",
+        "ES-SENSE-HOLA-GREET",
+        "CONCEPT-GREETING"
+      ],
+      "finding": "MAP-ES-HOLA-GREET is marked \"hypothesis\" with evidence level \"theory\".",
+      "proposal": "Attach independent linguistic evidence or keep the hypothesis label.",
+      "patch": null,
+      "evidenceNeeded": [
+        "Annotated examples",
+        "Counterexamples",
+        "Independent review"
+      ],
+      "confidence": "high",
+      "limitations": [
+        "Changing confidence without evidence would be a provenance violation."
+      ],
+      "id": "EXP-ES-015"
+    },
+    {
+      "graphId": "GRAPH-ES-01",
+      "kind": "provenance",
+      "title": "Verify mapping MAP-ES-POLITE-CXN",
+      "nodeIds": [
+        "MAP-ES-POLITE-CXN",
+        "ES-CXN-POLITE-REQUEST",
+        "CONCEPT-POLITE-REQUEST"
+      ],
+      "finding": "MAP-ES-POLITE-CXN is marked \"hypothesis\" with evidence level \"theory\".",
+      "proposal": "Attach independent linguistic evidence or keep the hypothesis label.",
+      "patch": null,
+      "evidenceNeeded": [
+        "Annotated examples",
+        "Counterexamples",
+        "Independent review"
+      ],
+      "confidence": "high",
+      "limitations": [
+        "Changing confidence without evidence would be a provenance violation."
+      ],
+      "id": "EXP-ES-016"
+    },
+    {
+      "graphId": "GRAPH-ES-01",
+      "kind": "register",
+      "title": "Check register coverage for ES-CXN-THANKS-RESPONSE",
+      "nodeIds": [
+        "ES-CXN-THANKS-RESPONSE"
+      ],
+      "finding": "ES-CXN-THANKS-RESPONSE lists only neutral register(s).",
+      "proposal": "Review whether the register list is complete for the intended teaching contexts.",
+      "patch": null,
+      "evidenceNeeded": [
+        "Register source or human review"
+      ],
+      "confidence": "medium",
+      "limitations": [
+        "Register categories are analytical labels, not a complete sociolinguistic description."
+      ],
+      "id": "EXP-ES-017"
+    },
+    {
+      "graphId": "GRAPH-ES-01",
+      "kind": "sense",
+      "title": "Attach evidence to ES-SENSE-HOLA-ATTENTION",
+      "nodeIds": [
+        "ES-SENSE-HOLA-ATTENTION"
+      ],
+      "finding": "ES-SENSE-HOLA-ATTENTION has evidenceLevel \"none\".",
+      "proposal": "Keep it labelled none or attach a citable source; do not upgrade by assertion.",
+      "patch": null,
+      "evidenceNeeded": [
+        "Source reference"
+      ],
+      "confidence": "high",
+      "limitations": [
+        "No evidence currently supports this sense as an empirical claim."
+      ],
+      "id": "EXP-ES-018"
+    },
+    {
+      "graphId": "GRAPH-ES-01",
+      "kind": "slot-constraint",
+      "title": "Document constraints for ES-CXN-GREET-NAME/name",
+      "nodeIds": [
+        "ES-CXN-GREET-NAME",
+        "name"
+      ],
+      "finding": "Slot name has a constraint but no recorded limitations.",
+      "proposal": "Record where the constraint does not apply and what evidence supports it.",
+      "patch": null,
+      "evidenceNeeded": [
+        "Construction/usage evidence"
+      ],
+      "confidence": "medium",
+      "limitations": [
+        "Slot constraints are currently authored prose, not machine-checked."
+      ],
+      "id": "EXP-ES-019"
+    },
+    {
+      "graphId": "GRAPH-ES-01",
+      "kind": "slot-constraint",
+      "title": "Document constraints for ES-CXN-POLITE-REQUEST/item",
+      "nodeIds": [
+        "ES-CXN-POLITE-REQUEST",
+        "item"
+      ],
+      "finding": "Slot item has a constraint but no recorded limitations.",
+      "proposal": "Record where the constraint does not apply and what evidence supports it.",
+      "patch": null,
+      "evidenceNeeded": [
+        "Construction/usage evidence"
+      ],
+      "confidence": "medium",
+      "limitations": [
+        "Slot constraints are currently authored prose, not machine-checked."
+      ],
+      "id": "EXP-ES-020"
+    }
+  ],
+  "limitations": [
+    "Candidates are generated from a synthetic graph fixture, not from a corpus.",
+    "Extraction is not linguistic analysis and does not modify the graph.",
+    "No candidate implies that a construction is teachable, frequent or correct."
+  ],
+  "provenance": {
+    "author": "Open Language contributors / scripts/graph-expansion.mjs",
+    "license": "CC0-1.0 (synthetic fixtures)",
+    "reviewStatus": "synthetic",
+    "notes": "Candidates are generated from the graph fixture; they are not verified linguistic findings.",
+    "limitations": [
+      "No independent linguistic review",
+      "No learner evidence",
+      "No external corpus is used for extraction"
+    ]
+  }
+}
