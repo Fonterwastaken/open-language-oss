@@ -37,6 +37,7 @@
     "learner-experience"
   ],
   "ossOnlyFiles": [
+    "packages/content-factory/audio.mjs",
     "packages/content-factory/index.mjs",
     "packages/content-factory/package.json",
     "packages/language-ir/package.json",
@@ -80,6 +81,7 @@
     "packages/learner-experience/src/unified-learning.ts",
     "packages/learner-experience/src/workspace.ts",
     "packages/learning-runtime/package.json",
+    "packages/platform/core.mjs",
     "packages/sdk/example.json",
     "packages/sdk/pack.mjs",
     "packages/sdk/package.json",

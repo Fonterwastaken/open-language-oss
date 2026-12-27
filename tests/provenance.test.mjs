@@ -28,7 +28,7 @@ test('provenance audit passes with zero unresolved records', async () => {
   const summary = JSON.parse(out);
   assert.deepEqual(summary.unresolvedRecordIds, []);
   assert.deepEqual(summary.errors, []);
-  assert.equal(summary.binaryAssets, 0);
+  assert.equal(summary.binaryAssets, 7); // 6 apps/web icons/SVGs + apps/landing/share.png integrated from open-language 2f559315
 });
 
 test('release gate passes: the release artifact (repository contents) contains no unresolved material', async () => {

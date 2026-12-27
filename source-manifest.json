@@ -54,7 +54,7 @@
     "packages/learner-experience/src/unified-learning.ts": "4849ddd3aba706ee260b4c30e859deefe71cd2b61a823a58ab3655bebdd0d08c",
     "packages/learner-experience/src/workspace.ts": "afb2778087079d271039ef49dc04ae6ffddc12fa9b11165c6cc7c4d7db475f88",
     "packages/learning-runtime/src/diagnostics.ts": "63f2ccc72c08ba95e666b61324f9e42dbba78799070257aed6726a2410a707dc",
-    "packages/learning-runtime/src/index.ts": "9948494c44a9eae909d24681bab3f286024fe24f4020226189377b432d02598d",
+    "packages/learning-runtime/src/index.ts": "e8c2010de39769502573f241e5999d34d75c0ed53e43d9dad60ad6cf7243a670",
     "packages/learning-runtime/src/knowledge.ts": "1ac68c6b251c4ebfabdb3948192d8408f4c360081384ace6d4325f69bb118b8b",
     "packages/learning-runtime/src/memory.ts": "eedac305865fbe6eeb35fe9ed9f6466fa49a5893febd54b9c691f7662a0a416d",
     "packages/learning-runtime/src/pinyin.ts": "a44473e55937746ac060b32bebfbd29b0253e3cac0c370335d227c7a81b66f1b",
