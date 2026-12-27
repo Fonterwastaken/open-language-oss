@@ -21,7 +21,10 @@ architecture branch's deployment gate.
 ## How to run (exact commands)
 
 ```bash
-# Full contract suite (~1 minute; R1 full-scale case dominates):
+# Single release-evaluation command (full acceptance bench, ~2 min):
+npm run benchmark:release-eval
+
+# Full contract suite only (~1 minute; R1 full-scale case dominates):
 node --test tests/benchmark-regression-contract.test.mjs
 
 # Single case by name pattern, e.g.:
@@ -57,6 +60,9 @@ built production scheduler read-only, so run `npm run build` first if
 | R7 | BLOCKING | returning, 240, 120d (45d gap) | gap applied, coverage 1, ret@30d ≥ 0.4 (measured 0.587), mastered ≥ 150 (measured 193) |
 | R10 | BLOCKING | all 18 profiles, 240, 90d, baseline | coverage ≥ 0.99 for every profile (measured 1.000 ×18) |
 | R11 | BLOCKING | struggling + slowAcquisition, 600, 1,300 attempts, baseline | coverage ≥ 0.99 (measured 1.000) |
+| R12 | BLOCKING | narrow chain-12 fixture (struggling, baseline) + null policy | baseline completes 300 attempts (no empty-frontier stall); null policy stops cleanly at 0 attempts |
+| R13 | BLOCKING | goal-conversation, typical, 240, 45d | coverage ≥ 0.99 (acquisition floor holds; measured 1.000) |
+| R14 | CHARACTERIZATION | struggling, 120, switching vs fixed (seed 1) | estimator loops collapse (0.003 vs 0.104) but true-state loops only modestly improve (0.086 vs 0.105) — pins the definitional gap; grid-wide true effect is negative (INTERVENTION-SWITCHING-ROBUSTNESS.md) |
 | C1 (existing file) | BLOCKING | chain-12 custom fixture, struggling, faithful | session exclusion deadlocks loudly (stall at ≤40 attempts, stats.stalls=1); simplified adapter completes |
 | C2 (existing file) | CHARACTERIZATION | chain vs wide, 600, struggling, 1,300 | chain faithful ≤ 0.25 (measured 0.040), wide − chain ≥ 0.2, baseline chain ≥ 0.95 |
 | C3 (existing file) | CHARACTERIZATION | layered 600, struggling, 1,300 | faithful failure-loop rate ≥ 0.08 (measured 0.128) vs baseline ≤ 0.02 |

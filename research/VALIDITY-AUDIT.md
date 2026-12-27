@@ -135,6 +135,27 @@ This benchmark has already contradicted its own side three times:
   a sensitivity (or robustness) the data does not contain; per-seed
   tables are included in INTERVENTION-SELECTION.md.
 
+## Phase 4 addendum (2026-12-27)
+
+- **Definitional loop exploit confirmed and measured.** The Phase 3
+  audit flagged that assisted successes reset the estimator streak;
+  Phase 4's true-state metric (metrics-v2) showed switching's loop
+  benefit was mostly that artifact (see
+  INTERVENTION-SWITCHING-ROBUSTNESS.md). Estimator-defined loop rates
+  must not be used as acceptance evidence alone; R14 pins the
+  divergence.
+- **Horizon-oracle advantage quantified** (integrity probe): ±2×
+  horizon mis-specification moves baseline mastered/hr by ~20% and can
+  *improve* it (shorter assumed horizon paces faster). The baseline
+  remains a measuring stick with a priced caveat, not a target.
+- **Calibration gaming pinned** (fixture A9): ECE ≈ 0.001 at coverage
+  0.004. Any future dashboard showing ECE without coverage/N repeats
+  a known trap.
+- **Versioning adopted:** BENCHMARK_ASSUMPTIONS_VERSION in every run
+  meta (`learner-v3+metrics-v2`); additive-only metric changes within
+  a version; superseded claims amended with dated addenda (F9), never
+  silently rewritten. Full audit: `research/BENCHMARK-INTEGRITY-AUDIT.md`.
+
 ## What would change our conclusions
 
 - Human delayed-retention data contradicting the spacing-growth shape.

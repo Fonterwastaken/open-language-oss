@@ -67,6 +67,12 @@ node research/benchmark/investigate-residual.mjs
 npm run benchmark:robust
 npm run benchmark:interventions
 node --test tests/benchmark-regression-contract.test.mjs
+
+# Phase 4: single release-evaluation command (acceptance bench) and
+# integrity/switching probes
+npm run benchmark:release-eval
+node research/benchmark/investigate-switching.mjs
+node research/benchmark/investigate-integrity.mjs
 ```
 
 Useful flags: `--policy <id|all>` (incl. `existing-faithful` default and
@@ -199,6 +205,20 @@ run with the normal suite: `npm test`.
   post-launch trial protocol (pilot → confirmatory). Not yet run.
 - [CONTRIBUTOR-ASSIGNMENTS-PHASE3.md](CONTRIBUTOR-ASSIGNMENTS-PHASE3.md)
   — bounded Phase 3 assignments B1–B6 in the existing task schema.
+- [RELEASE-EVALUATION.md](RELEASE-EVALUATION.md) — Phase 4 final
+  release evaluation: candidate comparison, property matrix, handoff.
+- [INTERVENTION-SWITCHING-ROBUSTNESS.md](INTERVENTION-SWITCHING-ROBUSTNESS.md)
+  — 448-run switching audit; Phase 3 loop claim corrected (true-state).
+- [BENCHMARK-INTEGRITY-AUDIT.md](BENCHMARK-INTEGRITY-AUDIT.md) — Phase 4
+  integrity audit (assistance, calibration gaming, horizon oracle,
+  cost accounting, versioning policy).
+- [RESEARCH-AGENT-ASSIGNMENTS.md](RESEARCH-AGENT-ASSIGNMENTS.md) —
+  agent-ready assignments AGT-1–AGT-3 with machine-checkable criteria.
+- [human-pilot-package/](human-pilot-package/README.md) — operational
+  pilot package (recruitment, consent, assessments, data dictionary,
+  privacy, runnable analysis, reporting). Not initiated.
+- [EXPERIMENT-RECORDS.json](EXPERIMENT-RECORDS.json) — registration-ready
+  experiment records (simulation level) for the Phase 3/4 grids.
 
 ## Explicit non-claims
 

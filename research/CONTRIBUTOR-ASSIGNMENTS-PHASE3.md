@@ -152,3 +152,26 @@ Suggested timeboxes are planning aids, not requirements.
 - All numeric claims in submissions must name seeds, sizes, and the
   exact command — "ran it and it looked fine" is not evidence
   (inherited general rule).
+
+## Coordination with the architecture branch registry (Phase 4 update)
+
+PR #3 has since added an operational task system
+(`packages/language-intelligence/src/assignments.ts`:
+`OperationalTask` / `TaskPlan` / `generateOperationalTasks`, kinds
+including `research`, `assessment-design`, `engineering-validation`;
+task records in `languages/task-contracts.json` with
+id/programId/kind/objective/dependencies/capabilities/inputs).
+Benchmark assignments B1–B6 map onto it without a second protocol:
+
+| Assignment | OperationalTask kind (suggested) | Registration artifact on acceptance |
+| --- | --- | --- |
+| B1 counterexample reproduction | research | ExperimentRecord (simulation) via EXP-BENCH-* pattern |
+| B2 alternative dynamics | research | TheoryRecord-adjacent note + artifact |
+| B3 leakage audit | assessment-design / engineering-validation | audit report + probes |
+| B4 intervention evaluation | research | ExperimentRecord (simulation) |
+| B5 evidence verification | research | EVIDENCE-REGISTRY.json update |
+| B6 transfer assessment design | assessment-design | item manifest + audit (04-assessments pattern) |
+
+Maintainers create the OperationalTask records; contributors claim
+against B1–B6 text as written here (scope/acceptance unchanged). Agent
+variants AGT-1–AGT-3 live in `research/RESEARCH-AGENT-ASSIGNMENTS.md`.

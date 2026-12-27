@@ -333,6 +333,25 @@ implemented:
   changing dynamics (sensitivity conditions), never by widening
   intervals. Claims are promoted only when they survive both.
 
+## Assumptions changelog (versioned)
+
+`BENCHMARK_ASSUMPTIONS_VERSION` (run meta) tracks learner/metric
+semantics that affect outputs:
+
+- **learner-v1/v2 (Phases 1–2):** exponential/power decay options,
+  misconceptions, spacing sensitivity, graph structures, funnel.
+- **learner-v3 (Phase 3):** assistance interpolation (0–1) and
+  misconceptionDecay override for interventions; byte-identical
+  behavior at assistance ∈ {0,1}.
+- **metrics-v2 (Phase 4):** true-state failure-loop metric added
+  (streak resets only on unaided success); reported alongside the
+  estimator-based counter. Additive only — historical artifacts remain
+  comparable, and Phase 3's loop claim is corrected by addendum rather
+  than recomputation.
+
+Release evaluation entry point: `npm run benchmark:release-eval`
+(see research/RELEASE-EVALUATION.md).
+
 ## Reproducibility
 
 - Entrypoints: `npm run benchmark:learning | compare | report`.

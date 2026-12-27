@@ -132,6 +132,21 @@ counterfactual), counterexamples in
   resets the streak by construction); the mastered/hr non-regression
   is the cross-check that the gain is not purely definitional.
 
+### Phase 4 addendum to F9 (2026-12-27) — loop claim substantially revoked
+
+Phase 4 re-measured switching with a **true-state** loop metric (streak
+resets only on unaided success): estimator loops collapse under
+switching (0.006 vs 0.049) but true loops *rise* (median 0.078 vs
+0.050; worse in 62/64 core cells), and mastered/hr is a per-cell coin
+flip. The loop reduction was largely definitional — assisted successes
+reset the estimator streak while unaided failures continue. **Updated
+direction:** do not adopt intervention switching as a failure-loop fix;
+if experimented with, only a single cheap rung (≤25s) with true-state
+telemetry criteria and segment monitoring. Full bounded recommendation
+and rejection conditions:
+`research/INTERVENTION-SWITCHING-ROBUSTNESS.md`. The Phase 3 text above
+is preserved as the historical record of the (estimator-metric) result.
+
 ## F10 (P1, Phase 3) — Greedy immediate-success selection starves acquisition
 
 - **Evidence:** a policy that always picks the highest predicted

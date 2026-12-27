@@ -1,0 +1,314 @@
+{
+  "schemaVersion": 1,
+  "note": "Benchmark-side experiment records shaped after packages/learning-science ExperimentRecord (PR #3, inspected read-only). Registration-ready copies: maintainers map enum values (status/design) and fill review fields when registering in the canonical registry. Evidence level simulation; causalClaim false throughout. These records summarize artifacts already in research/reports/.",
+  "experiments": [
+    {
+      "status": "completed",
+      "design": "simulation",
+      "evidenceLevel": "simulation",
+      "preregistration": {
+        "registered": false,
+        "registry": null,
+        "id": null,
+        "registeredAt": null
+      },
+      "participantCriteria": {
+        "humanParticipants": false,
+        "inclusion": [
+          "Simulated learners only (parametric profiles)"
+        ],
+        "exclusion": [
+          "Human participants (none)"
+        ],
+        "consent": "n/a - no humans",
+        "privacy": "n/a - synthetic data only",
+        "plannedSampleSize": 0,
+        "powerAnalysis": null
+      },
+      "attrition": {
+        "observed": null,
+        "handling": "n/a - simulation; run-level exclusions none"
+      },
+      "confounding": [
+        "Single learner-model family in Phase 3 (dynamics sensitivity from Phase 2 conditions).",
+        "Evidence baseline has oracle horizon knowledge (quantified Phase 4)."
+      ],
+      "contaminationControls": {
+        "benchmarkExposure": true,
+        "assessmentLeakage": true,
+        "independentAssessment": true,
+        "controlsDescription": "Policies see estimator view only; held-out variants rejected by simulator guard; assessment-only intervention rejected for training."
+      },
+      "causalClaim": false,
+      "replicationOf": null,
+      "review": {
+        "verifiedBy": [],
+        "verifiedAt": "",
+        "conflictsOfInterest": [
+          "Benchmark authors evaluate their own harness; production scheduler evaluated read-only via adapter."
+        ]
+      },
+      "id": "EXP-BENCH-ROBUST-01",
+      "title": "Robust policy comparison across profiles and graph structures (Phase 3)",
+      "problemIds": [
+        "SCI-OPTIMAL-TEACHING"
+      ],
+      "hypotheses": [
+        "H1: Pacing baseline dominates medians; quota mechanisms guarantee coverage at mastered/hr cost.",
+        "H2: Greedy immediate-performance selection starves acquisition."
+      ],
+      "methodology": "480 seeded runs: 8 policies x 18 profiles x 2 seeds (layered) + 6 policies x 4 structures x 4 stress profiles x 2 seeds; 240 competencies, 45d horizon. Outcomes from true learner state (unseen-variant probes).",
+      "interventionVersions": [
+        "evidence-baseline@1.0.0",
+        "open-language-existing-scheduler-faithful@acquisition-5",
+        "counterfactual-bounded-quota@1.0.0",
+        "exp-budgeted-repair@1.0.0",
+        "exp-uncertainty-aware@1.0.0",
+        "exp-greedy-immediate@1.0.0",
+        "exp-goal-conversation@1.0.0",
+        "exp-goal-reading@1.0.0"
+      ],
+      "outcomes": [
+        {
+          "id": "OUT-MASTERED-HR",
+          "construct": "Durable competence per study hour",
+          "measurement": "Mastered count (recalled>=0.8 and retained>=0.8 at +7d, unseen variants) / study hours",
+          "delayDays": 7,
+          "independent": true,
+          "primary": true
+        },
+        {
+          "id": "OUT-COVERAGE",
+          "construct": "Acquisition coverage",
+          "measurement": "Attempted / total competencies",
+          "delayDays": 0,
+          "independent": true,
+          "primary": false
+        },
+        {
+          "id": "OUT-LOOPS",
+          "construct": "Repeated-failure loops",
+          "measurement": "Share of attempts inside failure streaks >=4 (estimator-based in Phase 3)",
+          "delayDays": 0,
+          "independent": false,
+          "primary": false
+        }
+      ],
+      "results": {
+        "completedAt": "2026-12-27",
+        "analyzedSampleSize": 480,
+        "summary": "Baseline leads mastered/hr medians (4.378); quotas guarantee coverage 1.000 in all cells; greedy-immediate coverage 0.004; faithful adapter collapses on chain (0.117). No composite winner (Pareto).",
+        "primaryOutcomeResults": {
+          "OUT-MASTERED-HR": 4.3778
+        },
+        "negativeResultsReported": true,
+        "resultFile": "research/reports/reference-robust.json",
+        "deviationsFromPlan": [
+          "Phase 3 design; loop metric later dual-reported (metrics-v2) after definitional weakness found."
+        ]
+      },
+      "limitations": [
+        "Simulation only; no human efficacy evidence.",
+        "2 seeds per profile cell: cell medians coarse."
+      ]
+    },
+    {
+      "status": "completed",
+      "design": "simulation",
+      "evidenceLevel": "simulation",
+      "preregistration": {
+        "registered": false,
+        "registry": null,
+        "id": null,
+        "registeredAt": null
+      },
+      "participantCriteria": {
+        "humanParticipants": false,
+        "inclusion": [
+          "Simulated learners only (parametric profiles)"
+        ],
+        "exclusion": [
+          "Human participants (none)"
+        ],
+        "consent": "n/a - no humans",
+        "privacy": "n/a - synthetic data only",
+        "plannedSampleSize": 0,
+        "powerAnalysis": null
+      },
+      "attrition": {
+        "observed": null,
+        "handling": "n/a - simulation; run-level exclusions none"
+      },
+      "confounding": [
+        "Intervention effects are assumptions (assistance interpolation).",
+        "Shared estimator credits introduction only on unaided success (W1)."
+      ],
+      "contaminationControls": {
+        "benchmarkExposure": true,
+        "assessmentLeakage": true,
+        "independentAssessment": true,
+        "controlsDescription": "Policies see estimator view only; held-out variants rejected by simulator guard; assessment-only intervention rejected for training."
+      },
+      "causalClaim": false,
+      "replicationOf": "EXP-BENCH-INTERV-01 (Phase 3) is replicated/extended by EXP-BENCH-SWITCH-01 (Phase 4).",
+      "review": {
+        "verifiedBy": [],
+        "verifiedAt": "",
+        "conflictsOfInterest": [
+          "Benchmark authors evaluate their own harness; production scheduler evaluated read-only via adapter."
+        ]
+      },
+      "id": "EXP-BENCH-INTERV-01",
+      "title": "Intervention selection under assumption sets (Phase 3)",
+      "problemIds": [
+        "SCI-OPTIMAL-TEACHING"
+      ],
+      "hypotheses": [
+        "H1: Switching intervention after repeated failure reduces failure loops vs repeating similar exercises (repeat-same control).",
+        "H2: Diagnosis/repair misconception-effect assumptions change conclusions (bracketed)."
+      ],
+      "methodology": "270 runs: selector fixed (evidence-baseline); 5 intervention rules (+control) x 5 profiles x 3 seeds x 3 assumption sets (base/diagnosis-strong/diagnosis-none); 240 competencies, 45d. Per-hour denominators throughout.",
+      "interventionVersions": [
+        "exp-interv-fixed-input@1.0.0",
+        "exp-interv-fixed-retrieval@1.0.0",
+        "exp-interv-switch-on-fail@1.0.0",
+        "exp-interv-repeat-same@1.0.0",
+        "exp-interv-adaptive@1.0.0",
+        "evidence-baseline@1.0.0"
+      ],
+      "outcomes": [
+        {
+          "id": "OUT-MASTERED-HR",
+          "construct": "Durable competence per study hour",
+          "measurement": "As EXP-BENCH-ROBUST-01",
+          "delayDays": 7,
+          "independent": true,
+          "primary": true
+        },
+        {
+          "id": "OUT-LOOPS-EST",
+          "construct": "Estimator failure loops",
+          "measurement": "Attempts in estimator streaks>=4 / attempts",
+          "delayDays": 0,
+          "independent": false,
+          "primary": false
+        }
+      ],
+      "results": {
+        "completedAt": "2026-12-27",
+        "analyzedSampleSize": 270,
+        "summary": "Switching cut estimator loops ~7x at ~equal mastered/hr in base assumptions; diagnosis assumptions undecidable at n=3 seeds (directions flip). Phase 4 (EXP-BENCH-SWITCH-01) showed the loop effect is largely definitional under true-state measurement.",
+        "primaryOutcomeResults": {
+          "OUT-MASTERED-HR": 4.2562
+        },
+        "negativeResultsReported": true,
+        "resultFile": "research/reports/reference-interventions.json",
+        "deviationsFromPlan": [
+          "Loop metric superseded by dual estimator/true reporting in Phase 4 (metrics-v2); historical definition preserved in artifact."
+        ]
+      },
+      "limitations": [
+        "Simulation only.",
+        "n=3 seeds per cell insufficient for assumption discrimination."
+      ]
+    },
+    {
+      "status": "completed",
+      "design": "simulation",
+      "evidenceLevel": "simulation",
+      "preregistration": {
+        "registered": false,
+        "registry": null,
+        "id": null,
+        "registeredAt": null
+      },
+      "participantCriteria": {
+        "humanParticipants": false,
+        "inclusion": [
+          "Simulated learners only (parametric profiles)"
+        ],
+        "exclusion": [
+          "Human participants (none)"
+        ],
+        "consent": "n/a - no humans",
+        "privacy": "n/a - synthetic data only",
+        "plannedSampleSize": 0,
+        "powerAnalysis": null
+      },
+      "attrition": {
+        "observed": null,
+        "handling": "n/a - simulation; run-level exclusions none"
+      },
+      "confounding": [
+        "Assistance interpolation shapes unvalidated.",
+        "True-loop definition is itself a modeling choice (direction robust across tested conditions)."
+      ],
+      "contaminationControls": {
+        "benchmarkExposure": true,
+        "assessmentLeakage": true,
+        "independentAssessment": true,
+        "controlsDescription": "Policies see estimator view only; held-out variants rejected by simulator guard; assessment-only intervention rejected for training."
+      },
+      "causalClaim": false,
+      "replicationOf": "EXP-BENCH-INTERV-01",
+      "review": {
+        "verifiedBy": [],
+        "verifiedAt": "",
+        "conflictsOfInterest": [
+          "Benchmark authors evaluate their own harness; production scheduler evaluated read-only via adapter."
+        ]
+      },
+      "id": "EXP-BENCH-SWITCH-01",
+      "title": "Intervention-switching robustness with true-state loop metric (Phase 4)",
+      "problemIds": [
+        "SCI-OPTIMAL-TEACHING",
+        "SCI-CAUSAL-EVALUATION"
+      ],
+      "hypotheses": [
+        "H1: Switching loop reduction survives true-state measurement (streak resets only on unaided success).",
+        "H2: Switching effect is robust across seeds, thresholds, costs, misconception dynamics, structures."
+      ],
+      "methodology": "448 runs: core (fixed/repeat/switch x 4 profiles x 2 structures x seeds 1-8) + threshold variants + cost variants (x0.5/x2 durations) + misconception-dynamics variants + diagnosis assumption sets. Dual loop metrics (metrics-v2). Assumptions version learner-v3+metrics-v2.",
+      "interventionVersions": [
+        "probe-switch-std",
+        "probe-switch-sensitive",
+        "probe-switch-persistent",
+        "exp-interv-fixed-retrieval@1.0.0",
+        "exp-interv-repeat-same@1.0.0"
+      ],
+      "outcomes": [
+        {
+          "id": "OUT-LOOPS-TRUE",
+          "construct": "True-state repeated-failure loops",
+          "measurement": "Share of attempts inside true failure streaks>=4 (reset only on unaided success)",
+          "delayDays": 0,
+          "independent": true,
+          "primary": true
+        },
+        {
+          "id": "OUT-MASTERED-HR",
+          "construct": "Durable competence per study hour",
+          "measurement": "As before",
+          "delayDays": 7,
+          "independent": true,
+          "primary": false
+        }
+      ],
+      "results": {
+        "completedAt": "2026-12-27",
+        "analyzedSampleSize": 448,
+        "summary": "H1 rejected: true loops worse under switching in 62/64 core cells (median 0.078 vs 0.050 fixed) while estimator loops collapse (0.006 vs 0.049). Mastered/hr a per-cell coin flip (30W/34L). Expensive rungs catastrophic (mastered/hr 0.176). Bounded recommendation: do not adopt switching as a loop fix; conditions in INTERVENTION-SWITCHING-ROBUSTNESS.md.",
+        "primaryOutcomeResults": {
+          "OUT-LOOPS-TRUE": 0.0777
+        },
+        "negativeResultsReported": true,
+        "resultFile": "research/reports/reference-switching-robustness.json",
+        "deviationsFromPlan": []
+      },
+      "limitations": [
+        "Simulation only; human response to scaffolding/switching unmeasured.",
+        "n=8 seeds core cells."
+      ]
+    }
+  ]
+}
