@@ -25,7 +25,7 @@ Status labels are **PASS**, **PARTIAL**, **FAIL**, **BLOCKED**, and
 | Integration branch | **PASS (local)** | Work is confined to `arena/685a5f08-open-language-oss`; no production branch, visibility, registration, archive, or history operation was performed. |
 | Existing OSS PRs | **BLOCKED** | #1 and #2 have historical failed checks; #3 has a historical passing check. These are not checks for the new integration commit. Review and merge only after the new PR is green. |
 | Core PR #6 | **BLOCKED** | Owner/Core-maintainer disposition is still required: merge with attribution or close as superseded by the OSS-native retrieval/transfer tests. No Core change was made. |
-| Integration PR | **OPEN** | PR #4, `https://github.com/Fonterwastaken/open-language-oss/pull/4`, from this integration branch. Do not merge without owner review and green CI. |
+| Integration PR | **OPEN / CI PASS** | PR #4, `https://github.com/Fonterwastaken/open-language-oss/pull/4`, from this integration branch. Pull-request run `52165027561` and push run `52165023811` both passed; mergeable, but still requires owner review. |
 
 ## Implemented fixes and regression coverage
 
