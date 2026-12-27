@@ -1,0 +1,25 @@
+// Separate from Pages: this Worker is a branch preview only.
+// Never bind the production learner database here.
+{
+  "name": "open-language",
+  "compatibility_date": "2026-12-14",
+  "main": "./index.js",
+  "assets": {
+    "directory": "../../public-beta",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/learner",
+      "/api/learner/*"
+    ]
+  },
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "LEARNER_DB",
+        "database_name": "open-language-learner-preview",
+        "database_id": "9c3dbc95-c131-4627-ae41-e52db73dbb9a",
+        "migrations_dir": "../../migrations/learner-cloud"
+      }
+    ]
+  }
+}

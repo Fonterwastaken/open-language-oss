@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "id": "SPEC-KO-01",
+  "targetLanguage": "ko-KR",
+  "teachingLocale": "en-US",
+  "title": "Korean (illustrative specification)",
+  "variants": [
+    {
+      "tag": "ko-KR",
+      "label": "Korean (illustrative specification)",
+      "registerNotes": "Speech levels and honorifics are central and context-dependent.",
+      "dialectNotes": "Under-specified."
+    }
+  ],
+  "writingSystems": [
+    {
+      "id": "WS-KO-HANG",
+      "script": "Hang",
+      "direction": "ltr",
+      "orthography": "Hangul syllable blocks",
+      "transliteration": "Revised Romanization (illustrative)",
+      "normalization": [
+        "Unicode NFC",
+        "do not decompose syllable blocks for matching unless declared"
+      ],
+      "inputMethods": [
+        "Hangul keyboard",
+        "handwriting"
+      ],
+      "notes": [
+        "Hangul letters compose into syllable blocks; character counting differs from morpheme counting."
+      ]
+    }
+  ],
+  "tokenization": {
+    "mode": "word-segmenter",
+    "segmentationNotes": "Particles and endings attach to stems; morphological segmentation requires a reviewed analyzer.",
+    "knownLimitations": [
+      "Spacing is partially conventional.",
+      "Particles/endings can be fused.",
+      "Segmenter version must accompany statistics."
+    ]
+  },
+  "phonology": {
+    "segments": [
+      "p",
+      "pʰ",
+      "p͈",
+      "t",
+      "tʰ",
+      "t͈",
+      "k",
+      "kʰ",
+      "k͈",
+      "s",
+      "s͈",
+      "tɕ",
+      "tɕʰ",
+      "tɕ͈",
+      "m",
+      "n",
+      "ŋ",
+      "l",
+      "h",
+      "j",
+      "w",
+      "a",
+      "ʌ",
+      "o",
+      "u",
+      "ɯ",
+      "i"
+    ],
+    "tones": [],
+    "prosody": [
+      "phrase-level accent",
+      "vowel length in some varieties"
+    ],
+    "connectedSpeech": [
+      "assimilation",
+      "elision",
+      "palatalization"
+    ],
+    "perceptualContrasts": [
+      "plain/tense/aspirated stops",
+      "vowel contrasts"
+    ],
+    "notes": [
+      "Illustrative."
+    ]
+  },
+  "morphology": {
+    "typology": "agglutinative",
+    "categories": [
+      "tense",
+      "aspect",
+      "honorific",
+      "politeness",
+      "case particle",
+      "ending"
+    ],
+    "inflectionNotes": [
+      "Speech levels and honorifics are relational."
+    ],
+    "derivationalNotes": [
+      "Suffixation is productive."
+    ]
+  },
+  "syntax": {
+    "basicOrder": "SOV (descriptive tendency)",
+    "categories": [
+      "noun phrase",
+      "verb phrase",
+      "particle phrase",
+      "clause"
+    ],
+    "informationStructure": [
+      "topic",
+      "focus",
+      "ellipsis"
+    ],
+    "notes": [
+      "Do not impose a universal linear acquisition order."
+    ]
+  },
+  "register": [
+    "plain",
+    "polite",
+    "honorific",
+    "written",
+    "spoken"
+  ],
+  "dialects": [
+    "Korean varieties and speech levels are not fully represented"
+  ],
+  "audioRequirements": [
+    "Human-reviewed recordings for assessment",
+    "No synthetic audio counted as pronunciation evidence",
+    "Speaker variety and licence recorded"
+  ],
+  "competencyCategories": [
+    "recognition",
+    "recall",
+    "production",
+    "listening",
+    "reading",
+    "pragmatics",
+    "transfer",
+    "retention"
+  ],
+  "assessmentRequirements": [
+    "Held-out items",
+    "No practice-string leakage",
+    "Delayed and transfer evidence for strong claims",
+    "Human review for pragmatic appropriateness"
+  ],
+  "validationHooks": [
+    "L0 structural validation",
+    "L1 linguistic review",
+    "L2 pedagogical mapping review",
+    "L3 assessment leakage and independent scoring",
+    "L4 human learner evidence"
+  ],
+  "provenance": {
+    "author": "Open Language synthetic fixtures",
+    "license": "CC0-1.0 (synthetic fixture)",
+    "reviewStatus": "synthetic",
+    "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+    "limitations": [
+      "Not independently reviewed",
+      "No learner data"
+    ]
+  },
+  "limitations": [
+    "Illustrative specification for architecture validation only.",
+    "Not a reference grammar or course.",
+    "Regional and register variation under-specified."
+  ]
+}

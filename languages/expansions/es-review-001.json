@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "EXPREVIEW-ES-001",
+  "batchId": "EXPBATCH-ES-001",
+  "graphId": "GRAPH-ES-01",
+  "decisions": [
+    {
+      "candidateId": "EXP-ES-010",
+      "decision": "accepted",
+      "source": "deterministic",
+      "reason": "Accepted by the deterministic structural gate only: the unit form occurs in an authored slot example/template literal of the target construction, and the patch is well-formed and referentially valid. This is not linguistic verification.",
+      "evidence": [
+        "EXP-ES-010 deterministic occurrence check",
+        "validateExpansionBatch referenced units/constructions",
+        "Manual inspection of the slot example context"
+      ],
+      "reviewerIds": [
+        "scripts/graph-expansion.mjs deterministic gate"
+      ]
+    }
+  ],
+  "limitations": [
+    "No independent human or linguistic reviewer participated; reviewStatus stays synthetic.",
+    "Structural acceptance does not establish that the occurrence is the same sense.",
+    "No learner evidence is implied."
+  ],
+  "provenance": {
+    "author": "Open Language contributors / scripts/graph-expansion.mjs",
+    "license": "CC0-1.0 (synthetic fixtures)",
+    "reviewStatus": "synthetic",
+    "limitations": [
+      "Deterministic gate, not human review"
+    ]
+  }
+}

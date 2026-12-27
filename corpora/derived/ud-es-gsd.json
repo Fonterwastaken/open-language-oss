@@ -1,0 +1,302 @@
+{
+  "schemaVersion": 1,
+  "id": "CORPUS-UD-ES-GSD-STATS",
+  "title": "Aggregate statistics derived from UD Spanish-GSD v2.18",
+  "kind": "derived-statistics",
+  "source": {
+    "repository": "https://github.com/UniversalDependencies/UD_Spanish-GSD",
+    "shortName": "UD Spanish-GSD",
+    "commit": "1b694f5c6bbeed3b130c6eeae75d70836a360832",
+    "version": "v2.18",
+    "retrieval": "Shallow clone at build time; raw .conllu files are not committed and live under a gitignored path.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "licenseEvidence": "LICENSE.txt in the source repository contains the Attribution-ShareAlike 4.0 International text; verified by scripts/corpus-derive.mjs before deriving.",
+    "attribution": "Universal Dependencies Spanish-GSD (AnCora-derived), CC BY-SA 4.0. Derived aggregate statistics by Open Language contributors; share-alike applies to this derivation.",
+    "redistribution": "allowed",
+    "derivedStatistics": "allowed",
+    "shareAlike": "This derivation is distributed under CC BY-SA 4.0; adaptations must carry the same licence."
+  },
+  "analysis": {
+    "tool": "scripts/corpus-derive.mjs",
+    "command": "node scripts/corpus-derive.mjs --source <UD_Spanish-GSD checkout> --write corpora/derived/ud-es-gsd.json",
+    "definition": "Token counts exclude PUNCT and SYM and multiword-token ranges. Lemma counts use the LEMMA column, falling back to FORM when LEMMA is unavailable. Sentence length counts non-punctuation tokens.",
+    "inputs": [
+      {
+        "file": "es_gsd-ud-train.conllu",
+        "sha256": "f8e0c5ba75d33f78ab7299355924ea9923067a4554a5eff4e04b71064b1835fd",
+        "bytes": 24005331,
+        "sentences": 14186,
+        "tokens": 338927
+      },
+      {
+        "file": "es_gsd-ud-dev.conllu",
+        "sha256": "5c701ddde2de7ac10032665dcfb8ea39316584ec032ac46ed44a4a567afec82f",
+        "bytes": 2322941,
+        "sentences": 1400,
+        "tokens": 32954
+      },
+      {
+        "file": "es_gsd-ud-test.conllu",
+        "sha256": "f6a7a64c61a089f311bc8299f87e62f3af5c92d444a5d51681d1fa42234dca95",
+        "bytes": 759383,
+        "sentences": 427,
+        "tokens": 10714
+      }
+    ],
+    "totals": {
+      "sentences": 16013,
+      "tokens": 382595,
+      "meanTokensPerSentence": 23.893,
+      "medianTokensPerSentence": 21,
+      "sentenceLengthBuckets": {
+        "1-5": 374,
+        "6-10": 1673,
+        "11-20": 5614,
+        "21-40": 6609,
+        "41+": 1743
+      }
+    },
+    "upos": [
+      {
+        "value": "NOUN",
+        "count": 79064
+      },
+      {
+        "value": "ADP",
+        "count": 69462
+      },
+      {
+        "value": "DET",
+        "count": 61028
+      },
+      {
+        "value": "PROPN",
+        "count": 37131
+      },
+      {
+        "value": "VERB",
+        "count": 36354
+      },
+      {
+        "value": "ADJ",
+        "count": 25663
+      },
+      {
+        "value": "PRON",
+        "count": 17575
+      },
+      {
+        "value": "CCONJ",
+        "count": 12865
+      },
+      {
+        "value": "ADV",
+        "count": 12564
+      },
+      {
+        "value": "NUM",
+        "count": 11056
+      },
+      {
+        "value": "AUX",
+        "count": 10766
+      },
+      {
+        "value": "SCONJ",
+        "count": 7238
+      },
+      {
+        "value": "X",
+        "count": 1754
+      },
+      {
+        "value": "PART",
+        "count": 38
+      },
+      {
+        "value": "INTJ",
+        "count": 37
+      }
+    ],
+    "topLemmas": [
+      {
+        "value": "el",
+        "count": 43753
+      },
+      {
+        "value": "de",
+        "count": 33418
+      },
+      {
+        "value": "en",
+        "count": 12534
+      },
+      {
+        "value": "y",
+        "count": 10391
+      },
+      {
+        "value": "a",
+        "count": 9148
+      },
+      {
+        "value": "él",
+        "count": 8984
+      },
+      {
+        "value": "uno",
+        "count": 8304
+      },
+      {
+        "value": "que",
+        "count": 7971
+      },
+      {
+        "value": "ser",
+        "count": 7944
+      },
+      {
+        "value": "su",
+        "count": 3997
+      },
+      {
+        "value": "por",
+        "count": 3890
+      },
+      {
+        "value": "con",
+        "count": 3728
+      },
+      {
+        "value": "para",
+        "count": 2473
+      },
+      {
+        "value": "haber",
+        "count": 2249
+      },
+      {
+        "value": "este",
+        "count": 2136
+      },
+      {
+        "value": "como",
+        "count": 2058
+      },
+      {
+        "value": "no",
+        "count": 1787
+      },
+      {
+        "value": "más",
+        "count": 1493
+      },
+      {
+        "value": "tener",
+        "count": 1445
+      },
+      {
+        "value": "estar",
+        "count": 1288
+      },
+      {
+        "value": "o",
+        "count": 1096
+      },
+      {
+        "value": "poder",
+        "count": 1055
+      },
+      {
+        "value": "año",
+        "count": 1052
+      },
+      {
+        "value": "mucho",
+        "count": 957
+      },
+      {
+        "value": "otro",
+        "count": 913
+      },
+      {
+        "value": "todo",
+        "count": 874
+      },
+      {
+        "value": "hacer",
+        "count": 853
+      },
+      {
+        "value": "primero",
+        "count": 738
+      },
+      {
+        "value": "también",
+        "count": 730
+      },
+      {
+        "value": "pero",
+        "count": 728
+      }
+    ],
+    "distinctLemmas": 36291,
+    "graphCrossCheck": {
+      "graph": "languages/es/graph.json",
+      "method": "Case-folded exact match between graph unit forms and source lemmas. This is a coverage probe, not a semantic alignment.",
+      "graphUnits": 4,
+      "matched": [
+        {
+          "form": "café",
+          "unitId": "ES-LEX-CAFE",
+          "lemmaCount": 13
+        },
+        {
+          "form": "hola",
+          "unitId": "ES-LEX-HOLA",
+          "lemmaCount": 5
+        }
+      ],
+      "missing": [
+        {
+          "form": "gracias",
+          "unitId": "ES-LEX-GRACIAS"
+        },
+        {
+          "form": "por favor",
+          "unitId": "ES-LEX-PORFAVOR"
+        }
+      ],
+      "caveat": "A zero count for a multiword or inflected graph form does not mean the concept is absent; the UD lemma column is not a lexicon."
+    }
+  },
+  "claims": {
+    "empirical": [
+      "The counts and distributions above were computed from the cited commit and are reproducible with the stated command."
+    ],
+    "notClaimed": [
+      "Frequency-ranked teaching order",
+      "Learner difficulty",
+      "Spoken-language coverage",
+      "Semantic or constructional completeness",
+      "Any efficacy result"
+    ]
+  },
+  "limitations": [
+    "Written newspaper/encyclopedic genres only; no spontaneous speech, dialogue or learner language.",
+    "AnCora-derived annotation with automatic morphology components; annotation errors and tagger conventions affect counts.",
+    "Lemma counts are corpus counts, not lexical frequencies of the language.",
+    "Exact-form matching under-reports inflected and multiword Spanish units.",
+    "This derivation is evidence about a corpus, not evidence that a program teaches well."
+  ],
+  "provenance": {
+    "author": "Open Language contributors; source annotation by Universal Dependencies Spanish-GSD contributors",
+    "license": "CC BY-SA 4.0",
+    "sourceUrl": "https://github.com/UniversalDependencies/UD_Spanish-GSD",
+    "reviewStatus": "derived-unreviewed",
+    "limitations": [
+      "Derived statistics have not been independently audited; the derivation script and hashes make re-computation possible."
+    ]
+  }
+}

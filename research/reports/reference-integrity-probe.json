@@ -1,0 +1,255 @@
+{
+  "kind": "benchmark-integrity-probe",
+  "config": {
+    "size": 240,
+    "horizonDays": 45,
+    "curriculumSeed": 20261227
+  },
+  "env": {
+    "gitHead": "ffa45b0d8163e0059fe48fe7542f27b4d783ed22",
+    "generatedAt": "2026-12-27T20:08:04.902Z",
+    "node": "v22.22.3"
+  },
+  "horizonVisibilityRuns": [
+    {
+      "claimedHorizon": 22,
+      "profileId": "typical",
+      "seed": 1,
+      "masteredPerHour": 4.933333,
+      "coverage": 1
+    },
+    {
+      "claimedHorizon": 22,
+      "profileId": "typical",
+      "seed": 2,
+      "masteredPerHour": 5.244444,
+      "coverage": 1
+    },
+    {
+      "claimedHorizon": 22,
+      "profileId": "typical",
+      "seed": 3,
+      "masteredPerHour": 5.288889,
+      "coverage": 1
+    },
+    {
+      "claimedHorizon": 22,
+      "profileId": "struggling",
+      "seed": 1,
+      "masteredPerHour": 0.177778,
+      "coverage": 1
+    },
+    {
+      "claimedHorizon": 22,
+      "profileId": "struggling",
+      "seed": 2,
+      "masteredPerHour": 0.266667,
+      "coverage": 1
+    },
+    {
+      "claimedHorizon": 22,
+      "profileId": "struggling",
+      "seed": 3,
+      "masteredPerHour": 0.577778,
+      "coverage": 1
+    },
+    {
+      "claimedHorizon": 45,
+      "profileId": "typical",
+      "seed": 1,
+      "masteredPerHour": 5.377778,
+      "coverage": 1
+    },
+    {
+      "claimedHorizon": 45,
+      "profileId": "typical",
+      "seed": 2,
+      "masteredPerHour": 4.977778,
+      "coverage": 1
+    },
+    {
+      "claimedHorizon": 45,
+      "profileId": "typical",
+      "seed": 3,
+      "masteredPerHour": 4.133333,
+      "coverage": 1
+    },
+    {
+      "claimedHorizon": 45,
+      "profileId": "struggling",
+      "seed": 1,
+      "masteredPerHour": 0.488889,
+      "coverage": 1
+    },
+    {
+      "claimedHorizon": 45,
+      "profileId": "struggling",
+      "seed": 2,
+      "masteredPerHour": 0.133333,
+      "coverage": 1
+    },
+    {
+      "claimedHorizon": 45,
+      "profileId": "struggling",
+      "seed": 3,
+      "masteredPerHour": 0.355556,
+      "coverage": 1
+    },
+    {
+      "claimedHorizon": 90,
+      "profileId": "typical",
+      "seed": 1,
+      "masteredPerHour": 5.822222,
+      "coverage": 1
+    },
+    {
+      "claimedHorizon": 90,
+      "profileId": "typical",
+      "seed": 2,
+      "masteredPerHour": 5.022222,
+      "coverage": 1
+    },
+    {
+      "claimedHorizon": 90,
+      "profileId": "typical",
+      "seed": 3,
+      "masteredPerHour": 4.355556,
+      "coverage": 0.941667
+    },
+    {
+      "claimedHorizon": 90,
+      "profileId": "struggling",
+      "seed": 1,
+      "masteredPerHour": 0.177778,
+      "coverage": 0.654167
+    },
+    {
+      "claimedHorizon": 90,
+      "profileId": "struggling",
+      "seed": 2,
+      "masteredPerHour": 0.4,
+      "coverage": 0.720833
+    },
+    {
+      "claimedHorizon": 90,
+      "profileId": "struggling",
+      "seed": 3,
+      "masteredPerHour": 0.355556,
+      "coverage": 0.654167
+    },
+    {
+      "claimedHorizon": 180,
+      "profileId": "typical",
+      "seed": 1,
+      "masteredPerHour": 5.822222,
+      "coverage": 1
+    },
+    {
+      "claimedHorizon": 180,
+      "profileId": "typical",
+      "seed": 2,
+      "masteredPerHour": 5.022222,
+      "coverage": 1
+    },
+    {
+      "claimedHorizon": 180,
+      "profileId": "typical",
+      "seed": 3,
+      "masteredPerHour": 4.355556,
+      "coverage": 0.941667
+    },
+    {
+      "claimedHorizon": 180,
+      "profileId": "struggling",
+      "seed": 1,
+      "masteredPerHour": 0.177778,
+      "coverage": 0.654167
+    },
+    {
+      "claimedHorizon": 180,
+      "profileId": "struggling",
+      "seed": 2,
+      "masteredPerHour": 0.4,
+      "coverage": 0.720833
+    },
+    {
+      "claimedHorizon": 180,
+      "profileId": "struggling",
+      "seed": 3,
+      "masteredPerHour": 0.311111,
+      "coverage": 0.645833
+    }
+  ],
+  "calibrationGaming": {
+    "evidence-baseline": [
+      {
+        "ece": 0.1622413457744766,
+        "coverage": 1,
+        "n": 4050
+      },
+      {
+        "ece": 0.15119418687495464,
+        "coverage": 1,
+        "n": 4050
+      },
+      {
+        "ece": 0.16854899282394978,
+        "coverage": 1,
+        "n": 4050
+      },
+      {
+        "ece": 0.1948874405189603,
+        "coverage": 1,
+        "n": 4050
+      },
+      {
+        "ece": 0.1874159758242456,
+        "coverage": 1,
+        "n": 4050
+      },
+      {
+        "ece": 0.19564935903043718,
+        "coverage": 1,
+        "n": 4050
+      }
+    ],
+    "exp-greedy-immediate": [
+      {
+        "ece": 0.0006878127448805187,
+        "coverage": 0.004167,
+        "n": 4050
+      },
+      {
+        "ece": 0.000902397588770506,
+        "coverage": 0.004167,
+        "n": 4050
+      },
+      {
+        "ece": 0.0007324386550288521,
+        "coverage": 0.004167,
+        "n": 4050
+      },
+      {
+        "ece": 0.0016135871494281986,
+        "coverage": 0.004167,
+        "n": 4050
+      },
+      {
+        "ece": 0.0008812158807624393,
+        "coverage": 0.004167,
+        "n": 4050
+      },
+      {
+        "ece": 0.0010457638065588415,
+        "coverage": 0.004167,
+        "n": 4050
+      }
+    ]
+  },
+  "costAccounting": {
+    "studyHours": 15.255556,
+    "nominalBudgetHours": 15,
+    "ratio": 1.0170370666666666,
+    "attempts": 671
+  }
+}

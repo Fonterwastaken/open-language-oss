@@ -1,7 +1,9 @@
 import type {Dialogue,Reply,Turn} from './dialogue.js';
 import type {Mission} from './missions.js';
-// Every branch is independently authored. The shared graph builder keeps the
-// turn structure and goal matching consistent, not the language itself.
+// Synthetic replacement scenarios authored for the 2026-12-27 OSS release
+// closure. Scenario/branch IDs and the graph builder are preserved; all
+// dialogue wording is newly written (see docs/PROVENANCE-REPLACEMENTS.md).
+// The shared graph builder keeps turn structure and goal matching consistent.
 type Line=readonly [string,string,string,string];
 type Answer=readonly [string,...string[]];
 type Branch={id:string;goal:string;reply:Answer;partner:Line;second:Answer;follow:Line;third:Answer};
@@ -11,3428 +13,433 @@ const scenarios:readonly Scenario[]=[
     "id": "pharmacy-help",
     "title": "At the pharmacy",
     "description": "Describe a symptom and ask for help with medicine.",
-    "first": [
-      "您好，您哪里不舒服？",
-      "Hello, where do you feel unwell?",
-      "Describe your symptoms.",
-      "我…"
-    ],
+    "first": ["您好，您哪里不舒服？","Hello, where do you feel unwell?","Describe your symptoms.","我…"],
     "branches": [
-      {
-        "id": "head",
-        "goal": "Say your head hurts and ask to see a doctor.",
-        "reply": [
-          "My head hurts.",
-          "我头疼",
-          "头疼"
-        ],
-        "partner": [
-          "您发烧了吗？",
-          "Do you have a fever?",
-          "Answer whether you have a fever.",
-          "没有发烧 / 发烧了"
-        ],
-        "second": [
-          "I don't have a fever.",
-          "我没有发烧",
-          "没有发烧",
-          "没发烧"
-        ],
-        "follow": [
-          "您需要去医院看看吗？",
-          "Do you need to see a doctor?",
-          "Say you want to see a doctor.",
-          "我想去…"
-        ],
-        "third": [
-          "I want to see a doctor.",
-          "我想去看医生",
-          "我想看医生",
-          "我要去医院"
-        ]
-      },
-      {
-        "id": "cough",
-        "goal": "Say you have a cough and ask for information about medicine.",
-        "reply": [
-          "I have a cough.",
-          "我咳嗽",
-          "我在咳嗽",
-          "咳嗽"
-        ],
-        "partner": [
-          "您咳嗽几天了？",
-          "How many days have you been coughing?",
-          "Say two days.",
-          "两天"
-        ],
-        "second": [
-          "Two days.",
-          "咳嗽两天了",
-          "两天了",
-          "两天"
-        ],
-        "follow": [
-          "您想了解什么？",
-          "What would you like to know?",
-          "Ask how to take the medicine.",
-          "这个药怎么…"
-        ],
-        "third": [
-          "How do I take this medicine?",
-          "这个药怎么吃",
-          "这个药要怎么吃",
-          "怎么吃这个药"
-        ]
-      }
+      {"id":"head","goal":"Say your head hurts and ask to see a doctor.","reply":["My head hurts; I would like to see a doctor.","我头疼，想看医生","头疼得厉害"],"partner":["您发烧了吗？","Do you have a fever?","Answer whether you have a fever.","没有发烧 / 发烧了"],"second":["No fever, just a bad headache.","我没有发烧，就是头疼","没发烧，头很疼","没有发烧，头疼得厉害"],"follow":["您需要去医院看看吗？","Do you need to see a doctor?","Say you want to see a doctor.","我想去…"],"third":["Yes, I want to see a doctor.","我想去看医生","好的，我去医院","我想去医院看医生"]},
+      {"id":"cough","goal":"Say you have a cough and ask what medicine to take.","reply":["I have a cough. What medicine should I take?","我咳嗽，该吃什么药","咳嗽好几天了","我咳嗽了，该吃什么药"],"partner":["您咳嗽几天了？","How many days have you been coughing?","Say three days.","三天了"],"second":["Three days now.","咳嗽三天了","已经三天了","已经咳嗽三天了"],"follow":["您想先试试止咳糖浆吗？","Would you like to try cough syrup first?","Ask how to take the medicine.","这个药怎么吃"],"third":["How should I take this medicine?","这个药怎么吃","一次吃多少","这个药该怎么吃"]}
     ],
-    "end": [
-      "如果您不舒服，请去看医生。",
-      "If you feel unwell, please see a doctor.",
-      "Thank the pharmacist.",
-      "谢谢",
-      [
-        "Thank you.",
-        "谢谢您",
-        "谢谢",
-        "好的谢谢"
-      ]
-    ]
+    "end": ["好的，您慢走，注意休息。","Okay, take care and rest well.","Say thank you and goodbye.","谢谢，再见",["Thank you, goodbye.","谢谢，再见","好的，再见","谢谢，再见了"]]
   },
   {
     "id": "lost-property",
     "title": "Lost property",
-    "description": "Report a lost item and explain where you last had it.",
-    "first": [
-      "您好，您丢了什么东西？",
-      "Hello, what have you lost?",
-      "Report your missing item.",
-      "我丢了…"
-    ],
+    "description": "Report a lost item and ask how to get it back.",
+    "first": ["您好，请问有什么可以帮您的？","Hello, how can I help you?","Say you lost something.","我丢了…"],
     "branches": [
-      {
-        "id": "key",
-        "goal": "Report a missing key, say you were at the hotel, and leave your contact information.",
-        "reply": [
-          "I lost my key.",
-          "我丢了钥匙",
-          "我的钥匙不见了",
-          "钥匙丢了"
-        ],
-        "partner": [
-          "您最后在哪里用过钥匙？",
-          "Where did you last use the key?",
-          "Say at the hotel.",
-          "在酒店"
-        ],
-        "second": [
-          "At the hotel.",
-          "我在酒店用过",
-          "在酒店",
-          "我在酒店"
-        ],
-        "follow": [
-          "请留下您的联系方式。",
-          "Please leave your contact information.",
-          "Offer your phone number.",
-          "我可以给您…"
-        ],
-        "third": [
-          "I can give you my phone number.",
-          "我可以给您我的电话号码",
-          "我给您电话号码",
-          "我的电话号码可以给您"
-        ]
-      },
-      {
-        "id": "bag",
-        "goal": "Report missing luggage, say you were on the train, and request a phone call.",
-        "reply": [
-          "I lost my luggage.",
-          "我丢了行李",
-          "我的行李不见了",
-          "行李丢了"
-        ],
-        "partner": [
-          "您最后在哪里看到行李？",
-          "Where did you last see it?",
-          "Say on the train.",
-          "在火车上"
-        ],
-        "second": [
-          "On the train.",
-          "在火车上",
-          "我在火车上看到的",
-          "我在火车上"
-        ],
-        "follow": [
-          "如果找到了，我们怎么联系您？",
-          "If we find it, how should we contact you?",
-          "Ask for a phone call.",
-          "请给我打电话"
-        ],
-        "third": [
-          "Please call me.",
-          "请给我打电话",
-          "给我打电话就可以",
-          "请打电话给我"
-        ]
-      }
+      {"id":"key","goal":"Say you lost your house key and ask if it was handed in.","reply":["I lost my house key. Was it handed in?","我把家里的钥匙丢了","钥匙不见了","我家的钥匙丢了"],"partner":["钥匙是什么样子的？","What does the key look like?","Describe the key charm.","挂着一个小熊"],"second":["It has a little bear charm on it.","上面挂着一个小熊","是一个小熊挂件","钥匙上挂着小熊"],"follow":["我们这里没有这把钥匙。您再想想丢在哪儿了？","We do not have that key. Think where you lost it.","Say you may have left it in a taxi.","可能落在出租车上了"],"third":["I may have left it in a taxi.","可能落在出租车上了","坐车的时候丢的","可能落在车上了"]},
+      {"id":"bag","goal":"Say you lost a black bag and ask how to check.","reply":["I lost a black bag. How can I check?","我丢了一个黑包，怎么查","黑色的包不见了","黑包丢了，怎么找"],"partner":["包里有什么贵重的东西吗？","Was there anything valuable in the bag?","Say your wallet is in it.","钱包在包里"],"second":["My wallet is in the bag.","包里有我的钱包","钱包也在包里","钱包在黑包里"],"follow":["我们记一下您的电话，有消息告诉您。","We will note your number and let you know.","Give your number in words.","我的电话是…"],"third":["My phone number is one-three-eight…","我的电话是一三八……","可以记下我的号码","我的号码是一三八……"]}
     ],
-    "end": [
-      "好的，我们会尽量帮您找。",
-      "Okay, we will try to help you find it.",
-      "Thank the staff member.",
-      "谢谢",
-      [
-        "Thanks for helping.",
-        "谢谢您的帮助",
-        "谢谢你",
-        "谢谢"
-      ]
-    ]
+    "end": ["好的，我们会尽快联系您。","Okay, we will contact you as soon as possible.","Thank the staff.","谢谢",["Thank you.","谢谢","好的，谢谢","谢谢您"]]
   },
   {
     "id": "ticket-office",
     "title": "At the ticket office",
-    "description": "Choose a route and ticket type and confirm a departure.",
-    "first": [
-      "您好，您要买去哪里的票？",
-      "Hello, where do you want to travel?",
-      "Choose a destination.",
-      "我想买去…的票"
-    ],
+    "description": "Buy a train ticket and ask about times and seats.",
+    "first": ["您好，去哪里？什么时候走？","Hello, where to? When will you travel?","Say destination and date.","去…，明天走"],
     "branches": [
-      {
-        "id": "beijing",
-        "goal": "Buy a one-way ticket to Beijing for the morning.",
-        "reply": [
-          "A ticket to Beijing.",
-          "我想买去北京的票",
-          "去北京的票",
-          "我要去北京的票"
-        ],
-        "partner": [
-          "您要单程票还是往返票？",
-          "One-way or return?",
-          "Choose one-way.",
-          "我要单程票"
-        ],
-        "second": [
-          "One-way.",
-          "我要单程票",
-          "单程票",
-          "单程"
-        ],
-        "follow": [
-          "您想上午还是下午出发？",
-          "Would you like to depart in the morning or afternoon?",
-          "Choose the morning.",
-          "我想上午出发"
-        ],
-        "third": [
-          "In the morning.",
-          "我想上午出发",
-          "上午出发",
-          "上午"
-        ]
-      },
-      {
-        "id": "shanghai",
-        "goal": "Buy a return ticket to Shanghai for the afternoon.",
-        "reply": [
-          "A ticket to Shanghai.",
-          "我想买去上海的票",
-          "去上海的票",
-          "我要去上海的票"
-        ],
-        "partner": [
-          "您需要往返票吗？",
-          "Do you need a return ticket?",
-          "Ask for a return ticket.",
-          "我要往返票"
-        ],
-        "second": [
-          "A return ticket.",
-          "我要往返票",
-          "往返票",
-          "需要往返票"
-        ],
-        "follow": [
-          "下午三点的车可以吗？",
-          "Does the three p.m. train work?",
-          "Accept three p.m.",
-          "下午三点可以"
-        ],
-        "third": [
-          "Three p.m. works.",
-          "下午三点可以",
-          "三点可以",
-          "可以谢谢"
-        ]
-      }
+      {"id":"beijing","goal":"Ask for a Beijing ticket tomorrow and choose a seat.","reply":["To Beijing tomorrow, please. A window seat if possible.","去北京，明天走","明天去北京的票","我要明天去北京的票"],"partner":["上午九点有一趟，您要几张？","There is a 9 a.m. train. How many tickets?","Say one ticket.","一张票"],"second":["One ticket, please.","一张票","就要一张","我要一张票"],"follow":["靠窗还是靠过道的座位？","Window or aisle seat?","Say window seat.","靠窗的座位"],"third":["A window seat, please.","靠窗的","要窗边的位置","要靠窗的座位"]},
+      {"id":"shanghai","goal":"Ask when the Shanghai train leaves and if student tickets exist.","reply":["When does the Shanghai train leave? Are there student tickets?","去上海的车几点开","上海的票，有学生票吗","上海的车几点开？有学生票吗"],"partner":["早上七点半开，有学生票。","It leaves at 7:30. Student tickets are available.","Say you will take the student ticket.","买学生票"],"second":["I will buy the student ticket.","买张学生票","就要学生票","买学生票"],"follow":["请出示学生证。","Please show your student card.","Say here it is.","给你，学生证"],"third":["Here is my student card.","学生证在这儿","拿着，这是我的证件","这是我的学生证"]}
     ],
-    "end": [
-      "请确认一下您的车票。",
-      "Please check your ticket.",
-      "Confirm and thank the clerk.",
-      "没问题，谢谢",
-      [
-        "It is correct, thank you.",
-        "没问题谢谢",
-        "好的谢谢",
-        "谢谢"
-      ]
-    ]
+    "end": ["票给您，祝您一路平安。","Here is your ticket. Have a safe trip.","Thank the clerk.","谢谢",["Thank you.","谢谢","好的，谢谢","谢谢您"]]
   },
   {
     "id": "checkout-bill",
     "title": "Checking out of a hotel",
-    "description": "Check the bill and choose a payment method.",
-    "first": [
-      "您好，您今天要退房吗？",
-      "Hello, are you checking out today?",
-      "Say you are checking out or need more time.",
-      "我要退房 / 我想…"
-    ],
+    "description": "Settle the bill and ask about late checkout.",
+    "first": ["早上好，您要退房吗？","Good morning. Are you checking out?","Say you are checking out.","对，我退房"],
     "branches": [
-      {
-        "id": "checkout",
-        "goal": "Check out, ask to see the bill, and pay by card.",
-        "reply": [
-          "I want to check out.",
-          "我现在要退房",
-          "我要退房",
-          "现在退房"
-        ],
-        "partner": [
-          "这是您的账单。",
-          "Here is your bill.",
-          "Ask to check it first.",
-          "我可以先…吗"
-        ],
-        "second": [
-          "May I check it first?",
-          "我可以先看看账单吗",
-          "我想先看看账单",
-          "我先看看可以吗"
-        ],
-        "follow": [
-          "您用现金还是信用卡？",
-          "Cash or credit card?",
-          "Choose credit card.",
-          "用信用卡"
-        ],
-        "third": [
-          "By credit card.",
-          "我用信用卡",
-          "信用卡",
-          "用信用卡付钱"
-        ]
-      },
-      {
-        "id": "later",
-        "goal": "Ask to stay until the afternoon, accept an extra charge, and pay cash.",
-        "reply": [
-          "Can I check out later?",
-          "我可以晚一点退房吗",
-          "我想下午退房",
-          "可以下午退房吗"
-        ],
-        "partner": [
-          "可以，但是需要多付一点钱。",
-          "Yes, but there is an extra charge.",
-          "Accept the extra charge.",
-          "可以 / 没问题"
-        ],
-        "second": [
-          "That is fine.",
-          "没问题",
-          "可以",
-          "好的没问题"
-        ],
-        "follow": [
-          "您想怎么付钱？",
-          "How would you like to pay?",
-          "Choose cash.",
-          "用现金"
-        ],
-        "third": [
-          "In cash.",
-          "我用现金付钱",
-          "现金",
-          "用现金"
-        ]
-      }
+      {"id":"checkout","goal":"Ask to see the bill and check the minibar charge.","reply":["Please show me the bill. Is the minibar included?","请让我看一下账单","账单包括小冰箱的饮料吗","我看看账单，小冰箱的东西算了吗"],"partner":["账单里有一瓶水和一包饼干。","The bill has water and biscuits from the minibar.","Say you did not use them.","我没用那些东西"],"second":["I did not use those items.","那些东西我都没用","小冰箱我没动","小冰箱里的东西我没用"],"follow":["好的，我马上帮您核对。","Okay, I will check that right away.","Thank the clerk.","麻烦您了"],"third":["Thank you for checking.","麻烦您了","谢谢您的帮助","谢谢您帮我核对"]},
+      {"id":"later","goal":"Ask if you can stay until noon.","reply":["Can I stay until twelve?","可以住到中午吗","能晚一点退房吗","能住到中午再退房吗"],"partner":["可以，中午退房不用加钱。","Yes, noon checkout is free.","Say thank you.","太好了，谢谢"],"second":["Wonderful, thank you.","太好了","真好，谢谢","太好了，谢谢您"],"follow":["您把行李放在大堂也可以。","You can also leave luggage in the lobby.","Say that is kind of them.","您想得真周到"],"third":["That is thoughtful of you.","您想得真周到","谢谢您的提醒","您想得很周到"]}
     ],
-    "end": [
-      "好的，谢谢您。",
-      "Okay, thank you.",
-      "Respond politely.",
-      "谢谢",
-      [
-        "Thank you.",
-        "谢谢您",
-        "谢谢",
-        "好的谢谢"
-      ]
-    ]
+    "end": ["这是您的押金，欢迎再来。","Here is your deposit. Welcome back anytime.","Say goodbye politely.","谢谢，再见",["Thank you, goodbye.","谢谢，再见","再见，慢走","谢谢您的帮助，再见"]]
   },
   {
     "id": "return-shop",
     "title": "Returning a purchase",
-    "description": "Explain a problem with an item and request an exchange or refund.",
-    "first": [
-      "您好，请问有什么问题？",
-      "Hello, what is the problem?",
-      "Explain why the item is unsuitable.",
-      "这个…"
-    ],
+    "description": "Explain a defect and ask about exchange or refund.",
+    "first": ["您好，有什么问题吗？","Hello, is there a problem?","Describe the problem with the item.","这个…坏了"],
     "branches": [
-      {
-        "id": "size",
-        "goal": "Explain the clothes are too small, ask for a larger size, and accept the exchange.",
-        "reply": [
-          "These clothes are too small.",
-          "这件衣服太小了",
-          "衣服太小",
-          "这件太小了"
-        ],
-        "partner": [
-          "您想换一件大一点的吗？",
-          "Would you like a larger one?",
-          "Ask for a larger one.",
-          "我要大一点的"
-        ],
-        "second": [
-          "I would like a larger one.",
-          "我想换大一点的",
-          "我要大一点的",
-          "换一件大一点的"
-        ],
-        "follow": [
-          "这件怎么样？",
-          "How about this one?",
-          "Accept it.",
-          "这件可以"
-        ],
-        "third": [
-          "This one works.",
-          "这件可以",
-          "这件很合适",
-          "可以就这件"
-        ]
-      },
-      {
-        "id": "broken",
-        "goal": "Explain the item is broken and request a refund.",
-        "reply": [
-          "This item does not work.",
-          "这个东西不能用了",
-          "这个东西有问题",
-          "这个有问题"
-        ],
-        "partner": [
-          "您想换一个新的吗？",
-          "Would you like a new one instead?",
-          "Decline the exchange.",
-          "我不想换"
-        ],
-        "second": [
-          "I don't want an exchange.",
-          "我不想换",
-          "不用换了",
-          "不想换"
-        ],
-        "follow": [
-          "那您想怎么办？",
-          "Then what would you like to do?",
-          "Request a refund.",
-          "我想退款"
-        ],
-        "third": [
-          "I would like a refund.",
-          "我想退款",
-          "我要退款",
-          "可以退款吗"
-        ]
-      }
+      {"id":"size","goal":"Say the shoes are too small and ask to exchange.","reply":["These shoes are too small. Can I exchange them?","这双鞋太小了，能换吗","鞋子小了一号","这双鞋小了，可以换大一号吗"],"partner":["您想换大一号的吗？","Would you like the next size up?","Say yes, one size bigger.","换大一号的"],"second":["Yes, one size bigger.","换大一号","对，大一号的","换大一号的吧"],"follow":["可以，我去仓库拿。","Certainly, I will fetch them from the stockroom.","Thank the assistant.","谢谢"],"third":["Thank you.","谢谢","好的，谢谢","谢谢您"]},
+      {"id":"broken","goal":"Say the kettle stopped working and ask for a refund.","reply":["This kettle stopped working. Can I get a refund?","这个水壶坏了，能退款吗","水壶不工作了","水壶坏了，可以退款吗"],"partner":["您有发票吗？","Do you have the receipt?","Say the receipt is here.","有，发票在这儿"],"second":["Yes, here is the receipt.","发票在这儿","带着发票呢","发票带来了"],"follow":["好的，我给您退款。","Okay, I will process the refund.","Thank the assistant.","谢谢您的帮助"],"third":["Thank you for your help.","谢谢您的帮助","好的，谢谢","麻烦您退款了"]}
     ],
-    "end": [
-      "好的，我帮您处理。",
-      "Okay, I will handle it for you.",
-      "Thank the clerk.",
-      "谢谢",
-      [
-        "Thank you.",
-        "谢谢您",
-        "谢谢",
-        "好的谢谢"
-      ]
-    ]
+    "end": ["给您办好了，欢迎下次光临。","All done. Welcome back next time.","Say thank you.","谢谢",["Thank you.","谢谢","好的，谢谢","谢谢您"]]
   },
   {
     "id": "meal-problem",
     "title": "A problem with an order",
-    "description": "Explain that a meal is incorrect and request a practical solution.",
-    "first": [
-      "您好，这道菜有什么问题吗？",
-      "Hello, is there a problem with this dish?",
-      "Describe the issue.",
-      "这个菜…"
-    ],
+    "description": "Point out a mistake in the dish and ask for a change.",
+    "first": ["您好，菜怎么样？","Hello, how is the food?","Point out the problem politely.","这个菜…"],
     "branches": [
-      {
-        "id": "salty",
-        "goal": "Explain the dish is too salty, request another dish, and accept it.",
-        "reply": [
-          "This dish is too salty.",
-          "这个菜太咸了",
-          "这道菜太咸",
-          "太咸了"
-        ],
-        "partner": [
-          "您想换一道菜吗？",
-          "Would you like another dish?",
-          "Ask to change it.",
-          "我想换"
-        ],
-        "second": [
-          "I would like another dish.",
-          "我想换一道菜",
-          "可以换一道菜吗",
-          "我要换菜"
-        ],
-        "follow": [
-          "我们给您换成豆腐，可以吗？",
-          "Can we replace it with tofu?",
-          "Accept the tofu.",
-          "豆腐可以"
-        ],
-        "third": [
-          "Tofu is fine.",
-          "豆腐可以",
-          "可以换豆腐",
-          "好的豆腐"
-        ]
-      },
-      {
-        "id": "wrong",
-        "goal": "Explain you ordered noodles, not rice, request noodles, and accept the wait.",
-        "reply": [
-          "I ordered noodles, not rice.",
-          "我点的是面条不是米饭",
-          "我要的是面条不是米饭",
-          "我点了面条不是米饭"
-        ],
-        "partner": [
-          "对不起，我们给您换。您要什么？",
-          "Sorry, we will replace it. What do you want?",
-          "Request noodles.",
-          "我要面条"
-        ],
-        "second": [
-          "Noodles, please.",
-          "请给我面条",
-          "我要面条",
-          "换成面条"
-        ],
-        "follow": [
-          "需要等十分钟，可以吗？",
-          "It will take ten minutes. Is that okay?",
-          "Agree to wait.",
-          "可以等"
-        ],
-        "third": [
-          "I can wait.",
-          "我可以等",
-          "可以等十分钟",
-          "没问题"
-        ]
-      }
+      {"id":"salty","goal":"Say the dish is too salty and ask for a milder one.","reply":["This dish is a little too salty.","这个菜有点儿太咸了","太咸了，吃不下去","这个菜太咸了"],"partner":["对不起，我给您换一份淡一点的。","Sorry, I will bring a milder one.","Accept the change.","换一份淡的吧"],"second":["Please bring a milder one.","换一份淡的","好的，换淡一点的","请换淡一点儿的"],"follow":["让您久等了。","Sorry to keep you waiting.","Say it is fine.","没关系"],"third":["No problem.","没关系，不等","好的，没事","没关系，不用等"]},
+      {"id":"wrong","goal":"Say this is not what you ordered and ask for the right dish.","reply":["Sorry, this is not the dish I ordered.","对不起，这不是我点的菜","点错了，这不是我的","这不是我点的鱼"],"partner":["是吗？我马上看看您的单子。","Really? Let me check your order right away.","Say you ordered fish.","我点的是鱼"],"second":["I ordered fish.","我点的是鱼香肉丝","要的是鱼，不是这个","我要的是鱼香肉丝"],"follow":["对不起，我马上给您换。","Sorry, I will change it right away.","Thank the waiter.","谢谢，更换吧"],"third":["Thank you, please change it.","谢谢，请换一下","麻烦您换了","请您换一下，谢谢"]}
     ],
-    "end": [
-      "对不起，让您久等了。",
-      "Sorry to have kept you waiting.",
-      "Respond politely.",
-      "没关系",
-      [
-        "No problem.",
-        "没关系",
-        "没事谢谢",
-        "没事"
-      ]
-    ]
+    "end": ["真的对不起，请慢用。","I am very sorry. Please enjoy your meal.","Say thank you.","谢谢",["Thank you.","谢谢","好的，谢谢","谢谢您"]]
   },
   {
     "id": "meeting-change",
     "title": "Rescheduling a meeting",
-    "description": "Negotiate an alternative time and confirm the new plan.",
-    "first": [
-      "我们明天上午开会，可以吗？",
-      "Can we meet tomorrow morning?",
-      "Accept or decline the morning.",
-      "我有空 / 我没空"
-    ],
+    "description": "Propose a new meeting time and confirm the place.",
+    "first": ["我们下午的会还照常吗？","Does our afternoon meeting still stand?","Say you need to move it.","下午的会…"],
     "branches": [
-      {
-        "id": "morning",
-        "goal": "Accept the morning, choose ten o’clock, and meet at the office.",
-        "reply": [
-          "Tomorrow morning works.",
-          "明天上午可以",
-          "我明天上午有空",
-          "上午可以"
-        ],
-        "partner": [
-          "九点还是十点？",
-          "Nine or ten o'clock?",
-          "Choose ten.",
-          "十点"
-        ],
-        "second": [
-          "Ten o'clock.",
-          "十点可以",
-          "我们十点见",
-          "十点"
-        ],
-        "follow": [
-          "我们在哪里见面？",
-          "Where shall we meet?",
-          "Suggest the office.",
-          "在公司"
-        ],
-        "third": [
-          "At the company.",
-          "我们在公司见面",
-          "在公司见",
-          "公司"
-        ]
-      },
-      {
-        "id": "afternoon",
-        "goal": "Decline the morning, propose the afternoon, and confirm an online meeting.",
-        "reply": [
-          "I am busy tomorrow morning.",
-          "明天上午我很忙",
-          "我明天上午没空",
-          "上午不行"
-        ],
-        "partner": [
-          "那明天下午怎么样？",
-          "How about tomorrow afternoon?",
-          "Accept the afternoon.",
-          "下午可以"
-        ],
-        "second": [
-          "The afternoon works.",
-          "明天下午可以",
-          "下午可以",
-          "下午没问题"
-        ],
-        "follow": [
-          "我们在公司见面还是在网上开会？",
-          "In the office or online?",
-          "Choose online.",
-          "在网上开会"
-        ],
-        "third": [
-          "Let's meet online.",
-          "我们在网上开会吧",
-          "网上开会",
-          "在网上开会"
-        ]
-      }
+      {"id":"morning","goal":"Move the meeting to tomorrow morning.","reply":["Can we move it to tomorrow morning?","能改到明早吗","明天上午开会行吗","会议能改到明天上午吗"],"partner":["明早几点？","What time tomorrow morning?","Suggest nine o'clock.","九点吧"],"second":["Nine o'clock, shall we?","九点吧","明早九点","明天九点吧"],"follow":["好，我通知大家。","Okay, I will tell everyone.","Thank your colleague.","谢谢你的配合"],"third":["Thanks for your cooperation.","谢谢配合","辛苦你了","谢谢你的配合"]},
+      {"id":"afternoon","goal":"Move the meeting to tomorrow afternoon.","reply":["Tomorrow afternoon would suit me better.","明天下午更合适","改到明天下午吧","明天下午开会比较合适"],"partner":["明天下午两点可以吗？","Two tomorrow afternoon?","Agree to two o'clock.","两点可以"],"second":["Two o'clock works.","两点可以","下午两点行","下午两点可以"],"follow":["好，我去订会议室。","Okay, I will book the room.","Thank your colleague.","谢谢你订会议室"],"third":["Thank you for booking the room.","谢谢你订会议室","好的，麻烦你了","谢谢你帮忙订会议室"]}
     ],
-    "end": [
-      "好的，时间已经确定了。",
-      "Okay, the time is confirmed.",
-      "Confirm the plan.",
-      "到时候见",
-      [
-        "See you then.",
-        "到时候见",
-        "好的到时候见",
-        "好再见"
-      ]
-    ]
+    "end": ["那就这么定了，我去通知大家。","Settled then; I will notify everyone.","Agree to the new arrangement.","好的，就这样",["Agreed.","好的，就这样","行，就这么定了","就按这个时间吧"]]
   },
   {
     "id": "interview-job",
     "title": "A job interview",
-    "description": "Discuss your interests and explain why you want the job.",
-    "first": [
-      "您好，请介绍一下自己。",
-      "Hello, please introduce yourself.",
-      "Say you are a student or an engineer.",
-      "我是…"
-    ],
+    "description": "Introduce yourself and answer questions about experience.",
+    "first": ["请先介绍一下你自己。","Please introduce yourself first.","Introduce yourself briefly.","我叫…，是…"],
     "branches": [
-      {
-        "id": "student",
-        "goal": "Introduce yourself as a student interested in technology and available at weekends.",
-        "reply": [
-          "I am a student.",
-          "我现在是学生",
-          "我是一个学生",
-          "我是学生"
-        ],
-        "partner": [
-          "您对什么感兴趣？",
-          "What are you interested in?",
-          "Say technology.",
-          "我对技术…"
-        ],
-        "second": [
-          "I am interested in technology.",
-          "我对技术感兴趣",
-          "我对技术很感兴趣",
-          "我喜欢技术"
-        ],
-        "follow": [
-          "您周末可以工作吗？",
-          "Can you work on weekends?",
-          "Say that you can.",
-          "周末可以"
-        ],
-        "third": [
-          "I can work on weekends.",
-          "我周末可以工作",
-          "周末可以工作",
-          "周末可以"
-        ]
-      },
-      {
-        "id": "engineer",
-        "goal": "Introduce yourself as an engineer, mention your experience, and say you can start next week.",
-        "reply": [
-          "I am an engineer.",
-          "我是工程师",
-          "我是一名工程师",
-          "我是做工程师工作的"
-        ],
-        "partner": [
-          "您以前做过这个工作吗？",
-          "Have you done this work before?",
-          "Say you have experience.",
-          "我有经验"
-        ],
-        "second": [
-          "I have relevant experience.",
-          "我有这个工作的经验",
-          "我有相关经验",
-          "我有经验"
-        ],
-        "follow": [
-          "您什么时候可以开始工作？",
-          "When can you start?",
-          "Say next week.",
-          "我下周…"
-        ],
-        "third": [
-          "I can start next week.",
-          "我下周可以开始工作",
-          "下周可以开始",
-          "下周"
-        ]
-      }
+      {"id":"student","goal":"Say you are a graduating student and describe your major.","reply":["I am a graduating student majoring in accounting.","我是一名应届毕业生，学会计的","快毕业了，专业是会计","我是应届毕业生，学的会计"],"partner":["你有实习经验吗？","Do you have internship experience?","Say you interned at a bank.","在银行实习过"],"second":["I interned at a bank last summer.","去年夏天在银行实习过","在银行实习了两个月","去年夏天我在银行实习"],"follow":["你周末可以上班吗？","Can you work at weekends?","Say yes, weekends are fine.","周末可以"],"third":["Yes, weekends are fine.","周末可以上班","可以，周末没问题","周末上班可以"]},
+      {"id":"engineer","goal":"Say you are a software engineer and ask about hours.","reply":["I am a software engineer with three years' experience.","我做了三年软件工程师","是一名工程师","我是软件工程师，有三年经验"],"partner":["你能适应加班吗？","Can you cope with overtime?","Say occasional overtime is fine.","偶尔加班可以"],"second":["Occasional overtime is fine.","偶尔加班可以接受","能加班，没问题","偶尔加班没问题"],"follow":["这个岗位需要出差吗？","Does this post involve travel?","Ask about business trips.","需要出差吗"],"third":["Does the job require travel?","这个工作要出差吗","需要经常出差吗","工作需要出差吗"]}
     ],
-    "end": [
-      "谢谢您的时间，我们会联系您。",
-      "Thank you for your time; we will contact you.",
-      "Thank the interviewer.",
-      "谢谢",
-      [
-        "Thank you.",
-        "谢谢您",
-        "谢谢",
-        "好的谢谢"
-      ]
-    ]
+    "end": ["谢谢你来面试，结果很快通知你。","Thanks for coming; we will notify you soon.","Thank the interviewer politely.","谢谢您的面试机会",["Thank you for the interview opportunity.","谢谢面试机会","感谢您的邀请","谢谢您的面试机会"]]
   },
   {
     "id": "apartment-viewing",
     "title": "Looking for a room",
-    "description": "Describe housing needs and ask about location and price.",
-    "first": [
-      "您好，您想找什么样的房间？",
-      "Hello, what kind of room are you looking for?",
-      "Describe a priority.",
-      "我想找…"
-    ],
+    "description": "Ask about rent, noise and transport near a flat.",
+    "first": ["您来看房？这套房今天上午刚收拾好。","Viewing the flat? It was cleaned this morning.","Ask about the monthly rent.","租金一个月多少"],
     "branches": [
-      {
-        "id": "quiet",
-        "goal": "Look for a quiet room near work and ask the monthly price.",
-        "reply": [
-          "I want a quiet room.",
-          "我想找一个安静的房间",
-          "我要安静的房间",
-          "我想要安静的房间"
-        ],
-        "partner": [
-          "您希望房间离哪里近？",
-          "What should the room be close to?",
-          "Say your company.",
-          "离公司近"
-        ],
-        "second": [
-          "Close to work.",
-          "我希望离公司近",
-          "离公司近",
-          "离我公司近"
-        ],
-        "follow": [
-          "这里有一个房间，很安静。",
-          "There is a quiet room here.",
-          "Ask the monthly rent.",
-          "一个月多少钱"
-        ],
-        "third": [
-          "How much per month?",
-          "这个房间一个月多少钱",
-          "一个月多少钱",
-          "每个月多少钱"
-        ]
-      },
-      {
-        "id": "transport",
-        "goal": "Find a room near a subway station, ask whether there is air conditioning, and ask to see the room.",
-        "reply": [
-          "I want a room near a subway station.",
-          "我想找离地铁站近的房间",
-          "我想住在地铁站附近",
-          "我要地铁站附近的房间"
-        ],
-        "partner": [
-          "这个房间离地铁站很近。",
-          "This room is close to the subway station.",
-          "Ask whether there is air conditioning.",
-          "有空调吗"
-        ],
-        "second": [
-          "Is there air conditioning?",
-          "房间里有空调吗",
-          "有空调吗",
-          "这个房间有空调吗"
-        ],
-        "follow": [
-          "有空调。您还有什么问题？",
-          "There is air conditioning. Any other questions?",
-          "Ask to see the room.",
-          "我可以看看…吗"
-        ],
-        "third": [
-          "Can I see the room?",
-          "我可以看看房间吗",
-          "可以看房间吗",
-          "我想看看房间"
-        ]
-      }
+      {"id":"quiet","goal":"Ask if the flat is quiet and about neighbours.","reply":["Is it quiet here at night? What are the neighbours like?","晚上安静吗？邻居怎么样","这儿吵不吵","晚上吵吗？邻居怎么样"],"partner":["晚上很安静。邻居是上班族。","It is quiet at night. The neighbours are working people.","Ask if there is a lift.","有电梯吗"],"second":["Is there a lift?","有电梯吗","是几楼，有电梯吗","这栋楼有电梯吗"],"follow":["有电梯，六楼也不累。","There is a lift; the sixth floor is easy.","Say that sounds good.","听起来不错"],"third":["That sounds good.","听起来不错","挺好的","听起来很好"]},
+      {"id":"transport","goal":"Ask how far the station is and where buses stop.","reply":["How far is the subway station? Where is the bus stop?","地铁站有多远？公交站在哪儿","离车站近吗","到地铁站要走多久？公交站在哪儿"],"partner":["走路十分钟到地铁站，公交站在小区门口。","Ten minutes on foot to the subway; the bus stop is at the gate.","Ask about water and heating fees.","水电费怎么算"],"second":["How are water and heating charged?","水电费怎么收","暖气费包括在租金里吗","暖气费怎么算"],"follow":["租金里包括取暖费，不包括水电。","Heating is included; water and electricity are not.","Say you understand.","明白了"],"third":["Understood, thank you.","明白了，谢谢","好的，知道了","明白了，谢谢您"]}
     ],
-    "end": [
-      "没问题，我们可以再联系。",
-      "No problem; we can stay in touch.",
-      "Thank the agent.",
-      "谢谢",
-      [
-        "Thank you.",
-        "谢谢您",
-        "谢谢",
-        "好的谢谢"
-      ]
-    ]
+    "end": ["您考虑一下，有问题随时打电话。","Think it over and call any time with questions.","Thank the agent.","谢谢，再联系",["Thank you, in touch again.","谢谢，再联系","好的，再见","谢谢您，再联系"]]
   },
   {
     "id": "technical-help",
     "title": "Getting technical help",
-    "description": "Explain a computer or phone issue and ask for assistance.",
-    "first": [
-      "您的设备有什么问题？",
-      "What is wrong with your device?",
-      "Describe the problem.",
-      "我的…"
-    ],
+    "description": "Describe a computer problem and ask for support.",
+    "first": ["您好，技术支持。您的电脑出什么问题了？","Hello, technical support. What is wrong with your computer?","Describe the problem.","电脑…"],
     "branches": [
-      {
-        "id": "network",
-        "goal": "Say the computer cannot connect to the internet, try restarting, and confirm it now works.",
-        "reply": [
-          "My computer cannot connect to the internet.",
-          "我的电脑不能上网",
-          "电脑不能连接网络",
-          "电脑不能上网"
-        ],
-        "partner": [
-          "您可以先重新打开电脑。",
-          "First, try restarting the computer.",
-          "Agree to try.",
-          "我试试"
-        ],
-        "second": [
-          "I will try.",
-          "好我试试",
-          "我先试试",
-          "我试一下"
-        ],
-        "follow": [
-          "现在可以上网了吗？",
-          "Can you go online now?",
-          "Say it works.",
-          "现在可以了"
-        ],
-        "third": [
-          "It works now.",
-          "现在可以上网了",
-          "现在可以了",
-          "可以了"
-        ]
-      },
-      {
-        "id": "battery",
-        "goal": "Say the phone has no power, request a charger, and thank the helper.",
-        "reply": [
-          "My phone has no power.",
-          "我的手机没电了",
-          "手机没电了",
-          "我的手机没有电了"
-        ],
-        "partner": [
-          "您有充电器吗？",
-          "Do you have a charger?",
-          "Say you do not have one.",
-          "我没有充电器"
-        ],
-        "second": [
-          "I do not have a charger.",
-          "我没有充电器",
-          "没有充电器",
-          "没有"
-        ],
-        "follow": [
-          "我这里有一个。您需要吗？",
-          "I have one here. Do you need it?",
-          "Ask to borrow it.",
-          "我可以借…吗"
-        ],
-        "third": [
-          "May I borrow it?",
-          "我可以借你的充电器吗",
-          "可以借我吗",
-          "我想借充电器"
-        ]
-      }
+      {"id":"network","goal":"Say the internet keeps dropping and ask for a fix.","reply":["The internet keeps cutting out.","网络总断线","网一会儿就断了","网络老是断"],"partner":["您重启过路由器吗？","Have you restarted the router?","Say you restarted it this morning.","早上重启过了"],"second":["I restarted it this morning.","今天早上重启过","重启了，还是断","今天早上已经重启过了"],"follow":["好的，我派人明天上午过去看看。","Okay, someone will come tomorrow morning.","Ask what time they will come.","明天几点来"],"third":["What time will they come tomorrow?","明天几点过来","上午还是下午","明天什么时间来"]},
+      {"id":"battery","goal":"Say the battery drains fast and ask about replacement.","reply":["The battery runs out very fast.","电池特别不耐用","电一下就没了","电池用不了多久"],"partner":["电脑用了几年了？","How old is the computer?","Say it is four years old.","用了四年了"],"second":["It has been used for four years.","用了四年","买了四年了","电脑用了四年了"],"follow":["可能是电池老化了，可以更换。","It may be an ageing battery; it can be replaced.","Ask how much replacement costs.","换电池多少钱"],"third":["How much is a replacement battery?","换一块电池多少钱","更换要多少钱","换电池要多少钱"]}
     ],
-    "end": [
-      "好的，希望能帮到您。",
-      "Okay, I hope that helps.",
-      "Thank the helper.",
-      "谢谢",
-      [
-        "Thank you.",
-        "谢谢您的帮助",
-        "谢谢你",
-        "谢谢"
-      ]
-    ]
+    "end": ["我们会尽快处理，请您放心。","We will handle it promptly; do not worry.","Thank the support officer.","谢谢你的帮助",["Thank you for your help.","谢谢帮助","好的，谢谢","谢谢你的帮助"]]
   },
   {
     "id": "airport-checkin",
     "title": "Airport check-in",
-    "description": "Check baggage and choose a seat.",
-    "first": [
-      "您好，请出示您的护照。",
-      "Hello, please show your passport.",
-      "Hand over your passport and state whether you have checked baggage.",
-      "这是我的护照…"
-    ],
+    "description": "Check in, ask about baggage and boarding.",
+    "first": ["您好，请出示护照和机票。","Hello, please show your passport and ticket.","Show documents and say your flight.","这是我的护照和机票"],
     "branches": [
-      {
-        "id": "bag",
-        "goal": "Check a suitcase and choose a window seat.",
-        "reply": [
-          "Here is my passport. I have a suitcase to check.",
-          "这是我的护照我有一个行李箱要托运",
-          "我有行李要托运"
-        ],
-        "partner": [
-          "您只有一个行李箱吗？",
-          "Do you have only one suitcase?",
-          "Confirm one suitcase.",
-          "对只有一个"
-        ],
-        "second": [
-          "Yes, only one.",
-          "对只有一个",
-          "是的一个"
-        ],
-        "follow": [
-          "您想坐靠窗还是靠过道的位置？",
-          "Window or aisle seat?",
-          "Request a window seat.",
-          "我想坐…"
-        ],
-        "third": [
-          "A window seat, please.",
-          "我想坐靠窗的位置",
-          "请给我靠窗的座位"
-        ]
-      },
-      {
-        "id": "no-bag",
-        "goal": "Say you have no checked baggage and choose an aisle seat.",
-        "reply": [
-          "Here is my passport. No checked baggage.",
-          "这是我的护照我没有托运行李",
-          "我没有行李要托运"
-        ],
-        "partner": [
-          "您只有一个随身的包吗？",
-          "Do you have just one carry-on bag?",
-          "Confirm your carry-on.",
-          "对"
-        ],
-        "second": [
-          "Yes, just this bag.",
-          "对只有这个包",
-          "是的就这个包"
-        ],
-        "follow": [
-          "您想要靠过道的座位吗？",
-          "Would you like an aisle seat?",
-          "Accept an aisle seat.",
-          "我要…"
-        ],
-        "third": [
-          "An aisle seat, please.",
-          "我要靠过道的座位",
-          "靠过道的可以"
-        ]
-      }
+      {"id":"bag","goal":"Say you have one checked bag and ask about the gate.","reply":["I have one checked bag. Which gate is boarding?","我有一件托运行李","在哪个登机口登机"],"partner":["行李请放在传送带上。登机口在7号。","Put the bag on the belt. The gate is number seven.","Ask when boarding starts.","几点开始登机"],"second":["When does boarding start?","几点开始登机","登机时间是几点"],"follow":["下午两点开始登机。","Boarding starts at two in the afternoon.","Say you understand.","明白了，谢谢"],"third":["Understood, thank you.","明白了，谢谢","好的，谢谢"]},
+      {"id":"no-bag","goal":"Say you have only hand luggage and ask about security.","reply":["I only have hand luggage. Where is security check?","我只有手提行李","随身带着行李"],"partner":["请往前走，入口在左边。","Go straight ahead; the entrance is on the left.","Ask if liquids are allowed.","液体能带吗"],"second":["Can I take liquids in my hand luggage?","手提行李能带液体吗","液体可以带多少"],"follow":["一百毫升以下可以带。","Up to one hundred millilitres is allowed.","Say thank you.","好的，谢谢"],"third":["Okay, thank you.","好的，谢谢","知道了，谢谢"]}
     ],
-    "end": [
-      "这是您的登机牌。",
-      "Here is your boarding pass.",
-      "Thank the staff member.",
-      "谢谢",
-      [
-        "Thank you.",
-        "谢谢您",
-        "谢谢"
-      ]
-    ]
+    "end": ["祝您旅途愉快，一路平安。","Have a pleasant journey and travel safely.","Wish them a good trip back.","谢谢，旅途愉快",["Thank you, have a good trip.","谢谢，旅途愉快","好的，再见"]]
   },
   {
     "id": "airport-delay",
     "title": "A delayed flight",
-    "description": "Find out the new departure time or ask about another flight.",
-    "first": [
-      "您的航班延误了。",
-      "Your flight is delayed.",
-      "Ask for a new departure time or another flight.",
-      "请问…"
-    ],
+    "description": "Ask about a delayed flight and rebooking options.",
+    "first": ["对不起，您的航班延误了。","Sorry, your flight is delayed.","Ask how long the delay is.","延误多久"],
     "branches": [
-      {
-        "id": "time",
-        "goal": "Ask when the flight leaves, check the gate, and accept the update.",
-        "reply": [
-          "When will it depart now?",
-          "现在几点起飞",
-          "请问什么时候起飞"
-        ],
-        "partner": [
-          "预计晚上八点起飞。",
-          "It is expected to depart at eight tonight.",
-          "Ask which gate to use.",
-          "在哪个登机口"
-        ],
-        "second": [
-          "Which gate?",
-          "请问在哪个登机口",
-          "是哪个登机口"
-        ],
-        "follow": [
-          "还是十二号登机口。",
-          "It is still gate twelve.",
-          "Confirm gate twelve.",
-          "十二号"
-        ],
-        "third": [
-          "Okay, gate twelve.",
-          "好的十二号登机口",
-          "明白了十二号"
-        ]
-      },
-      {
-        "id": "other",
-        "goal": "Ask for another flight and confirm its price before deciding.",
-        "reply": [
-          "Is there another flight?",
-          "还有别的航班吗",
-          "可以换一个航班吗"
-        ],
-        "partner": [
-          "下午六点还有一个航班。",
-          "There is another flight at six p.m.",
-          "Ask whether it costs extra.",
-          "需要多付钱吗"
-        ],
-        "second": [
-          "Do I need to pay extra?",
-          "需要多付钱吗",
-          "要加钱吗"
-        ],
-        "follow": [
-          "不需要多付钱。",
-          "There is no extra charge.",
-          "Accept the six p.m. flight.",
-          "我想换…"
-        ],
-        "third": [
-          "Please change me to the six p.m. flight.",
-          "请帮我换成下午六点的航班",
-          "我想换六点的航班"
-        ]
-      }
+      {"id":"time","goal":"Ask when the flight will take off and about meals.","reply":["When will we take off? Will meals be provided?","飞机几点起飞？包餐吗","还要等多久"],"partner":["预计晚上八点起飞，会提供餐食。","It should leave at eight in the evening, with meals provided.","Ask where to wait.","在哪里等"],"second":["Where should I wait?","在哪里等","在哪儿等候"],"follow":["请在登机口区域等通知。","Please wait in the gate area for announcements.","Say you will wait there.","在那儿等着"],"third":["I will wait there.","在那儿等着","好的，就在那儿等"]},
+      {"id":"other","goal":"Ask about changing to another flight.","reply":["Can I change to another flight?","能改签其他航班吗","可以换一班飞机吗"],"partner":["可以，今晚还有一班九点的。","Yes, there is a nine o'clock flight tonight.","Say you will take the later one.","改到九点那班"],"second":["Please move me to the nine o'clock flight.","改到九点那班吧","换到晚上的航班"],"follow":["座位在最后一排，可以吗？","The seat is in the last row. Is that okay?","Accept the seat.","可以，就那班"],"third":["That flight is fine.","可以，就坐那班","好的，换晚上的"]}
     ],
-    "end": [
-      "好的，请留意机场通知。",
-      "Okay, please watch for airport announcements.",
-      "Acknowledge the instruction.",
-      "好的",
-      [
-        "Okay, thank you.",
-        "好的谢谢",
-        "我知道了谢谢"
-      ]
-    ]
+    "end": ["给您带来的不便，我们很抱歉。","We apologise for the inconvenience.","Accept the apology politely.","没关系",["No problem.","没关系","好的，理解"]]
   },
   {
     "id": "taxi-ride",
     "title": "Taking a taxi",
-    "description": "Give a destination and negotiate a route.",
-    "first": [
-      "您好，您要去哪里？",
-      "Hello, where are you going?",
-      "Choose a destination.",
-      "我要去…"
-    ],
+    "description": "Tell the driver the destination and ask about the route.",
+    "first": ["您要去哪里？","Where would you like to go?","Give your destination.","去…"],
     "branches": [
-      {
-        "id": "hotel",
-        "goal": "Go to the hotel and ask to use the quickest route.",
-        "reply": [
-          "I am going to this hotel.",
-          "我要去这家酒店",
-          "请送我去这个酒店"
-        ],
-        "partner": [
-          "您想走高速公路吗？",
-          "Would you like to take the expressway?",
-          "Ask whether it is faster.",
-          "这样更快吗"
-        ],
-        "second": [
-          "Is that faster?",
-          "走高速公路更快吗",
-          "这样会快一点吗"
-        ],
-        "follow": [
-          "对，现在市区很堵。",
-          "Yes, the city roads are congested now.",
-          "Accept the expressway.",
-          "那就…"
-        ],
-        "third": [
-          "Then let's take the expressway.",
-          "那就走高速公路吧",
-          "好走高速"
-        ]
-      },
-      {
-        "id": "station",
-        "goal": "Go to the station and say you need to arrive by ten.",
-        "reply": [
-          "Please take me to the station.",
-          "请送我去火车站",
-          "我要去火车站"
-        ],
-        "partner": [
-          "您几点的火车？",
-          "What time is your train?",
-          "Say you need to arrive before ten.",
-          "十点以前…"
-        ],
-        "second": [
-          "I need to arrive before ten.",
-          "我得十点以前到",
-          "我需要十点以前到车站"
-        ],
-        "follow": [
-          "大约二十分钟就能到。",
-          "We can get there in about twenty minutes.",
-          "Agree to leave now.",
-          "现在走吧"
-        ],
-        "third": [
-          "Let's go now.",
-          "好的现在走吧",
-          "那我们走吧"
-        ]
-      }
+      {"id":"hotel","goal":"Ask to go to the hotel and how long it takes.","reply":["To the Grand Hotel, please. How long does it take?","去大酒店","到大酒店要多久"],"partner":["大概二十分钟，不堵车的话。","About twenty minutes if there is no traffic.","Ask if the meter is running.","打表吗"],"second":["Is the meter running?","打表计价吗","按表收费吗"],"follow":["对，全程打表。","Yes, the meter runs throughout.","Say that is fine.","好的，按表走"],"third":["Fine, by the meter.","好的，按表计价","行，就这么走"]},
+      {"id":"station","goal":"Ask to go to the train station and to arrive by nine.","reply":["To the train station; I need to arrive by nine.","去火车站","九点前要到火车站"],"partner":["现在走，八点四十能到。","Leaving now, we arrive at twenty to nine.","Say that works.","来得及，谢谢"],"second":["That works, thank you.","来得及","赶得上，谢谢"],"follow":["请系好安全带。","Please fasten your seat belt.","Thank the driver.","谢谢师傅"],"third":["Thank you, driver.","谢谢师傅","辛苦您了"]}
     ],
-    "end": [
-      "好的，请系好安全带。",
-      "Okay, please fasten your seat belt.",
-      "Acknowledge.",
-      "好的",
-      [
-        "Okay.",
-        "好的",
-        "好谢谢"
-      ]
-    ]
+    "end": ["到了，请您下车注意安全。","We are here. Take care getting out.","Thank the driver.","谢谢师傅",["Thank you, driver.","谢谢师傅","辛苦了"]]
   },
   {
     "id": "bus-route",
     "title": "On a city bus",
-    "description": "Check whether a bus serves your stop.",
-    "first": [
-      "您好，您要去哪儿？",
-      "Hello, where are you going?",
-      "State where you want to go.",
-      "我要去…"
-    ],
+    "description": "Ask which bus to take and where to get off.",
+    "first": ["请问您要去哪里？","May I ask where you are going?","Say your destination.","去…"],
     "branches": [
-      {
-        "id": "museum",
-        "goal": "Find the museum and ask the driver to tell you when to get off.",
-        "reply": [
-          "I am going to the museum.",
-          "我要去博物馆",
-          "我想去博物馆"
-        ],
-        "partner": [
-          "这辆车可以到博物馆。",
-          "This bus goes to the museum.",
-          "Ask how many stops.",
-          "还有几站"
-        ],
-        "second": [
-          "How many stops?",
-          "还有几站",
-          "到博物馆还有几站"
-        ],
-        "follow": [
-          "还有四站。",
-          "Four more stops.",
-          "Ask to be told at the stop.",
-          "到了请告诉我"
-        ],
-        "third": [
-          "Please tell me when we arrive.",
-          "到了请告诉我",
-          "到博物馆请叫我"
-        ]
-      },
-      {
-        "id": "library",
-        "goal": "Find out where to change buses for the library.",
-        "reply": [
-          "I want to go to the library.",
-          "我要去图书馆",
-          "我想去图书馆"
-        ],
-        "partner": [
-          "您需要换一辆车。",
-          "You need to change buses.",
-          "Ask where to change.",
-          "在哪里换车"
-        ],
-        "second": [
-          "Where do I change buses?",
-          "我在哪里换车",
-          "在哪里换车"
-        ],
-        "follow": [
-          "在下一站换五路车。",
-          "Change to bus five at the next stop.",
-          "Confirm bus five.",
-          "五路车"
-        ],
-        "third": [
-          "So bus five at the next stop.",
-          "下一站换五路车对吗",
-          "好的五路车"
-        ]
-      }
+      {"id":"museum","goal":"Ask which bus goes to the museum and the stop name.","reply":["Which bus goes to the museum? What is the stop called?","去博物馆坐几路车？站名叫什么","博物馆坐哪趟公交"],"partner":["坐12路，在博物馆站下车。","Take bus 12 and get off at the museum stop.","Ask how many stops away it is.","几站到？"],"second":["How many stops is it?","几站路","坐几站下车"],"follow":["坐五站就到了。","Five stops and you are there.","Thank the driver.","谢谢，我记住了"],"third":["Thank you, I have noted it.","谢谢，我记住了","好的，明白了"]},
+      {"id":"library","goal":"Ask if the bus goes to the library and how long the ride is.","reply":["Does this bus go to the library? How long is the ride?","这趟车去图书馆吗？要坐多久","图书馆坐几路"],"partner":["去，要坐四十分钟。","Yes, it takes forty minutes.","Ask how much the fare is.","票价多少钱"],"second":["How much is the fare?","车票多少钱","投币几块"],"follow":["两块钱，投币或刷卡都可以。","Two yuan; coins or card both work.","Thank the driver.","好的，谢谢"],"third":["Okay, thank you.","好的，谢谢","明白了，谢谢"]}
     ],
-    "end": [
-      "没问题，请坐好。",
-      "No problem; please sit safely.",
-      "Thank the driver.",
-      "谢谢",
-      [
-        "Thank you.",
-        "谢谢您",
-        "谢谢"
-      ]
-    ]
+    "end": ["到了博物馆站请下车。","Get off at the museum stop.","Thank the driver.","谢谢师傅",["Thank you, driver.","谢谢师傅","辛苦了"]]
   },
   {
     "id": "bank-counter",
     "title": "At a bank counter",
     "description": "Ask about exchanging money or withdrawing cash.",
-    "first": [
-      "您好，请问您需要什么服务？",
-      "Hello, what service do you need?",
-      "State your request.",
-      "我想…"
-    ],
+    "first": ["您好，请问办什么业务？","Hello, what business would you like?","Say what you need.","我想…"],
     "branches": [
-      {
-        "id": "exchange",
-        "goal": "Ask to exchange dollars into yuan and check the rate.",
-        "reply": [
-          "I want to exchange dollars into yuan.",
-          "我想把美元换成人民币",
-          "我想换人民币"
-        ],
-        "partner": [
-          "您想换多少美元？",
-          "How many dollars do you want to exchange?",
-          "Say one hundred dollars.",
-          "一百美元"
-        ],
-        "second": [
-          "One hundred dollars.",
-          "我想换一百美元",
-          "一百美元"
-        ],
-        "follow": [
-          "您还有什么问题吗？",
-          "Do you have any other questions?",
-          "Ask the exchange rate.",
-          "汇率是多少"
-        ],
-        "third": [
-          "What is the exchange rate today?",
-          "今天的汇率是多少",
-          "请问汇率是多少"
-        ]
-      },
-      {
-        "id": "withdraw",
-        "goal": "Ask to withdraw five hundred yuan and check whether there is a fee.",
-        "reply": [
-          "I want to withdraw cash.",
-          "我想取现金",
-          "我想取钱"
-        ],
-        "partner": [
-          "您要取多少钱？",
-          "How much would you like to withdraw?",
-          "Say five hundred yuan.",
-          "五百块"
-        ],
-        "second": [
-          "Five hundred yuan.",
-          "我想取五百元",
-          "五百块钱"
-        ],
-        "follow": [
-          "好的，请出示银行卡。",
-          "Okay, please show your bank card.",
-          "Ask whether there is a service fee.",
-          "有手续费吗"
-        ],
-        "third": [
-          "Is there a fee?",
-          "请问有手续费吗",
-          "需要付手续费吗"
-        ]
-      }
+      {"id":"exchange","goal":"Ask today's dollar rate and exchange amount.","reply":["What is today's dollar rate? I want to exchange.","今天美元汇率是多少？我想换钱","换一百美元要多少钱"],"partner":["今天一美元约合七块二。","Today one dollar is about 7.2 yuan.","Ask to exchange one hundred dollars.","换一百美元"],"second":["Exchange one hundred dollars, please.","换一百美元","就换一百美金"],"follow":["请出示身份证。","Please show your ID card.","Say here it is.","身份证在这儿"],"third":["Here is my ID card.","身份证给您","这是我的证件"]},
+      {"id":"withdraw","goal":"Ask to withdraw cash and whether a fee applies.","reply":["I would like to withdraw some cash. Is there a fee?","我想取点现金，有手续费吗","能取五百块吗"],"partner":["我们柜台取钱不收手续费。","Counter withdrawals have no fee.","Say you will withdraw five hundred.","取五百块"],"second":["Withdraw five hundred yuan.","取五百元","就取五百块钱"],"follow":["请输入密码。","Please enter your PIN.","Say you have entered it.","输好了"],"third":["Done entering it.","输好了","密码输完了"]}
     ],
-    "end": [
-      "好的，我帮您办理。",
-      "Okay, I will help you process it.",
-      "Thank the clerk.",
-      "谢谢",
-      [
-        "Thank you.",
-        "谢谢您",
-        "谢谢"
-      ]
-    ]
+    "end": ["钱给您，请收好，欢迎下次光临。","Here is your money. Please keep it safe, and welcome back.","Thank the clerk.","谢谢",["Thank you.","谢谢","好的，谢谢"]]
   },
   {
     "id": "post-office",
     "title": "At the post office",
-    "description": "Send a letter or a parcel.",
-    "first": [
-      "您好，您想寄什么？",
-      "Hello, what do you want to send?",
-      "Choose a letter or parcel.",
-      "我想寄…"
-    ],
+    "description": "Send a letter or a parcel and ask about delivery time.",
+    "first": ["您好，寄信还是寄包裹？","Hello, a letter or a parcel?","Say what you want to send.","我想寄…"],
     "branches": [
-      {
-        "id": "letter",
-        "goal": "Send a letter abroad and ask how long delivery takes.",
-        "reply": [
-          "I want to send a letter.",
-          "我想寄一封信",
-          "我要寄信"
-        ],
-        "partner": [
-          "您想寄到哪个国家？",
-          "Which country do you want to send it to?",
-          "Say Poland.",
-          "寄到波兰"
-        ],
-        "second": [
-          "To Poland.",
-          "我想寄到波兰",
-          "寄到波兰"
-        ],
-        "follow": [
-          "好的，这是国际邮件。",
-          "Okay, that is international mail.",
-          "Ask how long it takes.",
-          "要多久"
-        ],
-        "third": [
-          "How long will it take to arrive?",
-          "大概要多久才能到",
-          "请问需要多久"
-        ]
-      },
-      {
-        "id": "parcel",
-        "goal": "Send a parcel to Shanghai and ask for tracking.",
-        "reply": [
-          "I want to send a parcel.",
-          "我想寄一个包裹",
-          "我要寄包裹"
-        ],
-        "partner": [
-          "这个包裹寄到哪里？",
-          "Where is this parcel going?",
-          "Say Shanghai.",
-          "寄到上海"
-        ],
-        "second": [
-          "To Shanghai.",
-          "寄到上海",
-          "我想寄到上海"
-        ],
-        "follow": [
-          "我们可以帮您寄快递。",
-          "We can send it by express delivery.",
-          "Ask for a tracking number.",
-          "有单号吗"
-        ],
-        "third": [
-          "Is there a tracking number?",
-          "请问有快递单号吗",
-          "可以给我单号吗"
-        ]
-      }
+      {"id":"letter","goal":"Ask postage for a letter abroad and delivery time.","reply":["What is postage for a letter abroad? How long does it take?","寄到国外的信邮费多少？要几天","这封信寄到美国多少钱"],"partner":["航空信件大概一周到。","Airmail takes about a week.","Ask for an envelope there.","有信封卖吗"],"second":["Can I buy an envelope here?","这儿有信封吗","能买个信封吗"],"follow":["左边柜台有，慢走。","The left counter sells them. Take care.","Thank the clerk.","谢谢，我去买"],"third":["Thank you, I will buy one.","谢谢，我去买一个","好的，谢谢"]},
+      {"id":"parcel","goal":"Ask parcel pricing by weight and tracking.","reply":["How much is this parcel? Can I track it?","这个包裹多少钱？能查物流吗","按重量收费吗"],"partner":["三公斤收二十五块，可以查单号。","Three kilograms is twenty-five yuan; you can track the number.","Ask for the tracking number.","单号给我一下"],"second":["Please give me the tracking number.","把单号给我","我想记下单号"],"follow":["单号在回单上，请收好。","The number is on your receipt; keep it safe.","Thank the clerk.","谢谢，我收好了"],"third":["Thank you, I have kept it.","谢谢，我收好了","好的，谢谢"]}
     ],
-    "end": [
-      "好的，请填写这张表。",
-      "Okay, please fill in this form.",
-      "Confirm you will fill it in.",
-      "好的",
-      [
-        "Okay, thank you.",
-        "好的谢谢",
-        "好我来填"
-      ]
-    ]
+    "end": ["回单给您，慢走。","Here is your receipt. Take care.","Thank the clerk.","谢谢",["Thank you.","谢谢","好的，谢谢"]]
   },
   {
     "id": "market-bargain",
     "title": "Buying fruit at a market",
-    "description": "Ask quantities and negotiate a price.",
-    "first": [
-      "您好，您想买什么水果？",
-      "Hello, what fruit would you like?",
-      "Choose fruit.",
-      "我想买…"
-    ],
+    "description": "Ask the price of fruit and negotiate politely.",
+    "first": ["来看看，今天的苹果很新鲜。","Come and look; today's apples are fresh.","Ask the price per kilo.","苹果一斤多少钱"],
     "branches": [
-      {
-        "id": "apple",
-        "goal": "Buy apples and ask for a lower price.",
-        "reply": [
-          "I would like apples.",
-          "我想买苹果",
-          "我要苹果"
-        ],
-        "partner": [
-          "您要多少斤苹果？",
-          "How many jin of apples?",
-          "Say two jin.",
-          "两斤"
-        ],
-        "second": [
-          "Two jin.",
-          "我要两斤",
-          "两斤苹果"
-        ],
-        "follow": [
-          "一共十二块钱。",
-          "Twelve yuan in total.",
-          "Ask whether it can be cheaper.",
-          "能便宜一点吗"
-        ],
-        "third": [
-          "Could it be a little cheaper?",
-          "能便宜一点吗",
-          "可以便宜点吗"
-        ]
-      },
-      {
-        "id": "banana",
-        "goal": "Buy bananas, choose one jin, and request a bag.",
-        "reply": [
-          "I would like bananas.",
-          "我想买香蕉",
-          "我要香蕉"
-        ],
-        "partner": [
-          "您想买几斤？",
-          "How many jin would you like?",
-          "Say one jin.",
-          "一斤"
-        ],
-        "second": [
-          "One jin.",
-          "我要一斤",
-          "一斤香蕉"
-        ],
-        "follow": [
-          "好的，六块钱。",
-          "Okay, six yuan.",
-          "Ask for a bag.",
-          "给我一个袋子"
-        ],
-        "third": [
-          "A bag, please.",
-          "请给我一个袋子",
-          "可以给我一个袋子吗"
-        ]
-      }
+      {"id":"apple","goal":"Ask if apples can be cheaper and choose two kilos.","reply":["Can the apples be a little cheaper?","苹果能便宜一点儿吗","可以便宜些吗"],"partner":["好，两块五一斤，卖给你。","Okay, 2.5 yuan a kilo for you.","Say you will take two kilos.","来两斤"],"second":["Two kilos, please.","来两斤吧","要两斤"],"follow":["给您称一下，好的。","Let me weigh them for you.","Thank the seller.","谢谢"],"third":["Thank you.","谢谢","好的，谢谢"]},
+      {"id":"banana","goal":"Ask banana price and if ripe bananas are available.","reply":["How much are the bananas? Are any ripe ones ready to eat?","香蕉多少钱？有熟的吗","香蕉一斤几块"],"partner":["熟的在这边，三块一斤。","The ripe ones are here, three yuan a kilo.","Ask for one bunch of ripe ones.","来一串熟的"],"second":["One ripe bunch, please.","来一串熟香蕉","要一串熟的"],"follow":["给您装好了。","Here they are, packed for you.","Thank the seller.","谢谢"],"third":["Thank you.","谢谢","好的，谢谢"]}
     ],
-    "end": [
-      "好，给您。",
-      "Here you are.",
-      "Thank the seller.",
-      "谢谢",
-      [
-        "Thank you.",
-        "谢谢",
-        "谢谢您"
-      ]
-    ]
+    "end": ["拿好了，欢迎再来。","Here you are. Come again.","Thank the seller.","谢谢，下次见",["Thank you, see you next time.","谢谢，下次见","好，再见"]]
   },
   {
     "id": "clothing-fit",
     "title": "Trying on clothes",
-    "description": "Choose size or colour and ask to try something on.",
-    "first": [
-      "您好，您想看看什么衣服？",
-      "Hello, what clothing would you like to look at?",
-      "Choose an item.",
-      "我想看看…"
-    ],
+    "description": "Ask for a size and comment on the fit.",
+    "first": ["您好，想找什么尺码的衣服？","Hello, what size are you looking for?","Say your size.","中码的"],
     "branches": [
-      {
-        "id": "shirt",
-        "goal": "Find a white shirt and ask to try a large size.",
-        "reply": [
-          "I would like to look at shirts.",
-          "我想看看衬衫",
-          "我想买衬衫"
-        ],
-        "partner": [
-          "您喜欢什么颜色？",
-          "What colour do you like?",
-          "Say white.",
-          "白色的"
-        ],
-        "second": [
-          "White, please.",
-          "我要白色的",
-          "我喜欢白色"
-        ],
-        "follow": [
-          "这件有大号。",
-          "This one is available in a large size.",
-          "Ask to try it on.",
-          "可以试穿吗"
-        ],
-        "third": [
-          "May I try it on?",
-          "我可以试穿这件吗",
-          "可以试穿吗"
-        ]
-      },
-      {
-        "id": "coat",
-        "goal": "Find a black coat and ask about a smaller size.",
-        "reply": [
-          "I would like to look at coats.",
-          "我想看看外套",
-          "我想买外套"
-        ],
-        "partner": [
-          "您觉得这件黑色的怎么样？",
-          "What do you think of this black one?",
-          "Say you like it.",
-          "我喜欢"
-        ],
-        "second": [
-          "I like this one.",
-          "我喜欢这件",
-          "这件很好看"
-        ],
-        "follow": [
-          "这件是中号。",
-          "This one is medium.",
-          "Ask whether there is a smaller size.",
-          "有小一点的吗"
-        ],
-        "third": [
-          "Is there a smaller size?",
-          "有小一点的吗",
-          "有小号吗"
-        ]
-      }
+      {"id":"shirt","goal":"Ask to try a medium shirt and say it fits.","reply":["Can I try on a medium shirt?","试一件中码衬衫行吗","中码的能试吗"],"partner":["试衣间在那边。","The fitting room is over there.","Ask where the mirror is.","镜子在哪儿"],"second":["Where is the mirror?","试衣间的镜子在哪","镜子在什么地方"],"follow":["这件大小合适吗？","Does this size fit you well?","Say it fits nicely.","正合适"],"third":["It fits perfectly.","正合适","大小正好"]},
+      {"id":"coat","goal":"Ask for a large coat and say the sleeves are long.","reply":["A large coat, please. The sleeves look long.","来一件大码外套","大码的外套有吗"],"partner":["袖子长一点儿不要紧吗？","Is it a problem that the sleeves are long?","Say sleeves can be long.","袖子长点儿没事"],"second":["Longer sleeves are fine.","袖子长点儿没关系","长一点儿可以"],"follow":["那这件给您包好。","Then I will wrap this one up for you.","Thank the assistant.","谢谢，包上吧"],"third":["Thank you, wrap it up please.","谢谢，包起来吧","好的，包上"]}
     ],
-    "end": [
-      "好的，我帮您找一下。",
-      "Okay, I will look for one.",
-      "Thank the clerk.",
-      "谢谢",
-      [
-        "Thank you.",
-        "谢谢您",
-        "谢谢"
-      ]
-    ]
+    "end": ["给您包好了，欢迎再来。","All wrapped up. Welcome back.","Thank the assistant.","谢谢",["Thank you.","谢谢","好的，谢谢"]]
   },
   {
     "id": "haircut",
     "title": "At the hairdresser",
-    "description": "Explain how you want your hair cut.",
-    "first": [
-      "您好，今天想怎么剪？",
-      "Hello, how would you like your hair cut today?",
-      "State your preference.",
-      "我想…"
-    ],
+    "description": "Describe the haircut you want and ask the price.",
+    "first": ["您好，想怎么剪？","Hello, how would you like your hair cut?","Describe the style you want.","想剪成…"],
     "branches": [
-      {
-        "id": "short",
-        "goal": "Ask for short hair, leave the top longer, and confirm.",
-        "reply": [
-          "I want a short haircut.",
-          "我想剪短一点",
-          "请帮我剪短"
-        ],
-        "partner": [
-          "上面也剪短吗？",
-          "Should I cut the top short as well?",
-          "Keep the top longer.",
-          "上面留长一点"
-        ],
-        "second": [
-          "Leave the top a little longer.",
-          "上面留长一点",
-          "上面不要剪太短"
-        ],
-        "follow": [
-          "两边剪短一点，可以吗？",
-          "Can I cut the sides a little shorter?",
-          "Agree to the sides.",
-          "两边可以"
-        ],
-        "third": [
-          "Yes, shorter on the sides.",
-          "可以两边剪短一点",
-          "两边可以剪短"
-        ]
-      },
-      {
-        "id": "trim",
-        "goal": "Ask for a small trim and no change of style.",
-        "reply": [
-          "Just trim it a little.",
-          "我只想剪一点点",
-          "稍微剪一点就好"
-        ],
-        "partner": [
-          "您想换个发型吗？",
-          "Would you like a new hairstyle?",
-          "Decline a new style.",
-          "不用换"
-        ],
-        "second": [
-          "No, keep the same style.",
-          "不用换发型",
-          "不要换发型"
-        ],
-        "follow": [
-          "我只帮您修一下发尾。",
-          "I will just trim the ends.",
-          "Confirm that is right.",
-          "对"
-        ],
-        "third": [
-          "Yes, that is fine.",
-          "对这样就好",
-          "好的就这样"
-        ]
-      }
+      {"id":"short","goal":"Ask for a short cut and say you have an appointment.","reply":["A short cut, please. I have an appointment.","剪短一点儿，我预约过","想剪短发"],"partner":["您约的是几点？","What time was your appointment?","Say ten o'clock.","十点的预约"],"second":["My appointment is at ten.","约的十点","十点预约的"],"follow":["好的，请这边坐。","Certainly, please sit here.","Thank the hairdresser.","谢谢"],"third":["Thank you.","谢谢","好的，谢谢"]},
+      {"id":"trim","goal":"Ask for a trim and say not too much off.","reply":["Just a trim, please. Not too much off.","就修一下，别剪太多","稍微修一修"],"partner":["只修发尾可以吗？","Just the ends, is that right?","Say ends only is fine.","只修发尾就行"],"second":["Ends only is fine.","只修发尾","对，就修发尾"],"follow":["好的，马上就来。","Okay, right away.","Thank the hairdresser.","谢谢"],"third":["Thank you.","谢谢","好的，谢谢"]}
     ],
-    "end": [
-      "明白了，我们开始吧。",
-      "Understood, let's begin.",
-      "Agree.",
-      "好的",
-      [
-        "Okay, thank you.",
-        "好的谢谢",
-        "好"
-      ]
-    ]
+    "end": ["剪好了，您看看怎么样？","All done. How does it look?","Say you like it.","很好看，谢谢",["It looks great, thank you.","很好看，谢谢","满意，谢谢"]]
   },
   {
     "id": "laundry-service",
     "title": "Laundry service",
-    "description": "Ask about washing or ironing and collection time.",
-    "first": [
-      "您好，需要洗什么衣服？",
-      "Hello, what clothing needs washing?",
-      "State what service you need.",
-      "我想…"
-    ],
+    "description": "Ask about washing a coat and collection time.",
+    "first": ["您好，洗什么衣服？","Hello, what clothes would you like washed?","Say you want to wash a coat.","想洗一件大衣"],
     "branches": [
-      {
-        "id": "wash",
-        "goal": "Ask to wash two shirts and collect them tomorrow.",
-        "reply": [
-          "I want to wash two shirts.",
-          "我想洗两件衬衫",
-          "请帮我洗两件衬衫"
-        ],
-        "partner": [
-          "您什么时候来取？",
-          "When will you collect them?",
-          "Say tomorrow.",
-          "明天来取"
-        ],
-        "second": [
-          "I will collect them tomorrow.",
-          "我明天来取",
-          "明天取"
-        ],
-        "follow": [
-          "明天下午可以拿。",
-          "They will be ready tomorrow afternoon.",
-          "Confirm the afternoon.",
-          "下午可以"
-        ],
-        "third": [
-          "Tomorrow afternoon works.",
-          "明天下午可以",
-          "好的下午来"
-        ]
-      },
-      {
-        "id": "iron",
-        "goal": "Ask to iron a jacket and collect it this evening.",
-        "reply": [
-          "I want to have this jacket ironed.",
-          "我想熨一下这件外套",
-          "请帮我熨这件外套"
-        ],
-        "partner": [
-          "您今天就需要吗？",
-          "Do you need it today?",
-          "Say yes, this evening.",
-          "今天晚上"
-        ],
-        "second": [
-          "Yes, this evening.",
-          "对今天晚上需要",
-          "今天晚上要用"
-        ],
-        "follow": [
-          "晚上七点可以取。",
-          "You can collect it at seven tonight.",
-          "Accept seven.",
-          "七点可以"
-        ],
-        "third": [
-          "Seven is fine.",
-          "七点可以",
-          "好晚上七点来"
-        ]
-      }
+      {"id":"wash","goal":"Ask washing price and whether it can be ready Friday.","reply":["How much to wash this coat? Ready by Friday?","这件大衣洗一次多少钱？周五能好吗","干洗要多少钱"],"partner":["四十块，周五下午可以取。","Forty yuan; ready Friday afternoon.","Ask if delivery is possible.","能送货吗"],"second":["Can it be delivered?","能送到家吗","可以送货上门吗"],"follow":["送货要加十块钱。","Delivery adds ten yuan.","Say delivery is fine.","送货可以"],"third":["Delivery is fine.","送货可以","好的，麻烦送货"]},
+      {"id":"iron","goal":"Ask about ironing a shirt and express service.","reply":["Can you iron this shirt? Is there express service?","这件衬衫能熨吗？有特快吗","衬衫熨一下多少钱"],"partner":["特快两个小时，多收十块。","Express takes two hours and costs ten more.","Say you need it today.","今天就要"],"second":["I need it today.","今天就需要","能不能今天好"],"follow":["没问题，今天傍晚取。","No problem; collect this evening.","Thank the staff.","谢谢，今天来取"],"third":["Thank you, I will collect it today.","谢谢，今天来取","好的，谢谢"]}
     ],
-    "end": [
-      "好的，请保留这张收据。",
-      "Okay, please keep this receipt.",
-      "Thank the clerk.",
-      "谢谢",
-      [
-        "Thank you.",
-        "谢谢",
-        "好的谢谢"
-      ]
-    ]
+    "end": ["衣服收好了，这是您的单子。","Your clothes are received; here is your ticket.","Thank the staff.","谢谢",["Thank you.","谢谢","好的，谢谢"]]
   },
   {
     "id": "library-loan",
     "title": "At the library",
-    "description": "Borrow or return books and confirm the rules.",
-    "first": [
-      "您好，您要借书还是还书？",
-      "Hello, are you borrowing or returning books?",
-      "State your purpose.",
-      "我想…"
-    ],
+    "description": "Borrow or return books and ask about loan periods.",
+    "first": ["您好，要借书还是还书？","Hello, borrowing or returning?","Say what you need.","我来…"],
     "branches": [
-      {
-        "id": "borrow",
-        "goal": "Borrow a Chinese book and ask when it must be returned.",
-        "reply": [
-          "I want to borrow a book.",
-          "我想借一本书",
-          "我要借书"
-        ],
-        "partner": [
-          "您想借哪一类书？",
-          "What kind of book would you like?",
-          "Say Chinese-language learning books.",
-          "中文学习的书"
-        ],
-        "second": [
-          "A book for learning Chinese.",
-          "我想借学习中文的书",
-          "中文学习的书"
-        ],
-        "follow": [
-          "这里有一本很适合您。",
-          "Here is one that suits you.",
-          "Ask when to return it.",
-          "什么时候还"
-        ],
-        "third": [
-          "When do I have to return it?",
-          "我什么时候要还书",
-          "请问什么时候还"
-        ]
-      },
-      {
-        "id": "return",
-        "goal": "Return a book and ask whether you can borrow another.",
-        "reply": [
-          "I want to return this book.",
-          "我想还这本书",
-          "我要还书"
-        ],
-        "partner": [
-          "这本书没有过期。",
-          "This book is not overdue.",
-          "Ask to borrow another.",
-          "可以再借一本吗"
-        ],
-        "second": [
-          "May I borrow another book?",
-          "我可以再借一本吗",
-          "可以再借一本书吗"
-        ],
-        "follow": [
-          "当然可以，您有借书证吗？",
-          "Of course. Do you have a library card?",
-          "Say yes.",
-          "我有"
-        ],
-        "third": [
-          "Yes, I have a library card.",
-          "我有借书证",
-          "有的"
-        ]
-      }
+      {"id":"borrow","goal":"Ask to borrow two books and the loan period.","reply":["I would like to borrow two books. How long can I keep them?","借两本书，能借多久","想借两本书看"],"partner":["可以借三周，可以续借一次。","Three weeks, with one renewal.","Ask if dictionaries can be borrowed.","词典能借吗"],"second":["Can dictionaries be borrowed too?","词典也能借吗","大词典可以借走吗"],"follow":["参考书只能在馆里看。","Reference books are for use in the library only.","Say you understand.","知道了"],"third":["Understood.","知道了","明白了，谢谢"]},
+      {"id":"return","goal":"Return a book and ask about overdue fees.","reply":["I am returning this book. Any overdue fee?","还这本书，有逾期费吗","来还书的"],"partner":["还没有逾期，不用交钱。","Not overdue yet; no fee.","Thank the librarian.","谢谢，不用交钱"],"second":["Thank you, no fee needed.","谢谢您","好的，不用交费"],"follow":["书已经退了，欢迎再来。","The book is returned. Welcome back.","Thank the librarian.","谢谢，再见"],"third":["Thank you, goodbye.","谢谢，再见","好的，再见"]}
     ],
-    "end": [
-      "好的，祝您阅读愉快。",
-      "Okay, enjoy your reading.",
-      "Thank the librarian.",
-      "谢谢",
-      [
-        "Thank you.",
-        "谢谢您",
-        "谢谢"
-      ]
-    ]
+    "end": ["书借好了，请爱护。欢迎再来。","Books borrowed. Please take care of them; welcome back.","Thank the librarian.","谢谢",["Thank you.","谢谢","好的，谢谢"]]
   },
   {
     "id": "course-enrolment",
     "title": "Enrolling in a class",
-    "description": "Choose a course schedule and ask about payment.",
-    "first": [
-      "您好，您想报名什么课程？",
-      "Hello, which course would you like to enroll in?",
-      "Choose a class.",
-      "我想报名…"
-    ],
+    "description": "Ask about courses, schedules and fees.",
+    "first": ["欢迎来到培训中心，您想学什么？","Welcome to the training centre. What would you like to learn?","Ask about a course.","我想学…"],
     "branches": [
-      {
-        "id": "chinese",
-        "goal": "Enroll in a Chinese course on weekends and ask the price.",
-        "reply": [
-          "I want to enroll in a Chinese course.",
-          "我想报名中文课",
-          "我想参加中文课程"
-        ],
-        "partner": [
-          "您平时有空还是周末有空？",
-          "Are you free on weekdays or weekends?",
-          "Choose weekends.",
-          "周末有空"
-        ],
-        "second": [
-          "I am free at weekends.",
-          "我周末有空",
-          "周末可以"
-        ],
-        "follow": [
-          "周六有一个初级班。",
-          "There is a beginner class on Saturday.",
-          "Ask the tuition fee.",
-          "学费多少钱"
-        ],
-        "third": [
-          "How much is the tuition?",
-          "请问学费多少钱",
-          "这个课程多少钱"
-        ]
-      },
-      {
-        "id": "cooking",
-        "goal": "Enroll in a cooking class and choose the evening.",
-        "reply": [
-          "I want to learn cooking.",
-          "我想报名做饭的课程",
-          "我想学做饭"
-        ],
-        "partner": [
-          "您想上午还是晚上上课？",
-          "Morning or evening class?",
-          "Choose evening.",
-          "晚上上课"
-        ],
-        "second": [
-          "I want an evening class.",
-          "我想晚上上课",
-          "晚上可以"
-        ],
-        "follow": [
-          "星期四晚上有课。",
-          "There is a class on Thursday evening.",
-          "Confirm Thursday.",
-          "星期四可以"
-        ],
-        "third": [
-          "Thursday is fine.",
-          "星期四晚上可以",
-          "星期四可以"
-        ]
-      }
+      {"id":"chinese","goal":"Ask about beginner Chinese class times and price.","reply":["What times is beginner Chinese? How much is it?","初级中文课几点上？学费多少","报中文班怎么收费"],"partner":["每周两次，一共八百块。","Twice a week, eight hundred yuan in total.","Ask when the next class starts.","下一期什么时候开始"],"second":["When does the next term start?","下一期何时开课","什么时候开始上课"],"follow":["下周一开课，您可以先试听。","It starts next Monday; you can trial first.","Say you will try a lesson.","我来试听"],"third":["I will come to a trial lesson.","我来试听一节课","好的，试听一下"]},
+      {"id":"cooking","goal":"Ask about a cooking class and what to bring.","reply":["Is there a cooking class? What should I bring?","有烹饪课吗？要带什么","想学做菜，学费多少"],"partner":["有，周六上午，围裙教室提供。","Yes, Saturday mornings; aprons are provided.","Ask how many lessons there are.","一共几节课"],"second":["How many lessons in total?","一共多少节课","总共上几节"],"follow":["一共八节，每节两个小时。","Eight lessons, two hours each.","Say that sounds good.","听起来不错"],"third":["That sounds good.","听起来不错","好的，报名"]}
     ],
-    "end": [
-      "好的，我给您发报名信息。",
-      "Okay, I will send the registration information.",
-      "Thank the coordinator.",
-      "谢谢",
-      [
-        "Thank you.",
-        "谢谢您",
-        "好的谢谢"
-      ]
-    ]
+    "end": ["给您登记好了，欢迎加入。","You are registered. Welcome aboard.","Thank the staff.","谢谢",["Thank you.","谢谢","好的，谢谢"]]
   },
   {
     "id": "school-absence",
     "title": "Explaining an absence",
-    "description": "Explain why you missed class and arrange missed work.",
-    "first": [
-      "你昨天为什么没来上课？",
-      "Why didn't you come to class yesterday?",
-      "Explain an absence.",
-      "因为…"
-    ],
+    "description": "Tell the teacher why you were absent and ask about homework.",
+    "first": ["你昨天为什么没来上课？","Why did you miss class yesterday?","Explain your absence.","昨天我…"],
     "branches": [
-      {
-        "id": "ill",
-        "goal": "Explain you were ill, say you feel better, and ask about homework.",
-        "reply": [
-          "I was ill yesterday.",
-          "我昨天生病了",
-          "因为我昨天生病了"
-        ],
-        "partner": [
-          "你今天好一点了吗？",
-          "Are you feeling better today?",
-          "Say you feel better.",
-          "好多了"
-        ],
-        "second": [
-          "Much better, thank you.",
-          "我今天好多了谢谢",
-          "好多了谢谢"
-        ],
-        "follow": [
-          "那你可以补一下昨天的内容。",
-          "Then you can catch up on yesterday's material.",
-          "Ask what homework there was.",
-          "昨天有什么作业"
-        ],
-        "third": [
-          "What homework was there yesterday?",
-          "昨天有什么作业",
-          "请问昨天的作业是什么"
-        ]
-      },
-      {
-        "id": "appointment",
-        "goal": "Explain you had an appointment, apologize, and ask for class notes.",
-        "reply": [
-          "I had an appointment yesterday.",
-          "我昨天有一个约会",
-          "我昨天有事"
-        ],
-        "partner": [
-          "下次请提前告诉我。",
-          "Please tell me in advance next time.",
-          "Apologize and agree.",
-          "对不起下次…"
-        ],
-        "second": [
-          "Sorry, I will tell you in advance next time.",
-          "对不起下次我会提前告诉您",
-          "对不起我下次提前说"
-        ],
-        "follow": [
-          "昨天的课很重要。",
-          "Yesterday's class was important.",
-          "Ask whether you may see the notes.",
-          "可以看笔记吗"
-        ],
-        "third": [
-          "May I look at the notes?",
-          "我可以看一下昨天的笔记吗",
-          "可以看笔记吗"
-        ]
-      }
+      {"id":"ill","goal":"Say you were ill and ask about missed homework.","reply":["I was ill yesterday. What homework did I miss?","昨天我生病了，漏了什么作业吗","昨天没来是因为发烧了"],"partner":["作业是练习第三课的生词。","The homework is unit three vocabulary practice.","Thank the teacher.","谢谢老师，我补上"],"second":["Thank you, I will catch up.","我会补上的","谢谢，我去补作业"],"follow":["好好休息，别着急。","Rest well; do not worry.","Say you feel better now.","现在好多了"],"third":["I feel much better now.","现在好多了","已经不烧了"]},
+      {"id":"appointment","goal":"Say you had a hospital appointment and ask for the notes.","reply":["I had a hospital appointment. Can I get the class notes?","昨天去医院看病，能要笔记吗","有医院的预约"],"partner":["我把笔记发给你。","I will send you the notes.","Thank the teacher.","谢谢老师发笔记"],"second":["Thank you for sending the notes.","谢谢您发笔记","笔记发我好吗"],"follow":["病看好了吗？","Are you better now?","Say it is all right now.","都好了，谢谢"],"third":["All better now, thank you.","都好了，谢谢","已经没事了"]}
     ],
-    "end": [
-      "好的，有问题再来问我。",
-      "Okay, ask me if you have questions.",
-      "Thank the teacher.",
-      "谢谢老师",
-      [
-        "Thank you, teacher.",
-        "谢谢老师",
-        "好的谢谢老师"
-      ]
-    ]
+    "end": ["下次来上课要提前告诉我。","Tell me in advance next time you miss class.","Promise to do so.","好的，我会提前说",["Okay, I will say in advance.","好的，下次提前说","知道了，谢谢"]]
   },
   {
     "id": "study-partner",
     "title": "Study with a partner",
-    "description": "Decide what to practice and exchange help.",
-    "first": [
-      "我们今天练习什么？",
-      "What should we practise today?",
-      "Choose a language activity.",
-      "我们练习…"
-    ],
+    "description": "Agree how to practise listening or writing together.",
+    "first": ["我们怎么一起练习比较好？","How shall we practise together?","Suggest listening practice.","先练…"],
     "branches": [
-      {
-        "id": "listen",
-        "goal": "Practice listening first and ask to repeat difficult sentences.",
-        "reply": [
-          "Let's practise listening.",
-          "我们练习听力吧",
-          "我想练习听力"
-        ],
-        "partner": [
-          "好，我给你读几个句子。",
-          "Okay, I'll read you some sentences.",
-          "Ask for slow speech.",
-          "请说慢一点"
-        ],
-        "second": [
-          "Please speak a little more slowly.",
-          "请说慢一点",
-          "你能说慢一点吗"
-        ],
-        "follow": [
-          "刚才那一句你听懂了吗？",
-          "Did you understand the previous sentence?",
-          "Ask to hear it again.",
-          "请再说一遍"
-        ],
-        "third": [
-          "Please say that again.",
-          "刚才那句请再说一遍",
-          "能再说一次吗"
-        ]
-      },
-      {
-        "id": "write",
-        "goal": "Practice writing, ask about a character, and propose another exercise.",
-        "reply": [
-          "Let's practise writing characters.",
-          "我们练习写汉字吧",
-          "我想练习写字"
-        ],
-        "partner": [
-          "好，你有什么问题？",
-          "Okay, what questions do you have?",
-          "Ask how to write this character.",
-          "这个字怎么写"
-        ],
-        "second": [
-          "How do you write this character?",
-          "这个字怎么写",
-          "请问这个字怎么写"
-        ],
-        "follow": [
-          "我来写给你看。",
-          "I'll write it for you.",
-          "Suggest writing it yourself next.",
-          "我来试试"
-        ],
-        "third": [
-          "Let me try writing it.",
-          "我也来写一下",
-          "我想自己试试"
-        ]
-      }
+      {"id":"listen","goal":"Propose listening practice and ask about materials.","reply":["Let us start with listening. Do you have recordings?","先练听力吧，你有录音吗","听力先练，录音在哪儿"],"partner":["我有老师的录音，可以发给你。","I have the teacher’s recordings; I can send them.","Ask when to meet.","什么时候见面练"],"second":["When shall we meet to practise?","什么时候碰面练","约个时间练习"],"follow":["周三下午在图书馆。","Wednesday afternoon at the library.","Agree to Wednesday at the library.","好，周三图书馆见"],"third":["Good, Wednesday at the library.","好，周三图书馆见","行，就图书馆"]},
+      {"id":"write","goal":"Propose writing practice and ask about correcting each other.","reply":["Let us practise writing. Will you correct mine?","练写字吧，你帮我改吗","互相改作文好吗"],"partner":["好，我改你的，你改我的。","Good; I correct yours and you correct mine.","Agree to swap corrections.","就这样互相改"],"second":["Agreed, we correct each other.","就这样，互相改","好，互改作文"],"follow":["那我们周五交换作文。","Then we swap essays on Friday.","Say see you Friday.","周五见"],"third":["See you on Friday.","周五见","周五交换作文"]}
     ],
-    "end": [
-      "好，我们继续练习。",
-      "Good, let's keep practising.",
-      "Agree.",
-      "好",
-      [
-        "Okay.",
-        "好我们继续",
-        "好的"
-      ]
-    ]
+    "end": ["就这么定了，到时候见。","Settled then. See you then.","Agree to the plan.","好的，到时候见",["Okay, see you then.","好的，到时候见","行，就这样"]]
   },
   {
     "id": "work-deadline",
     "title": "Discussing a deadline",
-    "description": "Negotiate a task deadline and clarify priorities.",
-    "first": [
-      "这个任务什么时候能完成？",
-      "When can this task be finished?",
-      "Give a realistic time.",
-      "我可以…"
-    ],
+    "description": "Talk about finishing work on time and asking for more time if needed.",
+    "first": ["这个项目什么时候能完成？","When can this project be finished?","Say when you can finish.","我…能完成"],
     "branches": [
-      {
-        "id": "today",
-        "goal": "Promise completion this afternoon and ask about priorities.",
-        "reply": [
-          "I can finish this afternoon.",
-          "我今天下午可以完成",
-          "下午就能完成"
-        ],
-        "partner": [
-          "很好，但是还有另外一个任务。",
-          "Good, but there is another task.",
-          "Ask which task is more important.",
-          "哪个更重要"
-        ],
-        "second": [
-          "Which task is more important?",
-          "请问哪个任务更重要",
-          "哪个任务比较重要"
-        ],
-        "follow": [
-          "先完成这个，再做另一个。",
-          "Finish this one first, then do the other.",
-          "Confirm the order.",
-          "我先…"
-        ],
-        "third": [
-          "I'll finish this one first.",
-          "好的我先完成这个任务",
-          "我先做这个"
-        ]
-      },
-      {
-        "id": "tomorrow",
-        "goal": "Request until tomorrow morning and give a reason.",
-        "reply": [
-          "I need until tomorrow morning.",
-          "我需要到明天上午",
-          "明天上午才能完成"
-        ],
-        "partner": [
-          "为什么需要更多时间？",
-          "Why do you need more time?",
-          "Say you need to check the data.",
-          "需要检查数据"
-        ],
-        "second": [
-          "I need to check the data.",
-          "我还需要检查数据",
-          "因为我要检查数据"
-        ],
-        "follow": [
-          "好，明天上午十点可以吗？",
-          "Okay, can you do ten tomorrow morning?",
-          "Accept ten.",
-          "十点可以"
-        ],
-        "third": [
-          "Yes, ten tomorrow morning.",
-          "明天上午十点可以",
-          "好的十点"
-        ]
-      }
+      {"id":"today","goal":"Say you can finish today and ask about review.","reply":["I can finish it today.","今天能做完","下午就交"],"partner":["做完以后谁检查？","Who will check it afterwards?","Say the manager will check.","经理检查"],"second":["The manager will check it.","经理来检查","交经理看"],"follow":["好，你先做完，然后交之前告诉我一声。","Good; finish it first, then let me know before you hand it in.","Say you will let them know.","交之前告诉你"],"third":["I will tell you before handing it in.","交之前告诉您","好的，会先说一声"]},
+      {"id":"tomorrow","goal":"Say you need until tomorrow and explain why.","reply":["I need until tomorrow; the data is not ready yet.","需要明天，数据还没齐","明天才能交完"],"partner":["数据什么时候能齐？","When will the data be complete?","Say it arrives this evening.","今晚能到齐"],"second":["It will arrive this evening.","今晚就齐了","数据今晚到"],"follow":["那明天上午交可以吗？","Then tomorrow morning is okay?","Agree to tomorrow morning.","明天上午交"],"third":["Tomorrow morning is fine.","明天上午交","行，明天交"]}
     ],
-    "end": [
-      "好的，请及时告诉我进度。",
-      "Okay, please keep me updated on progress.",
-      "Confirm.",
-      "好的",
-      [
-        "Okay, I will.",
-        "好的我会的",
-        "没问题"
-      ]
-    ]
+    "end": ["就按这个时间来，有变化告诉我。","Go with that timing; tell me of any change.","Agree to report changes.","好的，有变化告诉你",["Okay, I will report any change.","好的，有变化就说","行，会及时告诉"]]
   },
   {
     "id": "project-feedback",
     "title": "Giving project feedback",
-    "description": "Discuss a document and suggest a specific change.",
-    "first": [
-      "你觉得这个计划怎么样？",
-      "What do you think of this plan?",
-      "Give feedback.",
-      "我觉得…"
-    ],
+    "description": "Describe what is clear in a plan and what the cost will be.",
+    "first": ["你看这个方案怎么样？","What do you think of this plan?","Give your impression.","我觉得…"],
     "branches": [
-      {
-        "id": "clear",
-        "goal": "Say the plan is clear but needs a deadline.",
-        "reply": [
-          "The plan is clear.",
-          "我觉得这个计划很清楚",
-          "这个计划很清楚"
-        ],
-        "partner": [
-          "还有什么需要改的吗？",
-          "What else needs changing?",
-          "Suggest a deadline.",
-          "应该加上…"
-        ],
-        "second": [
-          "We should add a deadline.",
-          "应该加上截止日期",
-          "需要一个截止日期"
-        ],
-        "follow": [
-          "星期五以前完成，可以吗？",
-          "Can we finish by Friday?",
-          "Accept Friday.",
-          "星期五可以"
-        ],
-        "third": [
-          "Friday is fine.",
-          "星期五以前可以完成",
-          "星期五可以"
-        ]
-      },
-      {
-        "id": "cost",
-        "goal": "Say the plan costs too much and suggest reducing expenses.",
-        "reply": [
-          "I think it costs too much.",
-          "我觉得费用太高了",
-          "这个计划太贵了"
-        ],
-        "partner": [
-          "我们应该怎么改？",
-          "How should we change it?",
-          "Suggest reducing costs.",
-          "应该减少…"
-        ],
-        "second": [
-          "We should reduce costs.",
-          "我们应该降低成本",
-          "应该减少费用"
-        ],
-        "follow": [
-          "那我们重新比较几个方案吧。",
-          "Then let's compare several options again.",
-          "Agree to compare.",
-          "好我们…"
-        ],
-        "third": [
-          "Let's compare them again.",
-          "好我们再比较一下",
-          "好的再比较"
-        ]
-      }
+      {"id":"clear","goal":"Say the plan is clear and ask about the next step.","reply":["The plan is very clear, especially the timeline.","方案很清楚，时间表也好","思路很明白"],"partner":["你觉得下一步做什么？","What should we do next?","Suggest testing it first.","先做个小测试"],"second":["Test it on a small scale first.","先小范围试一下","先试点看看"],"follow":["好，我去安排试点。","Good, I will arrange the pilot.","Thank your colleague.","谢谢你的建议"],"third":["Thank you for the suggestion.","谢谢建议","好的，麻烦你了"]},
+      {"id":"cost","goal":"Ask about the cost and whether it fits the budget.","reply":["What will this cost? Is it within budget?","这个方案要花多少钱？在预算里吗","费用怎么算"],"partner":["大概五万块，预算是八万。","About fifty thousand; the budget is eighty.","Say the budget is enough.","预算够了"],"second":["The budget is enough.","八万够用","预算足够了"],"follow":["好，那就按这个方案走。","Good, proceed with this plan then.","Agree to proceed.","行，就按这个走"],"third":["Agreed, proceed with it.","好的，就按这个方案","行，继续吧"]}
     ],
-    "end": [
-      "谢谢你的建议。",
-      "Thank you for your suggestions.",
-      "Respond politely.",
-      "不客气",
-      [
-        "You're welcome.",
-        "不客气",
-        "没关系"
-      ]
-    ]
+    "end": ["我把意见整理成文字发给你。","I will put the feedback in writing for you.","Thank them for the feedback.","谢谢你的反馈",["Thanks for your feedback.","谢谢反馈","好的，谢谢"]]
   },
   {
     "id": "customer-support",
     "title": "Customer support call",
-    "description": "Ask for help with a missing or incorrect delivery.",
-    "first": [
-      "您好，请问有什么可以帮您？",
-      "Hello, how can I help you?",
-      "Report the problem.",
-      "我的…"
-    ],
+    "description": "Report a missing or wrong item from an order.",
+    "first": ["您好，客服中心。请问有什么问题？","Hello, customer service. How can I help?","Describe the order problem.","我订的东西…"],
     "branches": [
-      {
-        "id": "missing",
-        "goal": "Report a missing package and request a status check.",
-        "reply": [
-          "I haven't received my package.",
-          "我还没有收到包裹",
-          "我的包裹还没到"
-        ],
-        "partner": [
-          "请问您的订单号是多少？",
-          "What is your order number?",
-          "Offer the order number.",
-          "我可以告诉您…"
-        ],
-        "second": [
-          "I can give you my order number.",
-          "我可以告诉您订单号",
-          "我有订单号"
-        ],
-        "follow": [
-          "我现在帮您查一下。",
-          "I will check now.",
-          "Ask when it will arrive.",
-          "什么时候能到"
-        ],
-        "third": [
-          "When will it arrive?",
-          "请问什么时候能到",
-          "大概什么时候送到"
-        ]
-      },
-      {
-        "id": "wrong",
-        "goal": "Report the wrong item and ask for an exchange.",
-        "reply": [
-          "I received the wrong item.",
-          "我收到的东西不对",
-          "你们发错了东西"
-        ],
-        "partner": [
-          "真的很抱歉。您想退款还是换货？",
-          "We are sorry. Refund or exchange?",
-          "Request an exchange.",
-          "我想换货"
-        ],
-        "second": [
-          "I want an exchange.",
-          "我想换货",
-          "我要换货"
-        ],
-        "follow": [
-          "我们可以安排重新发货。",
-          "We can arrange to ship it again.",
-          "Ask whether you must return the old item.",
-          "需要寄回去吗"
-        ],
-        "third": [
-          "Do I need to send it back?",
-          "我需要把这个寄回去吗",
-          "需要寄回去吗"
-        ]
-      }
+      {"id":"missing","goal":"Say an item is missing from the parcel and ask for resending.","reply":["One item is missing from my parcel.","包裹里少了一件东西","少发了一件"],"partner":["您说的是哪一件？","Which item do you mean?","Say the blue shirt is missing.","蓝衬衫少了"],"second":["The blue shirt is missing.","蓝色的衬衫没发","少了蓝衬衫"],"follow":["我马上给您补发。","I will resend it right away.","Thank the agent.","谢谢你们补发"],"third":["Thanks for resending it.","谢谢补发","好的，谢谢"]},
+      {"id":"wrong","goal":"Say you received the wrong colour and ask to exchange.","reply":["I received the wrong colour. Can I exchange it?","收到的颜色不对，能换吗","发错颜色了"],"partner":["您要什么颜色？","What colour would you like?","Say you want black.","要黑色"],"second":["I want black.","换成黑色的","要黑色的那件"],"follow":["好的，我给您换货。","Okay, I will exchange it for you.","Thank the agent.","谢谢，麻烦换货了"],"third":["Thanks for the exchange.","谢谢换货","好的，谢谢"]}
     ],
-    "end": [
-      "好的，我们会尽快处理。",
-      "Okay, we will handle it as soon as possible.",
-      "Thank the representative.",
-      "谢谢",
-      [
-        "Thank you.",
-        "谢谢您",
-        "好的谢谢"
-      ]
-    ]
+    "end": ["给您添麻烦了，请您谅解。","Sorry for the trouble; please forgive us.","Say it is fine.","没关系",["No problem.","没关系","好的，理解"]]
   },
   {
     "id": "doctor-appointment",
     "title": "Making an appointment",
-    "description": "Arrange a time to see a doctor.",
-    "first": [
-      "您好，您想预约医生吗？",
-      "Hello, would you like to book a doctor appointment?",
-      "Say when you need an appointment.",
-      "我想…"
-    ],
+    "description": "Book a doctor appointment and ask about preparation.",
+    "first": ["您好，预约门诊吗？","Hello, booking an outpatient appointment?","Say you want an appointment.","我想预约…"],
     "branches": [
-      {
-        "id": "today",
-        "goal": "Ask for an appointment today, say afternoon, and accept three p.m.",
-        "reply": [
-          "I would like to see a doctor today.",
-          "我今天想看医生",
-          "我想预约今天的医生"
-        ],
-        "partner": [
-          "上午已经没有号了。",
-          "There are no appointments left this morning.",
-          "Ask about the afternoon.",
-          "下午还有吗"
-        ],
-        "second": [
-          "Are there appointments this afternoon?",
-          "今天下午还有号吗",
-          "下午还有吗"
-        ],
-        "follow": [
-          "下午三点有一个号。",
-          "There is an appointment at three p.m.",
-          "Accept three.",
-          "三点可以"
-        ],
-        "third": [
-          "Three p.m. works.",
-          "下午三点可以",
-          "三点可以"
-        ]
-      },
-      {
-        "id": "tomorrow",
-        "goal": "Book tomorrow morning and ask what to bring.",
-        "reply": [
-          "I want to book tomorrow.",
-          "我想预约明天",
-          "我想明天看医生"
-        ],
-        "partner": [
-          "您上午方便吗？",
-          "Does morning suit you?",
-          "Accept the morning.",
-          "上午可以"
-        ],
-        "second": [
-          "Tomorrow morning works.",
-          "明天上午可以",
-          "上午可以"
-        ],
-        "follow": [
-          "好的，九点半。",
-          "Okay, nine thirty.",
-          "Ask what to bring.",
-          "需要带什么"
-        ],
-        "third": [
-          "What do I need to bring?",
-          "请问我需要带什么",
-          "需要带什么"
-        ]
-      }
+      {"id":"today","goal":"Ask if there are slots today and what to bring.","reply":["Are there slots today? What should I bring?","今天还有号吗？带什么","今天能看门诊吗"],"partner":["下午三点还有号，带身份证。","There are three o'clock slots; bring your ID.","Say you will arrive early.","我提前十分钟到"],"second":["I will arrive ten minutes early.","我提前十分钟到","早到十分钟"],"follow":["请先在前台登记。","Please register at the desk first.","Thank the clerk.","谢谢，我去登记"],"third":["Thank you, I will register.","谢谢，我先登记","好的，去前台"]},
+      {"id":"tomorrow","goal":"Book tomorrow morning and ask about fasting.","reply":["Tomorrow morning, please. Do I need to fast?","明早的号可以吗？需要空腹吗","约明天的门诊"],"partner":["明早九点。抽血要空腹。","Nine tomorrow morning. Fasting is needed for blood tests.","Say you will not eat breakfast.","不吃早饭"],"second":["I will skip breakfast.","不吃早饭去","早饭不吃了"],"follow":["空腹喝点水可以。","A little water is fine while fasting.","Say understood.","明白，水可以喝"],"third":["Understood, water is fine.","明白了","知道，水能喝"]}
     ],
-    "end": [
-      "好的，请提前到。",
-      "Okay, please arrive a little early.",
-      "Confirm.",
-      "好的",
-      [
-        "Okay, thank you.",
-        "好的谢谢",
-        "我知道了"
-      ]
-    ]
+    "end": ["到时间请到候诊区等。","Please wait in the waiting area at your time.","Acknowledge politely.","好的，谢谢",["Okay, thank you.","好的，谢谢","明白了，谢谢"]]
   },
   {
     "id": "sports-registration",
     "title": "Joining a sports activity",
-    "description": "Choose an activity and confirm the schedule.",
-    "first": [
-      "你想参加什么运动？",
-      "What sport would you like to join?",
-      "Choose a sport.",
-      "我想…"
-    ],
+    "description": "Sign up for swimming or basketball and ask what to bring.",
+    "first": ["欢迎报名体育活动，您选哪项？","Welcome to sports registration. Which activity?","Choose an activity.","我想报…"],
     "branches": [
-      {
-        "id": "swim",
-        "goal": "Join swimming on Saturday and ask what to bring.",
-        "reply": [
-          "I want to swim.",
-          "我想参加游泳活动",
-          "我想游泳"
-        ],
-        "partner": [
-          "星期六上午有一个班。",
-          "There is a class Saturday morning.",
-          "Accept Saturday morning.",
-          "上午可以"
-        ],
-        "second": [
-          "Saturday morning works.",
-          "星期六上午可以",
-          "星期六上午我有空"
-        ],
-        "follow": [
-          "好，我们在游泳池见。",
-          "Okay, meet at the swimming pool.",
-          "Ask what to bring.",
-          "需要带什么"
-        ],
-        "third": [
-          "What do I need to bring?",
-          "我需要带什么",
-          "要带什么东西"
-        ]
-      },
-      {
-        "id": "basketball",
-        "goal": "Join basketball on Sunday and ask whether beginners can join.",
-        "reply": [
-          "I want to play basketball.",
-          "我想打篮球",
-          "我想参加篮球活动"
-        ],
-        "partner": [
-          "星期天下午有比赛。",
-          "There is a match on Sunday afternoon.",
-          "Ask if beginners can participate.",
-          "初学者可以参加吗"
-        ],
-        "second": [
-          "Can beginners join?",
-          "初学者可以参加吗",
-          "我是新手可以参加吗"
-        ],
-        "follow": [
-          "当然可以，大家一起练习。",
-          "Of course, everyone practises together.",
-          "Confirm you will come.",
-          "我会来"
-        ],
-        "third": [
-          "I will come Sunday.",
-          "我星期天会来",
-          "好的我会来"
-        ]
-      }
+      {"id":"swim","goal":"Sign up for swimming and ask what to bring.","reply":["I would like swimming. What should I bring?","我想学游泳，要带什么","报名游泳"],"partner":["带泳衣和毛巾就可以。","Just bring a swimsuit and towel.","Ask when classes start.","什么时候开始"],"second":["When do classes start?","几时开始上课","什么时候开课"],"follow":["下周二开始，今天先填表。","They start next Tuesday; fill in the form today.","Say you will fill it in.","好的，我填表"],"third":["Okay, I will fill in the form.","好的，我填表","这就填"]},
+      {"id":"basketball","goal":"Sign up for basketball and ask about sessions.","reply":["Basketball, please. How often are sessions?","报名打篮球，什么时候练","篮球班怎么安排"],"partner":["每周两次，周三和周六。","Twice a week, Wednesdays and Saturdays.","Ask where to meet.","在哪里集合"],"second":["Where do we meet?","在哪里集合","去哪儿集合"],"follow":["在体育馆门口集合。","Meet at the gym entrance.","Say you will be there.","好的，准时到"],"third":["Okay, I will be on time.","好的，我准时到","体育馆门口见"]}
     ],
-    "end": [
-      "好，到时候见。",
-      "Okay, see you then.",
-      "Say goodbye.",
-      "到时候见",
-      [
-        "See you then.",
-        "到时候见",
-        "再见"
-      ]
-    ]
+    "end": ["报名表给您，欢迎参加。","Here is your form. Welcome to join.","Thank the staff.","谢谢",["Thank you.","谢谢","好的，谢谢"]]
   },
   {
     "id": "museum-visit",
     "title": "Visiting a museum",
-    "description": "Choose admission and ask about visiting rules.",
-    "first": [
-      "您好，您要买门票吗？",
-      "Hello, would you like admission tickets?",
-      "Say what kind of tickets.",
-      "我要…"
-    ],
+    "description": "Ask about tickets and what to see in the museum.",
+    "first": ["欢迎来到博物馆，需要票吗？","Welcome to the museum. Do you need tickets?","Ask about tickets.","门票多少钱"],
     "branches": [
-      {
-        "id": "student",
-        "goal": "Buy one student ticket and ask whether photos are allowed.",
-        "reply": [
-          "One student ticket, please.",
-          "我要一张学生票",
-          "请给我一张学生票"
-        ],
-        "partner": [
-          "请出示您的学生证。",
-          "Please show your student card.",
-          "Say here it is.",
-          "这是我的学生证"
-        ],
-        "second": [
-          "Here is my student card.",
-          "这是我的学生证",
-          "给您我的学生证"
-        ],
-        "follow": [
-          "好的，可以进去了。",
-          "Okay, you can enter now.",
-          "Ask about photography.",
-          "可以拍照吗"
-        ],
-        "third": [
-          "May I take photographs?",
-          "请问里面可以拍照吗",
-          "可以拍照吗"
-        ]
-      },
-      {
-        "id": "group",
-        "goal": "Buy three tickets and ask about the closing time.",
-        "reply": [
-          "I want three tickets.",
-          "我要买三张门票",
-          "三张门票谢谢"
-        ],
-        "partner": [
-          "您需要讲解服务吗？",
-          "Do you need a guided explanation?",
-          "Decline the service.",
-          "不需要"
-        ],
-        "second": [
-          "No, thank you.",
-          "不需要谢谢",
-          "不用了谢谢"
-        ],
-        "follow": [
-          "好的，这是你们的门票。",
-          "Okay, here are your tickets.",
-          "Ask when the museum closes.",
-          "几点关门"
-        ],
-        "third": [
-          "What time does the museum close?",
-          "请问博物馆几点关门",
-          "几点关门"
-        ]
-      }
+      {"id":"student","goal":"Ask for a student ticket and what exhibitions are on.","reply":["Student ticket, please. What exhibitions are on?","买学生票，现在有什么展览","学生票半价吗"],"partner":["有古代文物展，在二楼。","There is an ancient artefacts exhibition on the second floor.","Ask if photos are allowed.","能拍照吗"],"second":["Can I take photos?","可以拍照吗","馆里能拍照吗"],"follow":["可以拍，但不要开闪光灯。","Photos are fine, but no flash.","Thank the staff.","好的，不开闪光灯"],"third":["Okay, no flash.","好的，不开闪光","明白了，谢谢"]},
+      {"id":"group","goal":"Ask about group tickets and whether guides are available.","reply":["Do you have group tickets? Are guides available?","有团体票吗？有讲解员吗","团体参观怎么买票"],"partner":["十人以上团购八折，有讲解。","Groups of ten or more get 20% off, with a guide.","Ask how long the tour takes.","讲解要多久"],"second":["How long is the guided tour?","讲解要多长时间","跟着讲解走要多久"],"follow":["大约一个小时。","About one hour.","Say one hour is fine.","一小时可以"],"third":["One hour is fine.","一小时行","好的，就约讲解"]}
     ],
-    "end": [
-      "祝您参观愉快。",
-      "Enjoy your visit.",
-      "Thank the staff.",
-      "谢谢",
-      [
-        "Thank you.",
-        "谢谢您",
-        "谢谢"
-      ]
-    ]
+    "end": ["祝您参观愉快。","Enjoy your visit.","Wish them a pleasant visit.","谢谢，参观愉快",["Thank you, enjoy the visit.","谢谢，祝参观愉快","好的，再见"]]
   },
   {
     "id": "concert-tickets",
     "title": "Booking a performance",
-    "description": "Choose a ticket type and check the seat.",
-    "first": [
-      "您好，您想看哪场演出？",
-      "Hello, which performance would you like to see?",
-      "Choose a performance time.",
-      "我想看…"
-    ],
+    "description": "Ask about concert tickets and seat prices.",
+    "first": ["您好，想看哪场演出？","Hello, which performance would you like?","Ask about tonight's concert.","今晚的音乐会…"],
     "branches": [
-      {
-        "id": "evening",
-        "goal": "Book the evening performance and request two adjacent seats.",
-        "reply": [
-          "I want to see the evening performance.",
-          "我想看晚上的演出",
-          "我要晚上的票"
-        ],
-        "partner": [
-          "您要几张票？",
-          "How many tickets?",
-          "Request two.",
-          "两张"
-        ],
-        "second": [
-          "Two tickets, please.",
-          "我要两张票",
-          "两张票谢谢"
-        ],
-        "follow": [
-          "还有前排的座位。",
-          "There are still seats in the front rows.",
-          "Ask whether the seats are together.",
-          "两个座位在一起吗"
-        ],
-        "third": [
-          "Are the two seats together?",
-          "这两个座位在一起吗",
-          "座位是连在一起的吗"
-        ]
-      },
-      {
-        "id": "afternoon",
-        "goal": "Book the afternoon show and ask whether student discounts are available.",
-        "reply": [
-          "I want the afternoon performance.",
-          "我想看下午的演出",
-          "我要下午的票"
-        ],
-        "partner": [
-          "下午还有很多座位。",
-          "There are many seats left for the afternoon.",
-          "Ask for a student discount.",
-          "有学生优惠吗"
-        ],
-        "second": [
-          "Is there a student discount?",
-          "请问有学生优惠吗",
-          "学生票便宜吗"
-        ],
-        "follow": [
-          "有，请带学生证。",
-          "Yes, please bring your student card.",
-          "Request one ticket.",
-          "我要一张"
-        ],
-        "third": [
-          "One ticket, please.",
-          "那我要一张学生票",
-          "请给我一张"
-        ]
-      }
+      {"id":"evening","goal":"Ask for two evening tickets and the price.","reply":["Two tickets for tonight, please. How much?","今晚的票，两张，多少钱","买两张今晚的票"],"partner":["中档座位每张两百块。","Middle seats are two hundred yuan each.","Ask if seats together are available.","座位能连在一起吗"],"second":["Can the seats be together?","两个座位连在一起吗","能坐一起吗"],"follow":["可以，我给您留两个连座。","Yes, I will hold two adjoining seats.","Thank the seller.","谢谢，留连座"],"third":["Thanks for holding adjoining seats.","谢谢留连座","好的，谢谢"]},
+      {"id":"afternoon","goal":"Ask about afternoon family tickets and suitability for children.","reply":["Are there afternoon family tickets? Is it suitable for children?","下午场有家庭票吗？适合小孩吗","亲子票多少钱"],"partner":["下午场有亲子票，节目都是儿歌。","The afternoon show has family tickets with children’s songs.","Ask about the duration.","演出多久"],"second":["How long is the performance?","演出多长时间","一共演多久"],"follow":["大概九十分钟，中间休息。","About ninety minutes, with an interval.","Say ninety minutes is fine.","九十分钟可以"],"third":["Ninety minutes is fine.","九十分钟可以","好的，就下午场"]}
     ],
-    "end": [
-      "好的，购票成功后请保存信息。",
-      "Okay, save your details after purchasing.",
-      "Confirm.",
-      "好的",
-      [
-        "Okay, thank you.",
-        "好的谢谢",
-        "我知道了"
-      ]
-    ]
+    "end": ["票给您，请提前半小时入场。","Here are your tickets; please enter half an hour early.","Thank the seller.","谢谢",["Thank you.","谢谢","好的，谢谢"]]
   },
   {
     "id": "weather-plan",
     "title": "Changing plans because of weather",
-    "description": "Choose an indoor alternative or keep a plan.",
-    "first": [
-      "今天可能会下雨，我们还去公园吗？",
-      "It may rain today. Shall we still go to the park?",
-      "Propose what to do.",
-      "我们…"
-    ],
+    "description": "Change an outdoor plan because of rain or heat.",
+    "first": ["明天天气预报有大雨，我们的计划要改吗？","Tomorrow’s forecast is heavy rain. Should we change our plan?","Suggest changing the plan.","改计划吧"],
     "branches": [
-      {
-        "id": "indoors",
-        "goal": "Suggest going to the cinema instead and choose the afternoon.",
-        "reply": [
-          "Let's go to the cinema instead.",
-          "我们去电影院吧",
-          "不如去看电影吧"
-        ],
-        "partner": [
-          "好，你想什么时候去？",
-          "Okay, when would you like to go?",
-          "Suggest the afternoon.",
-          "下午去"
-        ],
-        "second": [
-          "Let's go this afternoon.",
-          "我们下午去吧",
-          "下午去可以吗"
-        ],
-        "follow": [
-          "下午三点有一场电影。",
-          "There is a movie at three p.m.",
-          "Accept three.",
-          "三点可以"
-        ],
-        "third": [
-          "Three is fine.",
-          "下午三点可以",
-          "好三点去"
-        ]
-      },
-      {
-        "id": "park",
-        "goal": "Keep the park plan and suggest bringing umbrellas.",
-        "reply": [
-          "We can still go to the park.",
-          "我们还是可以去公园",
-          "我还是想去公园"
-        ],
-        "partner": [
-          "如果下雨怎么办？",
-          "What if it rains?",
-          "Suggest bringing umbrellas.",
-          "带雨伞"
-        ],
-        "second": [
-          "We can bring umbrellas.",
-          "我们可以带雨伞",
-          "带上雨伞就好"
-        ],
-        "follow": [
-          "好，那我们早点出发吧。",
-          "Okay, let's leave earlier then.",
-          "Suggest nine o'clock.",
-          "九点出发"
-        ],
-        "third": [
-          "Let's leave at nine.",
-          "我们九点出发吧",
-          "九点出发可以"
-        ]
-      }
+      {"id":"indoors","goal":"Suggest moving indoors and ask about a place.","reply":["Let us move it indoors. Any good place?","改到室内吧，有什么地方合适","室内活动怎么样"],"partner":["如果下雨，我们就在室内活动。图书馆有活动室，可以借。","If it rains, we will do it indoors. The library has an activity room we can borrow.","Ask if Friday afternoon works.","周五下午行吗"],"second":["Is Friday afternoon okay?","周五下午可以吗","星期五下午呢"],"follow":["可以，我去借活动室。","Yes, I will borrow the room.","Thank your friend.","谢谢你借活动室"],"third":["Thanks for borrowing the room.","谢谢借活动室","好的，麻烦你了"]},
+      {"id":"park","goal":"Say the park is closed in rain and propose a museum instead.","reply":["The park will be too wet. How about the museum?","公园太湿了，去博物馆怎么样","下雨公园去不了"],"partner":["博物馆明天也开门，挺好的。","The museum is open tomorrow too; good idea.","Ask what time to meet.","几点在那儿见"],"second":["What time shall we meet there?","几点见面比较好","在博物馆几点碰头"],"follow":["下午一点半吧。","Half past one in the afternoon.","Agree to meet then.","一点半见"],"third":["See you at half past one.","一点半见","好的，一点半见"]}
     ],
-    "end": [
-      "好，就这么决定了。",
-      "Okay, that's decided.",
-      "Agree.",
-      "好",
-      [
-        "Okay.",
-        "好",
-        "没问题"
-      ]
-    ]
+    "end": ["就这么定，记得带伞。","Settled then. Remember an umbrella.","Agree to bring an umbrella.","好的，带把伞",["Okay, I will bring an umbrella.","好，带伞去","记得带伞"]]
   },
   {
     "id": "family-invitation",
     "title": "Inviting family for dinner",
-    "description": "Invite someone and coordinate food.",
-    "first": [
-      "你周末有什么安排？",
-      "What plans do you have for the weekend?",
-      "Invite the person for a meal.",
-      "我想请你…"
-    ],
+    "description": "Invite relatives for dinner and agree on food and time.",
+    "first": ["这周末来家里吃饭吧？","Come to dinner at our home this weekend?","Accept the invitation warmly.","好啊，我来"],
     "branches": [
-      {
-        "id": "home",
-        "goal": "Invite them home and offer to cook vegetables.",
-        "reply": [
-          "I want to invite you to my home for dinner.",
-          "我想请你来我家吃饭",
-          "周末来我家吃饭吧"
-        ],
-        "partner": [
-          "好啊，需要我带什么吗？",
-          "Great. Should I bring anything?",
-          "Ask them to bring fruit.",
-          "带点水果"
-        ],
-        "second": [
-          "Please bring some fruit.",
-          "你带点水果就好",
-          "可以带一些水果"
-        ],
-        "follow": [
-          "你准备做什么菜？",
-          "What dishes will you prepare?",
-          "Say vegetables.",
-          "我准备做…"
-        ],
-        "third": [
-          "I'll cook vegetables.",
-          "我准备做蔬菜",
-          "我会做一些蔬菜"
-        ]
-      },
-      {
-        "id": "restaurant",
-        "goal": "Invite them to a restaurant and choose Saturday evening.",
-        "reply": [
-          "I want to invite you to a restaurant.",
-          "我想请你去餐厅吃饭",
-          "我们去饭店吃饭吧"
-        ],
-        "partner": [
-          "星期六还是星期天？",
-          "Saturday or Sunday?",
-          "Choose Saturday.",
-          "星期六"
-        ],
-        "second": [
-          "Saturday is better.",
-          "星期六比较好",
-          "星期六可以"
-        ],
-        "follow": [
-          "我们中午还是晚上去？",
-          "Lunch or evening?",
-          "Choose evening.",
-          "晚上去"
-        ],
-        "third": [
-          "Let's go in the evening.",
-          "我们晚上去吧",
-          "星期六晚上"
-        ]
-      }
+      {"id":"home","goal":"Agree to come home for dinner and offer to bring a dish.","reply":["Wonderful, I will come. Shall I bring a dish?","好啊，我带一道菜去","来家里吃饭，带点什么"],"partner":["带水果就行，菜我们准备。","Just bring fruit; we will prepare the food.","Ask what time to arrive.","几点到你家"],"second":["What time should I arrive?","几点到合适","几时过去"],"follow":["六点左右到就可以。","Around six is fine.","Say you will arrive at six.","六点到"],"third":["I will arrive at six.","六点到","好的，六点过去"]},
+      {"id":"restaurant","goal":"Suggest a restaurant instead and ask about booking.","reply":["How about a restaurant instead? Shall I book?","去餐馆吃怎么样？我来订位","在外面吃吧，我订桌"],"partner":["好啊，你熟悉哪家餐馆？","Good idea. Which restaurant do you know?","Suggest the one near the park.","公园旁那家"],"second":["The one by the park.","公园旁边那家","就去公园旁的餐馆"],"follow":["好，我订七点的桌。","Okay, I will book for seven.","Agree to seven o'clock.","七点，好的"],"third":["Seven o'clock, agreed.","好的，七点","行，七点见"]}
     ],
-    "end": [
-      "好，我很期待。",
-      "Great, I look forward to it.",
-      "Respond warmly.",
-      "到时候见",
-      [
-        "See you then.",
-        "到时候见",
-        "好到时候见"
-      ]
-    ]
+    "end": ["那周末见，别客气。","See you at the weekend. Make yourself at home.","Say you will come on time.","好的，周末见",["Okay, see you at the weekend.","好，周末见","知道了，周末到"]]
   },
   {
     "id": "friend-disagreement",
     "title": "Resolving a disagreement",
-    "description": "Explain a misunderstanding and agree on a solution.",
-    "first": [
-      "我觉得我们昨天有点儿误会。",
-      "I think we had a little misunderstanding yesterday.",
-      "Respond constructively.",
-      "我觉得…"
-    ],
+    "description": "Apologise and listen to a friend after a quarrel.",
+    "first": ["上次的事，我想跟你道个歉。","About last time, I would like to apologise.","Listen and respond gently.","你说，我听着"],
     "branches": [
-      {
-        "id": "apology",
-        "goal": "Apologize for speaking too quickly and offer to explain.",
-        "reply": [
-          "Sorry, I spoke too quickly.",
-          "对不起我昨天说得太快了",
-          "对不起我说得太快"
-        ],
-        "partner": [
-          "我没有听明白你的意思。",
-          "I didn't understand what you meant.",
-          "Offer an explanation.",
-          "我可以解释"
-        ],
-        "second": [
-          "I can explain again.",
-          "我可以再解释一下",
-          "让我再解释一下"
-        ],
-        "follow": [
-          "好，我们慢慢说。",
-          "Okay, let's talk slowly.",
-          "Agree to talk calmly.",
-          "好"
-        ],
-        "third": [
-          "Okay, let's talk it through.",
-          "好我们慢慢说",
-          "好的慢慢说"
-        ]
-      },
-      {
-        "id": "listen",
-        "goal": "Say you want to understand the other person's view and suggest discussing it.",
-        "reply": [
-          "I want to understand your view.",
-          "我想了解你的想法",
-          "我想听听你的意见"
-        ],
-        "partner": [
-          "我只是觉得那个办法不太合适。",
-          "I just thought that method wasn't very suitable.",
-          "Ask for a better suggestion.",
-          "你有什么建议"
-        ],
-        "second": [
-          "What do you suggest?",
-          "那你有什么建议",
-          "你觉得应该怎么办"
-        ],
-        "follow": [
-          "我们可以一起找别的办法。",
-          "We can look for another solution together.",
-          "Agree to work together.",
-          "我们一起…"
-        ],
-        "third": [
-          "Let's find a solution together.",
-          "好我们一起想办法",
-          "我们一起找办法"
-        ]
-      }
+      {"id":"apology","goal":"Apologise sincerely and ask to start again.","reply":["I am sorry I spoke too harshly that day.","那天我说话太重了，对不起","是我不好，抱歉"],"partner":["其实我也有不对的地方。","Actually I was partly at fault too.","Say you both misunderstood.","我们都误会了"],"second":["We both misunderstood each other.","我们互相误会了","都是误会"],"follow":["以后有话好好说。","Let us talk properly next time.","Agree to talk calmly.","好，好好说话"],"third":["Okay, talk calmly next time.","好，下次好好说","行，不吵了"]},
+      {"id":"listen","goal":"Say you want to listen first and hear their view.","reply":["Let me hear your side first.","你先说说你的想法","我想听你怎么想的"],"partner":["我那天是太累了，脾气不好。","I was too tired that day and in a bad temper.","Say you understand being tired.","累了能理解"],"second":["I can understand being tired.","累了可以理解","心情不好能理解"],"follow":["以后累的时候先休息。","Next time rest first when tired.","Agree to rest first.","好，先休息"],"third":["Okay, rest first next time.","好，下次先休息","行，先休息再说"]}
     ],
-    "end": [
-      "谢谢你愿意和我谈。",
-      "Thank you for being willing to talk.",
-      "Respond.",
-      "没关系",
-      [
-        "No problem.",
-        "没关系",
-        "我们是朋友"
-      ]
-    ]
+    "end": ["朋友之间，有话说开就好了。","Among friends, talking it out settles things.","Agree that talking helps.","说开就好了",["Talking it out is enough.","说开就好了","嗯，说开了就好"]]
   },
   {
     "id": "language-exchange",
     "title": "Arranging a language exchange",
-    "description": "Set goals and choose a language balance.",
-    "first": [
-      "你想怎么练习语言？",
-      "How do you want to practise languages?",
-      "Choose a goal.",
-      "我想…"
-    ],
+    "description": "Arrange exchanging Chinese and English practice.",
+    "first": ["我们互相练语言怎么样？","How about we practise languages with each other?","Agree to an exchange.","好啊，互相练"],
     "branches": [
-      {
-        "id": "chinese",
-        "goal": "Request Mandarin conversation and ask for corrections.",
-        "reply": [
-          "I want to practise speaking Chinese.",
-          "我想练习说中文",
-          "我想练习中文口语"
-        ],
-        "partner": [
-          "我们先用中文聊十分钟吧。",
-          "Let's chat in Chinese for ten minutes first.",
-          "Ask for error correction.",
-          "请纠正我的错误"
-        ],
-        "second": [
-          "Please correct my mistakes.",
-          "如果我说错了请纠正我",
-          "请纠正我的错误"
-        ],
-        "follow": [
-          "好，我也想练习英语。",
-          "Okay, I also want to practise English.",
-          "Agree to switch afterwards.",
-          "然后我们…"
-        ],
-        "third": [
-          "Then we can speak English.",
-          "然后我们可以说英语",
-          "然后我们练习英语"
-        ]
-      },
-      {
-        "id": "balance",
-        "goal": "Suggest equal time in Chinese and English and agree to weekly meetings.",
-        "reply": [
-          "Let's spend half the time on each language.",
-          "我们一半时间说中文一半时间说英语",
-          "中文和英语各练习一半时间"
-        ],
-        "partner": [
-          "每种语言十五分钟怎么样？",
-          "How about fifteen minutes per language?",
-          "Accept fifteen minutes.",
-          "十五分钟可以"
-        ],
-        "second": [
-          "Fifteen minutes is fine.",
-          "每种语言十五分钟可以",
-          "十五分钟没问题"
-        ],
-        "follow": [
-          "我们每周练习一次好吗？",
-          "Shall we practise once a week?",
-          "Agree to weekly practice.",
-          "每周一次"
-        ],
-        "third": [
-          "Yes, once a week.",
-          "好我们每周练习一次",
-          "每周一次可以"
-        ]
-      }
+      {"id":"chinese","goal":"Ask to practise Chinese first and suggest a place.","reply":["Let us start with Chinese. Where shall we meet?","先练中文吧，在哪儿见","从中文开始练"],"partner":["在学校图书馆三楼怎么样？","How about the third floor of the school library?","Agree to the library.","图书馆三楼好"],"second":["The library third floor is good.","图书馆三楼，行","就三楼见"],"follow":["周四下午四点可以吗？","Thursday at four?","Confirm Thursday at four.","周四四点，可以"],"third":["Thursday at four works.","周四四点可以","好，周四见"]},
+      {"id":"balance","goal":"Suggest half-half timing and ask about materials.","reply":["Half the time each language? What materials shall we use?","每种语言一半时间？用什么材料","各练一半，带课本吗"],"partner":["带各自的课本就行。","Just bring your own textbooks.","Say you will bring yours.","我带我的课本"],"second":["I will bring my textbook.","我带课本来","好，我也带书"],"follow":["那就周四见。","Then see you Thursday.","Agree to Thursday.","周四见"],"third":["See you Thursday.","周四见","好的，周四见"]}
     ],
-    "end": [
-      "好，那我们开始吧。",
-      "Great, let's begin.",
-      "Agree.",
-      "好的",
-      [
-        "Okay.",
-        "好的",
-        "好"
-      ]
-    ]
+    "end": ["说定了，周四见。","Settled. See you Thursday.","Confirm Thursday.","周四见",["See you Thursday.","周四见","好，周四见"]]
   },
   {
     "id": "online-order",
     "title": "Ordering something online",
-    "description": "Choose delivery and confirm contact information.",
-    "first": [
-      "您好，您想怎么收货？",
-      "Hello, how would you like to receive your order?",
-      "Choose delivery or collection.",
-      "我想…"
-    ],
+    "description": "Ask about delivery and returning an online order.",
+    "first": ["网上买的东西还没到，怎么办？","The online order has not arrived. What should I do?","Ask about the delivery status.","到哪一步了"],
     "branches": [
-      {
-        "id": "delivery",
-        "goal": "Request delivery and ask for arrival time.",
-        "reply": [
-          "I would like home delivery.",
-          "我想送货上门",
-          "请送到我家"
-        ],
-        "partner": [
-          "请确认您的地址。",
-          "Please confirm your address.",
-          "Say the address is correct.",
-          "地址没问题"
-        ],
-        "second": [
-          "The address is correct.",
-          "地址是对的",
-          "地址没问题"
-        ],
-        "follow": [
-          "好的，今天可以发货。",
-          "Okay, we can ship today.",
-          "Ask the expected arrival time.",
-          "什么时候能收到"
-        ],
-        "third": [
-          "When can I receive it?",
-          "请问什么时候能收到",
-          "大概什么时候送到"
-        ]
-      },
-      {
-        "id": "collect",
-        "goal": "Choose self-collection and ask for the pickup location.",
-        "reply": [
-          "I would like to collect it myself.",
-          "我想自己去取",
-          "我想自取"
-        ],
-        "partner": [
-          "您今天下午可以来取。",
-          "You can collect it this afternoon.",
-          "Accept afternoon.",
-          "下午可以"
-        ],
-        "second": [
-          "I'll come this afternoon.",
-          "我今天下午来取",
-          "下午可以"
-        ],
-        "follow": [
-          "好的，请带上订单信息。",
-          "Okay, bring your order information.",
-          "Ask where to collect it.",
-          "在哪里取"
-        ],
-        "third": [
-          "Where do I collect it?",
-          "请问在哪里取货",
-          "我在哪里取"
-        ]
-      }
+      {"id":"delivery","goal":"Ask when it will be delivered and if tomorrow is possible.","reply":["When will it be delivered? Is tomorrow possible?","什么时候送到？明天能到吗","快递到哪儿了"],"partner":["已经到本地站了，明天送。","It is at the local station; delivered tomorrow.","Ask about afternoon delivery.","下午送吗"],"second":["Will it arrive in the afternoon?","下午能送到吗","明天下午到吗"],"follow":["明天下午两点左右到。","Around two tomorrow afternoon.","Say you will wait at home.","我在家等着"],"third":["I will wait at home.","我在家等","明天在家等"]},
+      {"id":"collect","goal":"Suggest collecting it yourself and ask where.","reply":["Can I collect it myself? Where to?","能自己去取吗？去哪里取","我去站点拿吧"],"partner":["在小区东门站点，带取件码。","At the east-gate station; bring the code.","Ask if the code is by text.","取件码在短信里吗"],"second":["Is the code in the text message?","取件码是短信里的吗","码在短信上吗"],"follow":["对，出示短信就可以取。","Yes, show the text to collect it.","Say you understand.","明白，出示短信"],"third":["Understood, show the text.","明白了","好，拿短信去取"]}
     ],
-    "end": [
-      "好的，订单已经确认。",
-      "Okay, the order is confirmed.",
-      "Thank the seller.",
-      "谢谢",
-      [
-        "Thank you.",
-        "谢谢您",
-        "谢谢"
-      ]
-    ]
+    "end": ["有进度我会短信告诉您。","I will text you about progress.","Thank them.","谢谢，有进度告诉我",["Thanks, let me know the progress.","谢谢，告诉我进度","好的，谢谢"]]
   },
   {
     "id": "rent-repair",
     "title": "Requesting a home repair",
-    "description": "Report a problem in a rented room.",
-    "first": [
-      "您好，房间有什么问题？",
-      "Hello, what is wrong with the room?",
-      "Describe the fault.",
-      "房间的…"
-    ],
+    "description": "Report a leaking tap or broken light and agree a visit time.",
+    "first": ["您好，房子有什么问题要修？","Hello, what needs repairing in the flat?","Describe the problem.","房子…坏了"],
     "branches": [
-      {
-        "id": "water",
-        "goal": "Report no hot water and request a repair this evening.",
-        "reply": [
-          "There is no hot water.",
-          "房间没有热水",
-          "没有热水了"
-        ],
-        "partner": [
-          "这个问题是什么时候开始的？",
-          "When did the problem start?",
-          "Say this morning.",
-          "今天早上"
-        ],
-        "second": [
-          "It started this morning.",
-          "今天早上开始的",
-          "从今天早上开始"
-        ],
-        "follow": [
-          "我们可以派人来检查。",
-          "We can send someone to check.",
-          "Ask for this evening.",
-          "今天晚上可以吗"
-        ],
-        "third": [
-          "Can someone come this evening?",
-          "今天晚上可以来吗",
-          "可以今天晚上来检查吗"
-        ]
-      },
-      {
-        "id": "light",
-        "goal": "Report a broken light and ask for a replacement tomorrow.",
-        "reply": [
-          "The room light is broken.",
-          "房间的灯坏了",
-          "灯不能用了"
-        ],
-        "partner": [
-          "是哪个房间的灯？",
-          "Which room's light?",
-          "Say the bedroom.",
-          "卧室的灯"
-        ],
-        "second": [
-          "The bedroom light.",
-          "是卧室的灯",
-          "卧室的灯坏了"
-        ],
-        "follow": [
-          "好，我们会安排维修。",
-          "Okay, we will arrange a repair.",
-          "Ask about tomorrow.",
-          "明天可以吗"
-        ],
-        "third": [
-          "Can it be fixed tomorrow?",
-          "明天可以修好吗",
-          "可以明天来修吗"
-        ]
-      }
+      {"id":"water","goal":"Say the kitchen tap leaks and ask when someone can come.","reply":["The kitchen tap is leaking. When can someone come?","厨房水龙头漏水","水管在漏水"],"partner":["我今天下午过去可以吗？","Can I come this afternoon?","Say this afternoon is fine.","下午可以来"],"second":["This afternoon is fine.","下午可以","今天下午行"],"follow":["大概三点左右到。","Around three o'clock.","Say you will be home.","我在家等您"],"third":["I will wait at home.","我在家等","三点见"]},
+      {"id":"light","goal":"Say the living-room light is broken and ask about a visit.","reply":["The living-room light is broken.","客厅灯坏了","灯不亮了"],"partner":["您有备用的灯泡吗？","Do you have a spare bulb?","Say there is none at home.","家里没有备用的"],"second":["I do not have a spare.","家里没有","没备用的灯泡"],"follow":["我带灯泡一起过去。","I will bring a bulb with me.","Thank them.","谢谢你带灯泡"],"third":["Thanks for bringing a bulb.","谢谢带灯泡来","好的，谢谢"]}
     ],
-    "end": [
-      "好的，我帮您安排。",
-      "Okay, I will arrange it for you.",
-      "Thank the person.",
-      "谢谢",
-      [
-        "Thank you.",
-        "谢谢您",
-        "好的谢谢"
-      ]
-    ]
+    "end": ["修好之前有问题随时找我。","Call me any time if there are problems before the repair.","Thank them.","谢谢，随时联系",["Thank you, in touch any time.","谢谢，随时联系","好的，多谢"]]
   },
   {
     "id": "community-event",
     "title": "Joining a community event",
-    "description": "Offer help and coordinate arrival.",
-    "first": [
-      "周末我们有一个活动，你想参加吗？",
-      "We have an event this weekend. Do you want to join?",
-      "Accept and choose a way to help.",
-      "我想…"
-    ],
+    "description": "Ask how to join a neighbourhood activity and help set up.",
+    "first": ["社区活动怎么报名参加？","How do I sign up for the community activity?","Ask how to register.","怎么报名"],
     "branches": [
-      {
-        "id": "setup",
-        "goal": "Volunteer for preparation and confirm early arrival.",
-        "reply": [
-          "I want to help with preparation.",
-          "我想帮忙准备活动",
-          "我可以帮忙准备"
-        ],
-        "partner": [
-          "我们上午八点开始准备。",
-          "We start preparing at eight a.m.",
-          "Say you can arrive at eight.",
-          "八点可以"
-        ],
-        "second": [
-          "I can arrive at eight.",
-          "我八点可以到",
-          "八点没问题"
-        ],
-        "follow": [
-          "需要搬桌子和椅子。",
-          "We need to move tables and chairs.",
-          "Offer help with chairs.",
-          "我可以搬…"
-        ],
-        "third": [
-          "I can move the chairs.",
-          "我可以帮忙搬椅子",
-          "我来搬椅子"
-        ]
-      },
-      {
-        "id": "welcome",
-        "goal": "Volunteer to welcome guests and ask where to stand.",
-        "reply": [
-          "I can welcome the guests.",
-          "我可以帮忙接待客人",
-          "我想接待客人"
-        ],
-        "partner": [
-          "太好了，活动十点开始。",
-          "Great, the event starts at ten.",
-          "Say you can arrive early.",
-          "我会提前到"
-        ],
-        "second": [
-          "I'll arrive early.",
-          "我会提前到",
-          "我可以早点到"
-        ],
-        "follow": [
-          "请先到入口找我们。",
-          "Please find us at the entrance first.",
-          "Confirm the location.",
-          "在入口见"
-        ],
-        "third": [
-          "See you at the entrance.",
-          "好的我们在入口见",
-          "我到入口找你们"
-        ]
-      }
+      {"id":"setup","goal":"Offer to help set up and ask when to arrive.","reply":["I can help set up. When should I arrive?","我可以帮忙布置，几点到","需要人手布置吗"],"partner":["早上八点来花园集合。","Come to the garden at eight in the morning.","Ask what to bring.","带什么东西"],"second":["What should I bring?","需要带什么","带什么过去"],"follow":["带一双手套帮忙就行。","Just gloves to help with.","Say you will bring gloves.","我带上手套"],"third":["I will bring gloves.","我戴上手套来","好的，带手套"]},
+      {"id":"welcome","goal":"Offer to welcome guests and ask where to stand.","reply":["I can welcome guests. Where should I stand?","我可以迎宾，站在哪儿","负责接待客人"],"partner":["站在门口签到处。","Stand at the sign-in desk by the door.","Ask when guests arrive.","客人几点到"],"second":["When do guests arrive?","客人何时来","几点开始签到"],"follow":["九点开始签到。","Sign-in starts at nine.","Say you will arrive by nine.","九点前到门口"],"third":["I will arrive before nine.","九点前到","好的，准时到"]}
     ],
-    "end": [
-      "谢谢你的帮助。",
-      "Thanks for your help.",
-      "Respond.",
-      "不客气",
-      [
-        "You're welcome.",
-        "不客气",
-        "没问题"
-      ]
-    ]
+    "end": ["谢谢你帮忙，活动更热闹。","Thanks for helping; it will liven things up.","Thank the organiser.","谢谢组织活动",["Thanks for organising.","谢谢组织","好的，不客气"]]
   },
   {
     "id": "environment-discussion",
     "title": "Discussing everyday environmental choices",
-    "description": "Explain a practical preference and make a joint plan.",
-    "first": [
-      "我们怎么减少浪费？",
-      "How can we reduce waste?",
-      "Suggest an action.",
-      "我们可以…"
-    ],
+    "description": "Talk about reducing plastic and saving water at home.",
+    "first": ["我们聊聊环保吧，先从家里做起怎么样？","Let us talk about the environment, starting at home?","Agree to start at home.","从家里开始吧"],
     "branches": [
-      {
-        "id": "bags",
-        "goal": "Suggest reusable bags and confirm you will bring one.",
-        "reply": [
-          "We can bring our own bags.",
-          "我们可以自己带袋子",
-          "我们可以带自己的袋子"
-        ],
-        "partner": [
-          "这样就不需要每次买新袋子了。",
-          "Then we won't need to buy new bags every time.",
-          "Agree and give a reason.",
-          "可以节省…"
-        ],
-        "second": [
-          "Yes, we can save money.",
-          "对这样可以节省钱",
-          "这样也能省钱"
-        ],
-        "follow": [
-          "明天我们一起去买菜吧。",
-          "Let's buy vegetables together tomorrow.",
-          "Confirm you will bring a bag.",
-          "我会带袋子"
-        ],
-        "third": [
-          "I'll bring a bag tomorrow.",
-          "我明天会带袋子",
-          "明天我自己带袋子"
-        ]
-      },
-      {
-        "id": "water",
-        "goal": "Suggest reducing water waste and agree to check your habits.",
-        "reply": [
-          "We can save water.",
-          "我们可以节约用水",
-          "我们可以减少用水"
-        ],
-        "partner": [
-          "在家里有什么办法？",
-          "What can we do at home?",
-          "Suggest closing the tap.",
-          "把水龙头关好"
-        ],
-        "second": [
-          "We can turn off the tap properly.",
-          "我们应该把水龙头关好",
-          "用完水要关水龙头"
-        ],
-        "follow": [
-          "好，我们先改变自己的习惯。",
-          "Okay, let's start by changing our own habits.",
-          "Agree.",
-          "好"
-        ],
-        "third": [
-          "Yes, let's start with ourselves.",
-          "好从我们自己开始",
-          "我们先改变自己"
-        ]
-      }
+      {"id":"bags","goal":"Suggest carrying a bag and ask about reusable options.","reply":["Carrying a bag when shopping is a good start.","购物带个袋子很好","自己带购物袋吧"],"partner":["我家里有几个布袋子。","I have a few cloth bags at home.","Ask where to keep them.","布袋放哪里好"],"second":["Where is best to keep cloth bags?","布袋放哪儿方便","袋子放在哪儿"],"follow":["放在包里随身带着。","Keep them in your bag and carry them. ","Say you will keep one in your bag.","包里放一个"],"third":["I will keep one in my bag.","包里放一个袋子","好，随身带"]},
+      {"id":"water","goal":"Suggest saving water and agree to check habits.","reply":["We can save water at home.","我们可以节约用水","在家里省点水"],"partner":["在家里有什么办法？","What can we do at home?","Suggest turning off the tap.","把水龙头关好"],"second":["Turn the tap off properly.","用完把水龙头关紧","随手关水龙头"],"follow":["好，我们先改变自己的习惯。","Good, let us start with our own habits.","Agree to start with ourselves.","先从自己做起"],"third":["Start with ourselves first.","从我们自己开始","好，先改习惯"]}
     ],
-    "end": [
-      "好，这个办法很实际。",
-      "Good, this is a practical idea.",
-      "Agree.",
-      "好",
-      [
-        "Yes.",
-        "对",
-        "好的"
-      ]
-    ]
+    "end": ["这个办法很实际。","That is a practical idea.","Agree it is practical.","办法很实际",["That is practical.","很实际","好的，就这么做"]]
   }
 ];
 const reply=(id:string,a:Answer,next:string|null):Reply=>({id,meaning:a[0],forms:a.slice(1),next});
 const turn=(id:string,line:Line,replies:Reply[]):Turn=>({id,partner:line[0],meaning:line[1],task:line[2],hint:line[3],replies});
 export const domainDialogues:readonly Dialogue[]=scenarios.map(s=>({id:s.id,title:s.title,description:s.description,start:'start',turns:[turn('start',s.first,s.branches.map(b=>reply(b.id,b.reply,b.id+'-detail'))),...s.branches.flatMap(b=>[turn(b.id+'-detail',b.partner,[reply('detail',b.second,b.id+'-confirm')]),turn(b.id+'-confirm',b.follow,[reply('confirm',b.third,'end')])]),turn('end',[s.end[0],s.end[1],s.end[2],s.end[3]],[reply('close',s.end[4],null)])]}));
 export const domainMissions:Readonly<Record<string,readonly Mission[]>>=Object.fromEntries(scenarios.map(s=>[s.id,s.branches.map(b=>({id:b.id,goal:b.goal,expected:{start:b.id,[b.id+'-detail']:'detail',[b.id+'-confirm']:'confirm',end:'close'}}))]));
-

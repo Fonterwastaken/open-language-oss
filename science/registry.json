@@ -1,0 +1,5243 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-27",
+  "problems": [
+    {
+      "id": "SCI-ACQ-001",
+      "domain": "acquisition",
+      "title": "Acquisition process model",
+      "responsibility": "Model acquisition as a process, not only descriptive structure.",
+      "problem": "Descriptive linguistic structure does not explain how a learner acquires, proceduralises, automatises, generalises or loses knowledge. The engine must represent possible acquisition states, transitions, interventions, evidence and uncertainty without imposing a universal sequence.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "Which acquisition dimensions can be distinguished from observational product evidence?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "How do explicit and implicit knowledge interact during proceduralization?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "Which transitions are possible, and which are contested rather than universal?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-SKILL",
+          "name": "Skill acquisition and proceduralization",
+          "summary": "Declarative knowledge may become procedural and then automatic through practice, with large individual variation.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-USAGE",
+          "name": "Usage-based and emergentist accounts",
+          "summary": "Constructions are learned from frequency, contingency and use; explicit rules are not necessary for all learners.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-DYNAMIC",
+          "name": "Dynamic systems and non-linear development",
+          "summary": "Development is self-organising and non-linear; variability is informative rather than noise.",
+          "status": "contested",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [],
+      "packageMapping": [
+        "learning-science",
+        "learning-runtime",
+        "docs"
+      ],
+      "existingMechanisms": [
+        "evidence replay (`replay`, `EvidenceProjection`)",
+        "skill counters and Beta estimate (`SkillState`)",
+        "curriculum stages (`curriculum.ts`)",
+        "acquisition dimension contract (`acquisition.ts`)"
+      ],
+      "contractsNow": [
+        "CONTRACT-05",
+        "CONTRACT-03",
+        "CONTRACT-20"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "The engine implements evidence projection and curriculum stages but has no validated acquisition model. All dimensions are instrumentation hypotheses.",
+        "limitations": [
+          "Product telemetry cannot distinguish acquisition from task familiarity.",
+          "No longitudinal study links dimension status to later competence.",
+          "The dimensions themselves are contested."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-ACQ-DIM",
+          "construct": "Acquisition dimension status",
+          "instrument": "evidence projection with assistance and context flags",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-ACQ-DELAY",
+          "construct": "Delayed retention",
+          "instrument": "independent assessment at 7+ days",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-ACQ-QUIT",
+          "construct": "Attrition and disengagement",
+          "instrument": "consented cohort tracking",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "A linear ladder is hard-coded in scheduling.",
+        "Recognition is treated as production.",
+        "Missing evidence is interpreted as absence of knowledge."
+      ],
+      "revisionCriteria": [
+        "Revise if dimension status fails to predict delayed independent performance.",
+        "Revise if learners show common trajectories that contradict assumed evidence requirements."
+      ],
+      "roadmapMilestone": "M1-DIAGNOSTIC-INTEGRITY",
+      "contributorProgram": {
+        "roles": [
+          "SLA literature scout",
+          "dimension and transition modeller",
+          "longitudinal fixture designer",
+          "independent verifier"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-ACQ-002",
+      "domain": "acquisition",
+      "title": "Interventions, evidence and uncertainty",
+      "responsibility": "Map interventions to acquisition states with evidence and uncertainty.",
+      "problem": "Explicit rules, input floods, contrastive feedback, cued retrieval, spaced retrieval, guided production, communicative tasks and reflection may support different states for different learners. The architecture must represent options without prescribing one method.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "Which interventions have evidence for which acquisition states?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "When does assistance help versus inflate apparent competence?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "Which intervention effects persist after a delay?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-INSTRUCTED",
+          "name": "Instructed SLA",
+          "summary": "Explicit instruction and feedback can accelerate some aspects of development.",
+          "status": "contested",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-MEANING-FIRST",
+          "name": "Meaning-first and input-driven learning",
+          "summary": "Meaningful input and interaction drive acquisition more than explicit rule study.",
+          "status": "contested",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-CONTINGENT",
+          "name": "Contingent feedback",
+          "summary": "Feedback is effective when contingent, interpretable and timed to the learner state.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-ACQ-001",
+          "relation": "requires"
+        },
+        {
+          "on": "SCI-INT-002",
+          "relation": "informs"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "learner-experience",
+        "learning-runtime"
+      ],
+      "existingMechanisms": [
+        "guided and course variants",
+        "repair loop and adaptive policy",
+        "intervention catalogue (`acquisition.ts`)"
+      ],
+      "contractsNow": [
+        "CONTRACT-09",
+        "CONTRACT-13",
+        "CONTRACT-20"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "Interventions are implemented as product mechanics; their relative effects are not estimated.",
+        "limitations": [
+          "No randomized comparison of intervention versions.",
+          "Intervention fidelity and learner attention are uncontrolled.",
+          "Immediate exercise performance is not a durable outcome."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-INTERVENTION",
+          "construct": "Intervention exposure",
+          "instrument": "versioned intervention IDs and delivery logs",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-RETENTION",
+          "construct": "Delayed retention",
+          "instrument": "independent delayed assessment",
+          "evidenceLevel": "causal-human",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-WELLBEING",
+          "construct": "Learner wellbeing",
+          "instrument": "validated self-report and attrition",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "An intervention is promoted because it raises immediate accuracy.",
+        "Interventions are combined so effects cannot be attributed.",
+        "Feedback ignores learner state."
+      ],
+      "revisionCriteria": [
+        "Revise if an intervention does not improve delayed independent outcomes.",
+        "Stop deploying an intervention that increases attrition or distress."
+      ],
+      "roadmapMilestone": "M2-MEASUREMENT",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-INT-001",
+      "domain": "interlanguage",
+      "title": "Interlanguage system representation",
+      "responsibility": "Represent the learner evolving internal linguistic system rather than a deficit checklist.",
+      "problem": "Errors may reflect a coherent interlanguage system, incomplete knowledge, retrieval failure or accidental slips. The architecture must represent a changing system with competing hypotheses.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "What evidence distinguishes an interlanguage rule from a one-off error?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "How should variability and instability be represented?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "When should an error be treated as a hypothesis rather than a fact?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-INTERLANGUAGE",
+          "name": "Interlanguage hypothesis",
+          "summary": "Learners construct systematic interim grammars that differ from source and target systems.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-USAGE-IL",
+          "name": "Usage-based interlanguage",
+          "summary": "Interim systems emerge from item-specific constructions and gradually generalise.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-TRANSFER-SYSTEM",
+          "name": "Transfer-shaped system",
+          "summary": "The interlanguage is shaped by the existing repertoire and processing pressures.",
+          "status": "contested",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-ACQ-001",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "learning-runtime",
+        "learner-experience"
+      ],
+      "existingMechanisms": [
+        "diagnostic hypotheses (`diagnostics.ts`)",
+        "error patterns and probes in packs",
+        "repair knowledge map"
+      ],
+      "contractsNow": [
+        "CONTRACT-05",
+        "CONTRACT-03",
+        "CONTRACT-06"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "The runtime stores per-competency hypothesis support and contradiction, but not a full interlanguage representation.",
+        "limitations": [
+          "Hypotheses are authored by content designers and may be incomplete.",
+          "Support counters are not calibrated probabilities.",
+          "No independent linguistic analysis verifies the hypothesised system."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-ERRPAT",
+          "construct": "Error pattern recurrence",
+          "instrument": "authored pattern match across contexts",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-VARIABILITY",
+          "construct": "Contextual variability",
+          "instrument": "same-target tasks across contexts",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-LING-REVIEW",
+          "construct": "Linguistic plausibility",
+          "instrument": "expert review of hypothesised system",
+          "evidenceLevel": "theory",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "Every error is treated as a stable misconception.",
+        "The interlanguage is reduced to a list of correct answers.",
+        "A learner is labelled by a single error."
+      ],
+      "revisionCriteria": [
+        "Revise if hypothesised systems do not predict responses in new contexts.",
+        "Remove hypotheses that cannot be distinguished from evaluator error."
+      ],
+      "roadmapMilestone": "M1-DIAGNOSTIC-INTEGRITY",
+      "contributorProgram": {
+        "roles": [
+          "interlanguage literature scout",
+          "linguistic structure analyst",
+          "fixture designer",
+          "independent linguistic reviewer"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-INT-002",
+      "domain": "interlanguage",
+      "title": "Misconception Graph and competing explanations",
+      "responsibility": "Represent systematic errors, incorrect generalizations, incomplete knowledge, retrieval failures and accidental mistakes as competing hypotheses.",
+      "problem": "A wrong answer is compatible with several explanations. The system must not convert an authored error pattern into a diagnosis. It needs a graph or equivalent logical representation relating observations, explanations, contexts and diagnostic activities.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "Which explanations can be distinguished by realistic activities?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "How should co-occurring misconceptions be represented?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "What evidence is sufficient to prefer one explanation?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-ERROR-ANALYSIS",
+          "name": "Error analysis",
+          "summary": "Errors reveal systematic hypotheses about the target language.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-COGNITIVE-CONFLICT",
+          "name": "Cognitive conflict and competing rules",
+          "summary": "Learners hold competing rules; contrasting cases can surface and revise them.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-RETRIEVAL-EXPLANATION",
+          "name": "Retrieval and processing account",
+          "summary": "Many errors reflect access and processing limits rather than missing knowledge.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-INT-001",
+          "relation": "requires"
+        },
+        {
+          "on": "SCI-PRB-002",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "learning-runtime",
+        "learner-experience"
+      ],
+      "existingMechanisms": [
+        "`errorPatterns` and `probeFor` in `language-ir`",
+        "`updateHypotheses` and `diagnosticValue`",
+        "misconception graph contract (`misconceptions.ts`)"
+      ],
+      "contractsNow": [
+        "CONTRACT-06",
+        "CONTRACT-09",
+        "CONTRACT-08"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "A graph is implemented over authored pack metadata with heuristic explanation likelihoods. No human calibration exists.",
+        "limitations": [
+          "Heuristic outcome probabilities are not fitted to learners.",
+          "Authored patterns do not exhaust possible misconceptions.",
+          "Explanations are not mutually exclusive."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-GRAPH",
+          "construct": "Graph coverage",
+          "instrument": "authored patterns, hypotheses and discriminating activities",
+          "evidenceLevel": "theory",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-DIAG-ACC",
+          "construct": "Diagnostic discrimination",
+          "instrument": "posterior separation and expert adjudication",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-DIAG-HARM",
+          "construct": "Diagnostic harm",
+          "instrument": "false certainty and learner confusion reports",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "A single wrong answer confirms a misconception.",
+        "The graph excludes an explanation the learner actually holds.",
+        "Graph priors are presented as calibrated."
+      ],
+      "revisionCriteria": [
+        "Revise when expert adjudication disagrees with the leading explanation.",
+        "Reject the graph for a task family if it adds no information over error counts."
+      ],
+      "roadmapMilestone": "M1-DIAGNOSTIC-INTEGRITY",
+      "contributorProgram": {
+        "roles": [
+          "misconception analyst",
+          "logical representation designer",
+          "diagnostic fixture builder",
+          "independent adjudicator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-INT-003",
+      "domain": "interlanguage",
+      "title": "Diagnostic activities that distinguish explanations",
+      "responsibility": "Select activities whose outcomes discriminate between plausible explanations.",
+      "problem": "Diagnosis requires activities whose outcomes differ under competing explanations. The architecture must represent predicted observations, cost, accessibility and evidence quality, and choose activities for information rather than engagement.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "Which formats discriminate retrieval failure from missing knowledge?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "How much evidence is needed before a diagnostic claim?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "How should accessibility and affect affect diagnostic choice?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-DISCRIMINATIVE",
+          "name": "Discriminative diagnostic testing",
+          "summary": "Activities should be chosen for expected reduction in uncertainty among explanations.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-CLASSICAL-TEST",
+          "name": "Classical testing",
+          "summary": "Fixed batteries with known reliability are preferable to adaptive diagnosis.",
+          "status": "contested",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-TEACHER-JUDGMENT",
+          "name": "Human teacher judgement",
+          "summary": "Experienced teachers integrate context and may override algorithmic diagnosis.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-INT-002",
+          "relation": "requires"
+        },
+        {
+          "on": "SCI-PRB-003",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "learner-experience",
+        "learning-runtime"
+      ],
+      "existingMechanisms": [
+        "`probeFor` diagnostic exercises",
+        "`selectDiscriminatingActivity`",
+        "repair follow-ups"
+      ],
+      "contractsNow": [
+        "CONTRACT-09",
+        "CONTRACT-08",
+        "CONTRACT-13"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "Information-gain selection is implemented and tested only in simulation. Human diagnostic accuracy is unknown.",
+        "limitations": [
+          "Simulation uses the same heuristic model as the selector.",
+          "No expert-adjudicated learner sample exists.",
+          "Accessibility and affect are not modelled."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-EIG",
+          "construct": "Expected information gain",
+          "instrument": "model-based entropy reduction per second",
+          "evidenceLevel": "simulation",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-HUMAN-DIAG",
+          "construct": "Human diagnostic accuracy",
+          "instrument": "expert adjudication of learner explanations",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-DIAG-COST",
+          "construct": "Learner cost",
+          "instrument": "time, errors, affect and abandonment",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "The selector exploits its own model assumptions.",
+        "A high-information activity is inaccessible or aversive.",
+        "Diagnosis is presented as certainty."
+      ],
+      "revisionCriteria": [
+        "Revise if information-gain selection does not beat random probing under expert adjudication.",
+        "Remove activities with high cost and low discrimination."
+      ],
+      "roadmapMilestone": "M1-DIAGNOSTIC-INTEGRITY",
+      "contributorProgram": {
+        "roles": [
+          "diagnostic designer",
+          "benchmark engineer",
+          "accessibility reviewer",
+          "independent verifier"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-XFR-001",
+      "domain": "transfer",
+      "title": "Learner repertoire, multilingual experience and transfer hypotheses",
+      "responsibility": "Represent the repertoire and generate testable transfer hypotheses without demographic inference.",
+      "problem": "Learners bring multiple languages, literacies and acquisition histories. Transfer may be positive or negative, phonological, lexical, conceptual, orthographic or pragmatic. The architecture must use declared languages and sourced language-pair features, never nationality or ethnicity.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "Which repertoire features are relevant to transfer?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "Which language-pair features predict positive or negative transfer?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "How can false friends and conceptual differences be represented and tested?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-MULTICOMPETENCE",
+          "name": "Multicompetence",
+          "summary": "All languages in a repertoire interact; the learner is not a monolingual plus an additional language.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-CONTRASTIVE",
+          "name": "Contrastive analysis",
+          "summary": "Differences predict difficulty and similarities predict ease.",
+          "status": "partially-disconfirmed",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-DYNAMIC-MULTILINGUALISM",
+          "name": "Dynamic multilingual systems",
+          "summary": "Transfer is dynamic, bidirectional and dependent on use and proficiency.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-ACQ-001",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "learner-experience",
+        "docs"
+      ],
+      "existingMechanisms": [
+        "teaching locale and target language in packs",
+        "`generateTransferHypotheses`",
+        "repertoire validator that rejects demographic fields"
+      ],
+      "contractsNow": [
+        "CONTRACT-07",
+        "CONTRACT-04",
+        "CONTRACT-16"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "A repertoire and transfer-feature contract exists; the feature catalogue is empty and no learner data are analysed.",
+        "limitations": [
+          "Contrastive predictions have a poor historical record.",
+          "Individual variation can overwhelm pair-level priors.",
+          "Feature sourcing requires linguistic review."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-REP",
+          "construct": "Repertoire",
+          "instrument": "validated language and modality profiles",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-XFER-PRED",
+          "construct": "Transfer prediction",
+          "instrument": "pre-registered task outcomes against predicted direction",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-FALSE-FRIEND",
+          "construct": "False-friend errors",
+          "instrument": "authored lexical contrast tasks",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "Nationality is used as a proxy for language.",
+        "Pair-level predictions become individual stereotypes.",
+        "False friends are assumed without expert verification."
+      ],
+      "revisionCriteria": [
+        "Revise features whose predicted direction is not observed.",
+        "Reject pair-level claims that do not survive individual-level analysis."
+      ],
+      "roadmapMilestone": "M2-MEASUREMENT",
+      "contributorProgram": {
+        "roles": [
+          "multilingualism scout",
+          "language-pair analyst",
+          "privacy reviewer",
+          "independent linguistic reviewer"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-XFR-002",
+      "domain": "transfer",
+      "title": "Language-pair research programs and contributor assignments",
+      "responsibility": "Turn transfer hypotheses into bounded, verifiable contributor programs.",
+      "problem": "Transfer research needs sustained language-pair work with explicit questions, features, contributor roles, evidence requirements and independent verification.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "Which language pairs have enough sourced features for a program?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "How should contributor expertise be assigned and verified?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "When should a program be paused or closed?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-PAIRWISE",
+          "name": "Pairwise research programs",
+          "summary": "Language-pair-specific expertise produces better hypotheses than universal claims.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-UNIVERSAL-PROCESSING",
+          "name": "Universal processing accounts",
+          "summary": "General cognitive and processing constraints explain most transfer.",
+          "status": "contested",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-SOCIOCULTURAL-TRANSFER",
+          "name": "Sociocultural transfer",
+          "summary": "Transfer depends on communicative experience and context, not only linguistic distance.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-XFR-001",
+          "relation": "requires"
+        },
+        {
+          "on": "SCI-AGT-001",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "docs",
+        "science-data"
+      ],
+      "existingMechanisms": [
+        "`LanguagePairProgram` validator",
+        "contributor programs in registry records",
+        "transfer fixture"
+      ],
+      "contractsNow": [
+        "CONTRACT-01",
+        "CONTRACT-13",
+        "CONTRACT-07"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "Program contracts exist; no program is active and no language-pair evidence has been produced.",
+        "limitations": [
+          "No contributor has been assigned.",
+          "No sourced feature catalogue exists.",
+          "Program success criteria are untested."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-PROG",
+          "construct": "Program progress",
+          "instrument": "features sourced, hypotheses tested and verifications completed",
+          "evidenceLevel": "theory",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-PROG-VER",
+          "construct": "Verification independence",
+          "instrument": "reviewer separation and reproduction results",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "Programs duplicate the production roadmap.",
+        "Contributors self-verify their own claims.",
+        "Language pairs are chosen by popularity rather than research value."
+      ],
+      "revisionCriteria": [
+        "Pause a program with no verified deliverables after a defined period.",
+        "Close programs whose hypotheses are repeatedly disconfirmed."
+      ],
+      "roadmapMilestone": "M3-RESEARCH-PROGRAMS",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-PRB-001",
+      "domain": "probabilistic",
+      "title": "Partially observable learner knowledge",
+      "responsibility": "Model knowledge as partially observable using transparent probabilistic baselines.",
+      "problem": "The engine cannot observe knowledge directly. It needs belief distributions and models such as Bayesian Knowledge Tracing, Item Response Theory and memory models, with explicit assumptions and uncertainty.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "Which model class is adequate for the available evidence?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "How should assistance, guessing and slips enter the likelihood?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "How should memory decay and spacing be represented?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-BKT",
+          "name": "Bayesian Knowledge Tracing",
+          "summary": "Latent mastery evolves through learning opportunities with slip and guess parameters.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-IRT",
+          "name": "Item Response Theory",
+          "summary": "Response probability depends on latent ability and item difficulty or discrimination.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-MEMORY",
+          "name": "Memory-strength models",
+          "summary": "Retrievability decays and is updated by successful retrieval and spacing.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-ACQ-001",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "learning-runtime"
+      ],
+      "existingMechanisms": [
+        "Beta `alpha/beta` mastery estimate",
+        "half-life memory (`memory.ts`)",
+        "forecast Brier tracking",
+        "BKT functions (`belief.ts`)"
+      ],
+      "contractsNow": [
+        "CONTRACT-03",
+        "CONTRACT-08"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "Beta beliefs, a transparent memory model and BKT functions exist. None is calibrated against a held-out human dataset.",
+        "limitations": [
+          "No held-out calibration dataset.",
+          "Models assume conditional independence that learners violate.",
+          "Parameters are not estimated from the target population."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-CAL",
+          "construct": "Calibration",
+          "instrument": "held-out Brier and log loss",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-FIT",
+          "construct": "Predictive fit",
+          "instrument": "held-out next-response likelihood",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-UNCERT",
+          "construct": "Uncertainty",
+          "instrument": "posterior width and coverage",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "A complex model is deployed without calibration.",
+        "Parameter defaults are mistaken for estimates.",
+        "In-sample fit is reported as validation."
+      ],
+      "revisionCriteria": [
+        "Revise if held-out calibration is worse than a simple baseline.",
+        "Prefer the simpler model when predictive performance is similar."
+      ],
+      "roadmapMilestone": "M1-DIAGNOSTIC-INTEGRITY",
+      "contributorProgram": {
+        "roles": [
+          "psychometrics scout",
+          "model implementer",
+          "calibration engineer",
+          "independent verifier"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-PRB-002",
+      "domain": "probabilistic",
+      "title": "Uncertainty, guessing, assistance, slips and insufficient evidence",
+      "responsibility": "Prevent overconfident inferences from weak or contaminated observations.",
+      "problem": "A correct response may be a guess; an incorrect response may be a slip; assistance may mask lack of knowledge. The system must represent these possibilities and refuse mastery claims when evidence is insufficient.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "How should guessing and slips be estimated?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "How much should assistance reduce evidential weight?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "When is evidence sufficient to update a belief?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-LATENT-CLASS",
+          "name": "Latent-class and mixture accounts",
+          "summary": "Responses mix mastery, partial knowledge, guessing and slips.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-HIERARCHICAL-BAYES",
+          "name": "Hierarchical Bayesian accounts",
+          "summary": "Learner and item parameters are drawn from population distributions, improving sparse-data inference.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-SIGNAL-DETECTION",
+          "name": "Signal detection and decision accounts",
+          "summary": "Observed correctness is a noisy decision under time and task demands.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-PRB-001",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "learning-runtime"
+      ],
+      "existingMechanisms": [
+        "assistance flags in evidence",
+        "confidence from `evaluateDetailed`",
+        "Beta evidence weighting and sufficiency status"
+      ],
+      "contractsNow": [
+        "CONTRACT-02",
+        "CONTRACT-08",
+        "CONTRACT-03"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "Assistance and confidence are down-weighted in code, but the weights are heuristic and unvalidated.",
+        "limitations": [
+          "Confidence values are authored, not estimated.",
+          "Guessing and slip rates are unknown.",
+          "No ground-truth mastery labels exist."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-GUESS",
+          "construct": "Guess rate",
+          "instrument": "designed difficult items and response patterns",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-SLIP",
+          "construct": "Slip rate",
+          "instrument": "retry and independent confirmation",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-INSUFF",
+          "construct": "Insufficient-evidence rate",
+          "instrument": "beliefs without a defensible claim",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "One assisted success unlocks mastery.",
+        "Low-confidence evidence is silently discarded.",
+        "Uncertainty is hidden from learners and researchers."
+      ],
+      "revisionCriteria": [
+        "Revise weights if calibration improves on held-out data.",
+        "Reject thresholds that label learners with sparse evidence."
+      ],
+      "roadmapMilestone": "M1-DIAGNOSTIC-INTEGRITY",
+      "contributorProgram": {
+        "roles": [
+          "measurement scientist",
+          "fixture builder",
+          "calibration verifier"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-PRB-003",
+      "domain": "probabilistic",
+      "title": "Active diagnosis and informative activity selection",
+      "responsibility": "Choose diagnostic activities that reduce uncertainty efficiently.",
+      "problem": "Not all evidence is equally informative. The architecture must estimate expected information gain, cost and accessibility, and avoid repetitive or low-value probing.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "Does information-gain selection outperform random probing?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "How should cost and accessibility enter the objective?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "When should the system stop diagnosing and teach?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-EIG",
+          "name": "Expected information gain",
+          "summary": "Selecting the activity with maximal expected entropy reduction is an efficient diagnostic baseline.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-BANDIT",
+          "name": "Contextual bandits",
+          "summary": "Sequential decisions can balance information and pedagogical value.",
+          "status": "contested",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-ADAPTIVE-TESTING",
+          "name": "Adaptive testing",
+          "summary": "Item selection based on ability estimates improves measurement efficiency.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-PRB-001",
+          "relation": "requires"
+        },
+        {
+          "on": "SCI-INT-002",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "learning-runtime",
+        "learner-experience"
+      ],
+      "existingMechanisms": [
+        "`expectedInformationGain`",
+        "`selectDiscriminatingActivity`",
+        "`diagnosticValue` in the production policy",
+        "EXP-SIM-001 simulation baseline"
+      ],
+      "contractsNow": [
+        "CONTRACT-09",
+        "CONTRACT-08",
+        "CONTRACT-12"
+      ],
+      "evidenceStatus": {
+        "level": "simulation",
+        "summary": "A deterministic simulation compares random and information-gain probing (EXP-SIM-001). It shows only that the selector behaves as designed under its own assumptions.",
+        "limitations": [
+          "Simulation uses the same heuristic probabilities as the selector.",
+          "No human diagnostic accuracy or learning outcome is measured.",
+          "Fatigue, affect and accessibility are not modelled."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-EIG",
+          "construct": "Expected information gain",
+          "instrument": "entropy reduction per second",
+          "evidenceLevel": "simulation",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-HUMAN",
+          "construct": "Human diagnostic value",
+          "instrument": "expert adjudication and delayed learning",
+          "evidenceLevel": "causal-human",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-COST",
+          "construct": "Cost",
+          "instrument": "time, errors, affect and dropout",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "The selector is validated only against its own model.",
+        "Diagnosis becomes an endless quiz.",
+        "Information gain is confused with learning gain."
+      ],
+      "revisionCriteria": [
+        "Revise if human adjudication shows no benefit over random probing.",
+        "Stop diagnosis when expected learning value falls below teaching value."
+      ],
+      "roadmapMilestone": "M1-DIAGNOSTIC-INTEGRITY",
+      "contributorProgram": {
+        "roles": [
+          "decision-science scout",
+          "simulation engineer",
+          "human-study designer",
+          "independent verifier"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-FLU-001",
+      "domain": "fluency",
+      "title": "Declarative, controlled, independent, automatic, fluent and transferable performance",
+      "responsibility": "Keep knowledge, production, automaticity, fluency and transfer as separate evidenced constructs.",
+      "problem": "Learners may know a form declaratively, produce it with support, produce it independently, access it automatically, communicate fluently or transfer it to a new setting. These are not interchangeable, and latency is a noisy signal.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "Which measurements distinguish automaticity from fluency?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "How should latency be normalised across contexts and devices?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "What evidence supports transfer beyond the training context?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-AUTOMATICITY",
+          "name": "Automaticity and skill acquisition",
+          "summary": "Repeated practice reduces attentional demand and latency while preserving accuracy.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-COMPLEX-DYNAMIC",
+          "name": "Complex dynamic fluency",
+          "summary": "Fluency is context-dependent and emerges from interacting subsystems.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-SPEED-ACCURACY",
+          "name": "Speed-accuracy trade-off",
+          "summary": "Faster responses may sacrifice accuracy and learning.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-ACQ-001",
+          "relation": "requires"
+        },
+        {
+          "on": "SCI-PRB-002",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "learner-experience",
+        "speech-core"
+      ],
+      "existingMechanisms": [
+        "`FLUENCY_LEVEL_META` and `latencyEvidence`",
+        "context-normalised latency observations",
+        "`speedOptimizationGuard`",
+        "guided and independent counters"
+      ],
+      "contractsNow": [
+        "CONTRACT-04",
+        "CONTRACT-20",
+        "CONTRACT-08"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "Fluency levels, latency evidence and speed guardrails are implemented as contracts; no human fluency ratings exist.",
+        "limitations": [
+          "No human fluency ratings.",
+          "Typing and interface speed confound latency.",
+          "Automaticity is observed through a narrow task family."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-FLU-ACC",
+          "construct": "Accuracy",
+          "instrument": "independent task accuracy",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-FLU-LAT",
+          "construct": "Latency",
+          "instrument": "context-normalised response time",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-FLU-REPAIR",
+          "construct": "Repair and spontaneity",
+          "instrument": "human-rated communicative samples",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-FLU-TRANS",
+          "construct": "Transfer",
+          "instrument": "delayed authentic task",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "Speed is treated as fluency.",
+        "Automaticity in drills is called communicative competence.",
+        "A latency target punishes careful or disabled learners."
+      ],
+      "revisionCriteria": [
+        "Revise levels if they do not predict later communicative performance.",
+        "Remove latency from learner-facing claims without accuracy and communication."
+      ],
+      "roadmapMilestone": "M2-MEASUREMENT",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-PHN-001",
+      "domain": "phonology",
+      "title": "Speech perception and production, HVPT, contrasts, prosody and feedback",
+      "responsibility": "Treat perception and production as distinct learning problems and investigate perceptual training.",
+      "problem": "A learner may discriminate a contrast without producing it, or produce a form without reliable perception. The architecture must support high-variability phonetic training, contrast inventories, connected speech, prosody, feedback and speaker sampling.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "Which perception and production measures are separable?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "Does HVPT improve perception and production beyond low-variability training?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "Does training transfer to connected speech and spontaneous production?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-PAM",
+          "name": "Perceptual assimilation model",
+          "summary": "Non-native contrasts are perceived through native categories, predicting discrimination patterns.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-HVPT",
+          "name": "High Variability Phonetic Training",
+          "summary": "Training across speakers and tokens supports abstraction and generalisation.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-MOTOR",
+          "name": "Motor and sensorimotor accounts",
+          "summary": "Perception and production share representations, predicting partial transfer.",
+          "status": "contested",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-ACQ-001",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "speech-core"
+      ],
+      "existingMechanisms": [
+        "tone and phoneme lab items (`lab.ts`)",
+        "`sandhi` surface-tone analysis",
+        "`validatePerceptionTrainingBlock`"
+      ],
+      "contractsNow": [
+        "CONTRACT-04",
+        "CONTRACT-05",
+        "CONTRACT-09"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "Speech utilities, lab items and an HVPT block validator exist. No perception or production outcome has been measured.",
+        "limitations": [
+          "No human listener or acoustic validation.",
+          "Audio assets are excluded from the public release.",
+          "Contrast inventories are incomplete."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-PERCEPT",
+          "construct": "Perception accuracy",
+          "instrument": "discrimination and identification tasks",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-PROD",
+          "construct": "Production accuracy",
+          "instrument": "human listener or acoustic analysis",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-TRANSFER",
+          "construct": "Perception-production transfer",
+          "instrument": "pre/post independent tasks",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "Perception success is treated as production ability.",
+        "A single speaker defines the contrast.",
+        "Isolated syllables are assumed to transfer to connected speech."
+      ],
+      "revisionCriteria": [
+        "Revise if perception and production measures are not separable.",
+        "Remove blocks with insufficient speaker and token sampling."
+      ],
+      "roadmapMilestone": "M2-MEASUREMENT",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-PHN-002",
+      "domain": "phonology",
+      "title": "Transcription, intelligibility, phonetic accuracy and naturalness",
+      "responsibility": "Refuse to treat speech recognition as sufficient evidence of pronunciation quality.",
+      "problem": "ASR measures transcription under a model training distribution. Intelligibility requires listeners; phonetic accuracy requires expert or acoustic analysis; naturalness requires human judgement. The constructs must stay separate.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "Which instruments can support which pronunciation claims?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "How should listener background affect intelligibility?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "What sample size is needed for speaker-level claims?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-HUMAN-INTEL",
+          "name": "Human intelligibility criterion",
+          "summary": "Intelligibility is defined by listeners understanding the intended message.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-ASR-PROXY",
+          "name": "ASR as a proxy",
+          "summary": "ASR error rates can serve as a scalable proxy for pronunciation quality.",
+          "status": "partially-disconfirmed",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-ACOUSTIC",
+          "name": "Acoustic-phonetic analysis",
+          "summary": "Instrumental measures provide reliable segmental and prosodic evidence.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-PHN-001",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "speech-core"
+      ],
+      "existingMechanisms": [
+        "`assessPronunciationEvidence`",
+        "construct separation and prohibited claims",
+        "speech-core acoustics utilities"
+      ],
+      "contractsNow": [
+        "CONTRACT-02",
+        "CONTRACT-04",
+        "CONTRACT-16"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "The evidence contract prohibits ASR-only pronunciation claims. No validation against human listeners exists.",
+        "limitations": [
+          "No listener study.",
+          "ASR performance varies by accent and microphone.",
+          "Acoustic measures require expert interpretation."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-ASR",
+          "construct": "ASR transcription",
+          "instrument": "word or character error rate",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-INTEL",
+          "construct": "Intelligibility",
+          "instrument": "naive listener transcription or comprehension",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-PHON",
+          "construct": "Phonetic accuracy",
+          "instrument": "expert listener or acoustic analysis",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-NAT",
+          "construct": "Naturalness",
+          "instrument": "multi-rater human judgement",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "ASR accuracy is shown as a pronunciation score.",
+        "Self-report is used as intelligibility.",
+        "One listener or one utterance defines ability."
+      ],
+      "revisionCriteria": [
+        "Revise if ASR predicts human intelligibility well enough for a narrow permitted use.",
+        "Reject single-listener claims."
+      ],
+      "roadmapMilestone": "M2-MEASUREMENT",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-INP-001",
+      "domain": "input",
+      "title": "Extended comprehensible input and recurring narrative worlds",
+      "responsibility": "Support meaningful extended language experiences, not only isolated micro-exercises.",
+      "problem": "Language acquisition requires substantial meaningful input. Stories, conversations, articles, audio and recurring worlds must be first-class experiences with predicted comprehensibility, interest and continuity.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "How much extended input is feasible within learner time budgets?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "Do recurring worlds support comprehension and voluntary return?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "How should input interact with focused instruction and retrieval?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-COMP-INPUT",
+          "name": "Comprehensible input",
+          "summary": "Acquisition is supported by input understood at the learner level.",
+          "status": "contested",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-USAGE-INPUT",
+          "name": "Usage-based input",
+          "summary": "Frequency and contingency in meaningful input build constructions.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-INTERACTION",
+          "name": "Interaction and negotiation",
+          "summary": "Comprehension and learning are supported by interaction and repair.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-ACQ-001",
+          "relation": "requires"
+        },
+        {
+          "on": "SCI-MOT-001",
+          "relation": "informs"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "learner-experience",
+        "language-ir"
+      ],
+      "existingMechanisms": [
+        "stories in packs",
+        "`coverage` and tokenizer",
+        "`planStoryInput` adapter"
+      ],
+      "contractsNow": [
+        "CONTRACT-10",
+        "CONTRACT-15",
+        "CONTRACT-19"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "Story templates, token coverage and a planning adapter exist. No human comprehension or return study exists.",
+        "limitations": [
+          "Coverage is not comprehension.",
+          "Interest tags are sparse.",
+          "No longitudinal input study."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-INPUT-MIN",
+          "construct": "Extended input time",
+          "instrument": "consented reading and listening logs",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-INPUT-COMP",
+          "construct": "Comprehension",
+          "instrument": "delayed comprehension questions or retelling",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-INPUT-RET",
+          "construct": "Voluntary return",
+          "instrument": "defined return window",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "Input is reduced to a reward.",
+        "Texts are chosen only by coverage.",
+        "Narrative continuity is confabulated."
+      ],
+      "revisionCriteria": [
+        "Revise if input time does not predict comprehension or retention.",
+        "Remove worlds that confuse or bore learners."
+      ],
+      "roadmapMilestone": "M2-MEASUREMENT",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-INP-002",
+      "domain": "input",
+      "title": "Comprehensibility, coverage, discourse complexity and interest",
+      "responsibility": "Represent predicted comprehensibility with uncertainty and learner choice.",
+      "problem": "A text may be lexically easy but discursively hard, or interesting but too difficult. Predictions must combine coverage, constructions, discourse and interest without pretending to measure comprehension.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "Which features predict actual comprehension?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "How should uncertainty be communicated?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "When is a text too hard to be useful?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-COVERAGE",
+          "name": "Lexical coverage heuristics",
+          "summary": "Known-token coverage is a useful planning proxy for comprehensibility.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-SCHEMA",
+          "name": "Schema and background knowledge",
+          "summary": "Comprehension depends on prior knowledge and genre familiarity.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-DISCOURSE",
+          "name": "Discourse complexity",
+          "summary": "Cohesion, clause depth and abstraction affect comprehension independently of vocabulary.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-INP-001",
+          "relation": "requires"
+        },
+        {
+          "on": "SCI-PRB-001",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "learner-experience",
+        "language-ir"
+      ],
+      "existingMechanisms": [
+        "`predictComprehensibility`",
+        "story coverage adapter",
+        "discourse descriptors"
+      ],
+      "contractsNow": [
+        "CONTRACT-10",
+        "CONTRACT-08",
+        "CONTRACT-19"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "A transparent coverage heuristic and uncertainty range exist. They have not been validated against comprehension outcomes.",
+        "limitations": [
+          "No comprehension outcome data.",
+          "Tokenisation errors bias coverage.",
+          "Interest and background knowledge are sparse."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-COV",
+          "construct": "Coverage",
+          "instrument": "known-token ratio with uncertainty",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-COMP",
+          "construct": "Actual comprehension",
+          "instrument": "independent comprehension measure",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-INT",
+          "construct": "Interest",
+          "instrument": "learner-selected tags and ratings",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "Predicted score is presented as measured comprehension.",
+        "Coverage is optimised by removing all challenge.",
+        "Interest is inferred without consent."
+      ],
+      "revisionCriteria": [
+        "Revise if predicted comprehensibility does not correlate with comprehension.",
+        "Broaden uncertainty when validation fails."
+      ],
+      "roadmapMilestone": "M2-MEASUREMENT",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-INP-003",
+      "domain": "input",
+      "title": "Interaction of input, instruction, retrieval and communicative practice",
+      "responsibility": "Investigate how learning experiences combine rather than compete.",
+      "problem": "Input, instruction, retrieval and communication may interact. The architecture must support balanced experiences and experiments on combinations, without assuming an optimal ratio.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "Which combinations improve durable communicative competence per hour?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "Does input substitute for instruction or interact with it?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "When does more practice harm wellbeing or motivation?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-INPUT-INSTRUCTION",
+          "name": "Input plus instruction",
+          "summary": "Comprehensible input and focused instruction may be complementary.",
+          "status": "contested",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-TRANSFER-APPROPRIATE",
+          "name": "Transfer-appropriate processing",
+          "summary": "Learning is strongest when practice conditions resemble target use.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-LOW-INTERFERENCE",
+          "name": "Cognitive load and interference",
+          "summary": "Too many activity types can overload working memory and reduce learning.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-INP-001",
+          "relation": "requires"
+        },
+        {
+          "on": "SCI-ACQ-002",
+          "relation": "requires"
+        },
+        {
+          "on": "SCI-PRB-003",
+          "relation": "informs"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "learner-experience",
+        "docs"
+      ],
+      "existingMechanisms": [
+        "`analyzeInputBalance`",
+        "session activity arbitration (`adaptive-policy.ts`)",
+        "goals and budgets"
+      ],
+      "contractsNow": [
+        "CONTRACT-10",
+        "CONTRACT-13",
+        "CONTRACT-12"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "Balance diagnostics and session arbitration exist, but no experiment compares combinations.",
+        "limitations": [
+          "No randomized comparison.",
+          "Learner goals and time budgets confound balance.",
+          "Immediate engagement is not durable competence."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-BAL",
+          "construct": "Experience balance",
+          "instrument": "minutes by activity type",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-DUR",
+          "construct": "Durable competence",
+          "instrument": "delayed independent communication measure",
+          "evidenceLevel": "causal-human",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-WELL",
+          "construct": "Wellbeing",
+          "instrument": "validated self-report and attrition",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "A fixed ratio is presented as optimal.",
+        "Session variety becomes incoherent.",
+        "Input is crowded out by micro-exercises."
+      ],
+      "revisionCriteria": [
+        "Revise balance guidance if experiments do not support it.",
+        "Remove any fixed ratio claim."
+      ],
+      "roadmapMilestone": "M3-RESEARCH-PROGRAMS",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-CMP-001",
+      "domain": "compositional",
+      "title": "Compositional competence representation",
+      "responsibility": "Represent competencies that emerge from combinations of acquired mechanisms.",
+      "problem": "Compositional competence is not the ability to generate strings. It requires representing how mechanisms combine and what evidence would show that a learner can understand or produce novel combinations.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "Which mechanisms can combine, and under what constraints?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "How should compositional capacity be separated from demonstrated ability?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "What counts as a novel combination for a learner?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-CONSTRUCTION-GRAMMAR",
+          "name": "Construction grammar",
+          "summary": "Constructions combine according to learned form-meaning pairings and inheritance links.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-RULE-BASED",
+          "name": "Rule-based composition",
+          "summary": "Abstract rules generate and parse novel combinations.",
+          "status": "contested",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-EMERGENT-COMPOSITION",
+          "name": "Emergent composition",
+          "summary": "Composition emerges from statistical regularities and usage, without abstract rules.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-ACQ-001",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "language-ir"
+      ],
+      "existingMechanisms": [
+        "unit and competency prerequisites",
+        "`CompositionalCompetence` and `combinationsOf`",
+        "pack constructions"
+      ],
+      "contractsNow": [
+        "CONTRACT-11",
+        "CONTRACT-05"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "A compositional contract and combination generator exist. No learner composition data exist.",
+        "limitations": [
+          "Combination generation is syntactic, not semantic.",
+          "Novelty is learner-relative.",
+          "No human evidence."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-COMP-CAP",
+          "construct": "Compositional capacity",
+          "instrument": "mechanism coverage and valid combinations",
+          "evidenceLevel": "theory",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-COMP-DEM",
+          "construct": "Demonstrated composition",
+          "instrument": "independent novel-combination tests",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-COMP-GEN",
+          "construct": "Generalisation breadth",
+          "instrument": "held-out combinations",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "String generation is called composition.",
+        "Taught exemplars leak into tests.",
+        "Capacity is reported as demonstrated ability."
+      ],
+      "revisionCriteria": [
+        "Revise if mechanism coverage does not predict novel-combination performance.",
+        "Revise the combination model if linguistic review rejects it."
+      ],
+      "roadmapMilestone": "M3-RESEARCH-PROGRAMS",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-CMP-002",
+      "domain": "compositional",
+      "title": "Independent novel-combination tests and generalisation",
+      "responsibility": "Test composition with independent, held-out, novel items.",
+      "problem": "A composition test is only meaningful if it is independent, held out, unassisted and genuinely novel for the learner. Otherwise it measures memory or prompt matching.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "How should novelty be operationalised per learner?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "How many novel combinations are needed for a generalisation claim?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "How can leakage be detected automatically?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-TRANSFER-APPROPRIATE-TEST",
+          "name": "Transfer-appropriate testing",
+          "summary": "Tests should resemble intended communicative use while remaining independent.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-SYSTEMATICITY",
+          "name": "Systematicity of composition",
+          "summary": "Learners generalise systematically, revealing underlying representations.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-ITEM-BASED",
+          "name": "Item-based learning",
+          "summary": "Early generalisation is item-specific and only gradually becomes productive.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-CMP-001",
+          "relation": "requires"
+        },
+        {
+          "on": "SCI-CAU-003",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "learner-experience",
+        "science-data"
+      ],
+      "existingMechanisms": [
+        "`validateNovelCombinationTest`",
+        "leakage checks against a teaching corpus",
+        "assessment partition in packs"
+      ],
+      "contractsNow": [
+        "CONTRACT-11",
+        "CONTRACT-06",
+        "CONTRACT-13"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "Validators and leakage checks exist. No human test battery has been administered.",
+        "limitations": [
+          "Teaching corpus completeness is uncertain.",
+          "Novelty is hard to verify for individual learners.",
+          "No reliability estimate."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-NOVEL",
+          "construct": "Novel test validity",
+          "instrument": "leakage audit and independence flags",
+          "evidenceLevel": "theory",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-GEN",
+          "construct": "Generalisation rate",
+          "instrument": "independent novel-combination accuracy",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-RELIAB",
+          "construct": "Test reliability",
+          "instrument": "repeated equivalent forms",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "A test item appears in teaching content.",
+        "Hints make the test non-independent.",
+        "One success is reported as broad generalisation."
+      ],
+      "revisionCriteria": [
+        "Reject tests that fail leakage checks.",
+        "Increase sample size if reliability is low."
+      ],
+      "roadmapMilestone": "M3-RESEARCH-PROGRAMS",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-CMP-003",
+      "domain": "compositional",
+      "title": "Reusable constructions and competence gained per hour",
+      "responsibility": "Investigate whether teaching reusable constructions improves durable competence per hour.",
+      "problem": "Reusable constructions may increase the return on learner time, but this is an empirical claim. The architecture must support versioned construction-focused interventions and fair comparisons.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "Do reusable constructions improve durable communicative competence per hour?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "For which learners and goals?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "Does construction focus harm item accuracy or motivation?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-CONSTRUCTION-EFF",
+          "name": "Construction-focused efficiency",
+          "summary": "Teaching productive constructions increases generalisation and competence per hour.",
+          "status": "contested",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-ITEM-BASED-EFF",
+          "name": "Item-based efficiency",
+          "summary": "High-frequency items and phrases are a more efficient early route.",
+          "status": "contested",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-TASK-BASED-EFF",
+          "name": "Task-based efficiency",
+          "summary": "Meaningful tasks integrate constructions and communication more effectively.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-CMP-001",
+          "relation": "requires"
+        },
+        {
+          "on": "SCI-OPT-001",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "learner-experience",
+        "language-ir"
+      ],
+      "existingMechanisms": [
+        "`validateConstructionEfficiencyStudy`",
+        "construction units in packs",
+        "curriculum prerequisites"
+      ],
+      "contractsNow": [
+        "CONTRACT-12",
+        "CONTRACT-13",
+        "CONTRACT-20"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "A study contract exists. No study has been registered or run.",
+        "limitations": [
+          "No human comparison.",
+          "Competence-per-hour requires independent delayed assessment.",
+          "Construction selection is confounded with content quality."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-CON-EFF",
+          "construct": "Durable competence per hour",
+          "instrument": "delayed independent assessment divided by learner time",
+          "evidenceLevel": "causal-human",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-CON-MOT",
+          "construct": "Motivation and attrition",
+          "instrument": "validated self-report and return",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-CON-ITEM",
+          "construct": "Item accuracy",
+          "instrument": "taught item accuracy",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "A construction lesson is judged by immediate accuracy.",
+        "Construction groups are unbalanced.",
+        "Motivation is ignored."
+      ],
+      "revisionCriteria": [
+        "Abandon the efficiency claim if no delayed advantage survives replication.",
+        "Publish negative results."
+      ],
+      "roadmapMilestone": "M4-CAUSAL-EVIDENCE",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-OPT-001",
+      "domain": "optimal-teaching",
+      "title": "Objective: durable communicative competence per learner minute under constraints",
+      "responsibility": "Define the long-term objective and constraints before optimising anything.",
+      "problem": "The target is expected durable communicative competence gained per unit of learner time, subject to learner goals, wellbeing, accessibility and uncertainty. Optimising a proxy can harm learners.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "How should durable communicative competence be operationalised?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "How should goals, wellbeing and accessibility constrain optimisation?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "When should the system prefer a known baseline?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-UTILITY",
+          "name": "Expected utility",
+          "summary": "An explicit utility function makes trade-offs inspectable and testable.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-MASTERY",
+          "name": "Mastery learning",
+          "summary": "Time-to-mastery with clear criteria is a meaningful efficiency target.",
+          "status": "contested",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-SDT-OBJ",
+          "name": "Self-determined objectives",
+          "summary": "Goals chosen by the learner should constrain and define success.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-PRB-001",
+          "relation": "requires"
+        },
+        {
+          "on": "SCI-FLU-001",
+          "relation": "requires"
+        },
+        {
+          "on": "SCI-MOT-001",
+          "relation": "informs"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "learner-experience",
+        "learning-runtime"
+      ],
+      "existingMechanisms": [
+        "`TeachingObjective` and `scoreTeachingCandidate`",
+        "goals and session budgets",
+        "baseline policies"
+      ],
+      "contractsNow": [
+        "CONTRACT-12",
+        "CONTRACT-20",
+        "CONTRACT-15"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "An objective and scoring baseline exist. Utility weights are illustrative, not validated.",
+        "limitations": [
+          "No human utility elicitation.",
+          "Durable competence is hard to measure.",
+          "Weights encode ethical choices."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-OBJ-COMP",
+          "construct": "Durable communicative competence",
+          "instrument": "delayed independent communicative assessment",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-OBJ-TIME",
+          "construct": "Learner time",
+          "instrument": "active time with consent",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-OBJ-CONST",
+          "construct": "Constraint satisfaction",
+          "instrument": "goal, wellbeing and accessibility audits",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "Engagement is optimised instead of competence.",
+        "A single proxy becomes the goal.",
+        "Wellbeing penalties are too weak."
+      ],
+      "revisionCriteria": [
+        "Revise the objective if it rewards immediate performance.",
+        "Revise weights after learner and ethics review."
+      ],
+      "roadmapMilestone": "M3-RESEARCH-PROGRAMS",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-OPT-002",
+      "domain": "optimal-teaching",
+      "title": "Interpretable decision policies, information gain, bandits and Bayesian methods",
+      "responsibility": "Investigate decision policies with reproducible baselines before adaptive deployment.",
+      "problem": "Contextual bandits, Bayesian decision methods and information-gain rules may improve teaching decisions, but require evidence. The architecture must support reproducible baseline comparison and interpretable logs.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "Which policy improves durable outcomes over baselines?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "How interpretable must a policy be?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "How should exploration be bounded to protect learners?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-BANDIT-POL",
+          "name": "Contextual bandit policy",
+          "summary": "Sequential decisions can balance exploration and pedagogical value.",
+          "status": "contested",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-BAYES-POL",
+          "name": "Bayesian decision policy",
+          "summary": "Posterior beliefs and expected utility provide a principled policy.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-RULES",
+          "name": "Interpretable rule policy",
+          "summary": "Transparent heuristics are safer and easier to audit than complex optimisation.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-OPT-001",
+          "relation": "requires"
+        },
+        {
+          "on": "SCI-PRB-003",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "learner-experience",
+        "learning-runtime"
+      ],
+      "existingMechanisms": [
+        "`selectTeachingAction` with seeded baselines",
+        "`deploymentGate`",
+        "production repair and retrieval policy"
+      ],
+      "contractsNow": [
+        "CONTRACT-12",
+        "CONTRACT-09",
+        "CONTRACT-13"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "Seeded random, round-robin, immediate-greedy and durable-lower-bound baselines exist. No human comparison has been run.",
+        "limitations": [
+          "No causal policy evaluation.",
+          "Reward model is not validated.",
+          "Off-policy estimates need overlap diagnostics."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-POL-OUT",
+          "construct": "Policy outcome",
+          "instrument": "delayed independent competence",
+          "evidenceLevel": "causal-human",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-POL-REG",
+          "construct": "Regret and uncertainty",
+          "instrument": "simulation and logged decisions",
+          "evidenceLevel": "simulation",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-POL-AUD",
+          "construct": "Auditability",
+          "instrument": "human review of decision traces",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "Complex policy is deployed without a baseline comparison.",
+        "Exploration harms learners.",
+        "Reward hacking."
+      ],
+      "revisionCriteria": [
+        "Revise if a policy does not beat the simple baseline under a randomized comparison.",
+        "Stop exploration that violates wellbeing or accessibility constraints."
+      ],
+      "roadmapMilestone": "M3-RESEARCH-PROGRAMS",
+      "contributorProgram": {
+        "roles": [
+          "decision scientist",
+          "causal inference reviewer",
+          "audit designer",
+          "independent verifier"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-OPT-003",
+      "domain": "optimal-teaching",
+      "title": "Immediate performance, delayed outcomes and the deployment gate",
+      "responsibility": "Separate short-term performance from durable learning and gate adaptive deployment.",
+      "problem": "Immediate accuracy can rise from feedback, familiarity or hints while durable competence does not. Complex adaptive optimisation must not be deployed without causal human evidence, replication, independent delayed outcomes and harm review.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "How large is the gap between immediate and delayed outcomes?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "What evidence threshold permits deployment?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "When should deployment be rolled back?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-DELAYED",
+          "name": "Delayed outcome primacy",
+          "summary": "Durable retention and transfer are the appropriate primary outcomes.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-IMMEDIATE-PROXY",
+          "name": "Immediate performance as proxy",
+          "summary": "Immediate performance is a useful but imperfect proxy for learning.",
+          "status": "contested",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-STAGED",
+          "name": "Staged deployment",
+          "summary": "Small randomized pilots with monitoring reduce risk while generating evidence.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-OPT-001",
+          "relation": "requires"
+        },
+        {
+          "on": "SCI-CAU-002",
+          "relation": "requires"
+        },
+        {
+          "on": "SCI-CAU-004",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "learner-experience",
+        "science-data"
+      ],
+      "existingMechanisms": [
+        "`separateOutcomes`",
+        "`deploymentGate`",
+        "assessment partitions in packs"
+      ],
+      "contractsNow": [
+        "CONTRACT-20",
+        "CONTRACT-13",
+        "CONTRACT-12",
+        "CONTRACT-02"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "Outcome separation and deployment-gate contracts exist; no delayed human dataset or deployment evaluation exists.",
+        "limitations": [
+          "No longitudinal data.",
+          "Delayed assessment can be contaminated by further practice.",
+          "Gate thresholds are not empirically validated."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-IMM",
+          "construct": "Immediate performance",
+          "instrument": "practice task accuracy",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-DEL",
+          "construct": "Delayed retention",
+          "instrument": "independent assessment after a delay",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-ROLLBACK",
+          "construct": "Rollback trigger",
+          "instrument": "predefined harm and degradation thresholds",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "Immediate gain is reported as learning.",
+        "Simulation evidence clears a causal gate.",
+        "Rollback thresholds are undefined."
+      ],
+      "revisionCriteria": [
+        "Revise claims when delayed outcomes diverge from immediate outcomes.",
+        "Require re-gating when the population or intervention changes."
+      ],
+      "roadmapMilestone": "M4-CAUSAL-EVIDENCE",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-MOT-001",
+      "domain": "motivation",
+      "title": "Autonomy, competence, relatedness, intrinsic motivation and personal relevance",
+      "responsibility": "Investigate motivation without assuming one universal mechanism.",
+      "problem": "Motivation affects persistence and wellbeing. Autonomy, competence, relatedness, intrinsic interest and personal relevance are candidate mechanisms, not settled levers.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "Which motivation constructs predict sustained progress?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "How should learner goals and choice be represented?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "Which measures avoid manipulation and surveillance?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-SDT",
+          "name": "Self-determination theory",
+          "summary": "Autonomy, competence and relatedness support intrinsic motivation.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-GOAL",
+          "name": "Goal orientation",
+          "summary": "Mastery and performance goals shape effort and persistence.",
+          "status": "contested",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-HABIT",
+          "name": "Habit formation",
+          "summary": "Context-cued repetition and low friction support sustainable habits.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-ACQ-001",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "learner-experience"
+      ],
+      "existingMechanisms": [
+        "`assessMotivation`",
+        "learner portrait and study-time modules",
+        "session goals"
+      ],
+      "contractsNow": [
+        "CONTRACT-15",
+        "CONTRACT-04",
+        "CONTRACT-16"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "A motivation contract and self-report aggregation exist. No validated cohort data are included.",
+        "limitations": [
+          "Self-report is sensitive and gameable.",
+          "No validated product instrument.",
+          "Motivation and learning can diverge."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-MOT-SR",
+          "construct": "Self-reported motivation",
+          "instrument": "validated short scale with consent",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-MOT-BEH",
+          "construct": "Behavioural return",
+          "instrument": "defined voluntary return window",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-MOT-PROG",
+          "construct": "Sustained progress",
+          "instrument": "independent competence over time",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "Engagement time is called motivation.",
+        "Autonomy is undermined by mandatory streaks.",
+        "Surveillance erodes trust."
+      ],
+      "revisionCriteria": [
+        "Revise constructs if they do not predict return or progress.",
+        "Remove intrusive measures."
+      ],
+      "roadmapMilestone": "M2-MEASUREMENT",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-MOT-002",
+      "domain": "motivation",
+      "title": "Productive cognitive effort versus unnecessary interface friction",
+      "responsibility": "Distinguish desirable difficulty from bad design and reject manipulative mechanics.",
+      "problem": "Struggle can be productive or harmful. The architecture must separate conceptual challenge from interface friction and accessibility barriers, and must not use pressure, loss framing or variable rewards to retain learners.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "How can productive effort be distinguished from friction?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "Which interface patterns create unnecessary load?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "Which engagement mechanics are manipulative?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-DESIRABLE",
+          "name": "Desirable difficulties",
+          "summary": "Retrieval effort and spacing can improve durable learning.",
+          "status": "contested",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-LOAD",
+          "name": "Cognitive load theory",
+          "summary": "Unnecessary extraneous load impairs learning.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-AUTONOMY-SUPPORT",
+          "name": "Autonomy-supportive design",
+          "summary": "Choice, rationale and feedback support persistence.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-MOT-001",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "learner-experience"
+      ],
+      "existingMechanisms": [
+        "`classifyEffort`",
+        "`evaluateMotivationDesign`",
+        "accessibility preferences"
+      ],
+      "contractsNow": [
+        "CONTRACT-15",
+        "CONTRACT-02"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "Classification and anti-manipulation contracts exist; no usability or learning study validates them.",
+        "limitations": [
+          "Product analytics cannot isolate effort from friction.",
+          "No accessibility audit.",
+          "Learner reports are sparse."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-FRICTION",
+          "construct": "Friction",
+          "instrument": "time lost, error recovery, abandonment",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-EFFORT",
+          "construct": "Productive effort",
+          "instrument": "retry success and delayed retention",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-ACCESS",
+          "construct": "Accessibility",
+          "instrument": "barrier reports and completion by need",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "Disability is framed as desirable difficulty.",
+        "Streaks and loss framing are shipped as motivation.",
+        "Challenge is increased without support."
+      ],
+      "revisionCriteria": [
+        "Remove friction before adding challenge.",
+        "Stop designs that increase abandonment or distress."
+      ],
+      "roadmapMilestone": "M2-MEASUREMENT",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-MOT-003",
+      "domain": "motivation",
+      "title": "Voluntary return and sustained progress",
+      "responsibility": "Measure whether learners voluntarily return and continue progressing.",
+      "problem": "Retention can be coerced or manufactured. The system should measure voluntary return and continued competence, not only session counts or streaks.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "What counts as voluntary return?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "How should attrition be analysed?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "Does return coincide with durable progress?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-SUSTAINED",
+          "name": "Sustained engagement",
+          "summary": "Regular, self-directed practice supports cumulative learning.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-HABIT-FORM",
+          "name": "Habit formation",
+          "summary": "Context-cued routines reduce reliance on willpower.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-EXTRINSIC",
+          "name": "Extrinsic reinforcement",
+          "summary": "Rewards and streaks can increase short-term return.",
+          "status": "contested",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-MOT-001",
+          "relation": "requires"
+        },
+        {
+          "on": "SCI-CAU-002",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "learner-experience",
+        "science-data"
+      ],
+      "existingMechanisms": [
+        "`summarizeRetention`",
+        "study-time and session history modules"
+      ],
+      "contractsNow": [
+        "CONTRACT-15",
+        "CONTRACT-20",
+        "CONTRACT-16"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "Retention summary contracts exist; no consented cohort data are included.",
+        "limitations": [
+          "Return windows are definition-dependent.",
+          "Attrition is informative missingness.",
+          "Coerced return is hard to classify."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-RETURN",
+          "construct": "Voluntary return",
+          "instrument": "defined window and consent",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-SESS",
+          "construct": "Sustained sessions",
+          "instrument": "session history",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-PROG2",
+          "construct": "Continued progress",
+          "instrument": "independent competence over time",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "Streaks are counted as voluntary return.",
+        "Attrition is hidden.",
+        "Retention is optimised at the expense of wellbeing."
+      ],
+      "revisionCriteria": [
+        "Revise definitions after participant consultation.",
+        "Report attrition and missingness transparently."
+      ],
+      "roadmapMilestone": "M3-RESEARCH-PROGRAMS",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-PRG-001",
+      "domain": "pragmatics",
+      "title": "Appropriateness, register, politeness, discourse management and repair",
+      "responsibility": "Represent communicative appropriateness without rigid cultural stereotypes.",
+      "problem": "Pragmatic competence includes register, politeness, turn-taking, topic management and repair. Norms vary within communities and contexts; the system must not encode a single cultural standard.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "How should context-relative appropriateness be represented?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "Which repair moves indicate communicative competence?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "How can cultural stereotypes be excluded from rubrics?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-SPEECH-ACTS",
+          "name": "Speech act theory",
+          "summary": "Communicative acts can be described by intention, effect and felicity conditions.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-INTERACTIONAL",
+          "name": "Interactional competence",
+          "summary": "Competence is jointly constructed in interaction, including repair.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-SOCIOCULTURAL",
+          "name": "Sociocultural theory",
+          "summary": "Appropriateness depends on community, relationship and activity setting.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-ACQ-001",
+          "relation": "requires"
+        },
+        {
+          "on": "SCI-INT-002",
+          "relation": "informs"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "learner-experience"
+      ],
+      "existingMechanisms": [
+        "conversation repair modules",
+        "scenario exercises with partner reactions",
+        "`evaluateCommunicativeEpisode`"
+      ],
+      "contractsNow": [
+        "CONTRACT-17",
+        "CONTRACT-04",
+        "CONTRACT-15"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "A pragmatic evaluation contract exists; no human interaction data are included.",
+        "limitations": [
+          "No participant interpretation data.",
+          "Scenario authors may encode norms.",
+          "Appropriateness is contested even within communities."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-PRAG-INT",
+          "construct": "Intention communicated",
+          "instrument": "listener interpretation and confirmation",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-PRAG-APP",
+          "construct": "Appropriateness",
+          "instrument": "context-specific rubric with participant input",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-PRAG-REP",
+          "construct": "Repair",
+          "instrument": "repair move sequences and success",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "A single native-speaker norm is enforced.",
+        "Grammar is scored as pragmatics.",
+        "Cultural stereotypes are encoded in feedback."
+      ],
+      "revisionCriteria": [
+        "Revise rubrics when participants disagree.",
+        "Remove group-based norms."
+      ],
+      "roadmapMilestone": "M2-MEASUREMENT",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-PRG-002",
+      "domain": "pragmatics",
+      "title": "Communicated intention, mutual understanding and anti-stereotype safeguards",
+      "responsibility": "Evaluate conversation success through intention and mutual understanding.",
+      "problem": "A conversation can be grammatical but fail communicatively, or contain errors while succeeding. Success should be judged by whether the intention was communicated and understood, with repair when it was not.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "How should intention be operationalised?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "When is listener confirmation necessary?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "How can repair success be measured without penalising learners for misunderstandings?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-MUTUAL",
+          "name": "Mutual understanding",
+          "summary": "Communication succeeds when participants converge on a shared interpretation.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-NATIVE-NORM",
+          "name": "Native-speaker norm",
+          "summary": "Success is approximation to a native-speaker standard.",
+          "status": "partially-disconfirmed",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-PARTICIPANT",
+          "name": "Participant-relevant success",
+          "summary": "Success is defined by participant goals and context, not an external norm.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-PRG-001",
+          "relation": "requires"
+        },
+        {
+          "on": "SCI-CAU-003",
+          "relation": "informs"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "learner-experience",
+        "docs"
+      ],
+      "existingMechanisms": [
+        "`summarizePragmaticCompetence`",
+        "conversation mission outcomes",
+        "repair follow-ups"
+      ],
+      "contractsNow": [
+        "CONTRACT-17",
+        "CONTRACT-02",
+        "CONTRACT-16"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "Intention-based evaluation exists as a contract; no human conversation study exists.",
+        "limitations": [
+          "No listener confirmation data.",
+          "Simulation cannot establish communicative competence.",
+          "Participant goals are heterogeneous."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-INTENT",
+          "construct": "Intention communicated",
+          "instrument": "listener interpretation matching with confirmation",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-MUTUAL",
+          "construct": "Mutual understanding",
+          "instrument": "participant confirmation and retelling",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-REPAIR2",
+          "construct": "Repair success",
+          "instrument": "conversation repair sequence analysis",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "Grammar score is called communication success.",
+        "Native-speaker norm penalises legitimate variation.",
+        "Simulation is treated as human interaction."
+      ],
+      "revisionCriteria": [
+        "Revise if intention ratings do not predict participant confirmation.",
+        "Remove native-norm scoring."
+      ],
+      "roadmapMilestone": "M3-RESEARCH-PROGRAMS",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-CAU-001",
+      "domain": "causal-evaluation",
+      "title": "Experiment registry with stable identifiers",
+      "responsibility": "Register experiments before results so hypotheses and analyses cannot drift.",
+      "problem": "Research integrity requires stable identifiers, preregistration, versioned interventions, primary outcomes and retained limitations. The registry is the traceability backbone for all scientific claims.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "Which fields make an experiment auditable?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "How should intervention versions be linked?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "How should negative results be retained?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-PREREG",
+          "name": "Preregistration",
+          "summary": "Pre-specifying hypotheses and analyses reduces opportunistic reporting.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-REG-GOV",
+          "name": "Registry governance",
+          "summary": "Independent curation and immutable IDs support accountability.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-OPEN-SCI",
+          "name": "Open science",
+          "summary": "Transparent methods and results improve cumulative knowledge.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [],
+      "packageMapping": [
+        "learning-science",
+        "science-data",
+        "docs",
+        "storage"
+      ],
+      "existingMechanisms": [
+        "`validateExperimentRegistry`",
+        "`science/experiments.json`",
+        "CI registry checks"
+      ],
+      "contractsNow": [
+        "CONTRACT-01",
+        "CONTRACT-13",
+        "CONTRACT-16"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "A working registry and validator exist. No human experiment has been registered or completed.",
+        "limitations": [
+          "Registry integrity depends on contributor honesty.",
+          "No external audit.",
+          "Identifiers are local to this project."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-REG",
+          "construct": "Registry completeness",
+          "instrument": "validated fields and cross-references",
+          "evidenceLevel": "theory",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-REG-DRIFT",
+          "construct": "Plan drift",
+          "instrument": "deviations reported and reviewed",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "Experiments are registered after results.",
+        "Primary outcomes change silently.",
+        "Simulation is entered as causal human evidence."
+      ],
+      "revisionCriteria": [
+        "Revise fields when audits find missing traceability.",
+        "Reject records with undefined outcomes or participants."
+      ],
+      "roadmapMilestone": "M0-FOUNDATIONS",
+      "contributorProgram": {
+        "roles": [
+          "registry curator",
+          "research integrity officer",
+          "independent auditor"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-CAU-002",
+      "domain": "causal-evaluation",
+      "title": "Randomized comparisons, delayed retention, independent assessment, attrition, confounding, power and replication",
+      "responsibility": "Design human studies capable of supporting causal claims.",
+      "problem": "Causal claims require comparison, independent delayed outcomes, attention to attrition, confounding and power, and replication. Observational data cannot substitute.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "Which designs are feasible and ethical?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "How should delayed retention be scheduled?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "What sample size is adequate, and when is replication independent?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-RCT-DESIGN",
+          "name": "Randomized controlled comparison",
+          "summary": "Randomization supports causal identification under assumptions.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-QUASI",
+          "name": "Quasi-experimental design",
+          "summary": "Natural variation and matching can support weaker causal inferences.",
+          "status": "contested",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-OBS",
+          "name": "Observational design",
+          "summary": "Observational data describe associations and generate hypotheses.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-CAU-001",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "science-data",
+        "docs"
+      ],
+      "existingMechanisms": [
+        "experiment fields for design, power and outcomes",
+        "`deploymentGate`",
+        "assessment separation in packs"
+      ],
+      "contractsNow": [
+        "CONTRACT-13",
+        "CONTRACT-16",
+        "CONTRACT-20"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "Design contracts exist; no randomized human study has been run in this repository.",
+        "limitations": [
+          "No participant sample.",
+          "Power analyses are not yet authored.",
+          "Independent replication is absent."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-DESIGN",
+          "construct": "Design adequacy",
+          "instrument": "preregistered design and power analysis",
+          "evidenceLevel": "theory",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-DELAY2",
+          "construct": "Delayed outcome",
+          "instrument": "independent assessment at prespecified delay",
+          "evidenceLevel": "causal-human",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-ATTR",
+          "construct": "Attrition",
+          "instrument": "flow diagram and missingness analysis",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-REP",
+          "construct": "Replication",
+          "instrument": "independent sample and analysis",
+          "evidenceLevel": "causal-human",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "Observational associations are reported as causal.",
+        "Attrition is ignored.",
+        "Underpowered studies are overinterpreted."
+      ],
+      "revisionCriteria": [
+        "Reject causal claims without randomization and preregistration.",
+        "Require independent replication before deployment."
+      ],
+      "roadmapMilestone": "M3-RESEARCH-PROGRAMS",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-CAU-003",
+      "domain": "causal-evaluation",
+      "title": "Negative results, benchmark contamination and assessment leakage",
+      "responsibility": "Publish negative results and prevent contamination and leakage.",
+      "problem": "Scientific integrity requires reporting failed and null results and preventing benchmark exposure or assessment items from leaking into teaching. Otherwise apparent gains are artifacts.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "How should negative results be recorded?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "How can benchmark contamination be detected?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "What should happen when leakage is found?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-OPEN-NEG",
+          "name": "Open negative results",
+          "summary": "Publishing null and negative findings reduces publication bias.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-CONTAM",
+          "name": "Contamination control",
+          "summary": "Benchmark exposure invalidates evaluation.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-REPL",
+          "name": "Replication and adversarial audit",
+          "summary": "Independent reanalysis detects leakage and selective reporting.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-CAU-001",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "science-data",
+        "docs"
+      ],
+      "existingMechanisms": [
+        "`contaminationControls` in experiments",
+        "assessment partition and context separation in packs",
+        "`validateNovelCombinationTest`"
+      ],
+      "contractsNow": [
+        "CONTRACT-13",
+        "CONTRACT-02",
+        "CONTRACT-11"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "Validators can reject explicit leakage; no automated semantic leakage detector exists.",
+        "limitations": [
+          "Leakage can be semantic and hard to detect.",
+          "Negative results depend on voluntary reporting.",
+          "Benchmarks may be public and memorised."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-LEAK",
+          "construct": "Leakage audit",
+          "instrument": "item overlap and semantic review",
+          "evidenceLevel": "theory",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-NEG",
+          "construct": "Negative result reporting",
+          "instrument": "registry completion",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-CONTAM2",
+          "construct": "Contamination",
+          "instrument": "exposure logs and benchmark holdout",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "Assessment items appear in teaching.",
+        "Failed experiments disappear.",
+        "Benchmarks are tuned on repeatedly."
+      ],
+      "revisionCriteria": [
+        "Invalidate results when leakage is found.",
+        "Require negative-result fields before causal claims."
+      ],
+      "roadmapMilestone": "M1-DIAGNOSTIC-INTEGRITY",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-CAU-004",
+      "domain": "causal-evaluation",
+      "title": "Separate simulation, observational and causal human evidence",
+      "responsibility": "Maintain a strict evidence hierarchy in every artifact.",
+      "problem": "Simulation evidence tests decision logic; observational evidence describes associations; causal human evidence supports causal claims. These must never be conflated.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "How should evidence levels be attached to artifacts?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "What language is permitted for each level?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "When does simulation justify a human experiment?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-HIERARCHY",
+          "name": "Evidence hierarchy",
+          "summary": "Different designs support different strengths of inference.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-MIXED",
+          "name": "Mixed-methods integration",
+          "summary": "Qualitative and quantitative evidence answer different questions.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-SIM-TRANSFER",
+          "name": "Simulation-to-human transfer",
+          "summary": "Simulation findings can motivate but not replace human studies.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-CAU-001",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "docs",
+        "science-data"
+      ],
+      "existingMechanisms": [
+        "evidence level enums",
+        "`validateClaim`",
+        "vertical-slice integrity flags"
+      ],
+      "contractsNow": [
+        "CONTRACT-02",
+        "CONTRACT-18",
+        "CONTRACT-13"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "Evidence levels are enforced in code and data as a governance contract.",
+        "limitations": [
+          "Contributors can mislabel evidence.",
+          "Review capacity is limited.",
+          "Mixed evidence is hard to summarise."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-EVID",
+          "construct": "Evidence labelling",
+          "instrument": "registry and claim audit",
+          "evidenceLevel": "theory",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-MISLABEL",
+          "construct": "Mislabel rate",
+          "instrument": "independent audit",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "Simulation is called an experiment.",
+        "Observational association is called causal.",
+        "Mixed evidence is reduced to a single score."
+      ],
+      "revisionCriteria": [
+        "Revise labels if audits find systematic ambiguity.",
+        "Reject claims that omit limitations."
+      ],
+      "roadmapMilestone": "M0-FOUNDATIONS",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-GOV-001",
+      "domain": "governance",
+      "title": "Mechanism documentation",
+      "responsibility": "Document every major scientific mechanism against a fixed governance template.",
+      "problem": "Each mechanism must state its problem, theories, evidence, limitations, architectural implications, testable hypotheses, measurements, failure modes and revision or rejection criteria.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "Which mechanisms are major enough to document?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "How often should documentation be reviewed?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "How can documentation stay linked to code?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-DESIGN-SCI",
+          "name": "Design science",
+          "summary": "Artifacts embody theories and should be evaluated as such.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-EVIDENCE-BASED",
+          "name": "Evidence-based design",
+          "summary": "Design choices should be traceable to evidence and limitations.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-PRAGMATIC-GOV",
+          "name": "Pragmatic governance",
+          "summary": "Lightweight, auditable documentation is more sustainable than exhaustive paperwork.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-CAU-004",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "docs",
+        "science-data"
+      ],
+      "existingMechanisms": [
+        "`validateMechanismManifest`",
+        "`science/mechanisms.json`",
+        "`docs/SCIENCE-GOVERNANCE.md`"
+      ],
+      "contractsNow": [
+        "CONTRACT-14",
+        "CONTRACT-01",
+        "CONTRACT-04"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "A mechanism manifest and validator exist. Coverage is limited to selected major mechanisms.",
+        "limitations": [
+          "Documentation can drift from code.",
+          "Review cadence is not enforced technically.",
+          "Some mechanisms remain undocumented."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-MECH",
+          "construct": "Documentation coverage",
+          "instrument": "manifest completeness and cross-references",
+          "evidenceLevel": "theory",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-MECH-DRIFT",
+          "construct": "Documentation drift",
+          "instrument": "code and documentation review",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "Documentation becomes marketing.",
+        "Mechanisms are documented after the fact.",
+        "Deprecated mechanisms remain active."
+      ],
+      "revisionCriteria": [
+        "Update documentation when mechanism behaviour changes.",
+        "Deprecate mechanisms with no evidence or clear problem."
+      ],
+      "roadmapMilestone": "M0-FOUNDATIONS",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-GOV-002",
+      "domain": "governance",
+      "title": "Theory pluralism, revision criteria and no assumed optimal method",
+      "responsibility": "Keep contested theories open and design the architecture to evolve.",
+      "problem": "No theory of language learning is settled, no single method is optimal for all learners, and the initial architecture is not assumed optimal. Mechanisms need explicit revision and rejection criteria.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "How should competing theories coexist in one architecture?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "What evidence would revise a mechanism?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "How can the system avoid locking in one pedagogy?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-PLURALISM",
+          "name": "Theoretical pluralism",
+          "summary": "Competing theories can be represented and tested without premature unification.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-FALSIFY",
+          "name": "Falsificationism",
+          "summary": "Mechanisms should specify observations that would count against them.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-PRAGMATIC-PLURAL",
+          "name": "Pragmatic pluralism",
+          "summary": "Use the theory that best supports a decision while retaining uncertainty.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-GOV-001",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "learning-science",
+        "docs"
+      ],
+      "existingMechanisms": [
+        "competing theory records in the registry",
+        "revision and rejection criteria per mechanism",
+        "settled-false validation"
+      ],
+      "contractsNow": [
+        "CONTRACT-14",
+        "CONTRACT-02",
+        "CONTRACT-05"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "Governance contracts enforce non-settled theory records. This is a design commitment, not an empirical result.",
+        "limitations": [
+          "Pluralism can become indecision.",
+          "Contributors may still privilege one theory.",
+          "Architecture constraints can silently exclude alternatives."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-PLURAL",
+          "construct": "Theory representation",
+          "instrument": "count and status of competing theories",
+          "evidenceLevel": "theory",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-REVISE",
+          "construct": "Revision activity",
+          "instrument": "mechanisms revised or rejected",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "One theory is encoded as the architecture.",
+        "Contested claims are presented as facts.",
+        "Revision criteria are never used."
+      ],
+      "revisionCriteria": [
+        "Revise mechanisms when evidence contradicts their assumptions.",
+        "Re-open settled-looking decisions when new evidence arrives."
+      ],
+      "roadmapMilestone": "M0-FOUNDATIONS",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-AGT-001",
+      "domain": "agents",
+      "title": "Bounded contributor research programs with traceable evidence",
+      "responsibility": "Translate scientific problems into bounded agent research programs.",
+      "problem": "Agents may investigate literature, develop hypotheses, implement fixtures, build benchmarks, identify misconceptions, analyse structures and verify results. Every contribution needs a problem ID, evidence, limitations and verification requirements.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "What is a bounded agent contribution?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "How should evidence and verification be attached?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "How can agents avoid duplicating production or benchmark work?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-BOUNDED",
+          "name": "Bounded agent programs",
+          "summary": "Narrow, verifiable tasks produce more reliable contributions than open-ended autonomy.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-HUMAN-LOOP",
+          "name": "Human-in-the-loop",
+          "summary": "Human review is required for causal claims and sensitive content.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-OPEN-CONTRIB",
+          "name": "Open contribution",
+          "summary": "Transparent artifacts and tests allow external verification.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-GOV-001",
+          "relation": "requires"
+        },
+        {
+          "on": "SCI-CAU-001",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "docs",
+        "science-data",
+        "learning-science"
+      ],
+      "existingMechanisms": [
+        "`docs/AGENTS.md`",
+        "contributor programs in every registry record",
+        "`science-check` CI"
+      ],
+      "contractsNow": [
+        "CONTRACT-01",
+        "CONTRACT-14",
+        "CONTRACT-16"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "Agent contribution requirements are documented and cross-referenced. No agent-produced research claim has been accepted.",
+        "limitations": [
+          "Agent outputs can be plausible but wrong.",
+          "Verification capacity is limited.",
+          "Automated consensus is not evidence."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-AGENT",
+          "construct": "Program completeness",
+          "instrument": "problem ID, artifacts, tests and limitations",
+          "evidenceLevel": "theory",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-AGENT-VER",
+          "construct": "Verification pass rate",
+          "instrument": "independent reproduction",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "Agents fabricate sources or results.",
+        "Agents self-verify.",
+        "Agents duplicate production work."
+      ],
+      "revisionCriteria": [
+        "Reject contributions without traceable evidence and verification.",
+        "Require human review for causal or sensitive claims."
+      ],
+      "roadmapMilestone": "M0-FOUNDATIONS",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    },
+    {
+      "id": "SCI-AGT-002",
+      "domain": "agents",
+      "title": "Automated consensus is not empirical truth",
+      "responsibility": "Require independent verification and preserve disagreement.",
+      "problem": "Multiple agents agreeing does not constitute evidence. Verification must be independent, reproducible and, where relevant, human.",
+      "requiresCompetingTheories": true,
+      "researchQuestions": [
+        {
+          "id": "RQ1",
+          "question": "How can independence be demonstrated?",
+          "status": "open"
+        },
+        {
+          "id": "RQ2",
+          "question": "What should be done with unresolved disagreement?",
+          "status": "open"
+        },
+        {
+          "id": "RQ3",
+          "question": "Which claims require human review?",
+          "status": "open"
+        }
+      ],
+      "theories": [
+        {
+          "id": "TH-INDEP-VER",
+          "name": "Independent verification",
+          "summary": "Separate agents or humans reproduce artifacts without shared assumptions.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-CONSENSUS",
+          "name": "Consensus",
+          "summary": "Agreement among reviewers increases confidence.",
+          "status": "contested",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        },
+        {
+          "id": "TH-ADVERSARIAL",
+          "name": "Adversarial review",
+          "summary": "Deliberate attempts to falsify a claim are more informative than agreement.",
+          "status": "plausible",
+          "evidenceLevel": "theory",
+          "sources": [],
+          "settled": false
+        }
+      ],
+      "dependencies": [
+        {
+          "on": "SCI-AGT-001",
+          "relation": "requires"
+        },
+        {
+          "on": "SCI-CAU-004",
+          "relation": "requires"
+        }
+      ],
+      "packageMapping": [
+        "docs",
+        "science-data"
+      ],
+      "existingMechanisms": [
+        "independent verifier role",
+        "verification fields in experiments and mechanisms",
+        "CI integrity checks"
+      ],
+      "contractsNow": [
+        "CONTRACT-02",
+        "CONTRACT-13",
+        "CONTRACT-14"
+      ],
+      "evidenceStatus": {
+        "level": "theory",
+        "summary": "Process requirements exist; no claim has been verified through an adversarial agent program.",
+        "limitations": [
+          "Agents may share training biases.",
+          "Independence is hard to prove.",
+          "Human review is not infallible."
+        ],
+        "lastReviewed": "2026-12-27"
+      },
+      "measurements": [
+        {
+          "id": "M-VER-REPRO",
+          "construct": "Reproduction",
+          "instrument": "independent artifact execution",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        },
+        {
+          "id": "M-VER-DIS",
+          "construct": "Disagreement",
+          "instrument": "retained unresolved disagreements",
+          "evidenceLevel": "observational",
+          "limitations": [
+            "Operationalisation not yet validated"
+          ]
+        }
+      ],
+      "failureModes": [
+        "Consensus is reported as evidence.",
+        "Verifiers copy the original assumptions.",
+        "Disagreement is hidden."
+      ],
+      "revisionCriteria": [
+        "Require reproduction before accepting a contribution.",
+        "Escalate unresolved disagreement to human review."
+      ],
+      "roadmapMilestone": "M1-DIAGNOSTIC-INTEGRITY",
+      "contributorProgram": {
+        "roles": [
+          "literature scout",
+          "fixture builder",
+          "benchmark engineer",
+          "independent verifier",
+          "registry curator"
+        ],
+        "deliverables": [
+          "sourced research brief under the problem ID",
+          "validated fixture or analysis artifact",
+          "verification report with commands and limitations"
+        ],
+        "verification": [
+          "independent re-run of every fixture and test",
+          "second-contributor review of sources and claims",
+          "registry update including negative or inconclusive results"
+        ],
+        "nonGoals": [
+          "do not edit production policy without an experiment record",
+          "do not claim human learning from simulation or product telemetry",
+          "do not present one contested theory as settled",
+          "do not duplicate production or benchmark agents"
+        ]
+      }
+    }
+  ]
+}

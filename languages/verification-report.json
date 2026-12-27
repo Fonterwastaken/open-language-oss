@@ -1,0 +1,502 @@
+{
+  "schemaVersion": 1,
+  "id": "FACTORY-VERIFY-001",
+  "checks": [
+    {
+      "id": "L0-PROGRAM-REGISTRY",
+      "level": "L0",
+      "kind": "deterministic",
+      "subject": "languages/programs.json",
+      "status": "pass",
+      "summary": "Program registry schema, IDs, references and limitations are valid",
+      "details": []
+    },
+    {
+      "id": "L0-GRAPH-PROG-LANG-ES-01",
+      "level": "L0",
+      "kind": "deterministic",
+      "subject": "PROG-LANG-ES-01",
+      "status": "pass",
+      "summary": "GRAPH-ES-01 graph structure and references are valid",
+      "details": [
+        "Mapping MAP-ES-HOLA-ATTENTION: no evidence level beyond none"
+      ]
+    },
+    {
+      "id": "L0-PACK-PROG-LANG-ES-01",
+      "level": "L0",
+      "kind": "deterministic",
+      "subject": "PROG-LANG-ES-01",
+      "status": "pass",
+      "summary": "Pack, units, competencies and graph references are consistent",
+      "details": [
+        "Competency ES-COMP-REQUEST-PRODUCE from the competency graph is absent from the pack",
+        "Competency ES-COMP-LISTEN-GREETING from the competency graph is absent from the pack",
+        "Competency ES-COMP-TRANSFER-REQUEST from the competency graph is absent from the pack",
+        "Construction competency ES-COMP-REQUEST-PRODUCE is absent from the pack"
+      ]
+    },
+    {
+      "id": "L3-LEAKAGE",
+      "level": "L3",
+      "kind": "deterministic",
+      "subject": "es-demo",
+      "status": "pass",
+      "summary": "No prompt/hint/explanation/context leakage detected across assessment items",
+      "details": []
+    },
+    {
+      "id": "L3-HELD-OUT",
+      "level": "L3",
+      "kind": "deterministic",
+      "subject": "es-demo",
+      "status": "pass",
+      "summary": "3 held-out assessment item(s) exist",
+      "details": [
+        "Held-out existence is not predictive validity."
+      ]
+    },
+    {
+      "id": "L1-PROVENANCE",
+      "level": "L1",
+      "kind": "deterministic",
+      "subject": "PROG-LANG-ES-01",
+      "status": "attention",
+      "summary": "Provenance is present but review status is draft/synthetic",
+      "details": [
+        "pack: provenance reviewStatus is draft",
+        "graph: provenance reviewStatus is synthetic"
+      ]
+    },
+    {
+      "id": "L2-CLAIMS-PROG-LANG-ES-01",
+      "level": "L2",
+      "kind": "deterministic",
+      "subject": "PROG-LANG-ES-01",
+      "status": "pass",
+      "summary": "No unsupported completion/efficacy claim or invalid transition detected",
+      "details": []
+    },
+    {
+      "id": "L1-COVERAGE-PROG-LANG-ES-01",
+      "level": "L1",
+      "kind": "deterministic",
+      "subject": "PROG-LANG-ES-01",
+      "status": "attention",
+      "summary": "Coverage statuses are explicitly partial/blocked; linguistic review is still absent",
+      "details": []
+    },
+    {
+      "id": "L1-REVIEW-PROG-LANG-ES-01",
+      "level": "L1",
+      "kind": "linguistic-judgment",
+      "subject": "PROG-LANG-ES-01",
+      "status": "not-run",
+      "summary": "Independent linguistic review has not been recorded",
+      "details": [
+        "Requires a named, qualified reviewer and evidence per artifact.",
+        "Automation cannot substitute for this judgement."
+      ]
+    },
+    {
+      "id": "L4-LEARNER-PROG-LANG-ES-01",
+      "level": "L4",
+      "kind": "human-evidence",
+      "subject": "PROG-LANG-ES-01",
+      "status": "not-run",
+      "summary": "No human learner evidence exists",
+      "details": [
+        "Requires a study design, participants, ethics/consent and analysis."
+      ]
+    },
+    {
+      "id": "L0-GRAPH-PROG-LANG-ZH-01",
+      "level": "L0",
+      "kind": "deterministic",
+      "subject": "PROG-LANG-ZH-01",
+      "status": "pass",
+      "summary": "GRAPH-ZH-01 graph structure and references are valid",
+      "details": []
+    },
+    {
+      "id": "L0-DEMO-PROG-LANG-ZH-01",
+      "level": "L0",
+      "kind": "deterministic",
+      "subject": "PROG-LANG-ZH-01",
+      "status": "pass",
+      "summary": "Demo pack has units, exercises and provenance (legacy demo schema, not a Program Pack)",
+      "details": [
+        "Demo unit IDs are not graph IDs; this is labelled demo scope, not integrated program content."
+      ]
+    },
+    {
+      "id": "L3-LEAKAGE-DEMO",
+      "level": "L3",
+      "kind": "deterministic",
+      "subject": "PROG-LANG-ZH-01",
+      "status": "pass",
+      "summary": "No prompt/hint/explanation/context leakage detected across assessment items",
+      "details": []
+    },
+    {
+      "id": "L3-HELD-OUT-DEMO",
+      "level": "L3",
+      "kind": "deterministic",
+      "subject": "PROG-LANG-ZH-01",
+      "status": "pass",
+      "summary": "2 held-out assessment item(s) exist",
+      "details": [
+        "Held-out existence is not predictive validity."
+      ]
+    },
+    {
+      "id": "L2-CLAIMS-PROG-LANG-ZH-01",
+      "level": "L2",
+      "kind": "deterministic",
+      "subject": "PROG-LANG-ZH-01",
+      "status": "pass",
+      "summary": "No unsupported completion/efficacy claim or invalid transition detected",
+      "details": []
+    },
+    {
+      "id": "L2-LEARNER-FACING-PROG-LANG-ZH-01",
+      "level": "L2",
+      "kind": "deterministic",
+      "subject": "PROG-LANG-ZH-01",
+      "status": "attention",
+      "summary": "Primary learner-facing program is demo-scoped and incomplete",
+      "details": [
+        "No competency graph for the primary learner-facing program",
+        "No full Program Pack; only a demo pack or specification",
+        "Demo scope is intentional; do not present it as a course."
+      ]
+    },
+    {
+      "id": "L1-COVERAGE-PROG-LANG-ZH-01",
+      "level": "L1",
+      "kind": "deterministic",
+      "subject": "PROG-LANG-ZH-01",
+      "status": "attention",
+      "summary": "Coverage statuses are explicitly partial/blocked; linguistic review is still absent",
+      "details": []
+    },
+    {
+      "id": "L1-REVIEW-PROG-LANG-ZH-01",
+      "level": "L1",
+      "kind": "linguistic-judgment",
+      "subject": "PROG-LANG-ZH-01",
+      "status": "not-run",
+      "summary": "Independent linguistic review has not been recorded",
+      "details": [
+        "Requires a named, qualified reviewer and evidence per artifact.",
+        "Automation cannot substitute for this judgement."
+      ]
+    },
+    {
+      "id": "L4-LEARNER-PROG-LANG-ZH-01",
+      "level": "L4",
+      "kind": "human-evidence",
+      "subject": "PROG-LANG-ZH-01",
+      "status": "not-run",
+      "summary": "No human learner evidence exists",
+      "details": [
+        "Requires a study design, participants, ethics/consent and analysis."
+      ]
+    },
+    {
+      "id": "L0-GRAPH-PROG-LANG-JA-01",
+      "level": "L0",
+      "kind": "deterministic",
+      "subject": "PROG-LANG-JA-01",
+      "status": "attention",
+      "summary": "No graph artifact yet",
+      "details": [
+        "Spec-only program."
+      ]
+    },
+    {
+      "id": "L2-CLAIMS-PROG-LANG-JA-01",
+      "level": "L2",
+      "kind": "deterministic",
+      "subject": "PROG-LANG-JA-01",
+      "status": "pass",
+      "summary": "No unsupported completion/efficacy claim or invalid transition detected",
+      "details": []
+    },
+    {
+      "id": "L1-COVERAGE-PROG-LANG-JA-01",
+      "level": "L1",
+      "kind": "deterministic",
+      "subject": "PROG-LANG-JA-01",
+      "status": "attention",
+      "summary": "Coverage statuses are explicitly partial/blocked; linguistic review is still absent",
+      "details": []
+    },
+    {
+      "id": "L1-REVIEW-PROG-LANG-JA-01",
+      "level": "L1",
+      "kind": "linguistic-judgment",
+      "subject": "PROG-LANG-JA-01",
+      "status": "not-run",
+      "summary": "Independent linguistic review has not been recorded",
+      "details": [
+        "Requires a named, qualified reviewer and evidence per artifact.",
+        "Automation cannot substitute for this judgement."
+      ]
+    },
+    {
+      "id": "L4-LEARNER-PROG-LANG-JA-01",
+      "level": "L4",
+      "kind": "human-evidence",
+      "subject": "PROG-LANG-JA-01",
+      "status": "not-run",
+      "summary": "No human learner evidence exists",
+      "details": [
+        "Requires a study design, participants, ethics/consent and analysis."
+      ]
+    },
+    {
+      "id": "L0-GRAPH-PROG-LANG-AR-01",
+      "level": "L0",
+      "kind": "deterministic",
+      "subject": "PROG-LANG-AR-01",
+      "status": "attention",
+      "summary": "No graph artifact yet",
+      "details": [
+        "Spec-only program."
+      ]
+    },
+    {
+      "id": "L2-CLAIMS-PROG-LANG-AR-01",
+      "level": "L2",
+      "kind": "deterministic",
+      "subject": "PROG-LANG-AR-01",
+      "status": "pass",
+      "summary": "No unsupported completion/efficacy claim or invalid transition detected",
+      "details": []
+    },
+    {
+      "id": "L1-COVERAGE-PROG-LANG-AR-01",
+      "level": "L1",
+      "kind": "deterministic",
+      "subject": "PROG-LANG-AR-01",
+      "status": "attention",
+      "summary": "Coverage statuses are explicitly partial/blocked; linguistic review is still absent",
+      "details": []
+    },
+    {
+      "id": "L1-REVIEW-PROG-LANG-AR-01",
+      "level": "L1",
+      "kind": "linguistic-judgment",
+      "subject": "PROG-LANG-AR-01",
+      "status": "not-run",
+      "summary": "Independent linguistic review has not been recorded",
+      "details": [
+        "Requires a named, qualified reviewer and evidence per artifact.",
+        "Automation cannot substitute for this judgement."
+      ]
+    },
+    {
+      "id": "L4-LEARNER-PROG-LANG-AR-01",
+      "level": "L4",
+      "kind": "human-evidence",
+      "subject": "PROG-LANG-AR-01",
+      "status": "not-run",
+      "summary": "No human learner evidence exists",
+      "details": [
+        "Requires a study design, participants, ethics/consent and analysis."
+      ]
+    },
+    {
+      "id": "L0-GRAPH-PROG-LANG-KO-01",
+      "level": "L0",
+      "kind": "deterministic",
+      "subject": "PROG-LANG-KO-01",
+      "status": "attention",
+      "summary": "No graph artifact yet",
+      "details": [
+        "Spec-only program."
+      ]
+    },
+    {
+      "id": "L2-CLAIMS-PROG-LANG-KO-01",
+      "level": "L2",
+      "kind": "deterministic",
+      "subject": "PROG-LANG-KO-01",
+      "status": "pass",
+      "summary": "No unsupported completion/efficacy claim or invalid transition detected",
+      "details": []
+    },
+    {
+      "id": "L1-COVERAGE-PROG-LANG-KO-01",
+      "level": "L1",
+      "kind": "deterministic",
+      "subject": "PROG-LANG-KO-01",
+      "status": "attention",
+      "summary": "Coverage statuses are explicitly partial/blocked; linguistic review is still absent",
+      "details": []
+    },
+    {
+      "id": "L1-REVIEW-PROG-LANG-KO-01",
+      "level": "L1",
+      "kind": "linguistic-judgment",
+      "subject": "PROG-LANG-KO-01",
+      "status": "not-run",
+      "summary": "Independent linguistic review has not been recorded",
+      "details": [
+        "Requires a named, qualified reviewer and evidence per artifact.",
+        "Automation cannot substitute for this judgement."
+      ]
+    },
+    {
+      "id": "L4-LEARNER-PROG-LANG-KO-01",
+      "level": "L4",
+      "kind": "human-evidence",
+      "subject": "PROG-LANG-KO-01",
+      "status": "not-run",
+      "summary": "No human learner evidence exists",
+      "details": [
+        "Requires a study design, participants, ethics/consent and analysis."
+      ]
+    },
+    {
+      "id": "L0-GRAPH-PROG-LANG-PL-01",
+      "level": "L0",
+      "kind": "deterministic",
+      "subject": "PROG-LANG-PL-01",
+      "status": "attention",
+      "summary": "No graph artifact yet",
+      "details": [
+        "Spec-only program."
+      ]
+    },
+    {
+      "id": "L2-CLAIMS-PROG-LANG-PL-01",
+      "level": "L2",
+      "kind": "deterministic",
+      "subject": "PROG-LANG-PL-01",
+      "status": "pass",
+      "summary": "No unsupported completion/efficacy claim or invalid transition detected",
+      "details": []
+    },
+    {
+      "id": "L1-COVERAGE-PROG-LANG-PL-01",
+      "level": "L1",
+      "kind": "deterministic",
+      "subject": "PROG-LANG-PL-01",
+      "status": "attention",
+      "summary": "Coverage statuses are explicitly partial/blocked; linguistic review is still absent",
+      "details": []
+    },
+    {
+      "id": "L1-REVIEW-PROG-LANG-PL-01",
+      "level": "L1",
+      "kind": "linguistic-judgment",
+      "subject": "PROG-LANG-PL-01",
+      "status": "not-run",
+      "summary": "Independent linguistic review has not been recorded",
+      "details": [
+        "Requires a named, qualified reviewer and evidence per artifact.",
+        "Automation cannot substitute for this judgement."
+      ]
+    },
+    {
+      "id": "L4-LEARNER-PROG-LANG-PL-01",
+      "level": "L4",
+      "kind": "human-evidence",
+      "subject": "PROG-LANG-PL-01",
+      "status": "not-run",
+      "summary": "No human learner evidence exists",
+      "details": [
+        "Requires a study design, participants, ethics/consent and analysis."
+      ]
+    },
+    {
+      "id": "L2-TASKS",
+      "level": "L2",
+      "kind": "deterministic",
+      "subject": "TASKPLAN-001",
+      "status": "pass",
+      "summary": "Every task has evidence, output, dependencies and an explainable score",
+      "details": []
+    },
+    {
+      "id": "L1-CORPUS",
+      "level": "L1",
+      "kind": "deterministic",
+      "subject": "corpora/derived",
+      "status": "pass",
+      "summary": "Derived corpus records licence, commit, limitations and aggregate statistics only",
+      "details": []
+    },
+    {
+      "id": "L2-REVIEW-DECISIONS",
+      "level": "L2",
+      "kind": "deterministic",
+      "subject": "reviews",
+      "status": "not-run",
+      "summary": "No review decision records supplied",
+      "details": []
+    }
+  ],
+  "summary": {
+    "total": 42,
+    "pass": 17,
+    "fail": 0,
+    "attention": 12,
+    "notRun": 13,
+    "byLevel": {
+      "L0": {
+        "pass": 5,
+        "fail": 0,
+        "attention": 4,
+        "not-run": 0
+      },
+      "L1": {
+        "pass": 1,
+        "fail": 0,
+        "attention": 7,
+        "not-run": 6
+      },
+      "L2": {
+        "pass": 7,
+        "fail": 0,
+        "attention": 1,
+        "not-run": 1
+      },
+      "L3": {
+        "pass": 4,
+        "fail": 0,
+        "attention": 0,
+        "not-run": 0
+      },
+      "L4": {
+        "pass": 0,
+        "fail": 0,
+        "attention": 0,
+        "not-run": 6
+      }
+    },
+    "byKind": {
+      "deterministic": 30,
+      "linguistic-judgment": 6,
+      "human-evidence": 6
+    },
+    "deterministicFailures": [],
+    "linguisticReview": "absent",
+    "humanEvidence": "absent"
+  },
+  "stagedAcceptance": {
+    "level": "L0",
+    "blockers": [
+      "No independent linguistic review recorded",
+      "No human learner evidence"
+    ],
+    "note": "L0 may be claimed where checks pass. L1–L4 remain blocked; a deterministic pass is not linguistic or learner evidence."
+  },
+  "limitations": [
+    "Checks distinguish deterministic validation from linguistic judgement and human evidence.",
+    "No independent reviewer or learner participated in this OSS snapshot.",
+    "A green deterministic report is not a course-quality or efficacy claim."
+  ]
+}

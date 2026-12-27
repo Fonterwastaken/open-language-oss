@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-language.local/schema/registry.schema.json",
+  "title": "Open Language scientific problem registry",
+  "description": "Stable scientific problems, competing theories, dependencies, contracts, evidence status and contributor programs. Validated in code by packages/learning-science/src/registry.ts.",
+  "type": "object",
+  "required": ["schemaVersion", "reviewedAt", "problems"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "reviewedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "problems": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/problem" }
+    }
+  },
+  "$defs": {
+    "problem": {
+      "type": "object",
+      "required": [
+        "id", "domain", "title", "responsibility", "problem",
+        "requiresCompetingTheories", "researchQuestions", "theories",
+        "dependencies", "packageMapping", "existingMechanisms", "contractsNow",
+        "evidenceStatus", "measurements", "failureModes", "revisionCriteria",
+        "roadmapMilestone", "contributorProgram"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^SCI-[A-Z]{3}-\\d{3}$" },
+        "domain": { "type": "string", "minLength": 1 },
+        "title": { "type": "string", "minLength": 1 },
+        "responsibility": { "type": "string", "minLength": 1 },
+        "problem": { "type": "string", "minLength": 1 },
+        "requiresCompetingTheories": { "type": "boolean" },
+        "researchQuestions": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/researchQuestion" }
+        },
+        "theories": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/theory" }
+        },
+        "dependencies": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/dependency" }
+        },
+        "packageMapping": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "existingMechanisms": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "contractsNow": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^CONTRACT-\\d{2}$" }
+        },
+        "evidenceStatus": { "$ref": "#/$defs/evidenceStatus" },
+        "measurements": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/measurement" }
+        },
+        "failureModes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "revisionCriteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "roadmapMilestone": {
+          "enum": [
+            "M0-FOUNDATIONS",
+            "M1-DIAGNOSTIC-INTEGRITY",
+            "M2-MEASUREMENT",
+            "M3-RESEARCH-PROGRAMS",
+            "M4-CAUSAL-EVIDENCE"
+          ]
+        },
+        "contributorProgram": { "$ref": "#/$defs/contributorProgram" }
+      }
+    },
+    "researchQuestion": {
+      "type": "object",
+      "required": ["id", "question", "status"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "question": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["open", "partially-answered", "contested", "answered"] }
+      }
+    },
+    "theory": {
+      "type": "object",
+      "required": ["id", "name", "summary", "status", "evidenceLevel", "sources", "settled"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^TH-[A-Z0-9-]+$" },
+        "name": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["contested", "plausible", "supported-weakly", "partially-disconfirmed"] },
+        "evidenceLevel": { "$ref": "#/$defs/evidenceLevel" },
+        "sources": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "settled": { "const": false }
+      }
+    },
+    "dependency": {
+      "type": "object",
+      "required": ["on", "relation"],
+      "properties": {
+        "on": { "type": "string", "pattern": "^SCI-[A-Z]{3}-\\d{3}$" },
+        "relation": { "enum": ["requires", "informs", "evaluated-by"] }
+      }
+    },
+    "evidenceStatus": {
+      "type": "object",
+      "required": ["level", "summary", "limitations", "lastReviewed"],
+      "properties": {
+        "level": { "$ref": "#/$defs/evidenceLevel" },
+        "summary": { "type": "string", "minLength": 1 },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "lastReviewed": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "required": ["id", "construct", "instrument", "evidenceLevel", "limitations"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^M-[A-Z0-9-]+$" },
+        "construct": { "type": "string", "minLength": 1 },
+        "instrument": { "type": "string", "minLength": 1 },
+        "evidenceLevel": { "$ref": "#/$defs/evidenceLevel" },
+        "limitations": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "contributorProgram": {
+      "type": "object",
+      "required": ["roles", "deliverables", "verification", "nonGoals"],
+      "properties": {
+        "roles": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "deliverables": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "verification": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "nonGoals": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
+    "evidenceLevel": {
+      "enum": ["none", "theory", "simulation", "observational", "causal-human"]
+    }
+  }
+}

@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "id": "es-demo",
+  "version": "0.1.0",
+  "targetLanguage": "es-ES",
+  "teachingLocale": "en-US",
+  "direction": "ltr",
+  "title": "Spanish synthetic vertical-slice demo (not a course)",
+  "script": "Latn",
+  "normalization": {
+    "caseFold": true,
+    "ignorePunctuation": true
+  },
+  "provenance": {
+    "author": "Open Language synthetic fixtures",
+    "license": "CC0-1.0 (synthetic fixture)",
+    "reviewStatus": "draft"
+  },
+  "units": [
+    {
+      "id": "ES-LEX-HOLA",
+      "kind": "lexeme",
+      "form": "hola",
+      "gloss": "hello",
+      "transliteration": "hola",
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "draft"
+      }
+    },
+    {
+      "id": "ES-LEX-GRACIAS",
+      "kind": "lexeme",
+      "form": "gracias",
+      "gloss": "thanks",
+      "transliteration": "gracias",
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "draft"
+      }
+    },
+    {
+      "id": "ES-LEX-PORFAVOR",
+      "kind": "construction",
+      "form": "por favor",
+      "gloss": "please",
+      "transliteration": "por favor",
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "draft"
+      }
+    },
+    {
+      "id": "ES-LEX-CAFE",
+      "kind": "lexeme",
+      "form": "café",
+      "gloss": "coffee",
+      "transliteration": "cafe",
+      "provenance": {
+        "author": "Open Language synthetic fixtures",
+        "license": "CC0-1.0 (synthetic fixture)",
+        "reviewStatus": "draft"
+      }
+    }
+  ],
+  "competencies": [
+    {
+      "id": "ES-COMP-GREET-RECALL",
+      "unitId": "ES-LEX-HOLA",
+      "modality": "recall",
+      "prerequisites": [],
+      "label": "Recall a greeting",
+      "weight": 1
+    },
+    {
+      "id": "ES-COMP-THANKS-RECALL",
+      "unitId": "ES-LEX-GRACIAS",
+      "modality": "recall",
+      "prerequisites": [],
+      "label": "Recall thanks",
+      "weight": 1
+    },
+    {
+      "id": "ES-COMP-REQUEST-RECALL",
+      "unitId": "ES-LEX-PORFAVOR",
+      "modality": "recall",
+      "prerequisites": [],
+      "label": "Recall a polite request formula",
+      "weight": 1
+    }
+  ],
+  "exercises": [
+    {
+      "id": "ES-EX-01",
+      "competencyIds": [
+        "ES-COMP-GREET-RECALL"
+      ],
+      "type": "recall",
+      "prompt": "Type the Spanish word for hello.",
+      "answers": [
+        "hola"
+      ],
+      "hint": "Four letters, starts with h.",
+      "explanation": "A common neutral greeting.",
+      "durationSec": 20,
+      "partition": "practice",
+      "contextId": "practice-greet-01"
+    },
+    {
+      "id": "ES-EX-02",
+      "competencyIds": [
+        "ES-COMP-GREET-RECALL"
+      ],
+      "type": "recall",
+      "prompt": "A friend arrives. Greet them with one Spanish word.",
+      "answers": [
+        "hola"
+      ],
+      "hint": "The same greeting works here.",
+      "explanation": "Greetings are context-sensitive, but this neutral form is a useful start.",
+      "durationSec": 20,
+      "partition": "practice",
+      "contextId": "practice-greet-02"
+    },
+    {
+      "id": "ES-EX-03",
+      "competencyIds": [
+        "ES-COMP-THANKS-RECALL"
+      ],
+      "type": "recognize",
+      "prompt": "Which word expresses thanks?",
+      "answers": [
+        "gracias"
+      ],
+      "choices": [
+        "gracias",
+        "hola",
+        "café"
+      ],
+      "hint": "It begins with g.",
+      "explanation": "Gracias is a conventional expression of thanks.",
+      "durationSec": 15,
+      "partition": "practice",
+      "contextId": "practice-thanks-01"
+    },
+    {
+      "id": "ES-EX-04",
+      "competencyIds": [
+        "ES-COMP-THANKS-RECALL"
+      ],
+      "type": "recall",
+      "prompt": "Type the Spanish word for thanks.",
+      "answers": [
+        "gracias"
+      ],
+      "hint": "Seven letters.",
+      "explanation": "A conventional response is de nada.",
+      "durationSec": 20,
+      "partition": "practice",
+      "contextId": "practice-thanks-02"
+    },
+    {
+      "id": "ES-EX-05",
+      "competencyIds": [
+        "ES-COMP-REQUEST-RECALL"
+      ],
+      "type": "construct",
+      "prompt": "Ask for a coffee politely.",
+      "answers": [
+        "un café, por favor"
+      ],
+      "hint": "Use the item + por favor pattern.",
+      "explanation": "The formula frames a request; intonation and setting also matter.",
+      "durationSec": 30,
+      "partition": "practice",
+      "contextId": "practice-request-01"
+    },
+    {
+      "id": "ES-EX-06",
+      "competencyIds": [
+        "ES-COMP-REQUEST-RECALL"
+      ],
+      "type": "recall",
+      "prompt": "Type the politeness phrase used with a request.",
+      "answers": [
+        "por favor"
+      ],
+      "hint": "Two words.",
+      "explanation": "Por favor is a politeness formula, not a guarantee of politeness.",
+      "durationSec": 20,
+      "partition": "practice",
+      "contextId": "practice-request-02"
+    },
+    {
+      "id": "ASSESS-ES-GREET-01",
+      "competencyIds": [
+        "ES-COMP-GREET-RECALL"
+      ],
+      "type": "recall",
+      "prompt": "A colleague greets you. Reply with a greeting and their name, Ana.",
+      "answers": [
+        "hola, Ana"
+      ],
+      "hint": "Use a greeting and the name.",
+      "explanation": "Assessed response; feedback is intentionally withheld in the assessment copy.",
+      "durationSec": 25,
+      "partition": "assessment",
+      "contextId": "assess-greet-01"
+    },
+    {
+      "id": "ASSESS-ES-THANKS-01",
+      "competencyIds": [
+        "ES-COMP-THANKS-RECALL"
+      ],
+      "type": "recall",
+      "prompt": "Someone helps you. Thank them emphatically in Spanish.",
+      "answers": [
+        "muchas gracias"
+      ],
+      "hint": "Add a word meaning much/many.",
+      "explanation": "Assessed response; this is a held-out variation, not a practice string.",
+      "durationSec": 25,
+      "partition": "assessment",
+      "contextId": "assess-thanks-01"
+    },
+    {
+      "id": "ASSESS-ES-REQUEST-01",
+      "competencyIds": [
+        "ES-COMP-REQUEST-RECALL"
+      ],
+      "type": "construct",
+      "prompt": "In a café, order a tea politely.",
+      "answers": [
+        "un té, por favor"
+      ],
+      "hint": "Use the polite request pattern with a new item.",
+      "explanation": "Assessed response; a novel item is used to test transfer beyond the practice string.",
+      "durationSec": 35,
+      "partition": "assessment",
+      "contextId": "assess-request-01"
+    }
+  ],
+  "learningContent": {
+    "stories": [
+      {
+        "id": "STORY-ES-CAFE",
+        "title": "En el café",
+        "translation": "At the café",
+        "provenance": {
+          "author": "Open Language synthetic fixtures",
+          "license": "CC0-1.0 (synthetic fixture)",
+          "reviewStatus": "draft"
+        },
+        "requiredUnits": [
+          "ES-LEX-HOLA",
+          "ES-LEX-GRACIAS",
+          "ES-LEX-PORFAVOR",
+          "ES-LEX-CAFE"
+        ],
+        "lines": [
+          {
+            "text": "Hola.",
+            "transliteration": "Hola.",
+            "translation": "Hello."
+          },
+          {
+            "text": "Un café, por favor.",
+            "transliteration": "Un café, por favor.",
+            "translation": "A coffee, please."
+          },
+          {
+            "text": "Gracias.",
+            "transliteration": "Gracias.",
+            "translation": "Thank you."
+          }
+        ]
+      }
+    ],
+    "milestones": [
+      {
+        "id": "MILE-ES-01",
+        "title": "First polite exchange",
+        "description": "Complete a short greeting, request and thanks exchange.",
+        "competencyIds": [
+          "ES-COMP-GREET-RECALL",
+          "ES-COMP-THANKS-RECALL",
+          "ES-COMP-REQUEST-RECALL"
+        ]
+      }
+    ],
+    "languageFeatures": {
+      "tones": "not-applicable",
+      "direction": "ltr",
+      "writingSystem": "Latn",
+      "notes": [
+        "Synthetic fixture",
+        "Not a course"
+      ]
+    }
+  }
+}

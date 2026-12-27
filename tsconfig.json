@@ -14,7 +14,8 @@
     "declaration": true
   },
   "include": [
-    "packages/**/*.ts"
+    "packages/**/*.ts",
+    "apps/web/**/*.ts"
   ]
 }
 

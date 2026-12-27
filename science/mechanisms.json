@@ -1,0 +1,1539 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-27",
+  "mechanisms": [
+    {
+      "id": "MECH-ACQ-01",
+      "title": "Evidence projection and retrieval scheduling",
+      "ownerPackage": "learning-runtime",
+      "problemIds": [
+        "SCI-ACQ-001",
+        "SCI-PRB-001",
+        "SCI-PRB-002",
+        "SCI-FLU-001"
+      ],
+      "status": "documented",
+      "problem": "How should practice history be projected into memory and knowledge states that schedule retrieval without overclaiming mastery?",
+      "theories": [
+        {
+          "name": "Skill acquisition and spacing",
+          "summary": "Retrieval difficulty and spacing may strengthen durable access.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Contextual variability",
+          "summary": "Retrieval and transfer depend on the variety of practice contexts.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Interference and decay",
+          "summary": "Retrieval strength decays and competing material interferes.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        }
+      ],
+      "existingEvidence": {
+        "level": "theory",
+        "summary": "A transparent half-life memory, Beta belief and reviewed evidence projection are implemented. They are heuristics, not calibrated models.",
+        "sources": [],
+        "limitations": [
+          "No held-out calibration dataset.",
+          "Spacing parameters are hand-set.",
+          "Assistance and evaluator error remain imperfectly modelled."
+        ]
+      },
+      "architecturalImplications": [
+        "Keep memory, belief and production policy separate.",
+        "Persist observations, not derived state.",
+        "Expose due dates as suggestions with uncertainty."
+      ],
+      "testableHypotheses": [
+        {
+          "id": "H-1",
+          "hypothesis": "Delayed retrieval after a spaced gap predicts later independent success better than massed repetition.",
+          "measurement": "Compare scheduled and massed conditions on delayed independent assessment.",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "H-2",
+          "hypothesis": "Context-varied retrieval predicts transfer better than same-context repetition.",
+          "measurement": "Novel-context performance after varied versus fixed training.",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "requiredMeasurements": [
+        {
+          "id": "M-1",
+          "construct": "Retrievability",
+          "instrument": "model prediction and delayed recall",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-2",
+          "construct": "Delayed retention",
+          "instrument": "independent assessment at 7+ days",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-3",
+          "construct": "Transfer",
+          "instrument": "novel context task",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "failureModes": [
+        "Due dates are presented as certainty.",
+        "A high retrievability estimate is treated as mastery.",
+        "Spacing harms learners through repeated failure."
+      ],
+      "revisionCriteria": [
+        "Revise if held-out calibration is worse than a simple baseline.",
+        "Revise scheduling if delayed outcomes do not improve."
+      ],
+      "rejectionCriteria": [
+        "Reject if the model systematically overstates mastery.",
+        "Reject if scheduling increases dropout or distress."
+      ]
+    },
+    {
+      "id": "MECH-INT-01",
+      "title": "Diagnostic hypothesis updating",
+      "ownerPackage": "learning-runtime",
+      "problemIds": [
+        "SCI-INT-001",
+        "SCI-INT-002",
+        "SCI-INT-003"
+      ],
+      "status": "documented",
+      "problem": "How should authored error patterns update competing explanations without turning a wrong answer into a diagnosis?",
+      "theories": [
+        {
+          "name": "Error analysis",
+          "summary": "Errors reveal systematic hypotheses about the target language.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Processing account",
+          "summary": "Many errors reflect retrieval or processing limits, not missing knowledge.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Accidental slip account",
+          "summary": "Isolated errors may be performance noise.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        }
+      ],
+      "existingEvidence": {
+        "level": "theory",
+        "summary": "Support and contradiction counters exist for authored probes. A newer graph and explanation inference add competing explanations, but remain heuristic.",
+        "sources": [],
+        "limitations": [
+          "Counter updates are not calibrated probabilities.",
+          "Authored patterns are incomplete.",
+          "No expert-adjudicated learner sample exists."
+        ]
+      },
+      "architecturalImplications": [
+        "Distinguish observed error patterns from explanation hypotheses.",
+        "Never exclude all but one explanation.",
+        "Require multiple informative observations before a distinguishing status."
+      ],
+      "testableHypotheses": [
+        {
+          "id": "H-1",
+          "hypothesis": "Two informative activities separate retrieval failure from incomplete knowledge better than one production item.",
+          "measurement": "Expert adjudication of explanation after one versus two activities.",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "H-2",
+          "hypothesis": "Graph-based inference reduces false-certainty diagnoses relative to single-error mapping.",
+          "measurement": "Rate of overconfident diagnoses under adversarial cases.",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "requiredMeasurements": [
+        {
+          "id": "M-1",
+          "construct": "Explanation calibration",
+          "instrument": "expert adjudication and posterior calibration",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-2",
+          "construct": "Diagnostic cost",
+          "instrument": "time and errors to reach a distinguishing status",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-3",
+          "construct": "Learner harm",
+          "instrument": "confusion and complaint reports",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-4",
+          "construct": "Delayed independent performance after diagnostic repair",
+          "instrument": "independent or delayed assessment",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "failureModes": [
+        "A single error confirms a misconception.",
+        "The graph excludes the true explanation.",
+        "Diagnostic certainty is shown to learners without uncertainty."
+      ],
+      "revisionCriteria": [
+        "Revise when expert adjudication disagrees with the leading explanation.",
+        "Revise priors when calibration data become available."
+      ],
+      "rejectionCriteria": [
+        "Reject single-observation diagnosis.",
+        "Reject explanations that cannot be distinguished by any available activity."
+      ]
+    },
+    {
+      "id": "MECH-PRB-01",
+      "title": "Belief distributions and evidence sufficiency",
+      "ownerPackage": "learning-science",
+      "problemIds": [
+        "SCI-PRB-001",
+        "SCI-PRB-002"
+      ],
+      "status": "documented",
+      "problem": "How should knowledge be represented as a belief distribution that refuses mastery claims from weak or assisted evidence?",
+      "theories": [
+        {
+          "name": "Bayesian Knowledge Tracing",
+          "summary": "Latent mastery evolves with slip and guess parameters.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Item Response Theory",
+          "summary": "Responses depend on latent ability and item properties.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Memory-strength account",
+          "summary": "Access depends on decay and prior retrieval.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        }
+      ],
+      "existingEvidence": {
+        "level": "theory",
+        "summary": "Beta beliefs, BKT functions and sufficiency statuses exist. Assistance and confidence are down-weighted by heuristic constants.",
+        "sources": [],
+        "limitations": [
+          "No calibration against human mastery labels.",
+          "Conditional independence is unrealistic.",
+          "Weights are not estimated."
+        ]
+      },
+      "architecturalImplications": [
+        "Store a distribution, not a boolean mastery flag.",
+        "Assisted and low-confidence successes are not independent evidence.",
+        "Expose uncertainty and missing evidence to researchers."
+      ],
+      "testableHypotheses": [
+        {
+          "id": "H-1",
+          "hypothesis": "Requiring two independent cross-context successes reduces premature mastery claims without suppressing later performance.",
+          "measurement": "Comparison of status thresholds against delayed independent outcomes.",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "H-2",
+          "hypothesis": "Down-weighting assisted success improves held-out prediction over counting it equally.",
+          "measurement": "Held-out Brier score comparison.",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "requiredMeasurements": [
+        {
+          "id": "M-1",
+          "construct": "Calibration",
+          "instrument": "held-out Brier and log loss",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-2",
+          "construct": "Mastery-claim precision",
+          "instrument": "delayed independent performance among claimed learners",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-3",
+          "construct": "Coverage",
+          "instrument": "proportion of learners with sufficient evidence",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "failureModes": [
+        "Single success unlocks mastery.",
+        "Uncertainty is hidden.",
+        "Sparse learners are never eligible for anything."
+      ],
+      "revisionCriteria": [
+        "Revise weights and thresholds after calibration.",
+        "Prefer a simpler model when predictive performance is similar."
+      ],
+      "rejectionCriteria": [
+        "Reject any status that implies mastery from one observation.",
+        "Reject models that cannot be calibrated with ethical data."
+      ]
+    },
+    {
+      "id": "MECH-PRB-02",
+      "title": "Expected-information-gain diagnostic selection",
+      "ownerPackage": "learning-science",
+      "problemIds": [
+        "SCI-PRB-003",
+        "SCI-INT-003"
+      ],
+      "status": "documented",
+      "problem": "How should diagnostic activities be selected to reduce uncertainty efficiently without exploiting model assumptions?",
+      "theories": [
+        {
+          "name": "Expected information gain",
+          "summary": "Choose the activity with maximal expected entropy reduction.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Adaptive testing",
+          "summary": "Item selection based on ability estimates improves measurement efficiency.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Cost-sensitive decision making",
+          "summary": "Information must be weighed against learner time and burden.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        }
+      ],
+      "existingEvidence": {
+        "level": "theory",
+        "summary": "An EIG selector and a deterministic simulation baseline exist. The simulation uses the same heuristic probabilities as the selector.",
+        "sources": [],
+        "limitations": [
+          "Circular simulation evidence.",
+          "No human diagnostic accuracy.",
+          "No accessibility or affect modelling."
+        ]
+      },
+      "architecturalImplications": [
+        "Score information per second, not per item.",
+        "Expose alternative activities and limitations.",
+        "Stop diagnosis when teaching value dominates."
+      ],
+      "testableHypotheses": [
+        {
+          "id": "H-1",
+          "hypothesis": "EIG selection reaches a distinguishing explanation in fewer activities than random probing under expert adjudication.",
+          "measurement": "Number of activities to expert-confirmed explanation.",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "H-2",
+          "hypothesis": "Adding cost and accessibility penalties does not reduce diagnostic accuracy but reduces burden.",
+          "measurement": "Accuracy and learner-reported burden compared.",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "requiredMeasurements": [
+        {
+          "id": "M-1",
+          "construct": "Expected information gain",
+          "instrument": "entropy reduction per second",
+          "evidenceLevel": "simulation"
+        },
+        {
+          "id": "M-2",
+          "construct": "Human diagnostic accuracy",
+          "instrument": "expert adjudication",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-3",
+          "construct": "Burden",
+          "instrument": "time, errors and affect",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-4",
+          "construct": "Delayed learning outcome of diagnostic selection",
+          "instrument": "independent or delayed assessment",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "failureModes": [
+        "The selector is validated only against its own assumptions.",
+        "High-gain activities are inaccessible.",
+        "Diagnosis never stops."
+      ],
+      "revisionCriteria": [
+        "Revise if human adjudication shows no benefit over random probing.",
+        "Revise cost weights after accessibility review."
+      ],
+      "rejectionCriteria": [
+        "Reject selection that ignores wellbeing or accessibility.",
+        "Reject endless diagnostic loops."
+      ]
+    },
+    {
+      "id": "MECH-XFR-01",
+      "title": "Repertoire-based transfer hypotheses",
+      "ownerPackage": "learning-science",
+      "problemIds": [
+        "SCI-XFR-001",
+        "SCI-XFR-002"
+      ],
+      "status": "documented",
+      "problem": "How can a declared repertoire and sourced language-pair features generate testable transfer hypotheses without demographic inference?",
+      "theories": [
+        {
+          "name": "Multicompetence",
+          "summary": "All languages in a repertoire interact.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Contrastive analysis",
+          "summary": "Differences predict difficulty and similarities predict ease.",
+          "status": "partially-disconfirmed",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Dynamic multilingualism",
+          "summary": "Transfer depends on use, proficiency and context.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        }
+      ],
+      "existingEvidence": {
+        "level": "theory",
+        "summary": "A repertoire contract, feature model and hypothesis generator exist. The feature catalogue is empty.",
+        "sources": [],
+        "limitations": [
+          "No sourced features.",
+          "No learner data.",
+          "Contrastive predictions have a weak historical record."
+        ]
+      },
+      "architecturalImplications": [
+        "Reject demographic fields.",
+        "Every hypothesis names a predicted observation and test format.",
+        "Keep pair-level priors separate from individual learner models."
+      ],
+      "testableHypotheses": [
+        {
+          "id": "H-1",
+          "hypothesis": "Sourced negative-transfer features predict error direction better than language distance alone.",
+          "measurement": "Pre-registered contrast tasks across language pairs.",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "H-2",
+          "hypothesis": "Repertoire-based hypotheses reduce diagnostic search compared with uninformed probing.",
+          "measurement": "Activities needed to identify a transfer-related error.",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "requiredMeasurements": [
+        {
+          "id": "M-1",
+          "construct": "Prediction accuracy",
+          "instrument": "pre-registered task outcomes",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-2",
+          "construct": "False-friend errors",
+          "instrument": "authored lexical contrasts",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-3",
+          "construct": "Individual variation",
+          "instrument": "within-pair dispersion",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-4",
+          "construct": "Delayed independent transfer task",
+          "instrument": "independent or delayed assessment",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "failureModes": [
+        "Group identity is used as a language proxy.",
+        "Pair-level prior becomes a stereotype.",
+        "Features are unsourced."
+      ],
+      "revisionCriteria": [
+        "Revise features whose predicted direction is not observed.",
+        "Remove fields without research or consent justification."
+      ],
+      "rejectionCriteria": [
+        "Reject demographic inference.",
+        "Reject unsourced pair-level claims."
+      ]
+    },
+    {
+      "id": "MECH-FLU-01",
+      "title": "Fluency and latency guardrails",
+      "ownerPackage": "learning-science",
+      "problemIds": [
+        "SCI-FLU-001"
+      ],
+      "status": "documented",
+      "problem": "How should automaticity and fluency be represented without optimising speed at the expense of communicative competence?",
+      "theories": [
+        {
+          "name": "Automaticity",
+          "summary": "Practice reduces attentional demand and latency while preserving accuracy.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Complex dynamic fluency",
+          "summary": "Fluency is context-dependent and multi-componential.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Speed-accuracy trade-off",
+          "summary": "Faster responses can sacrifice accuracy.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        }
+      ],
+      "existingEvidence": {
+        "level": "theory",
+        "summary": "Fluency level metadata, latency evidence and a speed guard exist. No human fluency rating is collected.",
+        "sources": [],
+        "limitations": [
+          "Device and input-method confounds.",
+          "No human fluency ratings.",
+          "Narrow task family."
+        ]
+      },
+      "architecturalImplications": [
+        "Keep accuracy, latency and communicative success separate.",
+        "Never gate content on latency alone.",
+        "Report context and individual variation."
+      ],
+      "testableHypotheses": [
+        {
+          "id": "H-1",
+          "hypothesis": "Context-normalised latency predicts later communicative fluency only when accuracy is retained.",
+          "measurement": "Delayed human-rated communication versus latency.",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "H-2",
+          "hypothesis": "A speed target reduces accuracy or accessibility in at least some learners.",
+          "measurement": "Accuracy and accessibility stratified by target.",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "requiredMeasurements": [
+        {
+          "id": "M-1",
+          "construct": "Accuracy",
+          "instrument": "independent task accuracy",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-2",
+          "construct": "Latency",
+          "instrument": "context-normalised response time",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-3",
+          "construct": "Communicative success",
+          "instrument": "human-rated or listener-confirmed communication",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "failureModes": [
+        "Speed is called fluency.",
+        "Latency punishes disabled learners.",
+        "Median latency hides multimodal distributions."
+      ],
+      "revisionCriteria": [
+        "Remove latency targets if accuracy or accessibility declines.",
+        "Revise normalisation if device effects dominate."
+      ],
+      "rejectionCriteria": [
+        "Reject speed optimisation without communicative success measurement.",
+        "Reject learner ranking by latency."
+      ]
+    },
+    {
+      "id": "MECH-PHN-01",
+      "title": "Pronunciation evidence separation",
+      "ownerPackage": "speech-core",
+      "problemIds": [
+        "SCI-PHN-001",
+        "SCI-PHN-002"
+      ],
+      "status": "documented",
+      "problem": "How should perception, production, transcription, intelligibility, phonetic accuracy and naturalness remain separate?",
+      "theories": [
+        {
+          "name": "Perceptual assimilation",
+          "summary": "Non-native contrasts are perceived through native categories.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "High variability training",
+          "summary": "Training across speakers and tokens supports abstraction.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "ASR proxy",
+          "summary": "ASR error rates can proxy pronunciation quality.",
+          "status": "partially-disconfirmed",
+          "evidenceLevel": "theory"
+        }
+      ],
+      "existingEvidence": {
+        "level": "theory",
+        "summary": "A pronunciation evidence contract and HVPT block validator exist. No human listener or acoustic outcome is included.",
+        "sources": [],
+        "limitations": [
+          "No listener study.",
+          "No audio assets in the public release.",
+          "ASR performance varies by accent and device."
+        ]
+      },
+      "architecturalImplications": [
+        "ASR can support transcription accuracy only.",
+        "Intelligibility requires human listeners.",
+        "Perception and production evidence are stored separately."
+      ],
+      "testableHypotheses": [
+        {
+          "id": "H-1",
+          "hypothesis": "HVPT with at least three speakers improves novel-speaker discrimination more than single-speaker training.",
+          "measurement": "Pre/post discrimination with novel speakers.",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "H-2",
+          "hypothesis": "ASR accuracy explains only a modest share of human intelligibility.",
+          "measurement": "Correlation between ASR error and listener comprehension.",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "requiredMeasurements": [
+        {
+          "id": "M-1",
+          "construct": "Perception accuracy",
+          "instrument": "discrimination and identification",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-2",
+          "construct": "Intelligibility",
+          "instrument": "naive listener comprehension",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-3",
+          "construct": "Naturalness",
+          "instrument": "multi-rater human judgement",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-4",
+          "construct": "Delayed production and perception transfer",
+          "instrument": "independent or delayed assessment",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "failureModes": [
+        "ASR is presented as a pronunciation score.",
+        "One speaker defines a contrast.",
+        "Isolated syllables are assumed to transfer."
+      ],
+      "revisionCriteria": [
+        "Revise permitted claims if ASR predicts intelligibility for a narrow use.",
+        "Revise blocks with insufficient variability."
+      ],
+      "rejectionCriteria": [
+        "Reject ASR-only pronunciation claims.",
+        "Reject single-listener or single-utterance generalisation."
+      ]
+    },
+    {
+      "id": "MECH-INP-01",
+      "title": "Comprehensibility planning for extended input",
+      "ownerPackage": "learner-experience",
+      "problemIds": [
+        "SCI-INP-001",
+        "SCI-INP-002",
+        "SCI-INP-003"
+      ],
+      "status": "documented",
+      "problem": "How can extended input be planned with transparent comprehensibility, interest and balance without pretending to measure comprehension?",
+      "theories": [
+        {
+          "name": "Comprehensible input",
+          "summary": "Input understood at the learner level supports acquisition.",
+          "status": "contested",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Schema theory",
+          "summary": "Background knowledge and genre familiarity affect comprehension.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Usage-based input",
+          "summary": "Frequency and contingency in meaningful input build constructions.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        }
+      ],
+      "existingEvidence": {
+        "level": "theory",
+        "summary": "A coverage heuristic, uncertainty range, story adapter and balance report exist. None is validated against comprehension.",
+        "sources": [],
+        "limitations": [
+          "No comprehension outcome data.",
+          "Tokenisation bias.",
+          "Sparse interest and background knowledge."
+        ]
+      },
+      "architecturalImplications": [
+        "Label predictions as heuristics with ranges.",
+        "Keep learner choice and interest editable.",
+        "Do not reduce learning time to micro-exercises."
+      ],
+      "testableHypotheses": [
+        {
+          "id": "H-1",
+          "hypothesis": "Coverage plus discourse features predicts comprehension better than coverage alone.",
+          "measurement": "Independent comprehension measure.",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "H-2",
+          "hypothesis": "Learner-chosen interest improves voluntary return without reducing comprehension.",
+          "measurement": "Return and comprehension compared with assigned content.",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "requiredMeasurements": [
+        {
+          "id": "M-1",
+          "construct": "Coverage",
+          "instrument": "known-token ratio with uncertainty",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-2",
+          "construct": "Actual comprehension",
+          "instrument": "independent comprehension measure",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-3",
+          "construct": "Voluntary return",
+          "instrument": "defined return window",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "failureModes": [
+        "Predicted score is shown as measured comprehension.",
+        "Interest is inferred without consent.",
+        "A fixed input ratio is declared optimal."
+      ],
+      "revisionCriteria": [
+        "Revise if predictions do not correlate with comprehension.",
+        "Broaden uncertainty when validation fails."
+      ],
+      "rejectionCriteria": [
+        "Reject any claim of measured comprehension from coverage alone.",
+        "Reject manipulative content selection."
+      ]
+    },
+    {
+      "id": "MECH-CMP-01",
+      "title": "Novel-combination composition tests",
+      "ownerPackage": "learning-science",
+      "problemIds": [
+        "SCI-CMP-001",
+        "SCI-CMP-002",
+        "SCI-CMP-003"
+      ],
+      "status": "documented",
+      "problem": "How can compositional capacity and demonstrated composition be represented and tested without leakage?",
+      "theories": [
+        {
+          "name": "Construction grammar",
+          "summary": "Constructions combine through learned form-meaning links.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Rule-based composition",
+          "summary": "Abstract rules generate and parse novel combinations.",
+          "status": "contested",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Item-based learning",
+          "summary": "Early generalisation is item-specific and only gradually productive.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        }
+      ],
+      "existingEvidence": {
+        "level": "theory",
+        "summary": "A compositional contract, combination generator and leakage validator exist. No learner data exist.",
+        "sources": [],
+        "limitations": [
+          "No human test battery.",
+          "Novelty is learner-relative.",
+          "Teaching corpus completeness is uncertain."
+        ]
+      },
+      "architecturalImplications": [
+        "Separate capacity from demonstrated ability.",
+        "Reject hints and taught exemplars in novel tests.",
+        "Record the teaching corpus used for leakage checks."
+      ],
+      "testableHypotheses": [
+        {
+          "id": "H-1",
+          "hypothesis": "Independent held-out combinations predict later communicative composition better than taught-exemplar accuracy.",
+          "measurement": "Delayed novel-combination and communication assessment.",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "H-2",
+          "hypothesis": "Teaching reusable constructions improves competence per hour.",
+          "measurement": "Randomized comparison with delayed independent outcome.",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "requiredMeasurements": [
+        {
+          "id": "M-1",
+          "construct": "Novel-combination accuracy",
+          "instrument": "independent held-out tests",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-2",
+          "construct": "Generalisation breadth",
+          "instrument": "variety of successful combinations",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-3",
+          "construct": "Durable competence per hour",
+          "instrument": "delayed independent communication divided by time",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "failureModes": [
+        "String generation is called composition.",
+        "Leakage turns a test into recall.",
+        "One success is called broad generalisation."
+      ],
+      "revisionCriteria": [
+        "Reject tests that fail leakage checks.",
+        "Revise novelty criteria if learners report familiarity."
+      ],
+      "rejectionCriteria": [
+        "Reject assisted or leaked composition tests.",
+        "Reject capacity claims without demonstrated composition."
+      ]
+    },
+    {
+      "id": "MECH-OPT-01",
+      "title": "Teaching objective, baselines and deployment gate",
+      "ownerPackage": "learning-science",
+      "problemIds": [
+        "SCI-OPT-001",
+        "SCI-OPT-002",
+        "SCI-OPT-003",
+        "SCI-CMP-003"
+      ],
+      "status": "documented",
+      "problem": "How should teaching decisions be compared against reproducible baselines while protecting learners from premature optimisation?",
+      "theories": [
+        {
+          "name": "Expected utility",
+          "summary": "An explicit objective makes trade-offs inspectable.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Contextual bandits",
+          "summary": "Sequential decisions can balance exploration and pedagogical value.",
+          "status": "contested",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Precautionary baselines",
+          "summary": "Transparent simple policies are preferable without strong evidence.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        }
+      ],
+      "existingEvidence": {
+        "level": "theory",
+        "summary": "Seeded baselines, a durable lower-bound score and a deployment gate exist. No human policy comparison exists.",
+        "sources": [],
+        "limitations": [
+          "No causal policy evaluation.",
+          "Utility weights are illustrative.",
+          "Gate thresholds are not validated."
+        ]
+      },
+      "architecturalImplications": [
+        "Always keep random and round-robin baselines.",
+        "Separate immediate performance from delayed outcomes.",
+        "Block complex adaptation without causal evidence and replication."
+      ],
+      "testableHypotheses": [
+        {
+          "id": "H-1",
+          "hypothesis": "A durable lower-bound policy improves delayed outcomes over immediate-performance greedy.",
+          "measurement": "Randomized delayed independent assessment.",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "H-2",
+          "hypothesis": "Most learners do not benefit from adaptive optimisation over a well-designed baseline.",
+          "measurement": "Equivalence or superiority test with adequate power.",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "requiredMeasurements": [
+        {
+          "id": "M-1",
+          "construct": "Durable communicative competence",
+          "instrument": "delayed independent assessment",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-2",
+          "construct": "Learner time",
+          "instrument": "active time with consent",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-3",
+          "construct": "Constraint violations",
+          "instrument": "wellbeing and accessibility audits",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "failureModes": [
+        "Immediate performance is optimised.",
+        "Exploration harms learners.",
+        "A gate is bypassed under product pressure."
+      ],
+      "revisionCriteria": [
+        "Revise weights after learner and ethics review.",
+        "Re-gate when population or intervention changes."
+      ],
+      "rejectionCriteria": [
+        "Reject deployment without causal evidence and replication.",
+        "Reject a policy that cannot be audited."
+      ]
+    },
+    {
+      "id": "MECH-MOT-01",
+      "title": "Motivation, effort and anti-manipulation",
+      "ownerPackage": "learner-experience",
+      "problemIds": [
+        "SCI-MOT-001",
+        "SCI-MOT-002",
+        "SCI-MOT-003"
+      ],
+      "status": "documented",
+      "problem": "How can motivation and habit be supported without manipulative engagement mechanics?",
+      "theories": [
+        {
+          "name": "Self-determination theory",
+          "summary": "Autonomy, competence and relatedness support intrinsic motivation.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Cognitive load",
+          "summary": "Extraneous load impairs learning and persistence.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Habit formation",
+          "summary": "Context-cued routines support sustainable practice.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        }
+      ],
+      "existingEvidence": {
+        "level": "theory",
+        "summary": "Motivation aggregation, effort classification and an anti-manipulation evaluator exist. No validated cohort data are included.",
+        "sources": [],
+        "limitations": [
+          "Self-report is gameable.",
+          "No accessibility audit.",
+          "Retention and learning can diverge."
+        ]
+      },
+      "architecturalImplications": [
+        "Reject loss framing, artificial scarcity and variable rewards.",
+        "Make optional mechanics disableable.",
+        "Separate productive effort from friction."
+      ],
+      "testableHypotheses": [
+        {
+          "id": "H-1",
+          "hypothesis": "Removing manipulative mechanics does not reduce voluntary return over eight weeks.",
+          "measurement": "Consented cohort return comparison.",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "H-2",
+          "hypothesis": "Reducing interface friction increases completed practice without reducing delayed retention.",
+          "measurement": "Friction audit plus delayed assessment.",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "requiredMeasurements": [
+        {
+          "id": "M-1",
+          "construct": "Voluntary return",
+          "instrument": "defined window and consent",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-2",
+          "construct": "Wellbeing",
+          "instrument": "validated short scale",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-3",
+          "construct": "Continued progress",
+          "instrument": "independent competence over time",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "failureModes": [
+        "Streaks are called motivation.",
+        "Disability is framed as desirable difficulty.",
+        "Surveillance erodes trust."
+      ],
+      "revisionCriteria": [
+        "Revise mechanics after participant consultation.",
+        "Report attrition transparently."
+      ],
+      "rejectionCriteria": [
+        "Reject manipulative engagement mechanics.",
+        "Reject retention claims based only on session counts."
+      ]
+    },
+    {
+      "id": "MECH-PRG-01",
+      "title": "Communicative success and context-relative appropriateness",
+      "ownerPackage": "learner-experience",
+      "problemIds": [
+        "SCI-PRG-001",
+        "SCI-PRG-002"
+      ],
+      "status": "documented",
+      "problem": "How should communication success be evaluated through intention and mutual understanding rather than grammar or cultural stereotypes?",
+      "theories": [
+        {
+          "name": "Speech act theory",
+          "summary": "Communicative acts can be described by intention and effect.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Interactional competence",
+          "summary": "Competence is jointly constructed, including repair.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Native-speaker norm",
+          "summary": "Success is approximation to a native standard.",
+          "status": "partially-disconfirmed",
+          "evidenceLevel": "theory"
+        }
+      ],
+      "existingEvidence": {
+        "level": "theory",
+        "summary": "An episode evaluator, context factors and a sweep anti-stereotype rubric validator exist. No human interaction data are included.",
+        "sources": [],
+        "limitations": [
+          "No listener confirmation data.",
+          "Scenario authors may encode norms.",
+          "Simulation is not human interaction."
+        ]
+      },
+      "architecturalImplications": [
+        "Keep intention success and appropriateness separate.",
+        "Require participant interpretation where feasible.",
+        "Reject group labels in rubrics."
+      ],
+      "testableHypotheses": [
+        {
+          "id": "H-1",
+          "hypothesis": "Intention-confirmed success predicts learner and listener satisfaction better than grammar scores.",
+          "measurement": "Correlation with participant-reported success.",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "H-2",
+          "hypothesis": "Context-specific rubrics reduce cross-cultural misrating compared with a single norm.",
+          "measurement": "Inter-rater agreement across contexts.",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "requiredMeasurements": [
+        {
+          "id": "M-1",
+          "construct": "Intention communicated",
+          "instrument": "listener interpretation and confirmation",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-2",
+          "construct": "Mutual understanding",
+          "instrument": "participant confirmation",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-3",
+          "construct": "Repair success",
+          "instrument": "repair sequence analysis",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "failureModes": [
+        "Grammar is scored as pragmatics.",
+        "A native norm penalises legitimate variation.",
+        "Simulation is called communication."
+      ],
+      "revisionCriteria": [
+        "Revise rubrics when participants disagree.",
+        "Remove native-norm scoring."
+      ],
+      "rejectionCriteria": [
+        "Reject group-based norms.",
+        "Reject simulation as evidence of communicative competence."
+      ]
+    },
+    {
+      "id": "MECH-CAU-01",
+      "title": "Experiment registry and evidence integrity",
+      "ownerPackage": "science-data",
+      "problemIds": [
+        "SCI-CAU-001",
+        "SCI-CAU-002",
+        "SCI-CAU-003",
+        "SCI-CAU-004"
+      ],
+      "status": "documented",
+      "problem": "How can experiments, evidence levels, negative results and leakage controls remain traceable and falsifiable?",
+      "theories": [
+        {
+          "name": "Preregistration",
+          "summary": "Pre-specifying hypotheses reduces opportunistic reporting.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Open negative results",
+          "summary": "Publishing null findings reduces publication bias.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Contamination control",
+          "summary": "Benchmark exposure invalidates evaluation.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        }
+      ],
+      "existingEvidence": {
+        "level": "theory",
+        "summary": "A validated registry, evidence enums, leakage fields and a reproducible simulation record exist. No human experiment has been registered.",
+        "sources": [],
+        "limitations": [
+          "Integrity depends on contributor honesty.",
+          "No external audit.",
+          "Semantic leakage detection is manual."
+        ]
+      },
+      "architecturalImplications": [
+        "Link every claim to a problem ID and experiment ID.",
+        "Require delayed independent primary outcomes for causal claims.",
+        "Record deviations and negative results."
+      ],
+      "testableHypotheses": [
+        {
+          "id": "H-1",
+          "hypothesis": "Mandatory preregistration and negative-result fields reduce outcome drift and publication bias.",
+          "measurement": "Audit of registered versus completed analyses.",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "H-2",
+          "hypothesis": "Independent replication changes the effect size distribution relative to single studies.",
+          "measurement": "Comparison across replicated and unreplicated experiments.",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "requiredMeasurements": [
+        {
+          "id": "M-1",
+          "construct": "Registry completeness",
+          "instrument": "validated fields and cross-references",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-2",
+          "construct": "Plan drift",
+          "instrument": "reported deviations",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-3",
+          "construct": "Leakage",
+          "instrument": "item overlap and semantic audit",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-4",
+          "construct": "Delayed independent primary outcome",
+          "instrument": "independent or delayed assessment",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "failureModes": [
+        "Retrospective registration.",
+        "Silent outcome changes.",
+        "Simulation entered as causal evidence."
+      ],
+      "revisionCriteria": [
+        "Revise fields when audits find missing traceability.",
+        "Invalidate contaminated results."
+      ],
+      "rejectionCriteria": [
+        "Reject causal claims without preregistration and randomization.",
+        "Reject records that hide negative results."
+      ]
+    },
+    {
+      "id": "MECH-GOV-01",
+      "title": "Mechanism governance and theory pluralism",
+      "ownerPackage": "docs",
+      "problemIds": [
+        "SCI-GOV-001",
+        "SCI-GOV-002"
+      ],
+      "status": "documented",
+      "problem": "How can mechanisms document contested theories, limitations and revision criteria without ossifying?",
+      "theories": [
+        {
+          "name": "Design science",
+          "summary": "Artifacts embody theories and should be evaluated as such.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Falsificationism",
+          "summary": "Mechanisms should specify observations that would count against them.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Pragmatic pluralism",
+          "summary": "Use the theory that best supports a decision while retaining uncertainty.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        }
+      ],
+      "existingEvidence": {
+        "level": "theory",
+        "summary": "A mechanism manifest, validator and governance document exist. Coverage is partial and reviewed manually.",
+        "sources": [],
+        "limitations": [
+          "Documentation can drift from code.",
+          "Review cadence is not enforced technically.",
+          "Not every mechanism is documented."
+        ]
+      },
+      "architecturalImplications": [
+        "Require competing theories and limitations.",
+        "Reject settled language for contested theories.",
+        "Keep revision and rejection criteria with the mechanism."
+      ],
+      "testableHypotheses": [
+        {
+          "id": "H-1",
+          "hypothesis": "Mechanisms with explicit rejection criteria are revised or retired sooner than undocumented ones.",
+          "measurement": "Audit of mechanism lifecycle events.",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "H-2",
+          "hypothesis": "Documentation drift is lower when manifest validation runs in CI.",
+          "measurement": "Count of code-documentation mismatches.",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "requiredMeasurements": [
+        {
+          "id": "M-1",
+          "construct": "Documentation coverage",
+          "instrument": "manifest completeness",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-2",
+          "construct": "Revision activity",
+          "instrument": "mechanisms revised or rejected",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-3",
+          "construct": "Drift",
+          "instrument": "code and documentation review",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-4",
+          "construct": "Independent mechanism review",
+          "instrument": "independent or delayed assessment",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "failureModes": [
+        "Documentation becomes marketing.",
+        "Settled language returns.",
+        "Deprecated mechanisms remain active."
+      ],
+      "revisionCriteria": [
+        "Update documentation when behaviour changes.",
+        "Re-open decisions when new evidence arrives."
+      ],
+      "rejectionCriteria": [
+        "Reject documentation without limitations.",
+        "Reject mechanisms that cannot be falsified or measured."
+      ]
+    },
+    {
+      "id": "MECH-AGT-01",
+      "title": "Bounded contributor programs and independent verification",
+      "ownerPackage": "docs",
+      "problemIds": [
+        "SCI-AGT-001",
+        "SCI-AGT-002"
+      ],
+      "status": "documented",
+      "problem": "How can agent research contributions remain bounded, traceable and independently verified without treating consensus as truth?",
+      "theories": [
+        {
+          "name": "Bounded agent programs",
+          "summary": "Narrow verifiable tasks are more reliable than open-ended autonomy.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Adversarial review",
+          "summary": "Attempts to falsify a claim are more informative than agreement.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Consensus",
+          "summary": "Agreement among reviewers increases confidence.",
+          "status": "contested",
+          "evidenceLevel": "theory"
+        }
+      ],
+      "existingEvidence": {
+        "level": "theory",
+        "summary": "Contribution requirements, verifier roles and CI checks exist. No agent-produced claim has been accepted.",
+        "sources": [],
+        "limitations": [
+          "Agents may share training biases.",
+          "Independence is hard to prove.",
+          "Human review is fallible."
+        ]
+      },
+      "architecturalImplications": [
+        "Every contribution carries a problem ID, artifacts, tests and limitations.",
+        "Separate authoring from verification.",
+        "Require human review for causal and sensitive claims."
+      ],
+      "testableHypotheses": [
+        {
+          "id": "H-1",
+          "hypothesis": "Adversarial independent verification detects more unsupported claims than consensus review.",
+          "measurement": "Seeded error-detection benchmark.",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "H-2",
+          "hypothesis": "Bounded programs produce more reproducible artifacts than open-ended agent tasks.",
+          "measurement": "Reproduction success rate.",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "requiredMeasurements": [
+        {
+          "id": "M-1",
+          "construct": "Reproduction success",
+          "instrument": "independent artifact execution",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-2",
+          "construct": "Claim error detection",
+          "instrument": "seeded benchmark",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-3",
+          "construct": "Unresolved disagreement",
+          "instrument": "retained disagreements",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "failureModes": [
+        "Agents self-verify.",
+        "Consensus is reported as evidence.",
+        "Agents duplicate production work."
+      ],
+      "revisionCriteria": [
+        "Revise verification requirements after audits.",
+        "Escalate unresolved disagreement."
+      ],
+      "rejectionCriteria": [
+        "Reject contributions without traceable evidence.",
+        "Reject automated consensus as empirical proof."
+      ]
+    },
+    {
+      "id": "MECH-ACQ-02",
+      "title": "Intervention catalogue and assistance accounting",
+      "ownerPackage": "learner-experience",
+      "problemIds": [
+        "SCI-ACQ-002",
+        "SCI-INT-003"
+      ],
+      "status": "documented",
+      "problem": "How should pedagogical interventions and assistance be represented so that their effects and inflation of apparent competence can be tested?",
+      "theories": [
+        {
+          "name": "Instructed SLA",
+          "summary": "Explicit instruction and feedback can accelerate some development.",
+          "status": "contested",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Meaning-first learning",
+          "summary": "Meaningful input and interaction drive acquisition more than rule study.",
+          "status": "contested",
+          "evidenceLevel": "theory"
+        },
+        {
+          "name": "Contingent feedback",
+          "summary": "Feedback is effective when contingent and timed to learner state.",
+          "status": "plausible",
+          "evidenceLevel": "theory"
+        }
+      ],
+      "existingEvidence": {
+        "level": "theory",
+        "summary": "An intervention catalogue, assistance flags and guided stages exist. No intervention comparison has been run.",
+        "sources": [],
+        "limitations": [
+          "No randomized comparison.",
+          "Fidelity and attention are uncontrolled.",
+          "Immediate performance is not durable learning."
+        ]
+      },
+      "architecturalImplications": [
+        "Record assistance and intervention version with every observation.",
+        "Never count assisted success as independent evidence.",
+        "Keep interventions versioned and experiment-linked."
+      ],
+      "testableHypotheses": [
+        {
+          "id": "H-1",
+          "hypothesis": "Faded assistance produces more independent production than persistent assistance.",
+          "measurement": "Independent production after cue fading.",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "H-2",
+          "hypothesis": "Contrastive feedback improves delayed discrimination more than simple correctness feedback.",
+          "measurement": "Delayed independent contrast task.",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "requiredMeasurements": [
+        {
+          "id": "M-1",
+          "construct": "Intervention exposure",
+          "instrument": "versioned delivery logs",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-2",
+          "construct": "Delayed retention",
+          "instrument": "independent delayed assessment",
+          "evidenceLevel": "observational"
+        },
+        {
+          "id": "M-3",
+          "construct": "Learner wellbeing",
+          "instrument": "validated self-report and attrition",
+          "evidenceLevel": "observational"
+        }
+      ],
+      "failureModes": [
+        "Assistance inflates mastery.",
+        "Interventions are combined so effects cannot be attributed.",
+        "Immediate accuracy is treated as learning."
+      ],
+      "revisionCriteria": [
+        "Revise if an intervention does not improve delayed independent outcomes.",
+        "Stop interventions that increase distress."
+      ],
+      "rejectionCriteria": [
+        "Reject unversioned interventions from causal comparison.",
+        "Reject assisted success as independent evidence."
+      ]
+    }
+  ]
+}

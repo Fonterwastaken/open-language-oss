@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "id": "COMP-ES-01",
+  "language": "es-ES",
+  "nodes": [
+    {
+      "id": "ES-COMP-GREET-RECALL",
+      "label": "Recall a Spanish greeting",
+      "description": "Produce an appropriate greeting in a familiar social context without a model.",
+      "modality": "recall",
+      "targetLevel": "foundation",
+      "prerequisites": [],
+      "linguisticNodeIds": [
+        "ES-LEX-HOLA",
+        "ES-CXN-GREET-NAME"
+      ],
+      "evidenceRequirements": [
+        "Independent recall in two contexts",
+        "Delayed recall after at least one day",
+        "No answer leakage in assessment"
+      ],
+      "limitations": [
+        "Recall is not the same as socially appropriate use."
+      ]
+    },
+    {
+      "id": "ES-COMP-THANKS-RECALL",
+      "label": "Recall thanks and a conventional response",
+      "description": "Express thanks and recognise a conventional response.",
+      "modality": "recall",
+      "targetLevel": "foundation",
+      "prerequisites": [],
+      "linguisticNodeIds": [
+        "ES-LEX-GRACIAS",
+        "ES-CXN-THANKS-RESPONSE"
+      ],
+      "evidenceRequirements": [
+        "Independent recall in two contexts",
+        "Delayed recall",
+        "Recognition of response is separate from production"
+      ],
+      "limitations": [
+        "Gratitude norms vary; one conventional response is modelled."
+      ]
+    },
+    {
+      "id": "ES-COMP-REQUEST-RECALL",
+      "label": "Recall a polite request formula",
+      "description": "Recall the item + por favor formula in a familiar written service prompt.",
+      "modality": "recall",
+      "targetLevel": "foundation",
+      "prerequisites": [],
+      "linguisticNodeIds": [
+        "ES-LEX-PORFAVOR",
+        "ES-CXN-POLITE-REQUEST"
+      ],
+      "evidenceRequirements": [
+        "Independent written recall in two contexts",
+        "Delayed recall",
+        "No practice-string leakage in assessment"
+      ],
+      "limitations": [
+        "Written recall does not establish spoken production or politeness."
+      ]
+    },
+    {
+      "id": "ES-COMP-REQUEST-PRODUCE",
+      "label": "Make a polite service request",
+      "description": "Produce a polite request for an item in a service context.",
+      "modality": "production",
+      "targetLevel": "intermediate",
+      "prerequisites": [
+        "ES-COMP-GREET-RECALL",
+        "ES-COMP-REQUEST-RECALL"
+      ],
+      "linguisticNodeIds": [
+        "ES-LEX-PORFAVOR",
+        "ES-CXN-POLITE-REQUEST"
+      ],
+      "evidenceRequirements": [
+        "Independent productive response with a new item",
+        "Transfer to a new service context",
+        "Delayed retention check",
+        "Human judgement of appropriateness is required for strong claims"
+      ],
+      "limitations": [
+        "String match cannot establish politeness or appropriateness."
+      ]
+    },
+    {
+      "id": "ES-COMP-LISTEN-GREETING",
+      "label": "Understand a spoken greeting",
+      "description": "Recognise a spoken greeting in a short, clear utterance.",
+      "modality": "listening",
+      "targetLevel": "foundation",
+      "prerequisites": [],
+      "linguisticNodeIds": [
+        "ES-LEX-HOLA"
+      ],
+      "evidenceRequirements": [
+        "Held-out audio with reviewed transcription",
+        "Independent response",
+        "No ASR score treated as listening ability"
+      ],
+      "limitations": [
+        "Audio is not available in this synthetic fixture; this competency is not deliverable yet."
+      ]
+    },
+    {
+      "id": "ES-COMP-TRANSFER-REQUEST",
+      "label": "Transfer request language to a new setting",
+      "description": "Use request language with a new item and setting without copying a practice prompt.",
+      "modality": "transfer",
+      "targetLevel": "intermediate",
+      "prerequisites": [
+        "ES-COMP-REQUEST-PRODUCE"
+      ],
+      "linguisticNodeIds": [
+        "ES-CXN-POLITE-REQUEST",
+        "ES-LEX-CAFE"
+      ],
+      "evidenceRequirements": [
+        "Novel item and setting",
+        "Delayed post-test",
+        "Independent assessment"
+      ],
+      "limitations": [
+        "Transfer is a hypothesis, not established by one novel item."
+      ]
+    }
+  ],
+  "mappings": [
+    {
+      "id": "CMAP-ES-GREET-UNIT",
+      "competencyId": "ES-COMP-GREET-RECALL",
+      "nodeKind": "unit",
+      "nodeId": "ES-LEX-HOLA",
+      "relation": "develops",
+      "evidenceLevel": "theory",
+      "confidence": "hypothesis",
+      "limitations": [
+        "Mapping is a design hypothesis."
+      ]
+    },
+    {
+      "id": "CMAP-ES-GREET-CXN",
+      "competencyId": "ES-COMP-GREET-RECALL",
+      "nodeKind": "construction",
+      "nodeId": "ES-CXN-GREET-NAME",
+      "relation": "develops",
+      "evidenceLevel": "theory",
+      "confidence": "hypothesis",
+      "limitations": [
+        "Construction use is not equivalent to recall of a single form."
+      ]
+    },
+    {
+      "id": "CMAP-ES-THANKS-UNIT",
+      "competencyId": "ES-COMP-THANKS-RECALL",
+      "nodeKind": "unit",
+      "nodeId": "ES-LEX-GRACIAS",
+      "relation": "develops",
+      "evidenceLevel": "theory",
+      "confidence": "hypothesis",
+      "limitations": [
+        "Design hypothesis."
+      ]
+    },
+    {
+      "id": "CMAP-ES-THANKS-CXN",
+      "competencyId": "ES-COMP-THANKS-RECALL",
+      "nodeKind": "construction",
+      "nodeId": "ES-CXN-THANKS-RESPONSE",
+      "relation": "develops",
+      "evidenceLevel": "theory",
+      "confidence": "hypothesis",
+      "limitations": [
+        "Recognition and production are not interchangeable."
+      ]
+    },
+    {
+      "id": "CMAP-ES-REQUEST-RECALL-UNIT",
+      "competencyId": "ES-COMP-REQUEST-RECALL",
+      "nodeKind": "unit",
+      "nodeId": "ES-LEX-PORFAVOR",
+      "relation": "develops",
+      "evidenceLevel": "theory",
+      "confidence": "hypothesis",
+      "limitations": [
+        "Written recall only."
+      ]
+    },
+    {
+      "id": "CMAP-ES-REQUEST-RECALL-CXN",
+      "competencyId": "ES-COMP-REQUEST-RECALL",
+      "nodeKind": "construction",
+      "nodeId": "ES-CXN-POLITE-REQUEST",
+      "relation": "assesses",
+      "evidenceLevel": "theory",
+      "confidence": "hypothesis",
+      "limitations": [
+        "Assesses written form, not spoken politeness."
+      ]
+    },
+    {
+      "id": "CMAP-ES-REQUEST-UNIT",
+      "competencyId": "ES-COMP-REQUEST-PRODUCE",
+      "nodeKind": "unit",
+      "nodeId": "ES-LEX-PORFAVOR",
+      "relation": "develops",
+      "evidenceLevel": "theory",
+      "confidence": "hypothesis",
+      "limitations": [
+        "A lexical formula alone is not a politeness model."
+      ]
+    },
+    {
+      "id": "CMAP-ES-REQUEST-CXN",
+      "competencyId": "ES-COMP-REQUEST-PRODUCE",
+      "nodeKind": "construction",
+      "nodeId": "ES-CXN-POLITE-REQUEST",
+      "relation": "assesses",
+      "evidenceLevel": "theory",
+      "confidence": "hypothesis",
+      "limitations": [
+        "Assessment of appropriateness needs human judgement."
+      ]
+    },
+    {
+      "id": "CMAP-ES-LISTEN-UNIT",
+      "competencyId": "ES-COMP-LISTEN-GREETING",
+      "nodeKind": "unit",
+      "nodeId": "ES-LEX-HOLA",
+      "relation": "develops",
+      "evidenceLevel": "theory",
+      "confidence": "hypothesis",
+      "limitations": [
+        "No audio asset yet."
+      ]
+    },
+    {
+      "id": "CMAP-ES-TRANSFER-CXN",
+      "competencyId": "ES-COMP-TRANSFER-REQUEST",
+      "nodeKind": "construction",
+      "nodeId": "ES-CXN-POLITE-REQUEST",
+      "relation": "transfers-to",
+      "evidenceLevel": "theory",
+      "confidence": "hypothesis",
+      "limitations": [
+        "Transfer needs a new context and delayed evidence."
+      ]
+    },
+    {
+      "id": "CMAP-ES-CAFE-UNIT",
+      "competencyId": "ES-COMP-REQUEST-RECALL",
+      "nodeKind": "unit",
+      "nodeId": "ES-LEX-CAFE",
+      "relation": "develops",
+      "evidenceLevel": "theory",
+      "confidence": "hypothesis",
+      "limitations": [
+        "Menu vocabulary is context-specific."
+      ]
+    }
+  ],
+  "provenance": {
+    "author": "Open Language synthetic fixtures",
+    "license": "CC0-1.0 (synthetic fixture)",
+    "reviewStatus": "synthetic",
+    "notes": "Hand-authored illustrative data for validation and demos; not a course and not learner evidence.",
+    "limitations": [
+      "Not independently reviewed",
+      "No learner data"
+    ]
+  },
+  "limitations": [
+    "Competency design is synthetic and unreviewed.",
+    "No human learner evidence; no causal claims."
+  ]
+}
