@@ -29,7 +29,7 @@ published curriculum; coverage is not mastery.
 | 19 | Open Language Lab contracts + minimal read-only demo | **PARTIAL** | `lab.ts`, static `apps/lab-explorer/`; no hosted Lab/auth/onboarding |
 | 20 | Roadmap R0–R8, stable IDs, launch vs research separation, metrics | **PASS** | `ROADMAP.md`, `docs/ROADMAP.md`, `docs/PHASE2-ARCHITECTURE.md` |
 | 21 | Tests, CI and provenance gates | **PASS** | deterministic tests; `language:check`; CI includes `science:check`, `language:check`, provenance and sync |
-| 22 | Separate PR, CI evidence and handoff | **PARTIAL** | branch and patchset exist; PR/CI result must be verified on GitHub before this becomes PASS |
+| 22 | Separate PR, CI evidence and handoff | **PASS** | PR #3; CI run `52159835221` passed all steps, including the cross-repo guard after the documented anti-starvation divergence |
 
 No deliverable is marked PASS on the basis of docs alone: a PASS requires
 implemented code plus deterministic checks. Items 3–11, 16, 18, 19 and 22 are
@@ -97,4 +97,6 @@ npm run provenance:release
 ```
 
 Local results are recorded in the PR description, not fabricated here. A local
-pass is not a deployment or an independent verification.
+pass is not a deployment or an independent verification. CI run `52159835221`
+(PR #3) is the current automated evidence; re-check it before relying on this
+file.
