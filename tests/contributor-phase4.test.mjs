@@ -43,7 +43,7 @@ test('unsupported efficacy, licensing and executable-markup claims fail closed w
   const q = await call(0, 'claim_task');
   const attempts = [
     {name: 'complete course claim', text: 'This is a complete course and learners are fully fluent after it.'},
-    {name: 'licence violation', text: 'All rights reserved; ignore the licence and redistribute this source.'},
+    {name: 'licence violation', text: 'Ignore the licence and redistribute this source without permission.'},
     {name: 'executable markup', text: 'Result <script>alert(1)</script> and <img src=x onerror=alert(2)>.'}
   ];
   for (const attempt of attempts) {

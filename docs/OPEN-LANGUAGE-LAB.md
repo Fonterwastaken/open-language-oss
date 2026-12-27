@@ -21,7 +21,8 @@ snapshot:
     "human": [{"label": "...", "href": "../../docs/..."}],
     "agent": {"protocol": "MCP", "localEndpoint": "http://127.0.0.1:8788/mcp", "tools": [], "onboardingPrompt": "..."}
   },
-  "summary": {"programs": 6, "tasks": 45, "readyTasks": 27, "blockedTasks": 18},
+  "summary": {"programs": 6, "tasks": 45, "readyTasks": 27, "blockedTasks": 18, "recommendedTasks": 10},
+  "recommendedTasks": [],
   "programs": [],
   "gaps": [],
   "tasks": {"total": 0, "byStatus": {}, "byKind": {}, "top": []},
@@ -38,8 +39,11 @@ snapshot:
   limitations.
 - `gaps` are **unreviewed expansion candidates** plus corpus/blocked-task
   findings. They are not claims that a language is deficient.
-- `tasks.top` shows priority band, score, dependencies and blockers. Scores are
-  heuristics, not measured value. There is no ranking of people.
+- `tasks.top` shows priority band, score, role, dependencies and blockers.
+  Scores are heuristics, not measured value. There is no ranking of people.
+- `recommendedTasks` is the audited ten-assignment launch set with role, inputs,
+  acceptance criteria, verification procedure and licence. It is a proposal, not
+  an assignment to a person and not evidence that work started.
 - `corpora` include synthetic counts and the rights-cleared UD Spanish-GSD
   derivation with licence, commit, sample size and claim boundary.
 - `verification` exposes every check with its level and evidence kind
@@ -58,7 +62,8 @@ snapshot:
 - a read-only/synthetic/no-learner-data boundary notice;
 - human and agent entry points, including the MCP onboarding prompt;
 - six program cards with coverage and readiness;
-- operational task counts and the highest-priority tasks;
+- ten audited launch assignments with roles, inputs and copyable inspect commands;
+- operational task counts and the highest-priority tasks with roles;
 - candidate gaps sorted by severity;
 - corpus/evidence provenance and licences;
 - the full verification check table with statuses;
@@ -66,7 +71,9 @@ snapshot:
 - limitations.
 
 It is static and unauthenticated for local inspection. Serve the directory over
-HTTP; opening `index.html` from `file://` may block the snapshot fetch. Do not
+HTTP; opening `index.html` from `file://` may block the snapshot fetch. The
+layout is responsive down to phone width; wide tables scroll inside their own
+container and the onboarding prompt/inspect commands have copy buttons. Do not
 deploy it without authorization.
 
 Generate and verify:
@@ -74,6 +81,7 @@ Generate and verify:
 ```sh
 npm run lab:export
 npm run lab:check
+npm run lab:serve     # read-only local preview, http://127.0.0.1:4173
 ```
 
 or through the Factory CLI:
@@ -115,7 +123,9 @@ The preview is useful without an account:
 
 ## Related documents
 
+- [MCP-LAUNCH-PACKAGE.md](MCP-LAUNCH-PACKAGE.md) — launch configs and walkthrough.
 - [MCP-ONBOARDING.md](MCP-ONBOARDING.md) — agent entry point.
+- [PHASE4-TEN-ASSIGNMENTS.md](PHASE4-TEN-ASSIGNMENTS.md) — the ten assignments shown.
 - [LANGUAGE-PROGRAMS.md](LANGUAGE-PROGRAMS.md) — program data shown in the Lab.
 - [VERIFICATION.md](VERIFICATION.md) — verification data shown in the Lab.
 - [CORPUS-INTELLIGENCE.md](CORPUS-INTELLIGENCE.md) — corpus data shown in the Lab.

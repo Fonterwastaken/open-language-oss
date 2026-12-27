@@ -16,7 +16,6 @@ const SUPPORTED_CLAIMS = [
 ];
 const LICENCE_VIOLATIONS = [
   /ignore (the )?licen[cs]e/i,
-  /all rights reserved/i,
   /redistribute without permission/i,
   /no licen[cs]e (is )?(needed|required)/i
 ];

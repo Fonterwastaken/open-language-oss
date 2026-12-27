@@ -155,6 +155,9 @@ Each task carries:
 
 - `status`: `ready`, `blocked` or `complete`;
 - `dependencies` and `blockedBy` (a ready task cannot list a blocker);
+- `role` (`software-engineer`, `linguistic-agent`, `scientific-agent` or
+  `reviewer`), bounded `inputs`, `acceptanceCriteria`, `verificationProcedure`,
+  `license` and `valueStatement`;
 - `evidenceNeeded`, `expectedOutput`, `capabilities`, `provenanceRequirement`;
 - `priority`: score 0–100, band `P0`/`P1`/`P2`, seven 0–5 factors and a
   one-line rationale. The factors are learner value, scientific importance,
@@ -165,6 +168,17 @@ Research tasks are ready when the question is open/in-progress. Assignments that
 depend on an unanswered `RES-*` task are blocked. The Spanish corpus
 reconciliation task is ready because its derivation and commit are public.
 No task is assigned to a person by the plan.
+
+Phase 4 audits all 45 tasks against eight criteria and selects ten launch
+assignments across the four roles. Blocked work is not promoted:
+
+```sh
+npm run tasks:audit:check
+node scripts/factory-cli.mjs show --task TASK-CORPUS-ES-RECONCILE
+```
+
+See [TASK-AUDIT.md](TASK-AUDIT.md) and
+[PHASE4-TEN-ASSIGNMENTS.md](PHASE4-TEN-ASSIGNMENTS.md).
 
 ## Phase 3 contribution demo
 
@@ -182,6 +196,7 @@ person, learner or production write is fabricated or implied.
 
 ## Onboarding
 
-Use [MCP-ONBOARDING.md](MCP-ONBOARDING.md) for the exact tools, client setup,
-examples and stop conditions. Use [VERIFICATION.md](VERIFICATION.md) for what a
-review can and cannot establish.
+Use [MCP-LAUNCH-PACKAGE.md](MCP-LAUNCH-PACKAGE.md) and
+[MCP-ONBOARDING.md](MCP-ONBOARDING.md) for exact tools, client setup, examples,
+troubleshooting and stop conditions. Use [VERIFICATION.md](VERIFICATION.md) for
+what a review can and cannot establish.

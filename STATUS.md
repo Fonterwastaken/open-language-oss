@@ -1,10 +1,34 @@
-# Status — phase 3 autonomous language factory
+# Status — language factory and external-contributor readiness
 
 Updated 2026-12-27. This is a **status report, not a release certificate**.
 Structural validity is not linguistic truth; staged contribution is not
-published curriculum; coverage is not mastery.
+published curriculum; coverage is not mastery. The phase-3 table is retained
+below as history; phase 4 is the current delivery.
 
-## Deliverable status
+## Phase 4 — external contributor readiness
+
+Branch `arena/92a4a908-open-language-oss`, PR #3. Phase-4 implementation commit
+`3393215`; final evidence commit follows this file update. No merge, deployment
+or public registration.
+
+| # | Deliverable | Status | Evidence / boundary |
+| --- | --- | --- | --- |
+| 1 | Fresh-contributor acceptance | **PASS (local)** | `scripts/accept-clean-checkout.mjs`; 11/11 steps from `git archive HEAD`, `npm ci`, 9s; [report](docs/PHASE4-ACCEPTANCE-REPORT.md); simulated local identities, not external people |
+| 2 | 45-task quality audit | **PASS** | `languages/task-audit.json`; 45 audited, 27 ready, 18 blocked, 45 quality-pass, 27 ready-for-external; [docs/TASK-AUDIT.md](docs/TASK-AUDIT.md); no task promoted |
+| 3 | Ten launch assignments | **PASS** | [docs/PHASE4-TEN-ASSIGNMENTS.md](docs/PHASE4-TEN-ASSIGNMENTS.md); 2 software, 4 linguistic, 2 scientific, 2 reviewer; all ready and audited |
+| 4 | Adversarial contribution tests | **PASS (local)** | `tests/contributor-phase4.test.mjs`; 34/34 contributor tests; [report](docs/PHASE4-ADVERSARIAL-REPORT.md); 14 required scenarios mapped |
+| 5 | MCP launch package | **PASS (local/hosted separated)** | [docs/MCP-LAUNCH-PACKAGE.md](docs/MCP-LAUNCH-PACKAGE.md); exact configs, walkthrough, evidence, review, troubleshooting, credentials/rate limits/revocation, deployment handoff |
+| 6 | GitHub Hunters package | **PASS (reconciled)** | [docs/GITHUB-HUNTERS-ONBOARDING.md](docs/GITHUB-HUNTERS-ONBOARDING.md); hosted `0.1.0`/private 251 marked operator-reported, not re-verified; local `0.2.0`/45 separate |
+| 7 | Lab usability | **PASS** | `apps/lab-explorer/`; ten assignments, roles, inputs, mobile tables, copyable prompts and inspect commands, empty activity; no fabricated metrics |
+| 8 | Integration handoff | **PASS (documented)** | [docs/PHASE4-INTEGRATION-HANDOFF.md](docs/PHASE4-INTEGRATION-HANDOFF.md); refs, file boundaries, deployment requirements, gates, blockers |
+| 9 | AGENTS and contributor docs | **PASS** | `AGENTS.md` phase-4 loop; rewritten `CONTRIBUTOR-QUICKSTART.md`; MCP onboarding and README updated |
+| 10 | CI evidence and explicit blockers | **PARTIAL until final run** | Local `npm test` 128/128; new `clean-acceptance` job; final push/PR run IDs to be recorded after push. Blockers: no authorization, no deployed `0.2.0`, no external sessions, no L1/L4 evidence |
+
+Phase-4 guardrails: no new architectural layer, no fabricated external
+contributors, no blocked task promoted, all contributor text untrusted, no
+deployment/merge/registration.
+
+## Phase 3 deliverable status
 
 | # | Deliverable | Status | Evidence / boundary |
 | --- | --- | --- | --- |
@@ -88,8 +112,10 @@ node scripts/factory-cli.mjs readiness
 Current local report: `languages/verification-report.json` has 17 pass, 0 fail,
 12 attention, 13 not-run; staged acceptance is **L0**, blocked by absent L1
 review and L4 evidence. `languages/tasks.json` has 45 tasks: 27 ready, 18
-blocked. `languages/expansions/report.json` passes with `linguisticReview:
-"absent"`.
+blocked, with roles 5 software / 10 linguistic / 14 scientific / 16 reviewer.
+`languages/task-audit.json` recommends 10 across all roles. `languages/expansions/report.json` passes with `linguisticReview:
+"absent"`. The phase-4 suite is **128 tests**; contributor-only tests are
+**34**.
 
 Local results are recorded in the PR description, not fabricated here. A local
 pass is not a deployment or an independent verification. Re-check CI before
