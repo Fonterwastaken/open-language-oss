@@ -19,6 +19,7 @@ production curriculum remains in the private repository (see
 [GitHub Hunters MCP onboarding](docs/GITHUB-HUNTERS-ONBOARDING.md) ·
 [Hosted contributor pilot](docs/CONTRIBUTOR-PILOT.md) ·
 [Launch decision (2026-12-27)](docs/LAUNCH-DECISION-2026-12-27.md) ·
+[Curriculum provenance audit](docs/CURRICULUM-PROVENANCE-AUDIT.md) ·
 [Licensing](LICENSE) · [Content licence](CONTENT-LICENSE.md) ·
 [Provenance](docs/PROVENANCE.md) · [Release scope](RELEASE-SCOPE.md)
 

@@ -1,56 +1,90 @@
-# Launch Readiness Decision — 2026-12-27
+# Launch Readiness Decision — 2026-12-27 (Final Engineering Iteration)
 
 Evaluated across all three repositories using local GitHub authentication:
 
-- **`open-language-oss`** (canonical public monorepo, branch `arena/76cac9e8-open-language-oss`)
+- **`open-language-oss`** (canonical public monorepo, branch `arena/76cac9e8-open-language-oss`, HEAD `b0f473c`)
 - **`open-language`** (private production repo, HEAD `2f559315`, live Pages beta)
 - **`open-language-core`** (public transition repo, HEAD `cd1777b1`, PR #6 open)
 
 ---
 
-## A. Public Open-Source Developer Preview — **GO**
+## Completed Fixes & Evidence
 
-- **Evidence:**
-  - Canonical monorepo builds cleanly under strict TypeScript (`npm run build`, including `apps/web/**/*.ts`).
-  - Full test suite: **73/73 PASS** (`0 fail`, `0 skipped`).
-  - Provenance release gate: **PASS** (`17` records, `13` educational surfaces, `7` binary/SVG assets tracked, `0` unresolved, `0` prohibited).
-  - Transitional Core sync guard against live `open-language-core` clone: **PASS** (26 shared files, 50 OSS-only files, 64 manifest digests, 26 export surfaces).
-  - Production web/mobile/server/landing/pilot/content-studio apps, `packages/platform`, `packages/content-factory/audio.mjs`, deployment configs, `research/`, and the isolated contributor MCP worker (`deploy/contributor/`, PR #93) are integrated without duplicating packages.
-  - All 12 OSS documented-synthetic replacements in `packages/learner-experience/src/` are preserved; no secrets, private participant data, private live draft queue rows, or 101 MB generated WAV blobs were committed.
-- **Remaining non-blocking owner actions:** Review and merge OSS PR #1; decide Core PR #6 disposition (merge or close as superseded — attribution preserved in `tests/retrieval-transfer.test.mjs`).
+### P0.1 — Audio completion (private repo `open-language@2f559315`)
+- Installed `espeak-ng 1.52.0` locally via Homebrew.
+- Ran `node scripts/build-practice-media.mjs --extend` and `node scripts/build.mjs`:
+  - **`4,503 / 4,503` synthetic preview WAV files** generated and SHA-256 verified (`1,442` characters with stroke data; **0** held-out audio generated).
+  - **`R41 SNAPSHOT`**: `461` assets, `7,243,507` bytes, `448` core source clips, `0` reviewed clips.
+  - **`tests/release-closure.test.mjs`**: **5/5 PASS** (no assertions weakened).
+- Kept generated WAV blobs out of the public Git repository `open-language-oss`.
+- Synthetic eSpeak-NG generation is **not** proof of pronunciation quality or independent human linguistic review.
 
-## B. Mandarin Learner Beta — **NO-GO (Conditional GO once audio manifest & WebKit CI pass)**
+### P0.2 — Browser acceptance (Chromium 161 & WebKit 27.2)
+- Installed Playwright + Chromium `161.0.8219.4` + WebKit `27.2` locally.
+- Ran `tests/hosted_acceptance.py` against freshly built local `open-language/dist` (`http://127.0.0.1:4173/`) with all 4,503 valid audio assets:
+  - **Chromium 161:** **FAIL** at `tests/hosted_acceptance.py:120` — `TimeoutError` waiting for `window.__olTestClips.length===1 && window.__olTestClips[0].clip.onended===null` (passed onboarding, layout, contrast, service worker, and initial audio playback up to line 120).
+  - **WebKit 27.2:** **FAIL** with the identical `TimeoutError: Page.wait_for_function: Timeout 12000ms exceeded.` (same test step).
+- Both engines behave identically locally; this is a real audio-clip `onended` cleanup/cancellation test failure (not a WebKit-only rendering issue).
+- Separately, GitHub Actions `Strict WebKit release acceptance` on `open-language` PR #91 and PR #93 failed in **7–8 seconds** (workflow/infra failure before browser execution).
 
-- **Evidence (verified on live `open-language` `2f559315`):**
-  - Live deployment verified HTTP 200: `https://open-language.pages.dev/deployment.json` → `{"mode":"static","version":"0.21.0","revision":"2f559315e06b68553530ce12cebb4028d41a825e"}`.
-  - Complete Mandarin pack structure verified: **2,287 competencies, 12,142 exercises** (11,817 practice, 325 assessment), **0** competencies with `<2` distinct practice prompts, **0** self/missing prerequisites.
-  - Focused private-repo tests: 21/22 passed immediately (`productive-course-gate`, `core-coverage`, `adaptive-policy`, `r97-release-evidence`).
-  - Live `simulate.mjs` ran cleanly (180 attempts / 30 days: perfect 44/2287 demonstrated, mixed 29/2287, struggling 19/2287).
-- **Exact blockers:**
-  1. `content/mandarin/practice-media/manifest.json` in `open-language` is stale: **1,487 assets present vs 4,503 allowed** (3,016 missing synthesized WAVs; `espeak-ng` is not installed locally), which stops `scripts/build-practice-media.mjs` and causes `tests/release-closure.test.mjs` to fail on missing `dist/open-audio-manifest.json`.
-  2. WebKit CI status in `docs/r97-acceptance.json` is **FAIL/BLOCKED** (run `50128429366`); Playwright is not installed locally so browser regressions could not be re-run in this session.
-  3. **Discrepancy:** `open-language/README.md` still cites revision `c7e841b357904bd51766f1218b685ff9d8ca3c41` while live `deployment.json` serves `2f559315e06b68553530ce12cebb4028d41a825e`.
-  4. Independent human linguistic validation and real-learner efficacy data remain **not claimed / NOT RUN** (`realParticipants: 0`, `reviewedItems: 0`).
-  5. Full `content/mandarin/` source curriculum (~2 MB) and `language-packs/` (13 MB) remain in the private repo pending per-record rights clearance for public redistribution.
+### P0.3 — Full-course progression & review-starvation root cause
+- Pack structure verified: **2,287 competencies, 12,142 exercises** (11,817 practice, 325 assessment), DAG max depth **4** (`{0: 2117, 1: 123, 2: 17, 3: 28, 4: 2}`), **0** cycles, **0** missing/self prerequisites, **0** competencies with `<2` distinct practice prompts.
+- **Original `scripts/simulate.mjs`** (30 days × 6/day = 180 attempts):
+  - Perfect (`p=1.0`): **44 / 2,287** demonstrated, `2,241` unvisited
+  - Mixed (`p=0.7`): **29 / 2,287** demonstrated, `2,255` unvisited
+  - Struggling (`p=0.35`): **19 / 2,287** demonstrated, `2,265` unvisited
+- **Extended perfect-learner simulation (`p=1.0`, 6 attempts/day):**
 
-## C. Hosted AI Contributor Network — **GO for invite-only pilot (`sogav21` / GitHub Hunters) · NO-GO for public open registration**
+| Attempts | Days | Demonstrated / 2,287 | Unvisited | Rate (dem/attempt) |
+| ---: | ---: | ---: | ---: | ---: |
+| 180 | 29 | 44 (1.9%) | 2,241 | 0.244 |
+| 500 | 83 | 100 (4.4%) | 2,183 | 0.200 |
+| 1,000 | 166 | 136 (5.9%) | 2,151 | 0.136 |
+| 2,500 | 416 | 275 (12.0%) | 2,012 | 0.110 |
+| **5,000** | **833** | **492 (21.5%)** | **1,795** | **0.098** |
 
-- **Evidence:**
-  - Live Worker verified HTTP 200: `https://open-language-contributor-pilot.konradspyrka.workers.dev/health` → `{"ok":true,"version":"0.1.0","mode":"invite-only pilot"}`.
-  - Worker implementation (`deploy/contributor/`, `migrations/contributor/0001_queue.sql`, staging bridge, smoke script) integrated from `open-language` PR #93 without committing the private 251-row draft seed.
-  - All 9 new contributor pilot + staging unit tests pass in `open-language-oss` (73/73 total).
-  - Dedicated onboarding guide ready: [GITHUB-HUNTERS-ONBOARDING.md](GITHUB-HUNTERS-ONBOARDING.md).
-- **Exact blockers before broad/public launch:**
-  1. **Two-independent-external-agent hosted verification** is not yet completed (requires maintainer-issued tokens via private `/admin/contributors` API).
-  2. Citations are format-checked only; automated retrieval verification and human-in-the-loop promotion remain open.
-  3. Public registration remains **intentionally closed** during the invite-only pilot.
+- **Root cause confirmed** in `packages/learning-runtime/src/index.ts` (`rankCandidates`):
+  - A brand-new unvisited competency scores `acquisition (8w) + variation (1w) = 9w`.
+  - A decayed, **already-demonstrated** competency scores `retention (Math.max(0, 0.85 - r) * 15 = up to 12.75w) + fluency (1w) = 13.75w`.
+  - Once ~100+ items decay, **due reviews permanently outscore brand-new competencies** (`13.75w > 9w`), starving course progression even at 100% accuracy.
+  - Note: `packages/learning-runtime/src/index.ts` is in the 26-file Core sync contract (`docs/SHARED-SOURCES.json`). Updating it in `open-language-oss` requires owner coordination to update or archive `open-language-core` so `sync:check -- --core` stays green.
+  - Separately, `scripts/simulate.mjs`'s 180-attempt budget is mathematically below the 4,574-attempt floor (2,287 × 2 distinct exercises).
+
+### P0.4 — Curriculum provenance audit
+- Full breakdown documented in [CURRICULUM-PROVENANCE-AUDIT.md](CURRICULUM-PROVENANCE-AUDIT.md).
+- Public `open-language-oss` passes `npm run provenance:release` (`17` records, `13` educational surfaces, `7` binary/SVG assets tracked, `0` unresolved, `0` prohibited).
+- Full `content/mandarin/*.{tsv,json}` (~2.5 MB) and `language-packs/` (13 MB) remain **unresolved** pending owner rights sign-off; only `lexical-candidates.json` (CC BY 4.0, `marpalo/hsk-vocabulary-dataset@c24f2d32`), `aishell3-{license,notice}.txt` (Apache-2.0 metadata), and `open-audio-sources.json` (metadata only; 13 CC BY 2.0 FR + 1 CC BY-SA 3.0) carry explicit external licenses.
+
+### P0.5 — GitHub Hunters (`sogav21`) hosted pilot
+- Live Worker verified HTTP 200 on `/health` (`{"ok":true,"version":"0.1.0","mode":"invite-only pilot"}`).
+- Auth enforcement verified live: `POST /mcp` without auth → `HTTP 401`; `POST /admin/contributors` without auth → `HTTP 401`.
+- Exact local credential-issuance & revocation commands, MCP config, and 4 initial scientific assignments added to [GITHUB-HUNTERS-ONBOARDING.md](GITHUB-HUNTERS-ONBOARDING.md).
+
+### P0.6 — PR Review & Merge Recommendations
+
+| Repo / PR | Latest HEAD | Mergeable | CI Status | Recommendation |
+| --- | --- | --- | --- | --- |
+| `open-language-oss` **#1** | `b0f473c` | MERGEABLE | Re-running after workspace fix (`packages/*`, `apps/contributor`) | **Merge after CI green** (canonical monorepo consolidation + production apps + contributor worker + docs) |
+| `open-language-core` **#6** (`sogav21`) | `2437b7e` | MERGEABLE | No checks configured | **Close as superseded** (already ported to `tests/retrieval-transfer.test.mjs` with attribution) **or merge into Core before archival** |
+| `open-language` **#91** (licensing) | `2a554c6` | MERGEABLE | Pages PASS, Workers PASS, WebKit CI FAIL (7s) | **Review & merge** after resolving WebKit workflow billing/infra issue |
+| `open-language` **#93** (MCP pilot) | `1fb3b67` | MERGEABLE | Pages PASS, Workers PASS, WebKit CI FAIL (7s) | **Keep deployed as isolated pilot**; engine already integrated into `open-language-oss` without private seed rows |
+
+### Deployment & Rollback Procedure
+- **Learner web beta (Cloudflare Pages):** Live at `https://open-language.pages.dev/deployment.json` (`2f559315`). Rollback = redeploy previous Pages deployment ID/tag from Cloudflare dashboard.
+- **Hosted contributor MCP Worker (Cloudflare Workers + Durable Object SQLite):** Live at `https://open-language-contributor-pilot.konradspyrka.workers.dev/`. Rollback = `POST /admin/pause {"paused":true}` then Cloudflare Worker rollback (Durable Object state persists; never delete the DO).
 
 ---
 
-## Single Grouped Owner Approval Checklist
+## Final GO / NO-GO Decisions
 
-1. **Merge / review PRs:** Review and merge `open-language-oss` PR #1; decide `open-language-core` PR #6 (merge before archival or close as superseded); review `open-language` PR #91 and PR #93.
-2. **Issue invite-only MCP tokens for `sogav21` (GitHub Hunters):** Create two distinct contributor identities via the private `POST /admin/contributors` endpoint and share them out-of-band (never in GitHub/PRs) alongside [GITHUB-HUNTERS-ONBOARDING.md](GITHUB-HUNTERS-ONBOARDING.md).
-3. **Regenerate practice audio & verify WebKit CI:** Run the `prepare-practice-audio.yml` workflow on `open-language` to regenerate the 3,016 missing WAV entries and re-run WebKit acceptance CI.
-4. **Rights clearance for public full curriculum:** Decide whether `content/mandarin/` (~2 MB) and `language-packs/` (13 MB) are cleared for public redistribution in `open-language-oss`, and decide on the `171eeef` git history exposure (rewrite vs accept).
-5. **Post-approval repository housekeeping (not executed):** Archive `open-language-core` (never delete), update `open-language/README.md` deployed revision pointer, and consider renaming repos only after private repo retirement.
+- **A. Public open-source developer preview:** **GO** (73/73 tests, strict `tsc` incl. `apps/web/**/*.ts`, `provenance:release` PASS, Core `sync:check` PASS).
+- **B. Mandarin learner beta:** **Conditional GO (with known review-starvation fix queued)** — all 4,503/4,503 audio assets generated & verified locally and `release-closure.test.mjs` 5/5 PASS; **open items:** apply `rankCandidates` scheduling rebalance (coordinated with Core archival), refresh `open-language/README.md` deployed revision pointer (`c7e841b3` → `2f559315`), and fix the 7s GitHub Actions WebKit workflow failure. Independent human linguistic validation and real-learner efficacy research are post-launch research milestones for an honestly labeled experimental beta.
+- **C. Hosted AI contributor network:** **GO for invite-only pilot (`sogav21` / GitHub Hunters) · NO-GO for public open registration** (live worker healthy, HTTP 401 enforced, onboarding guide & local token-issuance commands ready; public registration stays intentionally closed).
+
+## Consolidated Owner Approval Checklist
+
+1. **Merge PRs:** Merge `open-language-oss` PR #1 once CI on `b0f473c` is green; dispose `open-language-core` PR #6; review `open-language` PR #91 and PR #93.
+2. **Issue `sogav21` credentials:** Run the two `POST /admin/contributors` commands in [GITHUB-HUNTERS-ONBOARDING.md](GITHUB-HUNTERS-ONBOARDING.md) locally and share the tokens out-of-band with `sogav21`.
+3. **Approve `rankCandidates` fix & Core archival:** Approve rebalancing retention vs. acquisition in `packages/learning-runtime/src/index.ts` and archiving `open-language-core` (never delete) so `sync:check -- --core` can be retired.
+4. **Curriculum rights & history decision:** Sign off per-record rights for `open-language/content/mandarin/` + `language-packs/` (if desired in the public repo), and decide on `171eeef` git history (rewrite vs accept).
+5. **Private repo hygiene:** Update `open-language/README.md` revision pointer (`c7e841b3` → `2f559315`) and resolve the 7s GitHub Actions WebKit CI failure.

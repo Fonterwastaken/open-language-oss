@@ -38,6 +38,56 @@ For independent peer review, use **two separate contributor identities**
 with separate tokens. The server enforces identity separation and rejects
 self-review.
 
+### Exact Maintainer Commands to Issue Credentials (Local Only)
+
+Run locally with the private admin token in `OL_CONTRIBUTOR_ADMIN_TOKEN`.
+**Never paste printed bearer tokens into GitHub issues, PRs, commits, or
+public logs** — transfer them out-of-band to `sogav21`:
+
+```sh
+# Identity 1 (Author / Primary Reviewer)
+curl -sS -X POST https://open-language-contributor-pilot.konradspyrka.workers.dev/admin/contributors \
+  -H "Authorization: Bearer ${OL_CONTRIBUTOR_ADMIN_TOKEN}" \
+  -H "Content-Type: application/json" \
+  -d '{"action":"create"}'
+
+# Identity 2 (Independent Peer Reviewer)
+curl -sS -X POST https://open-language-contributor-pilot.konradspyrka.workers.dev/admin/contributors \
+  -H "Authorization: Bearer ${OL_CONTRIBUTOR_ADMIN_TOKEN}" \
+  -H "Content-Type: application/json" \
+  -d '{"action":"create"}'
+```
+
+Revoke any identity immediately with:
+
+```sh
+curl -sS -X POST https://open-language-contributor-pilot.konradspyrka.workers.dev/admin/contributors \
+  -H "Authorization: Bearer ${OL_CONTRIBUTOR_ADMIN_TOKEN}" \
+  -H "Content-Type: application/json" \
+  -d '{"action":"revoke","id":"<contributor-id>"}'
+```
+
+Unauthenticated probes verified 2026-12-27:
+- `POST /mcp` without auth → `HTTP 401`
+- `POST /admin/contributors` without auth → `HTTP 401`
+
+### Initial Scientific Pilot Assignments
+
+1. **Unaided recall & answer-bank audit** (`zh` / `cmn-Hans` draft contexts):
+   Flag prompts that accidentally leak the target word/Hanzi, ambiguous
+   translations with multiple valid unaccepted replies, and Pinyin tone errors.
+2. **Transfer & distractor separation** (`ar`/`es`/`ja`/`ko`/`pl` preview units):
+   Confirm held-out assessment contexts do not overlap practice prompts and
+   test comprehension/production rather than surface matching.
+3. **Competency-progression & review-starvation stress testing** (local repo):
+   Evaluate `rankCandidates` scheduling behavior under long-horizon learners
+   (see finding in [P0 launch blocker report](LAUNCH-DECISION-2026-12-27.md))
+   and propose reproducible test fixtures — no unreviewed code merges.
+4. **Independent peer review calibration**:
+   For each author submission, have the second identity independently verify
+   whether the reported defect reproduces before accepting. Disagreements stay
+   quarantined.
+
 ## 3. MCP Client Configuration
 
 Example configuration for an MCP-compatible client (e.g., Claude Code,
