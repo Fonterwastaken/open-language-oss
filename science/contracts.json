@@ -1,0 +1,370 @@
+{
+  "schemaVersion": 1,
+  "reviewedAt": "2026-12-27",
+  "contracts": [
+    {
+      "id": "CONTRACT-01",
+      "title": "Stable scientific identifiers and versioning",
+      "status": "established",
+      "ownerPackage": "learning-science",
+      "module": "packages/learning-science/src/registry.ts",
+      "rationale": "Problem, theory, experiment, mechanism and contract IDs must never be reused for a different claim.",
+      "guarantees": [
+        "IDs are stable and unique",
+        "Dependencies are cycle-checked",
+        "Registries are versioned"
+      ],
+      "consumers": [
+        "science/registry.json",
+        "docs/ARCHITECTURE.md",
+        "packages/learning-science/src/experiments.ts"
+      ],
+      "evidenceRelevance": "theory",
+      "failureIfDeferred": "Without stable IDs, evidence, results and negative findings cannot be traced across revisions."
+    },
+    {
+      "id": "CONTRACT-02",
+      "title": "Evidence level and claim strength",
+      "status": "established",
+      "ownerPackage": "learning-science",
+      "module": "packages/learning-science/src/claims.ts",
+      "rationale": "Every scientific claim declares simulation, observational or causal-human evidence and cannot exceed the strength that evidence supports.",
+      "guarantees": [
+        "Claims carry evidence level, replications, preregistration and limitations",
+        "Causal language requires causal-human evidence"
+      ],
+      "consumers": [
+        "science/registry.json",
+        "science/experiments.json",
+        "docs/SCIENCE-GOVERNANCE.md"
+      ],
+      "evidenceRelevance": "causal-human",
+      "failureIfDeferred": "Simulation and product telemetry would be reported as causal learning evidence."
+    },
+    {
+      "id": "CONTRACT-03",
+      "title": "Observation envelope and partial observability",
+      "status": "established",
+      "ownerPackage": "learning-science",
+      "module": "packages/learning-science/src/belief.ts",
+      "rationale": "An observation records correctness, assistance, confidence, context, timing and latency without implying mastery.",
+      "guarantees": [
+        "Observations are typed and weighted",
+        "Replay is deterministic",
+        "Assistance is never independent evidence"
+      ],
+      "consumers": [
+        "packages/learning-runtime/src/index.ts",
+        "packages/learning-science/src/vertical-slice.ts"
+      ],
+      "evidenceRelevance": "observational",
+      "failureIfDeferred": "Assistance, guessing and evaluation error become invisible and inflate mastery."
+    },
+    {
+      "id": "CONTRACT-04",
+      "title": "Measurement construct separation",
+      "status": "established",
+      "ownerPackage": "learning-science",
+      "module": "packages/learning-science/src/phonology.ts",
+      "rationale": "Perception, production, transcription, intelligibility, phonetic accuracy, naturalness and fluency remain separate constructs.",
+      "guarantees": [
+        "Constructs cannot be merged into one score",
+        "Instrument and listener evidence are explicit"
+      ],
+      "consumers": [
+        "packages/speech-core/src/lab.ts",
+        "packages/learning-science/src/fluency.ts"
+      ],
+      "evidenceRelevance": "observational",
+      "failureIfDeferred": "ASR or recognition accuracy would be mistaken for pronunciation or communicative ability."
+    },
+    {
+      "id": "CONTRACT-05",
+      "title": "Acquisition dimensions without a universal sequence",
+      "status": "established",
+      "ownerPackage": "learning-science",
+      "module": "packages/learning-science/src/acquisition.ts",
+      "rationale": "Acquisition states are evidenced dimensions, not a mandatory ladder; transitions are contested proposals.",
+      "guarantees": [
+        "Profiles expose missing evidence",
+        "No order of development is required"
+      ],
+      "consumers": [
+        "packages/learning-runtime/src/index.ts",
+        "docs/ROADMAP.md"
+      ],
+      "evidenceRelevance": "theory",
+      "failureIfDeferred": "The product hard-codes one contested theory of learning and blocks alternatives."
+    },
+    {
+      "id": "CONTRACT-06",
+      "title": "Misconception graph and competing explanations",
+      "status": "established",
+      "ownerPackage": "learning-science",
+      "module": "packages/learning-science/src/misconceptions.ts",
+      "rationale": "Authored error patterns are observations; systematic error, incorrect generalization, incomplete knowledge, retrieval failure and slips remain competing explanations.",
+      "guarantees": [
+        "Graph nodes separate patterns from hypotheses",
+        "Unrelated explanations are never excluded"
+      ],
+      "consumers": [
+        "examples/mandarin-diagnostics-demo.json",
+        "packages/learner-experience/src/curriculum.ts"
+      ],
+      "evidenceRelevance": "theory",
+      "failureIfDeferred": "The system presents a single diagnosis as fact and collects biased evidence for it."
+    },
+    {
+      "id": "CONTRACT-07",
+      "title": "Repertoire and transfer hypotheses without demographic inference",
+      "status": "established",
+      "ownerPackage": "learning-science",
+      "module": "packages/learning-science/src/transfer.ts",
+      "rationale": "Transfer hypotheses come from declared languages and sourced language-pair features, never nationality or ethnicity.",
+      "guarantees": [
+        "Demographic fields are rejected",
+        "Every hypothesis names a testable predicted observation"
+      ],
+      "consumers": [
+        "science/fixtures/repertoire.json",
+        "docs/SCIENCE-GOVERNANCE.md"
+      ],
+      "evidenceRelevance": "theory",
+      "failureIfDeferred": "Learners would be stereotyped and transfer research confounded with group identity."
+    },
+    {
+      "id": "CONTRACT-08",
+      "title": "Belief state, assistance and evidence sufficiency",
+      "status": "established",
+      "ownerPackage": "learning-science",
+      "module": "packages/learning-science/src/belief.ts",
+      "rationale": "Knowledge is a distribution with explicit evidence sufficiency; assisted success is not independent evidence and one success never establishes mastery.",
+      "guarantees": [
+        "Statuses require independent successes, contexts and delayed evidence",
+        "Uncertainty is exposed"
+      ],
+      "consumers": [
+        "packages/learning-runtime/src/index.ts",
+        "packages/learning-science/src/vertical-slice.ts"
+      ],
+      "evidenceRelevance": "observational",
+      "failureIfDeferred": "A lucky or assisted answer unlocks content and distorts the learner model."
+    },
+    {
+      "id": "CONTRACT-09",
+      "title": "Diagnostic activity contract with predicted observations and cost",
+      "status": "established",
+      "ownerPackage": "learning-science",
+      "module": "packages/learning-science/src/misconceptions.ts",
+      "rationale": "Every diagnostic activity states which explanations predict success or failure, its evidence quality, expected time and limitations.",
+      "guarantees": [
+        "Selection maximises expected information gain per second",
+        "Every selection carries limitations"
+      ],
+      "consumers": [
+        "packages/learning-runtime/src/diagnostics.ts",
+        "packages/learner-experience/src/adaptive-policy.ts"
+      ],
+      "evidenceRelevance": "theory",
+      "failureIfDeferred": "Activities are chosen for engagement or convenience rather than evidential value."
+    },
+    {
+      "id": "CONTRACT-10",
+      "title": "Comprehensibility and coverage prediction",
+      "status": "established",
+      "ownerPackage": "learning-science",
+      "module": "packages/learning-science/src/input.ts",
+      "rationale": "Extended input carries predicted comprehensibility, lexical and construction coverage, discourse complexity and uncertainty.",
+      "guarantees": [
+        "Predictions are labelled heuristics with ranges",
+        "Predicted comprehension is never reported as measured comprehension"
+      ],
+      "consumers": [
+        "packages/learner-experience/src/extensive-input.ts",
+        "examples/mandarin-diagnostics-demo.json"
+      ],
+      "evidenceRelevance": "theory",
+      "failureIfDeferred": "Input is reduced to micro-exercises or presented at an unmodelled difficulty."
+    },
+    {
+      "id": "CONTRACT-11",
+      "title": "Novel-combination test independence",
+      "status": "established",
+      "ownerPackage": "learning-science",
+      "module": "packages/learning-science/src/compositional.ts",
+      "rationale": "Compositional capacity is separated from demonstrated composition; novel tests must be independent and held out.",
+      "guarantees": [
+        "Leakage invalidates a test",
+        "Hints and taught exemplars are rejected"
+      ],
+      "consumers": [
+        "science/experiments.json",
+        "docs/ROADMAP.md"
+      ],
+      "evidenceRelevance": "theory",
+      "failureIfDeferred": "Memorised exemplars are reported as generalisation."
+    },
+    {
+      "id": "CONTRACT-12",
+      "title": "Teaching objective, reproducible baselines and deployment gate",
+      "status": "established",
+      "ownerPackage": "learning-science",
+      "module": "packages/learning-science/src/teaching.ts",
+      "rationale": "The objective is durable communicative competence per learner minute under goals, wellbeing, accessibility and uncertainty; adaptive optimisation is gated.",
+      "guarantees": [
+        "Baselines are seeded and reproducible",
+        "Complex adaptation is blocked without causal evidence and replication"
+      ],
+      "consumers": [
+        "science/experiments.json",
+        "docs/ROADMAP.md"
+      ],
+      "evidenceRelevance": "theory",
+      "failureIfDeferred": "Engagement or immediate performance is optimised at the expense of durable learning."
+    },
+    {
+      "id": "CONTRACT-13",
+      "title": "Experiment registry and preregistration linkage",
+      "status": "established",
+      "ownerPackage": "learning-science",
+      "module": "packages/learning-science/src/experiments.ts",
+      "rationale": "Every experiment has a stable ID, hypotheses, participant criteria, intervention version, outcomes, limitations, results and verification.",
+      "guarantees": [
+        "Causal claims require randomized design, preregistration, independent delayed outcomes and no leakage",
+        "Simulation cannot claim human participants"
+      ],
+      "consumers": [
+        "science/experiments.json",
+        "science/results/EXP-SIM-001.json"
+      ],
+      "evidenceRelevance": "causal-human",
+      "failureIfDeferred": "Results are unlinkable, unfalsifiable or silently redefined after the fact."
+    },
+    {
+      "id": "CONTRACT-14",
+      "title": "Mechanism governance manifest",
+      "status": "established",
+      "ownerPackage": "learning-science",
+      "module": "packages/learning-science/src/mechanisms.ts",
+      "rationale": "Every major mechanism documents problem, theories, evidence, limitations, architectural implications, hypotheses, measurements, failure modes and revision criteria.",
+      "guarantees": [
+        "Manifest validation rejects settled language and missing limitations",
+        "Hypotheses are measurable"
+      ],
+      "consumers": [
+        "science/mechanisms.json",
+        "docs/SCIENCE-GOVERNANCE.md"
+      ],
+      "evidenceRelevance": "theory",
+      "failureIfDeferred": "Mechanisms ossify and contested theories are presented as settled."
+    },
+    {
+      "id": "CONTRACT-15",
+      "title": "Motivation and anti-manipulation constraints",
+      "status": "established",
+      "ownerPackage": "learning-science",
+      "module": "packages/learning-science/src/motivation.ts",
+      "rationale": "Motivation design supports autonomy, competence, relatedness, relevance and sustainable habits without manipulative engagement mechanics.",
+      "guarantees": [
+        "Manipulative patterns are rejected",
+        "Productive effort is separated from interface friction"
+      ],
+      "consumers": [
+        "packages/learner-experience/src/learner-portrait.ts",
+        "docs/PRINCIPLES.md"
+      ],
+      "evidenceRelevance": "theory",
+      "failureIfDeferred": "Retention pressure and dark patterns are mistaken for educational success."
+    },
+    {
+      "id": "CONTRACT-16",
+      "title": "Participant privacy and human-data boundary",
+      "status": "established",
+      "ownerPackage": "learning-science",
+      "module": "packages/learning-science/src/experiments.ts",
+      "rationale": "Human studies declare consent, privacy, inclusion, exclusion, sample size and power before data collection.",
+      "guarantees": [
+        "Human records require explicit consent and privacy fields",
+        "Simulations declare no human participants"
+      ],
+      "consumers": [
+        "science/experiments.json",
+        "docs/AGENTS.md"
+      ],
+      "evidenceRelevance": "causal-human",
+      "failureIfDeferred": "Research proceeds without consent or with undisclosed data reuse."
+    },
+    {
+      "id": "CONTRACT-17",
+      "title": "Pragmatic success and context-relative appropriateness",
+      "status": "established",
+      "ownerPackage": "learning-science",
+      "module": "packages/learning-science/src/pragmatics.ts",
+      "rationale": "Communicative success is intention and mutual understanding; appropriateness is context-relative, not a cultural stereotype.",
+      "guarantees": [
+        "Rubrics reject group labels",
+        "Context factors and participant interpretation are required"
+      ],
+      "consumers": [
+        "packages/learner-experience/src/conversation-repair.ts",
+        "docs/PRINCIPLES.md"
+      ],
+      "evidenceRelevance": "theory",
+      "failureIfDeferred": "Grammar matching or a single native-speaker norm stands in for communication."
+    },
+    {
+      "id": "CONTRACT-18",
+      "title": "Simulation, observational and causal separation in reporting",
+      "status": "established",
+      "ownerPackage": "learning-science",
+      "module": "packages/learning-science/src/claims.ts",
+      "rationale": "Simulation results are labelled simulation; product telemetry is observational; causal claims require human experiments.",
+      "guarantees": [
+        "Report integrity flags are mandatory",
+        "Evidence levels are explicit in artifacts"
+      ],
+      "consumers": [
+        "science/results/EXP-SIM-001.json",
+        "packages/learning-science/src/vertical-slice.ts"
+      ],
+      "evidenceRelevance": "causal-human",
+      "failureIfDeferred": "Simulation tuning is marketed as evidence of human learning."
+    },
+    {
+      "id": "CONTRACT-19",
+      "title": "Extended-input planning adapter",
+      "status": "established",
+      "ownerPackage": "learner-experience",
+      "module": "packages/learner-experience/src/extensive-input.ts",
+      "rationale": "Stories are ranked by predicted comprehensibility with uncertainty, interest, length and narrative recurrence.",
+      "guarantees": [
+        "Adapter uses the existing tokenizer",
+        "Coverage and limitations are exposed"
+      ],
+      "consumers": [
+        "examples/mandarin-diagnostics-demo.json",
+        "docs/ROADMAP.md"
+      ],
+      "evidenceRelevance": "theory",
+      "failureIfDeferred": "Scientific input contracts exist only on paper, disconnected from the vertical slice."
+    },
+    {
+      "id": "CONTRACT-20",
+      "title": "Delayed and independent outcome separation",
+      "status": "established",
+      "ownerPackage": "learning-science",
+      "module": "packages/learning-science/src/fluency.ts",
+      "rationale": "Immediate performance, delayed retention and transfer are reported separately and never substituted for one another.",
+      "guarantees": [
+        "Outcome separation warns when immediate gains exceed delayed retention",
+        "Assessment independence is checked"
+      ],
+      "consumers": [
+        "science/experiments.json",
+        "docs/ROADMAP.md"
+      ],
+      "evidenceRelevance": "causal-human",
+      "failureIfDeferred": "A short-term exercise gain is reported as durable learning."
+    }
+  ]
+}

@@ -11,10 +11,12 @@
   "scripts": {
     "build": "tsc",
     "test": "npm run build && node --test tests/*.test.mjs",
-    "demo": "npm run build && node examples/demo.mjs"
+    "demo": "npm run build && node examples/demo.mjs",
+    "science:demo": "npm run build && node examples/science-demo.mjs",
+    "science:baseline": "npm run build && node examples/science-baseline.mjs",
+    "science:check": "npm run build && node examples/science-check.mjs"
   },
   "devDependencies": {
     "typescript": "5.8.3"
   }
 }
-

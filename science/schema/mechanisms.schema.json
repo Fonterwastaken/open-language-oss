@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://open-language.local/schema/mechanisms.schema.json",
+  "title": "Open Language mechanism governance manifest",
+  "description": "Major mechanisms with problem, competing theories, evidence, limitations, architectural implications, testable hypotheses, required measurements, failure modes and revision/rejection criteria. Validated in code by packages/learning-science/src/mechanisms.ts.",
+  "type": "object",
+  "required": ["schemaVersion", "reviewedAt", "mechanisms"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "reviewedAt": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "mechanisms": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/mechanism" }
+    }
+  },
+  "$defs": {
+    "mechanism": {
+      "type": "object",
+      "required": [
+        "id", "title", "ownerPackage", "problemIds", "status", "problem",
+        "theories", "existingEvidence", "architecturalImplications",
+        "testableHypotheses", "requiredMeasurements", "failureModes",
+        "revisionCriteria", "rejectionCriteria"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^MECH-[A-Z]{3}-\\d{2}$" },
+        "title": { "type": "string", "minLength": 1 },
+        "ownerPackage": { "type": "string", "minLength": 1 },
+        "problemIds": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "pattern": "^SCI-[A-Z]{3}-\\d{3}$" }
+        },
+        "status": { "enum": ["documented", "draft", "deprecated"] },
+        "problem": { "type": "string", "minLength": 1 },
+        "theories": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/theory" }
+        },
+        "existingEvidence": { "$ref": "#/$defs/evidence" },
+        "architecturalImplications": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "testableHypotheses": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/hypothesis" }
+        },
+        "requiredMeasurements": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/measurement" }
+        },
+        "failureModes": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "revisionCriteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "rejectionCriteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "theory": {
+      "type": "object",
+      "required": ["name", "summary", "status", "evidenceLevel"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "summary": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["contested", "plausible", "supported-weakly", "partially-disconfirmed"] },
+        "evidenceLevel": { "$ref": "#/$defs/evidenceLevel" }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["level", "summary", "sources", "limitations"],
+      "properties": {
+        "level": { "$ref": "#/$defs/evidenceLevel" },
+        "summary": { "type": "string", "minLength": 1 },
+        "sources": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        }
+      }
+    },
+    "hypothesis": {
+      "type": "object",
+      "required": ["id", "hypothesis", "measurement", "evidenceLevel"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^H-\\d+$" },
+        "hypothesis": { "type": "string", "minLength": 1 },
+        "measurement": { "type": "string", "minLength": 1 },
+        "evidenceLevel": { "$ref": "#/$defs/evidenceLevel" }
+      }
+    },
+    "measurement": {
+      "type": "object",
+      "required": ["id", "construct", "instrument", "evidenceLevel"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^M-[A-Z0-9-]+$" },
+        "construct": { "type": "string", "minLength": 1 },
+        "instrument": { "type": "string", "minLength": 1 },
+        "evidenceLevel": { "$ref": "#/$defs/evidenceLevel" }
+      }
+    },
+    "evidenceLevel": {
+      "enum": ["none", "theory", "simulation", "observational", "causal-human"]
+    }
+  }
+}

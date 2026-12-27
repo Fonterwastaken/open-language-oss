@@ -1,0 +1,53 @@
+{
+  "targetLanguage": "zh-CN",
+  "features": [
+    {
+      "id": "EN-ZH-TONE",
+      "sourceLanguage": "en-US",
+      "targetLanguage": "zh-CN",
+      "kind": "phonological",
+      "description": "English is not a lexical-tone language, while Mandarin uses lexical tone to distinguish words.",
+      "predicts": "negative",
+      "evidenceLevel": "theory",
+      "sources": [],
+      "predictedObservation": "Tone contrasts are confused more often in perception than segmental contrasts at matched exposure.",
+      "testFormat": "contrast-discrimination",
+      "limitations": [
+        "Prior tone experience varies widely among English-using learners.",
+        "Source must be catalogued and independently reviewed before use."
+      ]
+    },
+    {
+      "id": "EN-ZH-SVO",
+      "sourceLanguage": "en-US",
+      "targetLanguage": "zh-CN",
+      "kind": "morphosyntactic",
+      "description": "Both English and Mandarin commonly use subject-verb-object order in basic declarative sentences.",
+      "predicts": "positive",
+      "evidenceLevel": "theory",
+      "sources": [],
+      "predictedObservation": "Basic transitive word order is produced correctly earlier than topic-comment constructions.",
+      "testFormat": "free-production",
+      "limitations": [
+        "Surface similarity can conceal differences in topic and information structure.",
+        "Source must be catalogued and independently reviewed before use."
+      ]
+    },
+    {
+      "id": "ES-ZH-CLASSIFIER",
+      "sourceLanguage": "es-ES",
+      "targetLanguage": "zh-CN",
+      "kind": "conceptual",
+      "description": "Spanish has grammatical gender agreement, while Mandarin uses numeral classifiers; both encode noun categorization differently.",
+      "predicts": "negative",
+      "evidenceLevel": "theory",
+      "sources": [],
+      "predictedObservation": "Classifiers are omitted or replaced by a gender-like agreement strategy in early production.",
+      "testFormat": "cued-recall",
+      "limitations": [
+        "This is a conceptual contrast, not evidence that individual Spanish-speaking learners will transfer it.",
+        "Source must be catalogued and independently reviewed before use."
+      ]
+    }
+  ]
+}
