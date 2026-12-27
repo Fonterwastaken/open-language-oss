@@ -9,3 +9,9 @@ private-study/
 *.sqlite*
 .env*
 work/
+
+# Benchmark-generated run outputs (reference artifacts committed explicitly)
+research/reports/*.json
+research/reports/*.md
+!research/reports/reference-*.json
+!research/reports/reference-*.md

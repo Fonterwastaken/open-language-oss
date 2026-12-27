@@ -29,7 +29,10 @@
     "language:tasks": "npm run build && node scripts/language-factory.mjs tasks",
     "language:contribution": "npm run build && node examples/language-contribution.mjs",
     "lab:demo": "npm run build && node scripts/language-factory.mjs lab",
-    "lab:snapshot": "npm run build && node scripts/language-factory.mjs lab --write languages/lab-snapshot.json"
+    "lab:snapshot": "npm run build && node scripts/language-factory.mjs lab --write languages/lab-snapshot.json",
+    "benchmark:learning": "npm run build && node research/benchmark/cli.mjs learning",
+    "benchmark:compare": "npm run build && node research/benchmark/cli.mjs compare",
+    "benchmark:report": "npm run build && node research/benchmark/cli.mjs report"
   },
   "devDependencies": {
     "typescript": "5.8.3",

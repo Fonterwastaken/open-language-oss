@@ -1,0 +1,224 @@
+// Core simulation loop: learner (true state) <-> policy (estimates only).
+//
+// The runner owns: the clock (days + minutes), the estimator observations,
+// variant rotation defaults, calibration pair recording, day-boundary
+// handling (daily budgets, skipped days, inactivity gaps), and end-of-run
+// probe metrics. Policies never see learner internals; the view handed to
+// them is built exclusively from observed outcomes (policies.mjs).
+//
+// Time model: tDays is a float (fractional days). Study sessions consume
+// profile.minutesPerDay; exhausting the budget jumps to the next day.
+// Attempt duration comes from the assignment (production adapter: the
+// exercise's durationSec; reference policies: 20s default) so study-hour
+// denominators are comparable across policies.
+import {SimulatedLearner} from './learner.mjs';
+import {buildView, createEstimator} from './policies.mjs';
+import {computeMetrics} from './metrics.mjs';
+import {subRng, hashSeed} from './rng.mjs';
+
+export const START_MS = 1_800_000_000_000; // fixed epoch anchor (2027-01-15) — reproducibility, not wall clock
+export const DAY_MS = 86_400_000;
+export const DEFAULT_ATTEMPT_SEC = 20;
+
+export function runSimulation({
+  curriculum,
+  profileId = 'typical',
+  learnerParams = {},
+  policy,
+  seed = 1,
+  horizonDays = 60,
+  maxAttempts = Infinity,
+  startMs = START_MS,
+}) {
+  if (!policy || typeof policy.select !== 'function') {
+    throw new TypeError('runSimulation: policy.select(view, rng, ctx) is required');
+  }
+  const learner = new SimulatedLearner({profileId, params: learnerParams, curriculum, seed});
+  const p = learner.params;
+  const estimator = createEstimator();
+  const policyRng = subRng(seed, 'policy');
+  const scheduleRng = subRng(seed, 'schedule');
+  const ctx = {horizonDays, curriculumSize: curriculum.size, seed, curriculumHash: curriculum.hash};
+  if (typeof policy.init === 'function') policy.init(ctx);
+
+  let tDays = 0;
+  let minutesUsedToday = 0;
+  let attempts = 0;
+  let gapApplied = false;
+  const totals = {
+    attempts: 0,
+    reviewAttempts: 0,
+    unhintedAttempts: 0,
+    correctUnhinted: 0,
+    genuineUnaided: 0,
+    hintedAttempts: 0,
+    guessedSuccesses: 0,
+    studyMinutes: 0,
+  };
+  const calibrationPairs = [];
+  const crossings = new Map();
+  const dailyMap = new Map();
+  let loopAttempts = 0;
+  let stoppedReason = 'horizon';
+
+  const nowMs = () => Math.round(startMs + tDays * DAY_MS);
+  const dayAgg = day => {
+    let agg = dailyMap.get(day);
+    if (!agg) {
+      agg = {day, attempts: 0, newAttempted: 0, correctUnhinted: 0};
+      dailyMap.set(day, agg);
+    }
+    return agg;
+  };
+
+  const advanceDay = () => {
+    tDays = Math.floor(tDays) + 1;
+    if (p.skipDayProb > 0 && scheduleRng.next() < p.skipDayProb) tDays += 1;
+    if (!gapApplied && p.scheduleGapDays > 0 && tDays >= p.gapAfterDay) {
+      tDays += p.scheduleGapDays;
+      gapApplied = true;
+    }
+    minutesUsedToday = 0;
+  };
+
+  while (attempts < maxAttempts && tDays < horizonDays) {
+    const attemptMin = DEFAULT_ATTEMPT_SEC / 60;
+    if (minutesUsedToday + attemptMin > p.minutesPerDay) {
+      advanceDay();
+      if (tDays >= horizonDays) {
+        stoppedReason = 'horizon';
+        break;
+      }
+    }
+    const view = buildView({
+      curriculum,
+      estimator,
+      day: tDays,
+      nowMs: nowMs(),
+      minutesUsedToday,
+      minutesToday: p.minutesPerDay,
+      attempts,
+    });
+    const raw = policy.select(view, policyRng, ctx);
+    if (!raw || !curriculum.byId.has(raw.competencyId)) {
+      stoppedReason = 'policy-exhausted';
+      break;
+    }
+    const comp = curriculum.byId.get(raw.competencyId);
+    const obsBefore = estimator.get(raw.competencyId);
+    const isReview = obsBefore.attempts > 0;
+    // Assessment-leakage guard (P1.4): policies may only train on the
+    // fixture's trained variants. A pick naming a held-out transfer
+    // variant is a benchmark-integrity violation, not a strategy.
+    if (raw.variant !== undefined && !curriculum.trainedVariants.includes(raw.variant)) {
+      throw new RangeError(`runSimulation: policy '${policy.id}' picked held-out variant '${raw.variant}' for ${raw.competencyId} (assessment leakage)`);
+    }
+    const variant = raw.variant
+      ?? curriculum.trainedVariants[obsBefore.attempts % curriculum.trainedVariants.length];
+    const mode = raw.mode ?? comp.modality;
+    const hint = Boolean(raw.hint);
+    const durationSec = raw.durationSec ?? DEFAULT_ATTEMPT_SEC;
+    const durationMin = durationSec / 60;
+
+    const itemView = view.items.get(raw.competencyId);
+    const predicted = typeof policy.estimate === 'function'
+      ? policy.estimate(itemView, tDays)
+      : estimator.estimate(raw.competencyId, tDays);
+
+    const assignment = {
+      ...raw,
+      competencyId: raw.competencyId,
+      variant,
+      mode,
+      hint,
+      durationSec,
+      day: tDays,
+      atMs: nowMs(),
+      attemptIndex: attempts,
+    };
+    const wasAttemptedTrue = learner.state.get(raw.competencyId).attempts > 0;
+    const outcome = learner.attempt(raw.competencyId, {day: tDays, variant, mode, hint});
+    if (!hint) {
+      calibrationPairs.push({pred: predicted, outcome: outcome.correct ? 1 : 0});
+      totals.unhintedAttempts += 1;
+      if (outcome.correct) totals.correctUnhinted += 1;
+      if (outcome.unaided) totals.genuineUnaided += 1;
+    } else {
+      totals.hintedAttempts += 1;
+    }
+    if (outcome.guessed) totals.guessedSuccesses += 1;
+    if (isReview) totals.reviewAttempts += 1;
+
+    estimator.observe(raw.competencyId, tDays, outcome, attempts);
+    estimator.observeVariant(raw.competencyId, variant);
+    if (typeof policy.observe === 'function') policy.observe(assignment, outcome);
+
+    const obsAfter = estimator.get(raw.competencyId);
+    if (obsAfter.streakFails >= 4) loopAttempts += 1;
+    if (outcome.correct && !crossings.has(raw.competencyId)) {
+      const r = learner.probeProb(raw.competencyId, tDays, comp.modality, true);
+      if (r >= 0.8) crossings.set(raw.competencyId, {day: tDays, studyMinutes: totals.studyMinutes + durationMin});
+    }
+
+    const agg = dayAgg(Math.floor(tDays));
+    agg.attempts += 1;
+    if (!wasAttemptedTrue && learner.state.get(raw.competencyId).attempts > 0) agg.newAttempted += 1;
+    if (!hint && outcome.correct) agg.correctUnhinted += 1;
+
+    totals.attempts += 1;
+    totals.studyMinutes += durationMin;
+    minutesUsedToday += durationMin;
+    tDays += durationMin / 1440;
+    attempts += 1;
+  }
+  if (attempts >= maxAttempts) stoppedReason = 'max-attempts';
+
+  const {metrics, perCompetency} = computeMetrics({
+    learner,
+    curriculum,
+    estimator,
+    endDay: tDays,
+    totals,
+    calibrationPairs,
+    crossings,
+    loopAttempts,
+  });
+
+  // Daily mean true recall over attempted competencies (learning curve).
+  const daily = [...dailyMap.values()].sort((a, b) => a.day - b.day).map(agg => {
+    let sum = 0;
+    let n = 0;
+    for (const comp of curriculum.competencies) {
+      if (learner.state.get(comp.id).attempts > 0) {
+        sum += learner.probeProb(comp.id, agg.day, comp.modality, true);
+        n += 1;
+      }
+    }
+    return {...agg, attemptedCumAtDayEnd: undefined, meanRTrueAttempted: n ? round6(sum / n) : null};
+  });
+
+  return {
+    meta: {
+      policyId: policy.id,
+      policyVersion: policy.version,
+      profileId,
+      seed,
+      curriculumHash: curriculum.hash,
+      curriculumSize: curriculum.size,
+      horizonDays,
+      maxAttempts: Number.isFinite(maxAttempts) ? maxAttempts : null,
+      stoppedReason,
+      inactivityGapApplied: gapApplied,
+      policyStats: policy.stats ?? null,
+      learnerParamsDigest: hashSeed(JSON.stringify(learnerParams)),
+    },
+    totals,
+    metrics,
+    daily,
+    perCompetency,
+  };
+}
+
+function round6(x) {
+  return x === null || x === undefined ? x : Math.round(x * 1e6) / 1e6;
+}
