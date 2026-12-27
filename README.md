@@ -16,6 +16,9 @@ production curriculum remains in the private repository (see
 
 [Hosted Open Language beta](https://open-language.pages.dev/learn) ·
 [Contributor app](apps/contributor/) · [Contributor quickstart](docs/CONTRIBUTOR-QUICKSTART.md) ·
+[GitHub Hunters MCP onboarding](docs/GITHUB-HUNTERS-ONBOARDING.md) ·
+[Hosted contributor pilot](docs/CONTRIBUTOR-PILOT.md) ·
+[Launch decision (2026-12-27)](docs/LAUNCH-DECISION-2026-12-27.md) ·
 [Licensing](LICENSE) · [Content licence](CONTENT-LICENSE.md) ·
 [Provenance](docs/PROVENANCE.md) · [Release scope](RELEASE-SCOPE.md)
 
