@@ -10,8 +10,9 @@ See `docs/PROVENANCE-REPLACEMENTS.md` for the 2026-12-27 replacement of
 the previously unresolved embedded-text modules and the residual
 git-history exposure that replacement does not erase.
 
-Prohibited / reference-only records (no assets shipped; per-asset records required before any redistribution):
+Prohibited / reference-only records (prohibited content files are blocked from cleared exports; reference-only asset records do not clear assets):
 
+- `prov-mobile-generated-draft-quarantine` — apps/mobile/**: Entire mobile app excluded from the initial release because no sanctioned regeneration/mobile validation exists. This is a quarantine marker, not clearance; restoring any file requires rights review and a sanctioned regeneration/validation change.
 - `prov-audio-reference-patterns` — packages/learner-experience/src/audio.ts: Reference patterns for third-party sources (Wikimedia Commons, Audio-CMN, LinguaLibre, AISHELL-3 via pinned mirror, Tatoeba). No audio assets are included or cleared by this record; any asset needs its own per-asset provenance record before redistribution.
 
 Cleared for redistribution as documented: `prov-mandarin-demo-synthetic`

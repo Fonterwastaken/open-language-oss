@@ -1,6 +1,12 @@
 # Phase 4 — fresh-contributor acceptance report
 
-Status: **PASS (local, exported HEAD)** · 11/11 steps · 9 seconds
+> **Historical phase-4 snapshot.** The commit, test count, CI run IDs, and
+> hosted statements below predate the integrated candidate. Current evidence
+> and release decisions are in
+> [PRODUCTION-INTEGRATION-2026-12-27.md](PRODUCTION-INTEGRATION-2026-12-27.md).
+> The 11/11 result applies only to source `3393215`, not the final candidate.
+
+Status: **PASS (local, exported HEAD `3393215`)** · 11/11 steps · 9 seconds
 Source: `git archive HEAD` of `3393215` (phase-4 implementation commit); re-run by CI `clean-acceptance` on the final branch head
 Node `v22.22.3` · no `.git`, no `node_modules`, no untracked files.
 Report artifact: `work/acceptance/clean-checkout.json` (gitignored).
@@ -36,7 +42,7 @@ three local protocol identities are simulated probes, not external people.
 | Clone URL pointed at `open-language-core` | Quickstart points at `open-language-oss` | A new contributor cloned the wrong repository |
 | "26 tests" | Corrected to the phase-4 suite (128) | Stale count made the documented baseline false |
 | Task fields had to be guessed from code | `factory-cli show --task` prints role, inputs, dependencies, acceptance, verification, licence and `claimable` | No undocumented knowledge is needed to decide whether to start |
-| Hosted token appeared to be a prerequisite | Local path is complete first; hosted is a separate invitation-only path | Nothing local depends on a maintainer-issued credential |
+| Hosted token appeared to be a prerequisite | Local path is complete first; the historical hosted path is separate and unverified | Nothing local depends on a maintainer-issued credential |
 | "Go read the code to find work" | Lab lists the ten audited assignments with roles and copyable inspect commands | Discovery is public and role-based |
 | A long founder prompt was the only entry | Lab and launch package provide a copyable scoped prompt | The same rules are in versioned docs |
 | Local-vs-hosted version/queue confusion | Separate tables and explicit note in the Hunters guide | `0.1.0` private 251 tasks ≠ local `0.2.0` 45 tasks |
@@ -58,9 +64,11 @@ linguistic truth; L4 learning evidence; production readiness.
 Residual friction, reported rather than hidden:
 
 - A contributor still needs Node 22+ and a terminal; there is no GUI submit path.
-- The hosted endpoint is `0.1.0` and was not reachable/eligible for verification.
-- External contributor sessions remain zero; every identity here is simulated.
-- No independent linguistic review or human learner evidence exists.
+- The historical hosted endpoint is documented as `0.1.0` and was not
+  reachable/eligible for verification in that phase.
+- No external contributor session is verified by this integration; every
+  identity in this report is simulated.
+- No independent linguistic review or human learner evidence is claimed.
 - The content policy is pattern-based; it cannot prove a claim true.
 
 ## Reproduce / CI

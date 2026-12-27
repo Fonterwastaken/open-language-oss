@@ -1,10 +1,15 @@
 # Monorepo migration: consolidation into `open-language-oss`
 
-Date: 2026-12-27. Status: **integration complete in this tree; repository
-archival, rename and any production switch remain owner decisions** (nothing
-destructive was done). This document records the audit, the canonical-repo
-decision, what was integrated, what was deliberately not integrated,
-verification evidence, and the plans that still need owner approval.
+Date: 2026-12-27. Status: **historical migration snapshot; current release
+status is in [PRODUCTION-INTEGRATION-2026-12-27.md](PRODUCTION-INTEGRATION-2026-12-27.md).**
+Repository archival, rename and any production switch remain owner decisions
+(nothing destructive was done).
+
+> The counts and verification results below predate the later scientific,
+> Language Factory, authenticated-review, and mobile-quarantine integrations.
+> In particular, 64/64 tests, 26 shared files, 13 surfaces, and zero binary
+> assets are **not current results**. Use the current report and
+> [CAPABILITY-MATRIX.md](CAPABILITY-MATRIX.md) for release decisions.
 
 ## 1. Decision
 

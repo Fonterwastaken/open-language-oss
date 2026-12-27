@@ -20,8 +20,9 @@ Historical hosted/private readiness claims are not current verification.
 | Independent scientific evaluation | **INTEGRATED** | PR #2 head `028eef4` adds release evaluation, true-state robustness probes, integrity audits, historical negative results, and the human-pilot package. See `research/RELEASE-EVALUATION.md` and `research/INTERVENTION-SWITCHING-ROBUSTNESS.md`. |
 | Language Factory, MCP and Lab | **INTEGRATED** | PR #3 head `a24aec5` adds the program/task registries, Factory CLI, contributor policy, clean-checkout acceptance, and read-only Lab. See `docs/PHASE4-INTEGRATION-HANDOFF.md` and `docs/MCP-LAUNCH-PACKAGE.md`. |
 | Audio evidence | **INTEGRATED / LOCAL PASS** | Modality-safe attempts and fail-closed authenticated pronunciation review are covered by `tests/audio-evidence.test.mjs`. Hosted reviewer accounts, reviewed audio assets, and browser acceptance remain separate blockers. |
-| Provenance and licensing | **LOCAL PASS** | `npm run provenance` and `npm run provenance:release` are release gates for registered public contents, not linguistic or rights clearance for inaccessible private material. |
-| Hosted services and native mobile | **BLOCKED** | No hosted deployment, credential issuance, public registration, production switch, or validated native-mobile release is authorized or verified. |
+| Provenance and licensing | **LOCAL PASS** | `npm run provenance` and `npm run provenance:release` pass for registered public contents: 21 records, 0 unresolved, 46 educational surfaces, 7 binary assets. They are not linguistic or rights clearance for inaccessible private material. |
+| Current local regression candidate | **PASS (working tree)** | `npm test` passed **206/206**, release evaluation **48/48**, and the non-server gates passed. Exact-HEAD clean acceptance and GitHub CI must be rerun on the final commit. |
+| Hosted services and native mobile | **BLOCKED / MOBILE EXCLUDED** | No hosted deployment, credential issuance, public registration, production switch, or validated native-mobile release is authorized or verified. The draft mobile payload is quarantined under ignored `work/quarantine/`; see `docs/MOBILE-EXCLUSION.md`. |
 
 ## Implemented and tested
 

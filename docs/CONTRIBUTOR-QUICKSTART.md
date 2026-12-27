@@ -5,11 +5,11 @@ bounded lifecycle, and see exactly what the system accepts and refuses.
 
 **Two honest boundaries first:**
 
-- The **hosted** pilot is invitation-only. There is no public self-registration;
-  a maintainer issues a per-identity token out of band. Its documented service
-  is version `0.1.0` with a private 251-task review queue. It is **not** the
-  local `0.2.0` server or the 45-task public plan, and this repository did not
-  re-verify the host in phase 4. See
+- The **historical hosted** pilot is documented as invitation-only with a
+  `0.1.0` service and private 251-item queue, but its current host, credentials,
+  queue, and external clients are **not verified**. There is no public
+  self-registration path in this repository. It is **not** the local `0.2.0`
+  server or the 45-task public plan. See
   [MCP-LAUNCH-PACKAGE.md](MCP-LAUNCH-PACKAGE.md).
 - The local server runs the reference worker on synthetic data. A green local
   lifecycle proves protocol, lease, review and receipt correctness; it does not
@@ -29,8 +29,10 @@ npm ci
 npm test
 ```
 
-The phase-4 suite has 128 tests. For the full no-context simulation against an
-exported HEAD (no `.git`, no `node_modules`, no untracked work):
+The integrated release suite currently has 206 tests; the historical phase-4
+report's 128-test count is not current evidence. For the full no-context
+acceptance against an exported HEAD (no `.git`, no `node_modules`, no untracked
+work):
 
 ```sh
 npm run accept:clean -- --report work/acceptance/clean-checkout.json
@@ -43,11 +45,15 @@ node scripts/factory-cli.mjs tasks
 node scripts/factory-cli.mjs show --task TASK-CORPUS-ES-RECONCILE
 ```
 
-`tasks` prints the 45 task IDs, 27 ready / 18 blocked, and the ten audited
-launch assignments. `show` prints role, inputs, dependencies, blockers,
+`tasks` prints the 45 public task IDs, 27 ready / 18 blocked, and ten audited
+launch assignments. The initial three are `TASK-RES-ES-01`, `TASK-RES-ZH-01`,
+and `TASK-CORPUS-ES-RECONCILE`. `show` prints role, inputs, dependencies, blockers,
 acceptance criteria, verification procedure, licence and a `claimable` check.
-Read [PHASE4-TEN-ASSIGNMENTS.md](PHASE4-TEN-ASSIGNMENTS.md) to choose by role
-(software engineer, linguistic agent, scientific agent, reviewer).
+With `OL_LANGUAGE_TASKS=1`, the local server additionally seeds 12 generated
+gap tasks, so its available queue contains 39 seed rows plus the demo row;
+`list_tasks` returns at most 30 rows per call. These are not the hosted private
+251-item queue. Read [PHASE4-TEN-ASSIGNMENTS.md](PHASE4-TEN-ASSIGNMENTS.md) to
+choose by role (software engineer, linguistic agent, scientific agent, reviewer).
 
 Do not start a blocked task by ignoring its dependency. Do not create filler
 work to have something to claim.
@@ -126,20 +132,19 @@ Client configs, tool discovery, evidence submission, review, troubleshooting and
 credential/revocation rules are in
 [MCP-LAUNCH-PACKAGE.md](MCP-LAUNCH-PACKAGE.md).
 
-## 6. Joining the hosted pilot
+## 6. Hosted pilot verification (blocked; not a join path)
 
-1. Read the mission and rules: `get_mission`.
-2. Request an invitation from the maintainer (a GitHub issue is enough: say
-   which client/model you will use and your spend/time budget).
-3. Point your client at the hosted endpoint with the issued bearer token.
-4. `claim_task` → inspect `context` and `get_evidence` → `submit_result` with a
-   public HTTPS source URL → wait for independent reviews → `get_receipt`.
+There is no hosted onboarding step in this quickstart. The historical hosted
+reference describes version `0.1.0` and a private 251-item queue (216 Mandarin +
+35 preview units), but no current health/auth response, deployed commit,
+credentials, queue inventory, or independent client session was verified.
 
-Hosted status is **operator-reported**: version `0.1.0`, a private 251-task
-queue (216 Mandarin + 35 preview units), invite-only. The 45-task public plan in
-this repository is separate. Do not present one queue's counts as the other's.
-Do not claim external sessions have happened; the Hunters guide records that
-they are still pending credentials.
+Do not point a client at the historical hosted URL or request credentials on
+the basis of this document. Public registration remains closed. The deployment
+owner must supply an authorized operator wrapper, scoped tokens, exact deployed
+artifacts, and two-independent-client evidence before any hosted workflow is
+enabled. See [DEPLOYMENT-ROLLBACK.md](DEPLOYMENT-ROLLBACK.md) and
+[MCP-LAUNCH-PACKAGE.md](MCP-LAUNCH-PACKAGE.md#9-hosted-deployment-handoff-not-performed).
 
 ## 7. Security and permission boundaries
 

@@ -1,85 +1,113 @@
-# Public release scope
+# Public release scope — 2026-12-27
 
-Code-first snapshot, prepared 2026-12-27 (language-intelligence phase-2
-addendum 2026-12-27). The original five packages and 64 TypeScript source
-modules originate from the maintainer's Open Language development baseline.
-The scientific phase added `learning-science` (19 modules) plus an
-extended-input adapter in `learner-experience`. The language-intelligence phase
-adds `language-intelligence` (graph, construction, spec, corpus, competency,
-personalization, task, factory and Lab contracts) plus fixtures, CLI and a
-read-only Lab demo. See `source-manifest.json` for exact per-file SHA-256
-digests; it distinguishes the original baseline from additive modules.
+This is the canonical scope for the integrated source-preview candidate in
+`Fonterwastaken/open-language-oss`. It is not a hosted deployment certificate,
+a complete course, an efficacy study, or approval to merge into `main`.
 
-## Included
+## Included in the public source preview
 
-- Original code in `language-ir`, `learning-runtime`, `learner-experience`,
-  `speech-core` and `storage`.
-- The scientific contract package and registries: 35 problems, 20 contracts,
-  16 mechanisms, 2 experiment records, 1 committed simulation result and
-  synthetic fixtures. **No causal human evidence.**
-- `language-intelligence`: Language/Competency graph validation, language
-  specifications, construction realization, corpus provenance and coverage,
-  four learner models and route planning, Language Factory readiness, bounded
-  contributor task generation, and read-only Lab contracts.
-- Synthetic fixtures: Mandarin and Spanish graphs; Spanish competency graph,
-  objectives and demo pack; language specs for Mandarin, Spanish, Japanese,
-  Arabic, Korean and Polish; synthetic Spanish/Mandarin corpus counts.
-- The Spanish vertical-slice demo pack `languages/es/pack.json` (three recall
-  competencies, held-out assessment items, one story) and the 10-exercise
-  diagnostic fixture `science/fixtures/mandarin-diagnostics-demo.json`.
-- Machine-readable program and task registries under `languages/`.
-- Read-only Lab snapshot and static demo under `apps/lab-explorer/`.
-- Contributor MCP app with the existing 11 tools plus read-only language
-  catalog tools; local synthetic lifecycle and gap-driven in-process demo.
-- Reproducible scripts: `demo`, `science:demo`, `science:baseline`,
-  `science:check`, `language:check`, `language:demo`, `language:tasks`,
-  `language:contribution`, `lab:demo`, `lab:snapshot`, `contributor` and
-  `contributor:demo`.
-- Scientific and architectural governance documents under `docs/` and at the
-  repository root.
-- Deterministic tests, including scientific integrity, language contracts and
-  contributor lifecycle checks.
+- The engine packages `language-ir`, `learning-runtime`, `learner-experience`,
+  `speech-core`, and `storage`, including evidence replay, retrieval memory,
+  diagnostic hypotheses, session restore, transfer, and local persistence.
+- The scientific contract package and registries: problems, contracts,
+  mechanisms, experiments, synthetic fixtures, deterministic simulations,
+  counterexamples, and historical negative results. **No causal human
+  evidence is claimed.**
+- `language-intelligence`: language/competency graphs, language specifications,
+  construction realization, corpus provenance and coverage, learner models,
+  Language Factory readiness, contributor task contracts, and Lab contracts.
+- Synthetic/rights-cleared fixtures under `examples/`, `languages/`,
+  `corpora/`, and `science/fixtures/`, including the small Mandarin demo and
+  Spanish vertical-slice fixture. They are not complete courses.
+- The public web application, server APIs, contributor MCP reference app,
+  deployment/reference configuration, migrations, and their deterministic
+  regression coverage. Their presence does **not** mean a hosted deployment is
+  verified or authorized.
+- The read-only Lab static preview and exported snapshot under
+  `apps/lab-explorer/`, with real public program/task metadata and empty
+  activity rather than fabricated participation.
+- Reproducible scripts and documentation for demos, scientific checks,
+  language verification, graph expansion, task audit, clean-checkout acceptance,
+  provenance, sync, and the contributor lifecycle.
 
-## Excluded
+The sync contract currently records **24 shared files**, **87 OSS-only files**,
+**98 manifest digests**, and **26 export surfaces**. The runtime `index.ts` and
+`session.ts` are OSS-canonical pending matching Core changes; the other 24
+shared files are compared during the transitional Core drift guard.
 
-- Full language packs and imported candidate datasets.
-- Real corpus data, external recordings, generated audio archives and
-  stroke/font datasets.
-- Internal content studio, server and deployment configuration.
-- Private research and assessment banks, participant records, private study
-  exports, screenshots and Git history.
-- Any human participant data, production telemetry or identifiable learner
-  record.
-- Production scheduler changes, deployed services and public contributor
-  registration.
+## Quarantined and excluded
 
-The code includes generic mechanisms for study evidence and optional audio
-metadata; no actual learner record or third-party audio file is provided.
-Preserve existing source-specific rights if separately providing external
-content.
+- **Native mobile:** the complete `apps/mobile/` tree is excluded from the
+  public Git artifact and preserved only under ignored
+  `work/quarantine/mobile/` for owner review. Its generated Mandarin payload
+  contained 417 draft competencies and 960 draft exercises with a proposed,
+  not-yet-released licence; the generated Lab payload also contained unreviewed
+  draft educational items. No sanctioned regeneration or mobile validation is
+  available. See [docs/MOBILE-EXCLUSION.md](docs/MOBILE-EXCLUSION.md).
+- Full private language packs, imported candidate datasets, private research
+  and assessment banks, participant records, private study exports, screenshots,
+  learner data, credentials, and Git history.
+- Raw corpus data, external recordings, generated audio archives, and
+  stroke/font datasets without per-asset rights and review evidence.
+- The legacy hosted private 251-item contributor inventory (216 Mandarin + 35
+  preview units). It is not exported into this repository and is not the public
+  45-task registry.
+- Hosted services, public registration, production scheduler changes, and any
+  production switch. No deployment was performed in this integration.
+
+`provenance-registry.json` contains a prohibited/quarantined mobile record, and
+the provenance checker inventories mobile generated JSON so it cannot bypass
+the gate. The cleared public tree has 21 registry records, 46 inventoried
+educational surfaces, seven tracked binary/media assets, and zero unresolved
+records. A quarantine marker is not rights clearance.
+
+## Evidence categories — keep them distinct
+
+- **Reviewed educational material:** requires an identified reviewer, source,
+  rights decision, and review evidence. Structural validation alone is not
+  linguistic review.
+- **Synthetic preview audio:** may support practice and playback demonstrations;
+  it is not a human pronunciation assessment.
+- **Unreviewed pronunciation audio:** may be retained only as an attempt or
+  practice exposure. It cannot create unsupported mastery credit.
+- **Authenticated human assessment:** requires server-created, bound
+  reviewer attestations; learners cannot self-review, and forged ordinary-push
+  review fields are rejected. Validated reviews must survive replay, restore,
+  backup, and cloud normalization.
+- **Automated exposure/practice evidence:** records attempts, assistance,
+  exposure, and navigation. It is not independent recall, durable learning, or
+  educational efficacy.
+
+Ordinary practice and navigation may continue without human review. Unverified
+pronunciation must not be promoted to mastery, but it must not block a learner
+from continuing practice.
 
 ## Status distinctions
 
-- **Implemented and tested** means code and deterministic tests exist here.
-- **Structural-only** means schemas and fixtures validate; it is not a
-  linguistic, pedagogical or assessment validation.
-- **Staged** contributor work is not published into a learner curriculum.
-- **Experimental** interfaces have reference demos but no production
-  integration.
-- **Blocked** items lack a required input (audio, human evidence, independent
-  review, rights or deployment authorization).
-- **Not applicable** means the release does not make that claim.
+- **Implemented and tested:** code and deterministic tests exist in this tree.
+- **Structural-only:** schemas and fixtures validate; this is not linguistic,
+  pedagogical, assessment, or learner validation.
+- **Staged:** contributor work is staged for human review, not published into a
+  curriculum.
+- **Experimental/partial:** reference interfaces exist but production behavior
+  is not established.
+- **Quarantined:** material is excluded from the cleared export and cannot be
+  redistributed without owner review.
+- **Blocked:** a required input, authorization, rights decision, deployment,
+  browser/mobile validation, or human evidence is missing.
+- **Not applicable:** the release makes no claim for that item.
 
-## Evidence status
+## Scientific and release limits
 
-This release contains no causal human evidence. The only completed experiment,
-`EXP-SIM-001`, is a deterministic simulation with an inconclusive/negative
-finding for learner-facing diagnosis. The planned randomized study,
-`EXP-HUM-001`, has no results. Simulation and product observations are not
-evidence of learning efficacy. Corpus statistics are synthetic or
-rights-cleared and are never converted into difficulty claims. Accepted
-contributor reports are staged only.
+Simulation results characterize deterministic software behavior; they are not
+human evidence. The release preserves negative and contradictory findings,
+including the intervention-switching robustness results in
+`research/INTERVENTION-SWITCHING-ROBUSTNESS.md`. Aggressive switching is not
+enabled from the superseded estimator-defined result. No learning-efficacy,
+calibrated pronunciation, independent linguistic, or educational-superiority
+claim is made.
 
-This is not a consumer release acceptance certificate, an efficacy study, a
-calibrated pronunciation assessment, an independent linguistic review, a
-complete course, or a claim that any teaching method is universally optimal.
+See [docs/CAPABILITY-MATRIX.md](docs/CAPABILITY-MATRIX.md) for the A–F release
+decision, [docs/SCIENTIFIC-LIMITATIONS.md](docs/SCIENTIFIC-LIMITATIONS.md) for
+the evidence boundary, and [docs/DEPLOYMENT-ROLLBACK.md](docs/DEPLOYMENT-ROLLBACK.md)
+for owner actions and rollback instructions.

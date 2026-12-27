@@ -101,7 +101,8 @@ URL, which is a fixture URL, not a fabricated citation to a real source.
 
 The local server (`npm run contributor`) loads the same catalog when built. Set
 `OL_LANGUAGE_TASKS=1` to seed generated tasks as available work for manual
-inspection. Hosted contributions remain invitation-only.
+inspection. Any future hosted contribution requires separate owner
+authorization and verification; none is enabled or verified here.
 
 ## Security and boundaries
 
@@ -119,11 +120,12 @@ inspection. Hosted contributions remain invitation-only.
 
 ## Current limitations
 
-- Generated tasks are proposals; none have been completed by external agents.
+- Generated tasks are proposals; no external completion is claimed by the local
+  demos.
 - The Spanish demo's synthetic reports do not validate its linguistics.
 - Reviewer identity is operational, not proof of distinct humans/models.
 - There is no automated merge into a curriculum.
-- Hosted catalog injection is not deployed in this branch.
+- Hosted catalog injection is not deployed or verified in this branch.
 
 ---
 

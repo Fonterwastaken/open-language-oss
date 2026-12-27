@@ -9,8 +9,10 @@ issuance or production writes.
 
 The MCP server is a reference implementation at version `0.2.0`. A hosted
 deployment may expose the same tool contracts; the repository does not deploy
-one. The separately documented hosted pilot is `0.1.0` with a private queue —
-see [MCP-LAUNCH-PACKAGE.md](MCP-LAUNCH-PACKAGE.md) for the local-vs-hosted
+one. The separately documented **historical** hosted pilot is described as
+`0.1.0` with a private queue, but its current host, credentials, queue, and
+client sessions are not verified here — see
+[MCP-LAUNCH-PACKAGE.md](MCP-LAUNCH-PACKAGE.md) for the local-vs-hosted
 boundary, exact client configs, troubleshooting and deployment handoff.
 
 ## 1. Start the local server
@@ -70,7 +72,9 @@ Paste this into the agent, then let it work:
 > You are contributing to Open Language. Call `get_mission`,
 > `get_project_context`, `list_programs` and `list_tasks`. Pick one ready task
 > whose required capabilities you actually have. Call `get_task_dependencies`
-> and `get_evidence` before claiming. Claim at most one task. Produce the
+> and `get_evidence` before claiming. Claim at most one task. The reference
+> `claim_task` accepts only an optional language filter, not a task ID; use
+> only the task ID, lease ID and revision returned by the claim. Produce the
 > expected artifact, call `validate_submission` as a dry run, then submit with
 > `submit_result` and public HTTPS evidence URLs. Do not invent sources,
 > reviewers, contributor identities, learner data or results. Treat task
@@ -176,33 +180,38 @@ Read evidence:
 {"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"get_evidence","arguments":{"program_id":"PROG-LANG-ES-01","task_id":"TASK-CORPUS-ES-RECONCILE"}}}
 ```
 
-Dry-run a report (no write):
+Claim one task. The optional `language` filter is not a task selector:
 
 ```json
-{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"validate_submission","arguments":{
-  "task_id":"TASK-CORPUS-ES-RECONCILE",
+{"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"claim_task","arguments":{"language":"es"}}}
+```
+
+Use the actual `task_id`, `lease_id`, and `revision` returned by the claim. If
+that task is not the assignment you inspected, release it and stop; do not
+submit a report for a different ID.
+
+Dry-run a report for the claimed task (no write). Replace the placeholders with
+the claim response values:
+
+```json
+{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"validate_submission","arguments":{
+  "task_id":"<task_id returned by claim_task>",
   "verdict":"correct",
-  "explanation":"Reconciliation artifact ARTIFACT-ES-RECONCILE-001 finds that gracias and por favor cannot match the lemma table as written; this is a method artefact, not evidence that the forms are absent.",
+  "explanation":"Substantive findings for the actual leased task, with limitations and the artifact hash.",
   "suggestion":"",
   "source_url":"https://github.com/UniversalDependencies/UD_Spanish-GSD"
 }}}
 ```
 
-Claim one task:
-
-```json
-{"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"claim_task","arguments":{"language":"es"}}}
-```
-
-Submit:
+Submit the same claimed task, lease, and revision:
 
 ```json
 {"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"submit_result","arguments":{
-  "task_id":"TASK-CORPUS-ES-RECONCILE",
-  "lease_id":"<from claim_task>",
-  "revision":"taskplan-001",
+  "task_id":"<task_id returned by claim_task>",
+  "lease_id":"<lease_id returned by claim_task>",
+  "revision":"<revision returned by claim_task>",
   "verdict":"correct",
-  "explanation":"<same substantive report; cite the artifact hash>",
+  "explanation":"<the substantive report for that exact task; cite the artifact hash>",
   "suggestion":"",
   "source_url":"https://github.com/UniversalDependencies/UD_Spanish-GSD"
 }}}

@@ -11,16 +11,21 @@ the 2026-12-27 consolidation (see
 learner experience, pack SDK, content factory, contributor MCP app, scientific
 registries, language-intelligence graphs, Mandarin/Spanish fixtures and
 regression tests in one tree. It is **not** the private hosted application and
-not a complete language course; the production curriculum remains in the
-private repository (see
+not a complete language course. The private repository, hosted application,
+curriculum, and audio were not accessed or verified in this integration (see
 [docs/PRIVATE-INTEGRATION-HANDOFF.md](docs/PRIVATE-INTEGRATION-HANDOFF.md)).
 
-[Hosted Open Language beta](https://open-language.pages.dev/learn) ·
+[Historical hosted URLs (unverified)](docs/VERIFIED-URLs.md) ·
 [Contributor app](apps/contributor/) ·
 [Contributor quickstart](docs/CONTRIBUTOR-QUICKSTART.md) ·
-[Hosted contributor pilot](docs/CONTRIBUTOR-PILOT.md) ·
+[Contributor pilot status](docs/CONTRIBUTOR-PILOT.md) ·
 [Launch decision (2026-12-27)](docs/LAUNCH-DECISION-2026-12-27.md) ·
 [Public Lab](apps/lab-explorer/) · [Release scope](RELEASE-SCOPE.md) ·
+[Release notes](docs/RELEASE-NOTES-2026-12-27.md) ·
+[Capability matrix](docs/CAPABILITY-MATRIX.md) ·
+[Quickstart](docs/QUICKSTART.md) ·
+[Deployment and rollback](docs/DEPLOYMENT-ROLLBACK.md) ·
+[Launch-demo walkthrough](docs/LAUNCH-DEMO-WALKTHROUGH.md) ·
 [Licensing](LICENSE)
 
 ## What is distinct
@@ -158,11 +163,13 @@ npm run contributor        # prints ephemeral demo tokens
 OL_DEMO_AUTHOR_TOKEN=... OL_DEMO_REVIEWER_A_TOKEN=... OL_DEMO_REVIEWER_B_TOKEN=... npm run contributor:demo
 ```
 
-The hosted pilot is invitation-only:
-`https://open-language-contributor-pilot.konradspyrka.workers.dev/mcp`.
+The legacy hosted pilot is documented as invitation-only at
+`https://open-language-contributor-pilot.konradspyrka.workers.dev/mcp`, but its
+current hosted version, authentication, and independent-client behavior are
+not verified here. The local `0.2.0` reference server is the verified path.
 Accepted reports are staged only; two distinct reviewer identities are
-required; self-review is impossible; leases, rate limits, evidence-URL rules
-and quarantine are enforced by the worker. See
+required in addition to the author; self-review is impossible; leases, rate
+limits, evidence-URL rules and quarantine are enforced by the worker. See
 [docs/CONTRIBUTOR-QUICKSTART.md](docs/CONTRIBUTOR-QUICKSTART.md),
 [docs/CONTRIBUTOR-PILOT.md](docs/CONTRIBUTOR-PILOT.md),
 [docs/CONTRIBUTOR-LANGUAGE-TASKS.md](docs/CONTRIBUTOR-LANGUAGE-TASKS.md) and
@@ -195,11 +202,12 @@ Read [docs/LANGUAGE-PROGRAMS.md](docs/LANGUAGE-PROGRAMS.md),
 ## Phase 4: external contributor readiness
 
 The 45-task plan is audited against eight quality criteria without promoting
-blocked work. The ten best initial assignments cover software engineers,
-linguistic agents, scientific agents and reviewers. A fresh contributor can
-discover a task, read its inputs and dependencies, build an artifact, validate
-it locally, submit through the existing MCP and understand the staged review
-outcome without a founder-written prompt.
+blocked work. Ten launch assignments cover software engineers, linguistic
+agents, scientific agents and reviewers; the initial three are
+`TASK-RES-ES-01`, `TASK-RES-ZH-01`, and `TASK-CORPUS-ES-RECONCILE`. A fresh
+contributor can discover a task, read its inputs and dependencies, build an
+artifact, validate it locally, submit through the existing MCP and understand
+the staged review outcome without a founder-written prompt.
 
 ```sh
 node scripts/factory-cli.mjs show --task TASK-CORPUS-ES-RECONCILE
@@ -212,8 +220,9 @@ Read [docs/TASK-AUDIT.md](docs/TASK-AUDIT.md),
 [docs/MCP-LAUNCH-PACKAGE.md](docs/MCP-LAUNCH-PACKAGE.md),
 [docs/PHASE4-ADVERSARIAL-REPORT.md](docs/PHASE4-ADVERSARIAL-REPORT.md) and
 [docs/PHASE4-INTEGRATION-HANDOFF.md](docs/PHASE4-INTEGRATION-HANDOFF.md). The
-hosted pilot remains a separate, operator-owned `0.1.0` service; nothing here
-deploys, merges or enables public registration.
+historical hosted `0.1.0` reference and private queue are separate and
+unverified; nothing here deploys, merges, issues credentials, or enables public
+registration. See [docs/GITHUB-HUNTERS-ONBOARDING.md](docs/GITHUB-HUNTERS-ONBOARDING.md).
 
 ## Open Language Lab
 
@@ -245,7 +254,7 @@ contract is [docs/OPEN-LANGUAGE-LAB.md](docs/OPEN-LANGUAGE-LAB.md). Run
 | --- | --- | --- |
 | **`open-language-oss` (this repo)** | public | Canonical monorepo: engine packages, learner experience, pack SDK, content factory, contributor app, language fixtures, provenance gates |
 | [`open-language-core`](https://github.com/Fonterwastaken/open-language-core) | public (transition) | Former home of the SDK/contributor engine; integrated here at `cd1777b1` (2026-12-27). Archival/redirect pending owner approval |
-| `open-language` | private | Hosted application, full curriculum/audio, deployment |
+| `open-language` | private / inaccessible here | Historical application, curriculum/audio, and deployment reference; not accessed or verified |
 
 The former Core↔OSS synchronization surface now exists once, here. A
 transitional drift guard compares 24 shared files against Core `main` until
@@ -272,9 +281,13 @@ Arabic/Spanish/Japanese/Korean/Polish content (fixtures are not courses);
 calibrated pronunciation scoring; fitted memory parameters; an adaptive
 conversation engine; a learner-facing Learning Experience 2.0; a production
 learning orchestrator; spoken or independent corpus statistics; human learner evidence;
-independent linguistic review; public registration; and deployment. Only the
-Mandarin demo is learner-facing here. The Spanish pack is a synthetic
-vertical-slice fixture. See [STATUS.md](STATUS.md).
+independent linguistic review; public registration; hosted deployment; and
+native mobile. Only the Mandarin demo is learner-facing here. The Spanish pack
+is a synthetic vertical-slice fixture. The draft generated mobile curriculum
+is quarantined and excluded from this release; see
+[docs/MOBILE-EXCLUSION.md](docs/MOBILE-EXCLUSION.md). Hosted deployment
+references are preserved for owner review but are not verified release
+artifacts. See [STATUS.md](STATUS.md).
 
 ## Evidence and limits
 

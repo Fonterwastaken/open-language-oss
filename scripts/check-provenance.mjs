@@ -72,7 +72,9 @@ for (const r of records) {
 function walk(dir) {
   const out = [];
   for (const e of readdirSync(dir, {withFileTypes: true})) {
-    if (['node_modules', 'dist', '.git'].includes(e.name)) continue;
+    // Quarantine, local acceptance output and the read-only Core comparison are
+    // not part of the public release artifact. Never inventory or count them.
+    if (['node_modules', 'dist', '.git', 'work', '.core-sibling'].includes(e.name)) continue;
     const full = join(dir, e.name);
     if (e.isDirectory()) out.push(...walk(full)); else if (e.isFile()) out.push(full);
   }
@@ -83,6 +85,10 @@ const matchesPattern = (file, pattern) =>
   : pattern.endsWith('/**') ? file.startsWith(pattern.slice(0, -3) + '/')
   : file === pattern;
 const coveredBy = file => records.filter(r => (r.appliesTo ?? []).some(p => matchesPattern(file, p)));
+// A verified-code reference record may prohibit future external assets without
+// quarantining the code file itself. Only unresolved/prohibited content records
+// make every covered file a release blocker.
+const quarantinesFile = r => r.quarantine && (r.verificationStatus === 'unresolved' || r.verificationStatus === 'prohibited');
 const educational = []; // surfaces that need a *content* record (not just the code record)
 for (const full of walk(join(root, 'packages')).filter(f => f.endsWith('.ts'))) {
   const rel = relative(root, full);
@@ -92,7 +98,10 @@ for (const full of walk(join(root, 'packages')).filter(f => f.endsWith('.ts'))) 
 for (const full of walk(join(root, 'examples')).filter(f => f.endsWith('.json'))) {
   educational.push({file: relative(root, full), kind: 'example-pack'});
 }
-for (const dir of ['languages','corpora','science/fixtures']) {
+for (const dir of ['languages','corpora','science/fixtures','apps/mobile/generated']) {
+  // Mobile generated educational payloads are inventoried too: they must not
+  // bypass the registry merely because the app is outside the engine packages.
+  if (!existsSync(join(root, dir))) continue;
   for (const full of walk(join(root, dir)).filter(f => f.endsWith('.json'))) educational.push({file: relative(root, full), kind: 'synthetic-fixture'});
 }
 for (const f of ['languages/lab-snapshot.json','apps/lab-explorer/snapshot.json']) if (existsSync(join(root,f))) educational.push({file: f, kind: 'lab-snapshot'});
@@ -100,10 +109,18 @@ const quarantinedSurfaces = [];
 for (const s of educational) {
   const covering = coveredBy(s.file).filter(r => r.id !== 'prov-code-apache');
   if (!covering.length) errors.push(`no provenance record covers educational material ${s.file}`);
-  for (const r of covering) if (r.quarantine) quarantinedSurfaces.push({file: s.file, recordId: r.id});
+  for (const r of covering) if (quarantinesFile(r)) quarantinedSurfaces.push({file: s.file, recordId: r.id});
 }
-// Any tracked binary/media asset needs an explicit redistribution-allowed record.
-const binaries = walk(root).map(f => relative(root, f)).filter(f => BINARY_EXT.test(f) && !f.startsWith('scripts/'));
+const publicFiles = walk(root).map(f => relative(root, f));
+// A quarantine applies to every covered file, including source and other
+// non-educational assets. Educational JSON alone is not the release boundary.
+const quarantinedFiles = [];
+for (const file of publicFiles) {
+  for (const r of coveredBy(file).filter(r => quarantinesFile(r) && r.id !== 'prov-code-apache'))
+    quarantinedFiles.push({file, recordId: r.id});
+}
+// Any public binary/media asset needs an explicit redistribution-allowed record.
+const binaries = publicFiles.filter(f => BINARY_EXT.test(f) && !f.startsWith('scripts/'));
 for (const b of binaries) {
   const covering = coveredBy(b);
   if (!covering.some(r => r.redistributionStatus === 'allowed'))
@@ -129,6 +146,7 @@ const summary = {
   unresolvedRecordIds: unresolved.map(r => r.id),
   prohibitedRecordIds: prohibited.map(r => r.id),
   quarantinedSurfaces: [...new Set(quarantinedSurfaces.map(s => s.file))],
+  quarantinedFiles: [...new Set(quarantinedFiles.map(s => s.file))],
   errors,
 };
 
@@ -164,7 +182,7 @@ if (writeReportAt) {
     );
   }
   lines.push(
-    'Prohibited / reference-only records (no assets shipped; per-asset records required before any redistribution):',
+    'Prohibited / reference-only records (prohibited content files are blocked from cleared exports; reference-only asset records do not clear assets):',
     '',
     ...prohibited.map(r => `- \`${r.id}\` — ${r.appliesTo.join(', ')}: ${r.notes}`),
     '',
@@ -186,6 +204,9 @@ if (releaseMode) {
     errors.push(`release gate: record ${r.id} is unresolved and blocks a legally cleared export`);
   for (const s of quarantinedSurfaces)
     errors.push(`release gate: quarantined surface ${s.file} (${s.recordId}) is present in the release artifact`);
+  for (const s of quarantinedFiles)
+    if (!quarantinedSurfaces.some(surface => surface.file === s.file))
+      errors.push(`release gate: quarantined file ${s.file} (${s.recordId}) is present in the release artifact`);
 }
 
 if (jsonMode) {

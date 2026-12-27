@@ -272,6 +272,23 @@
       "notes": "Conversation-repair phrase banks (Hanzi repair requests and responses). Replaced with newly authored synthetic text (IDs/interfaces preserved where applicable); see docs/PROVENANCE-REPLACEMENTS.md."
     },
     {
+      "id": "prov-mobile-generated-draft-quarantine",
+      "sourceId": "src-mobile-generated-draft-quarantine-2026-12-27",
+      "sourceUrl": "apps/mobile/generated/mandarin.json",
+      "authorOrRightsHolder": "Unknown; owner rights review required before any redistribution",
+      "license": "Unresolved draft/proposed licence; not cleared for redistribution",
+      "attributionRequirements": "Do not redistribute. The owner must supply per-record rights, attribution and review evidence before any future restore.",
+      "redistributionStatus": "prohibited",
+      "modificationStatus": "prohibited",
+      "evidenceReference": "Quarantined from the public Git tree on 2026-12-27 and preserved only under ignored work/quarantine/mobile. The payload included draft provenance 'CC BY 4.0 proposed; not yet formally released' and unreviewed generated educational content. See docs/MOBILE-EXCLUSION.md.",
+      "verificationStatus": "prohibited",
+      "appliesTo": [
+        "apps/mobile/**"
+      ],
+      "quarantine": true,
+      "notes": "Entire mobile app excluded from the initial release because no sanctioned regeneration/mobile validation exists. This is a quarantine marker, not clearance; restoring any file requires rights review and a sanctioned regeneration/validation change."
+    },
+    {
       "id": "prov-audio-reference-patterns",
       "sourceId": "src-audio-reference-patterns",
       "sourceUrl": "packages/learner-experience/src/audio.ts",

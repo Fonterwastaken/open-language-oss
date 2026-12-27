@@ -1,9 +1,11 @@
 # Ten audited launch assignments
 
-These are the **10 best initial assignments** selected from the audited
-45-task plan. They are a proposal for external contributors, not assignments
-to a person and not evidence that anyone has started or completed them. The
-selection covers all four contributor roles:
+These are **10 audited launch assignments** selected from the public 45-task
+plan. The contributor guide selects the first three—`TASK-RES-ES-01`,
+`TASK-RES-ZH-01`, and `TASK-CORPUS-ES-RECONCILE`—as the initial public
+assignments; the other seven remain optional audited choices. All are proposals,
+not assignments to a person and not evidence that anyone has started or
+completed them. The selection covers all four contributor roles:
 
 - software engineers: 2
 - linguistic agents: 4

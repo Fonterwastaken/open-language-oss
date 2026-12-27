@@ -2,6 +2,11 @@
 
 Branch: `arena/92a4a908-open-language-oss` · PR: #3 · date: 2026-12-27.
 
+> **Historical phase-3 snapshot.** Hosted registration, queue, and credential
+> details below are legacy references, not current verification. Use
+> [PRODUCTION-INTEGRATION-2026-12-27.md](PRODUCTION-INTEGRATION-2026-12-27.md)
+> and [CAPABILITY-MATRIX.md](CAPABILITY-MATRIX.md) for current decisions.
+
 This report maps the phase-3 deliverables to code, commands and honest
 boundaries. It is not a release certificate. No deployment, public registration,
 credential issuance or production curriculum write was performed.

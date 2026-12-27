@@ -1,171 +1,117 @@
-# Phase 4 integration handoff
+# Phase 4 / contributor integration handoff
 
-Status: **review-ready branch; not merged, deployed or registered.**
-This document is for the production integration agent and the independent
-scientific-benchmark owner. It records exact refs, file boundaries, deployment
-requirements and blockers. It does not authorize any of them.
+**Status: integrated into the public source-preview candidate; not a hosted
+launch.** Earlier phase-4 branch names, commit IDs, and test counts are
+historical. The actual contributor/Language Factory/Lab PR #3 head was
+`a24aec5f3397dadb32ad30d7e958f5b0024af3cf`; it is an ancestor of the integration
+candidate. Use [STATUS.md](../STATUS.md) and
+[PRODUCTION-INTEGRATION-2026-12-27.md](PRODUCTION-INTEGRATION-2026-12-27.md) for
+current evidence.
 
-## 1. Branch and commits
+No merge into `main`, hosted deployment, credential issuance, public
+registration, production switch, external participation, or rollback is
+authorized by this handoff.
 
-| Item | Value |
-| --- | --- |
-| Repository | `Fonterwastaken/open-language-oss` |
-| PR | [#3](https://github.com/Fonterwastaken/open-language-oss/pull/3) |
-| Branch | `arena/92a4a908-open-language-oss` |
-| Phase-3 base | `c1a6fc7` (last green commit before phase 4) |
-| Phase-4 implementation | `3393215` |
-| Phase-4 evidence | `95998b8` (acceptance/adversarial docs) |
-| CI evidence head | `16991b7` |
-| Merge state at handoff | `CLEAN`; push/PR checks green at `16991b7` (subsequent commits re-run the same suite) |
-| Deployment | **none** |
-| Public registration | **disabled** |
+## 1. What is integrated
 
-The branch is intentionally one linear PR. Do not rebase it onto another agent's
-feature branch without checking the file boundaries in section 3. Do not create
-a parallel contributor protocol or task plan.
+- Dependency-aware operational task registry: **45 tasks, 27 ready / 18
+  blocked**, with roles, inputs, acceptance criteria, verification procedures,
+  licences, dependencies, and blockers.
+- Task audit with ten launch assignments. The initial three selected for public
+  onboarding are `TASK-RES-ES-01`, `TASK-RES-ZH-01`, and
+  `TASK-CORPUS-ES-RECONCILE`.
+- Contributor content policy and read-only language catalog evidence.
+- Reference MCP `/mcp` server with 22 tools and synthetic local identities.
+- Clean exported-`HEAD` acceptance and adversarial protocol tests.
+- Read-only Lab snapshot with six programs, empty activity, and no
+  leaderboard or fabricated participant counts.
 
-## 2. What phase 4 changes
+See [GITHUB-HUNTERS-ONBOARDING.md](GITHUB-HUNTERS-ONBOARDING.md) for the initial
+assignments and [MCP-LAUNCH-PACKAGE.md](MCP-LAUNCH-PACKAGE.md) for the exact
+protocol. These materials do not add a second protocol or architecture layer.
 
-Phase 4 is usability and readiness; it adds no architectural layer.
+## 2. Public, local, and hosted boundaries
 
-| Area | Change | Compatibility |
+| Surface | Version / inventory | Current evidence |
 | --- | --- | --- |
-| Task contract | `languages/tasks.json` tasks gain `role`, `inputs`, `acceptanceCriteria`, `verificationProcedure`, `license`, `valueStatement`; summary gains `byRole` | Additive fields; existing consumers that read id/status/priority still work |
-| Task audit | `scripts/audit-tasks.mjs`, `languages/task-audit.json`, 10 recommended assignments | New read-only artifact; no task promoted |
-| Contributor policy | `apps/contributor/policy.mjs` rejects unsupported claims, licence violations and executable markup | Worker bundle must include this file; protocol unchanged |
-| MCP catalog | `get_evidence` returns inputs, acceptance, verification, licence and role; seeded context carries the same | Additive response fields; no new tool |
-| Clean acceptance | `scripts/accept-clean-checkout.mjs` exports HEAD, installs, runs 11 steps and an in-memory lifecycle | Test/evidence only; no production path |
-| Adversarial tests | `tests/contributor-phase4.test.mjs`; 34 total contributor tests | No schema change |
-| Lab | snapshot gains `recommendedTasks`, task roles/inputs; mobile/table/copy improvements | Additive schema fields; still read-only, no auth, no activity |
-| Docs | `MCP-LAUNCH-PACKAGE`, `TASK-AUDIT`, `PHASE4-TEN-ASSIGNMENTS`, `PHASE4-ADVERSARIAL-REPORT`, this handoff | Documentation only |
+| Local reference MCP | `0.2.0`; public 45-task registry; optional 12 generated gap seeds | Local health/auth/lifecycle verified with synthetic identities. |
+| Historical hosted pilot | Historical `0.1.0`; historical private 251-item inventory | **Unverified:** no current host, schema, credential, queue, or independent-client evidence. |
+| Local read-only Lab | Six public programs; empty activity | Local HTTP/read-only smoke checks passed; browser acceptance remains pending. |
+| Hosted Lab / learner beta | Historical private reference | **Blocked:** no current deployment, browser, privacy, or owner verification. |
+| Native mobile | Draft generated payload | **Excluded/quarantined:** no rights clearance, regeneration, or device validation. |
 
-## 3. File boundaries (do not collide)
+Do not combine these counts, versions, credentials, or identities. In
+particular, the private 251-item inventory is not the public 45-task plan.
 
-Phase 4 touches:
+## 3. Protocol boundaries to preserve
 
-```
-apps/contributor/{policy.mjs,worker.mjs,catalog.mjs,index? no}
-apps/lab-explorer/{index.html,snapshot.json}
-languages/{tasks.json,task-audit.json}
-scripts/{audit-tasks.mjs,accept-clean-checkout.mjs,factory-cli.mjs,export-lab.mjs,stage-contributor-reports.mjs}
-tests/contributor-phase4.test.mjs
-docs/{MCP-LAUNCH-PACKAGE,TASK-AUDIT,PHASE4-TEN-ASSIGNMENTS,PHASE4-ADVERSARIAL-REPORT,PHASE4-INTEGRATION-HANDOFF,GITHUB-HUNTERS-ONBOARDING}.md
-AGENTS.md, STATUS.md, ROADMAP.md, README.md, package.json, .github/workflows/ci.yml
-```
+- Streamable HTTP at `/mcp`; call `initialize`, `tools/list`, and `tools/call`.
+- The workflow requires an **author plus two distinct reviewer identities**.
+- `claim_task` accepts only an optional language filter, not a task ID. Use the
+  exact task/lease/revision returned by the claim; never substitute another
+  catalog assignment.
+- Two agreeing reviewer identities produce `accepted` with
+  `publication: "staged only"`; disagreement or uncertainty is quarantined.
+- Accepted work is not auto-merged, auto-published, or written to a curriculum.
+- The reference local worker has no admin routes. Hosted token issuance and
+  revocation require a separately reviewed operator wrapper.
 
-It does **not** touch:
-
-- the learner web app, production scheduler, production runtime or deployment
-  configuration for `open-language.pages.dev`;
-- `science/`, `packages/learning-science/` or the independent scientific
-  benchmark's fixtures/results;
-- `deploy/contributor/` (legacy hosted worker) — the hosted `0.1.0` deployment
-  remains a separate operator-owned artifact until explicitly upgraded;
-- credentials, admin tokens, secrets or production data.
-
-`apps/contributor/worker.mjs` is the local reference worker. Hosting it is a
-new deployment decision, not a file copy. The production integration agent must
-decide whether to promote this worker to the hosted pilot and must keep its
-queue/version labels honest.
-
-## 4. Dependencies and runtime
-
-No new npm dependency. Requires the existing Node 22+ / TypeScript build and
-`node:sqlite` for the local worker tests. The worker runs as a Cloudflare-style
-`fetch` handler with a D1/SQLite-compatible adapter.
-
-Local runtime:
+## 4. Verification on the exact candidate
 
 ```sh
 npm ci
-npm run build
-OL_LANGUAGE_TASKS=1 npm run contributor   # 0.0.0.0:8788
-```
-
-Hosted requirements (operator-owned, not performed):
-
-1. Isolated contributor Worker + Durable Object/SQLite binding, separate from
-   the learner app and curriculum storage.
-2. `apps/contributor/schema.sql` migration applied; `contributors` table holds
-   token hashes, not tokens.
-3. Secret admin token and per-contributor creation/revocation process; public
-   registration stays closed.
-4. Catalog binding built from this repository's task/evidence data, or an
-   explicitly labelled private queue with its own counts. Do **not** expose the
-   private 251-task queue as the public 45-task plan.
-5. TLS, exact origin allowlist, 24 KiB body limit, 30 requests/minute/identity,
-   kill switch and audit logging.
-6. Health check and an end-to-end two-identity staged lifecycle against the
-   deployed host before updating any version claim.
-
-## 5. Verification evidence expected before merge/deploy
-
-Run from a clean checkout of the PR head:
-
-```sh
-npm ci
-npm run build
-npm test                       # includes 128 tests at phase 4
+npm test
+npm run benchmark:release-eval
 npm run tasks:audit:check
 npm run language:verify
 npm run graph:check
 npm run lab:check
-npm run demo:factory
 npm run provenance
-node scripts/accept-clean-checkout.mjs --report work/acceptance/clean-checkout.json
-node --test tests/contributor*.test.mjs
+npm run provenance:release
+npm run accept:clean
 ```
 
-The PR body and `STATUS.md` must record exact CI run IDs for the final head
-commit. A local pass is not CI evidence, and CI is not a hosted launch.
+Also run science, demo, contributor-lifecycle, and sync gates listed in
+[STATUS.md](../STATUS.md#evidence-commands). Record exact commit and CI run IDs
+on PR #4. A previous green run does not certify later edits.
 
-## 6. Merge and deployment gates
+## 5. Merge and deployment gates
 
-Do not merge or deploy until the owner explicitly authorizes it. Before merge:
+Before any merge into `main`, the owner must review the final diff, exact-head
+CI, clean-checkout acceptance, provenance/mobile exclusion, attribution, and
+scientific limitations. No such owner merge authorization is recorded here.
 
-- [ ] Final head commit has green push and PR CI runs recorded.
-- [ ] `git diff c1a6fc7...HEAD` contains no learner-runtime, scheduler,
-  scientific-benchmark or production-deployment changes.
-- [ ] `languages/task-audit.json` matches `npm run tasks:audit:check`.
-- [ ] Clean-checkout acceptance passes and its report is attached.
-- [ ] Contributor suite passes (34 tests).
-- [ ] Hosted version/queue claims remain `0.1.0`/private until the deployment
-  owner verifies the new host; do not rewrite the Hunters guide prematurely.
+Before any hosted launch, separately require:
 
-Before hosted launch (separate authorization):
+- exact target artifacts, deployment IDs, schema/catalog versions, and queue
+  counts;
+- explicit deployment and credential permissions;
+- reviewed operator controls, scoped revocable tokens, origin/body/rate/lease
+  limits, kill switch, retention/deletion, and audit policy;
+- health, unauthenticated `401`, disallowed-origin `403`, revocation, lease
+  expiry, and the complete author + two-reviewer lifecycle;
+- two genuinely independent clients, not two identities in one harness;
+- privacy/security review and verified rollback without deleting Durable
+  Object or learner state; and
+- current browser/audio/mobile acceptance for the relevant target.
 
-- [ ] Production integration agent deploys worker `0.2.0` + schema to an
-  isolated pilot and verifies `/health`, 401, 403, rate limit and revocation.
-- [ ] Two real external contributor identities complete a staged review; this
-  cannot be satisfied by local simulated identities.
-- [ ] Privacy/security review covers token handling, logs, retention and
-  deletion.
-- [ ] Public-registration decision is explicit; default remains closed.
-- [ ] Launch decision records L1/L4 limitations and no efficacy claim.
+## 6. Known blockers
 
-## 7. Known blockers / honest gaps
+- Hosted deployment, credentials, independent clients, and external
+  participation are unverified.
+- No L1 independent linguistic sign-off, L3 independent assessment, or L4 human
+  learner evidence is claimed.
+- Chromium/WebKit and mobile acceptance remain pending; no browser binary was
+  available in the integration workspace.
+- Deployment references still name missing artifacts; see
+  [DEPLOYMENT-ROLLBACK.md](DEPLOYMENT-ROLLBACK.md).
+- The mobile payload remains quarantined and is not cleared by provenance
+  passes.
+- Simulation is not human evidence. Aggressive intervention switching remains
+  prohibited, and unverified pronunciation cannot create mastery credit.
 
-- Hosted endpoint is documented as `0.1.0`; it is not this branch's `0.2.0` and
-  was not reachable from the phase-4 sandbox. Deployment is unverified.
-- No external contributors, external reviewers or human learner evidence.
-- No independent linguistic (L1) sign-off; no L4 human evidence.
-- Content policy is pattern-based; it cannot prove a claim true or detect every
-  malicious payload. Independent review and monitoring remain necessary.
-- The Lab remains a static local preview, not a hosted public service.
-- CI must be re-run for the final commit; a previous green run does not certify
-  later edits.
-
-## 8. Coordination request
-
-To the production integration agent: keep the `apps/contributor` protocol and
-`languages/tasks.json` contract stable, deploy only from the recorded commit,
-and report back the deployed worker version, schema version, queue counts and
-verification commands. To the scientific-benchmark owner: phase 4 does not
-modify `science/` or benchmark fixtures; if the benchmark consumes task IDs,
-the new fields are additive and the 45 IDs/statuses are unchanged (27 ready,
-18 blocked).
-
-Related: [MCP-LAUNCH-PACKAGE.md](MCP-LAUNCH-PACKAGE.md),
+Related: [MCP-ONBOARDING.md](MCP-ONBOARDING.md),
 [PHASE4-ACCEPTANCE-REPORT.md](PHASE4-ACCEPTANCE-REPORT.md),
 [PHASE4-ADVERSARIAL-REPORT.md](PHASE4-ADVERSARIAL-REPORT.md),
-[STATUS.md](../STATUS.md).
+[PHASE4-TEN-ASSIGNMENTS.md](PHASE4-TEN-ASSIGNMENTS.md), and
+[CAPABILITY-MATRIX.md](CAPABILITY-MATRIX.md).

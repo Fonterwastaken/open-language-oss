@@ -397,10 +397,12 @@ MCP, task plan, worker and Lab are the only contributor surfaces.
    efficacy/completeness claims, direct licence violations and executable
    markup are rejected; explicit negations pass. It is pattern-based and does
    not replace linguistic review or monitoring.
-5. **Hosted is not local.** The local server is `0.2.0` with 45 public tasks
-   (27 ready). The hosted Hunters pilot is documented as `0.1.0` with a private
-   251-task queue; it is not re-verified here and must not be described as
-   matching this branch until the deployment owner verifies it.
+5. **Hosted is not local.** The local server is `0.2.0` with a 45-task public
+   registry (27 ready / 18 blocked); `OL_LANGUAGE_TASKS=1` additionally seeds
+   12 generated gap tasks (39 available seed rows plus the demo row). The
+   hosted Hunters pilot is documented as `0.1.0` with a private 251-task queue;
+   it is not re-verified here and must not be described as matching this branch
+   until the deployment owner verifies it.
 6. **No new layer.** Do not add a second protocol, federation layer, reward
    system, reputation score, public registration surface or auto-publisher.
 7. **No authorization implied.** Do not merge, deploy, issue credentials,
@@ -427,3 +429,30 @@ contributor or claim of complete/efficacious courses.
 Phase 4 adds: no architectural layer, no fabricated external contributor, no
 promotion of blocked tasks, and no hosted-version claim without operator
 verification.
+
+## Final release integration boundary (2026-12-27)
+
+This checkout is the single integration PR branch for the actual PR #1–#4
+heads. Preserve the production web/server/deployment references, authenticated
+review attestation and restore contract, scientific negative results, Language
+Factory, corpus provenance, contributor protocol, task registry, Lab, and
+attribution. Do not start Phase 5 or make another architecture expansion.
+
+- `packages/learning-runtime/src/index.ts` and `session.ts` are OSS-canonical
+  pending matching Core changes; the transitional guard compares the other 24
+  shared files. Do not silently restore either file to Core ownership.
+- Native mobile is excluded and quarantined under ignored `work/quarantine/`;
+  the draft generated curriculum is not public release material. Do not restore
+  it without rights review, sanctioned regeneration, and mobile validation.
+- Local MCP `0.2.0`, the public 45-task registry, and the unverified hosted
+  `0.1.0`/private 251-item inventory are separate. No hosted deployment,
+  credential issuance, public registration, production switch, or rollback is
+  authorized by this work.
+- Run `npm test`, `npm run benchmark:release-eval`, `npm run accept:clean`,
+  `npm run tasks:audit:check`, build/type-check, provenance, science, language,
+  graph, Lab, contributor-lifecycle, and sync gates on the exact candidate
+  commit. Browser and mobile acceptance remain blocked until real binaries and
+  a validated target are available.
+- Simulation is not human evidence. Do not enable aggressive intervention
+  switching from the superseded estimator result, and do not turn unverified
+  pronunciation into mastery credit.

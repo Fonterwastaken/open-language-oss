@@ -14,15 +14,18 @@ client must do, and what is deliberately absent.
 
 | Path | What it is | Version | Task source | Verified here |
 | --- | --- | --- | --- | --- |
-| **Local MCP** (`apps/contributor/local.mjs`) | Reference Streamable HTTP server on `0.0.0.0:8788`, in-memory/SQLite-backed worker, synthetic demo identities | `0.2.0` | `languages/tasks.json`: 45 tasks, 27 ready | Yes: health, auth, 22 tools, lifecycle tests |
-| **Hosted pilot** (`open-language-contributor-pilot.konradspyrka.workers.dev`) | Invite-only Worker/Durable Object described in [GITHUB-HUNTERS-ONBOARDING.md](GITHUB-HUNTERS-ONBOARDING.md) | `0.1.0` as last documented | A separate private 251-task review queue (216 Mandarin + 35 preview-unit), **not** this repository's 45 tasks | No: not reachable/verified from this repository or sandbox |
+| **Local MCP** (`apps/contributor/local.mjs`) | Reference Streamable HTTP server on `0.0.0.0:8788`, in-memory/SQLite-backed worker, synthetic demo identities | `0.2.0` | Public registry: 45 tasks, 27 ready / 18 blocked; flagged local queue adds 12 generated gap seeds | Yes: health, auth, 22 tools, lifecycle tests |
+| **Legacy hosted pilot** (`open-language-contributor-pilot.konradspyrka.workers.dev`) | Historical Worker/Durable Object description in [GITHUB-HUNTERS-ONBOARDING.md](GITHUB-HUNTERS-ONBOARDING.md) | Historical `0.1.0` reference | Historical operator description of a separate private 251-item queue (216 Mandarin + 35 preview units), **not** this repository's 45 tasks | **No:** current host, queue, schema, credentials and client sessions were not verified |
 
-The host names are different, the queues are different, and the versions are
-different. Do not tell a contributor that local work is hosted work. The
-production integration agent must deploy the `0.2.0` worker and its schema
-before the hosted endpoint can be described as matching this package. Until
-then, the hosted guide is an existing pilot with its own maintainer-issued
-credentials and queue.
+The host names, queues, versions, and counts are different. The public registry
+has 45 tasks (27 ready / 18 blocked). With `OL_LANGUAGE_TASKS=1`, the local
+server seeds those 27 ready operational tasks **plus 12 generated gap tasks**,
+giving 39 available seed rows plus the demo row; `list_tasks` returns at most
+30 rows per call. The historical 251-item inventory is private and unverified
+here. Do not tell a contributor that local work is hosted work. The production
+integration owner must deploy the reviewed `0.2.0` worker, operator controls,
+and schema before the hosted endpoint can be described as matching this
+package. Until then, no hosted credential or queue state is assumed.
 
 Version `0.2.0` adds no new protocol: it is the same `/mcp` Streamable HTTP
 surface, with stricter content policy, local catalog evidence fields and the
@@ -112,9 +115,19 @@ Use a scoped agent prompt rather than a founder megaprompt:
 > Accepted means staged for human review, not published. Stop when no task is
 > ready.
 
-Recommended first task for a fresh contributor: `TASK-CORPUS-ES-RECONCILE`
-(scientific agent), or one of the ten launch assignments in
+The initial audited public assignments are `TASK-RES-ES-01`,
+`TASK-RES-ZH-01`, and `TASK-CORPUS-ES-RECONCILE`; see
+[GITHUB-HUNTERS-ONBOARDING.md](GITHUB-HUNTERS-ONBOARDING.md#5-three-initial-audited-public-assignments).
+Other ten launch assignments are listed in
 [PHASE4-TEN-ASSIGNMENTS.md](PHASE4-TEN-ASSIGNMENTS.md).
+
+**Claiming is not task-specific in the reference worker.** `claim_task` accepts
+only an optional `language` filter and atomically leases the highest-priority
+available matching row. It does not accept a `task_id`. Always use the
+`task_id`, `lease_id`, and `revision` returned by the claim; never combine them
+with a different assignment from the catalog. Run
+`npm run contributor:demo` for an executable lifecycle, or follow this manual
+sequence with placeholders filled from each actual response.
 
 Exact sequence:
 
@@ -147,17 +160,21 @@ invent.
 {"jsonrpc":"2.0","id":4,"method":"tools/call","params":{"name":"claim_task","arguments":{"language":"es"}}}
 ```
 
-A second `claim_task` returns the same active lease; it does not create a second
-task. Work leases last 10 minutes and can be heartbeated to an absolute
-30-minute ceiling.
+The response supplies the actual `task_id`, `lease_id`, and `revision`. A second
+`claim_task` by the same identity returns the same active lease; it does not
+create a second task. Work leases last 10 minutes and can be heartbeated to an
+absolute 30-minute ceiling. If the returned task is not the one you inspected,
+release it and stop rather than submitting the wrong report.
 
 5. **Dry run the report (no write)**
 
+Replace `<task_id>` below with the ID returned by step 4:
+
 ```json
 {"jsonrpc":"2.0","id":5,"method":"tools/call","params":{"name":"validate_submission","arguments":{
-  "task_id":"TASK-CORPUS-ES-RECONCILE",
+  "task_id":"<task_id returned by claim_task>",
   "verdict":"correct",
-  "explanation":"Reconciliation classifies each probed form as an inflected lemma or a multiword tokenization; it does not claim the forms are absent from Spanish.",
+  "explanation":"Substantive findings for the actual leased task, with limitations and the artifact hash.",
   "suggestion":"",
   "source_url":"https://github.com/UniversalDependencies/UD_Spanish-GSD"
 }}}
@@ -169,13 +186,15 @@ arguments are rejected.
 
 6. **Submit**
 
+Use the same three values returned by step 4; do not substitute a catalog ID:
+
 ```json
 {"jsonrpc":"2.0","id":6,"method":"tools/call","params":{"name":"submit_result","arguments":{
-  "task_id":"TASK-CORPUS-ES-RECONCILE",
-  "lease_id":"<from claim_task>",
-  "revision":"taskplan-001",
+  "task_id":"<task_id returned by claim_task>",
+  "lease_id":"<lease_id returned by claim_task>",
+  "revision":"<revision returned by claim_task>",
   "verdict":"correct",
-  "explanation":"<the substantive report; include the artifact hash>",
+  "explanation":"<the substantive report for that exact task; include the artifact hash>",
   "suggestion":"",
   "source_url":"https://github.com/UniversalDependencies/UD_Spanish-GSD"
 }}}
@@ -186,35 +205,42 @@ A submission is immutable for its revision. The response status is `review`,
 
 7. **Review with a different identity**
 
+Switch to the reviewer-a bearer token and claim a review. Use the response's
+actual task and review IDs:
+
 ```json
 {"jsonrpc":"2.0","id":7,"method":"tools/call","params":{"name":"claim_review","arguments":{}}}
 ```
 
 ```json
 {"jsonrpc":"2.0","id":8,"method":"tools/call","params":{"name":"submit_review","arguments":{
-  "task_id":"TASK-CORPUS-ES-RECONCILE",
-  "review_id":"<from claim_review>",
+  "task_id":"<task_id returned by claim_review>",
+  "review_id":"<review_id returned by claim_review>",
   "verdict":"agree",
-  "explanation":"Independently checked the source commit, the two forms and the claim boundary.",
+  "explanation":"Independently checked the cited source, artifact and claim boundary.",
   "source_url":"https://github.com/UniversalDependencies/UD_Spanish-GSD"
 }}}
 ```
 
-A contributor cannot review their own report. Two distinct agreeing reviewers
-produce `status=accepted`; the receipt is still `publication: "staged only"`.
-A disagreement or uncertainty quarantines the report for a human adjudicator.
+Repeat steps 7–8 with the **reviewer-b** bearer token and a fresh
+`claim_review`; do not reuse reviewer-a's lease. The author cannot review their
+own report. Two distinct agreeing reviewers produce `status=accepted`; the
+receipt is still `publication: "staged only"`. A disagreement or uncertainty
+quarantines the report for a human adjudicator. The author can check the final
+receipt with `get_receipt` and the submitted task ID.
 
 ## 4. Tool catalogue (local `0.2.0`, 22 tools)
 
 Read tools: `get_mission`, `get_project_context`, `get_program`,
 `list_programs`, `list_gaps`, `list_tasks`, `get_task`,
 `get_task_dependencies`, `get_evidence`, `get_program_progress`,
-`get_progress`, `get_lab_snapshot`, `get_receipt`.
+`get_progress`, `get_lab_snapshot`, `get_receipt`, and `get_context` (the
+current lease read).
 
 Dry-run/no-write: `propose_task`, `validate_submission`.
 
-Writes: `claim_task`, `get_context` (lease read), `heartbeat`,
-`submit_result`, `release_task`, `claim_review`, `submit_review`.
+Writes: `claim_task`, `heartbeat`, `submit_result`, `release_task`,
+`claim_review`, `submit_review`.
 
 There is no tool that publishes, merges, deploys, changes a curriculum, issues
 a credential or reads learner data. `get_project_context` and `get_lab_snapshot`
@@ -248,7 +274,7 @@ return aggregates and empty activity as empty.
 | Request body | 24 KiB maximum; malformed/oversized bodies fail closed |
 | Revocation | Maintainer sets `revoked=1` for the identity; existing leases expire |
 | Kill switch | Worker `paused` config stops claims/submissions while reads stay available |
-| Admin route | `/admin/contributors` exists on the worker but is **not** part of the public contributor surface |
+| Admin route | Legacy hosted operator wrapper only; the reference local worker has **no admin routes**. Never expose admin operations to contributors |
 
 Never put a token, learner record, provider key or private material in a task
 context, evidence URL, report, review, issue, PR, screenshot or log. Rotate and
@@ -271,43 +297,120 @@ an out-of-band credential process; this repository has none.
 | `No language catalog configured` | Server started without `OL_LANGUAGE_TASKS=1` or host binding | Restart with the catalog; hosted needs its binding |
 | Client shows no tools | Wrong URL, stdio misconfiguration or failed `initialize` | Use `/mcp`, not `/`, and check auth |
 
-## 8. GitHub Hunters path (separate)
+## 8. GitHub Hunters path (separate and unverified)
 
-The GitHub Hunters (`sogav21`) path is the **existing hosted 0.1.0 private
-queue**, not the public repository task plan. Follow
-[GITHUB-HUNTERS-ONBOARDING.md](GITHUB-HUNTERS-ONBOARDING.md) for its URL,
-maintainer-issued credentials and 251-task queue. Keep its identities and
-receipts separate from local synthetic identities.
-
-Do not claim that GitHub Hunters has completed hosted review sessions unless
-that is recorded by the deployment owner. The guide currently says those
-sessions are still awaiting credentials; that remains true until the operator
-says otherwise. The repository's local acceptance and tests do not count as
-external participation.
+The historical GitHub Hunters (`sogav21`) reference describes a hosted `0.1.0`
+service and a separate private queue, not the public repository task plan. Follow
+[GITHUB-HUNTERS-ONBOARDING.md](GITHUB-HUNTERS-ONBOARDING.md) only for the local
+configuration and the owner's verification handoff. No current hosted endpoint,
+credential, queue inventory, receipt, or external review session is verified
+here. Keep any future authorized hosted identities and receipts separate from
+local synthetic identities. The repository's local acceptance and tests do not
+count as external participation.
 
 ## 9. Hosted deployment handoff (not performed)
 
-The production integration agent must, with explicit authorization:
+**No hosted deployment, credential issuance, public registration, production
+switch, or rollback was performed.** The following is an executable operator
+handoff, not authorization. The reference `apps/contributor/worker.mjs` has no
+admin routes; credential issuance/revocation requires a separately reviewed
+operator wrapper (the legacy `deploy/contributor/edge.mjs` or a new reviewed
+equivalent). Do not expose admin routes to contributors and do not assume that
+copying the worker provides them.
 
-1. Deploy worker `0.2.0` and apply the contributor schema/DO migration to the
-   isolated pilot; do not touch the learner app, production runtime or the
-   independent scientific benchmark.
-2. Set the catalog binding from the repository task plan/evidence, or declare
-   the hosted queue as a distinct private queue with its own version and
-   counts. Never present 251 private tasks as the 45 public tasks.
-3. Provision per-contributor credentials out of band; keep public registration
-   closed; retain 30/minute rate limiting and revocation.
-4. Re-run `GET /health`, unauthenticated `/mcp` (expect 401), a two-identity
-   staged lifecycle and a receipt export against the **deployed** host.
-5. Record the deployed commit, worker version, schema version, queue counts and
-   exact checks in the launch decision. Update this document from `0.1.0` to
-   the deployed version only after those checks pass.
-6. Keep `staged only` semantics: no auto-merge, auto-publish, curriculum write
-   or learner-data access.
+### A. Required owner permissions and access
 
-This repository's phase-4 evidence (clean checkout, 128 automated tests, task
-audit, adversarial suite) supports a **review-ready local pilot**, not a hosted
-launch. Deployment remains blocked on authorization and operator verification.
+The deployment owner must explicitly grant or confirm:
+
+- Cloudflare Workers and Durable Object deploy permission for an **isolated**
+  pilot namespace, plus the authorized schema-migration procedure;
+- a secret admin credential/hash and an out-of-band per-identity token issuance
+  and revocation process;
+- a separate catalog binding containing only approved public/synthetic data,
+  with no learner database or private curriculum binding;
+- exact TLS origin allowlist, audit-log access and retention/deletion policy;
+- permission to run the staged acceptance probes and to provision two genuinely
+  independent clients/identities; and
+- owner approval for the deployed commit, queue counts, public-registration
+  state, and rollback target.
+
+The private repository owner must separately supply rights-cleared source
+material. This workspace cannot access `Fonterwastaken/open-language`; no
+private inventory or learner data may be copied into the public catalog.
+
+### B. Safe migration sequence
+
+1. **Inventory read-only.** Record the current Worker commit/version, DO class,
+   schema version, catalog digest, aggregate queue counts, and existing admin
+   configuration. Export private receipts only through the authorized admin
+   route into the private operator store; never publish them here.
+2. **Choose isolation explicitly.** Prefer a new isolated DO namespace for the
+   `0.2.0` public/synthetic catalog. If migrating the existing private queue,
+   keep its private inventory and receipts in that queue and label the version
+   and counts separately. Never overwrite it with the 45-task public plan.
+3. **Review the schema before changing it.** Compare the deployed schema with
+   `apps/contributor/schema.sql` and `migrations/contributor/0001_queue.sql`.
+   If they match, no schema change is needed for the tool-contract update.
+   If they differ, write and review a versioned additive migration; do not
+   blindly execute `CREATE TABLE` statements, drop tables, rename IDs, or
+   delete DO state. Test the migration on a private copy first.
+4. **Bind only approved data.** Build `LANGUAGE_CATALOG` from the reviewed
+   public registry/evidence, or leave it unavailable for a distinct private
+   queue. Keep raw corpora, learner records, credentials, and private task
+   contexts out of the binding and Lab snapshot.
+5. **Deploy with authorization.** Deploy the reviewed `0.2.0` worker and any
+   approved operator wrapper using the owner's exact configuration. Record the
+   immutable commit, schema version, catalog digest, and queue counts. Keep
+   public registration closed and the learner app/production runtime untouched.
+6. **Verify before opening invites.** Run health, unauthenticated `401`,
+   disallowed-origin `403`, rate-limit, lease-expiry, revocation, and a complete
+   author + two-reviewer staged lifecycle against the deployed host. Then verify
+   two independently scoped clients, not merely two identities in one client.
+   Record receipts and hashes privately; no external participation is inferred
+   from local synthetic tests.
+
+### C. Controls that must remain enforced
+
+- bearer tokens are scoped per identity, hashed at rest, revocable, and never
+  logged; unknown/revoked tokens fail closed;
+- one active work or review lease per identity, 10-minute lease, absolute
+  30-minute ceiling, and expiry recovery;
+- 24 KiB request limit, exact origin allowlist, 30 authenticated requests per
+  rolling minute per identity, and a tested kill switch;
+- public HTTPS evidence validation, rights/licence checks, inert untrusted
+  text, and no curriculum or learner-data write scope;
+- author plus two distinct reviewer identities, independent evidence review,
+  quarantine on disagreement, and `staged only` receipts;
+- audit records for deployment, credential issuance/revocation, claims,
+  submissions, reviews, and rollback, with private retention and deletion
+  rules. Aggregate public progress must not expose owners or private context.
+
+### D. Acceptance and rollback
+
+Local reproduction commands:
+
+```sh
+npm ci
+npm test
+node --test tests/contributor*.test.mjs
+npm run accept:clean
+```
+
+For the deployed host, the operator must attach exact URLs, response statuses,
+commit/schema/catalog identifiers, and two independent client receipts. Update
+the hosted version claim only after those checks pass.
+
+Rollback is: pause contributions through the authorized admin route, revoke
+compromised new tokens if necessary, redeploy the previous verified Worker,
+and verify reads plus rejected writes. **Never delete Durable Object state to
+roll back.** If the previous Worker cannot serve the new schema, restore the
+previous schema/Worker as a pair under the owner's migration runbook and keep
+the private export for recovery. No rollback has been executed here.
+
+This repository's integrated local evidence supports a **review-ready local
+reference pilot**, not a hosted launch. Hosted launch remains blocked on the
+permissions, reviewed operator wrapper, migration, privacy review, and
+independent-client evidence above.
 
 ## 10. Related documents
 
