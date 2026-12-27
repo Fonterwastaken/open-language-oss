@@ -29,7 +29,7 @@ in-test.
 | Pack schema | `language-ir`: units, competencies, exercises, `targetLanguage`, `direction` (`ltr`/`rtl`), `script`, pack-level normalization flags | — |
 | Learning logic | `learning-runtime` replay, memory, diagnosis, ranking, transfer, session restore | `pinyin.ts` (Mandarin Pinyin equivalence) gates on authored Pinyin |
 | Answer normalization | NFKC, whitespace collapse, pack-driven case folding (`teachingLocale`) and punctuation folding in `normalize` | Hanzi-spacing equivalence in `responseKey` applies to `cmn`/`zh` packs and scenario items |
-| Script/tokenization | Pack `script` is an free-form label; tokenization is injected via learner-experience environment helpers | `environment.ts` tokenize/coverage and `character-families.ts`/`handwriting.ts` assume Hanzi |
+| Script/tokenization | Pack `script` is a free-form label; tokenization is injected via learner-experience environment helpers | `environment.ts` tokenize/coverage and `character-families.ts`/`handwriting.ts` assume Hanzi |
 | Pronunciation | Evidence separation (audio modality never grants written mastery) | `speech-core/sandhi.ts` (Mandarin tone sandhi), `acoustics.ts` pitch helpers, lab tone items |
 | Speech evaluation | Lab event/evidence rules, speaker separation for assessment | Tone-contrast logic is Mandarin-specific; no calibrated pronunciation scoring for any language |
 | Curriculum content | Competency graph, milestones, lessons, stories schema | All shipped content is Mandarin; embedded modules assume Hanzi/Pinyin |
